@@ -1,0 +1,63 @@
+{
+  "schema": "htt.r131.robust_extrema/1",
+  "families": [
+    "VII0",
+    "VIIh"
+  ],
+  "m": [
+    0,
+    1,
+    2
+  ],
+  "bands": [
+    "full",
+    "high"
+  ],
+  "levels": [
+    4,
+    8,
+    16
+  ],
+  "amplitude": 0.03,
+  "radii": [
+    0.0,
+    0.005,
+    0.05
+  ],
+  "finite_cases": [
+    {
+      "key": "VII0_m0"
+    },
+    {
+      "key": "VIIh_m2"
+    }
+  ],
+  "finite_radius": 0.005,
+  "native": {
+    "family": "VIIh",
+    "m": 2,
+    "k": 0.01,
+    "a": 0.005,
+    "eps": 5e-05,
+    "amplitude": 0.03,
+    "radius": 0.05,
+    "baseline_coeff": [
+      0.0,
+      1.0
+    ],
+    "subspace": [
+      "shear_real",
+      "metric_real"
+    ],
+    "shape": "optimized_aligned_16"
+  },
+  "base_steps": 1600,
+  "fine_steps": 3200,
+  "ell_max": 8,
+  "harmonic_lmax": 8,
+  "los_grid": [
+    16,
+    32
+  ],
+  "scope": "global finite-map robust box extrema; finite verification not global nonlinear maximum"
+}
