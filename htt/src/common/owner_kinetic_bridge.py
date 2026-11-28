@@ -58,3 +58,33 @@ def scaled_difference(c,table,delta,Y,rtol=2e-11,max_step=.015,linear=False):
     if not sol.success or not np.isfinite(sol.y).all():raise RuntimeError(sol.message)
     end=sol.y[:,-1].reshape(n,p+1)
     return {"base":end[:,0],"difference":end[:,1:]*a,"scaled":end[:,1:],"amplitude":a,"nfev":int(sol.nfev),"max_endpoint_constraint":float(np.max(abs(s["constraint"](table[-1,0],end))))}
+
+def paired_difference(c,table,even,odd,Y,rtol=2e-11,max_step=.015):
+    """Exact finite paired opacity response without subtracting plus/minus skies.
+
+    even = ((xe_plus-xe0)+(xe_minus-xe0))/2; odd = (xe_plus-xe_minus)/2.
+    E=(y_plus+y_minus)/2-y0, O=(y_plus-y_minus)/2, internally normalized.
+    """
+    tab=np.asarray(table,float);E=np.asarray(even,float);O=np.asarray(odd,float);s=c["system"]
+    if E.ndim!=2 or O.shape!=E.shape or E.shape[0]!=len(tab) or not np.array_equal(tab,s["table"]) or np.min(tab[:,1])<=0 or not np.isfinite(E).all() or not np.isfinite(O).all():raise ValueError("source mismatch")
+    if np.min(tab[:,1,None]+E+O)<=0 or np.min(tab[:,1,None]+E-O)<=0:raise ValueError("negative paired opacity")
+    y=_initial(c,np.asarray(Y).reshape(-1,1))[:,0];n=len(y);p=E.shape[1]
+    ae=np.max(abs(E/tab[:,1,None]),axis=0);ao=np.max(abs(O/tab[:,1,None]),axis=0)
+    se=np.maximum(ae,ao**2);se=np.where(se>0,se,1.);so=np.where(ao>0,ao,1.)
+    En=E/se;On=O/so
+    z=np.zeros((n,1+2*p),complex);z[:,0]=y
+    def rhs(t,flat):
+        v=flat.reshape(n,1+2*p);b=s["rhs"](t,v);ev=v[:,1:1+p];ov=v[:,1+p:]
+        xe=np.interp(t,tab[:,0],tab[:,1])
+        fe=np.array([np.interp(t,tab[:,0],En[:,i])/xe for i in range(p)])
+        fo=np.array([np.interp(t,tab[:,0],On[:,i])/xe for i in range(p)])
+        ym=v[:,[0]]+ev*se
+        cy=collision_action(c,t,ym);co=collision_action(c,t,ov)
+        b[:,1:1+p]+=fe*cy+(so*so/se)*fo*co
+        b[:,1+p:]+=se*fe*co+fo*cy
+        return b.ravel()
+    sol=solve_ivp(rhs,(0.,tab[-1,0]),z.ravel(),method="DOP853",rtol=rtol,atol=rtol/100,max_step=max_step)
+    if not sol.success or not np.isfinite(sol.y).all():raise RuntimeError(sol.message)
+    end=sol.y[:,-1].reshape(n,1+2*p)
+    return {"base":end[:,0],"even":end[:,1:1+p]*se,"odd":end[:,1+p:]*so,"scaled_even":end[:,1:1+p],"scaled_odd":end[:,1+p:],
+            "even_scale":se,"odd_scale":so,"nfev":int(sol.nfev),"max_endpoint_constraint":float(np.max(abs(s["constraint"](tab[-1,0],end))))}

@@ -36,3 +36,18 @@ def test_scaled_difference_scalar_B_and_exact_tau():
     f=np.sin(np.pi*t/t[-1]);f[[0,-1]]=0
     dp=depth_project(delta[:,0]*f, q["nodal"]/tab[:,1], f)
     assert abs((q["nodal"]/tab[:,1])@dp)<1e-14 and dp[0]==dp[-1]==0
+
+def test_paired_difference_exact_tiny_odd():
+    from common.owner_kinetic_bridge import paired_difference
+    t=np.linspace(0,.5,31);tab=np.c_[t,np.full(len(t),.9)]
+    inp=dict(anchors={"duration":.5,"dust_fraction":.7,"omega_lambda_emit":.1,"n_h_emit_m3":1e8,"h_emit_s":1e-13},f_nu=.4,f_b=.157,table=tab,c_sigma=2e-20,k0=.1,a0=0.,m=0,L=8)
+    c=build_context(**inp);s=c["system"];y=s["basis"][:,s["labels"].index("B")]
+    w=NodalWindows(tab,np.repeat(np.arange(5),[6,6,6,6,7]));tau=source_metrics(c,w)["tau"]
+    e=np.full((len(t),1),.9*.03);o=np.full((len(t),1),.9*1e-10)
+    r=paired_difference(c,tab,e,o,y,rtol=1e-11)
+    # Stable closed form: odd = -y0 exp(-e*tau) sinh(o*tau).
+    exp_e=np.exp(-.03*tau)
+    expected_odd=-r["base"]*exp_e*np.sinh(1e-10*tau)
+    expected_even=r["base"]*(np.expm1(-.03*tau)+exp_e*2*np.sinh(.5e-10*tau)**2)
+    np.testing.assert_allclose(r["odd"][:,0],expected_odd,rtol=1e-9,atol=1e-22)
+    np.testing.assert_allclose(r["even"][:,0],expected_even,rtol=1e-9,atol=1e-14)

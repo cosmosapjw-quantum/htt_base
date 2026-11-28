@@ -1,0 +1,225 @@
+{
+  "npz_sha256": "766c29a6a211fc9a9fd96957fb947f0edc518a6ac8802b1ce58c207a475ad72d",
+  "raw_names": [
+    "SHEAR_HALF_PLUS",
+    "SHEAR_HALF_MINUS",
+    "SHEAR_PLUS",
+    "SHEAR_MINUS"
+  ],
+  "pair_names": [
+    "half",
+    "full"
+  ],
+  "linear_names": [
+    "even_H",
+    "even_HeII",
+    "even_HeIII",
+    "even_charge_remainder",
+    "even_conditional_tail",
+    "odd_H",
+    "odd_HeII",
+    "odd_HeIII",
+    "odd_charge_remainder",
+    "odd_conditional_tail"
+  ],
+  "conditional_names": [
+    "fixed_depth_even",
+    "fixed_depth_odd"
+  ],
+  "owner_rows": [
+    1580,
+    2581
+  ],
+  "geometry": {
+    "VII0": {
+      "tau0": 32.59487623054303,
+      "raw_depth_change": [
+        -3.7213297774171176e-08,
+        -3.7213297836560645e-08,
+        -1.4885035125202697e-07,
+        -1.4885035115933128e-07
+      ],
+      "even_depth_change": [
+        -3.721329780536595e-08,
+        -1.488503512056792e-07
+      ],
+      "odd_depth_change": [
+        3.11947395011576e-17,
+        -4.634785705593282e-17
+      ],
+      "conditional_depth_change": [
+        -1.2145842077641869e-23,
+        1.5004997309150368e-32
+      ],
+      "conditional_max_relative": [
+        3.679027034378471e-05,
+        9.526693683868691e-15
+      ],
+      "linear_part_depth": [
+        -1.3731942972826623e-07,
+        -1.1458310600607508e-08,
+        -7.00958710198194e-11,
+        -1.6057573119046695e-19,
+        -2.515005625006884e-12,
+        -4.66988924510847e-17,
+        4.316376133296012e-18,
+        -1.3496100433549603e-18,
+        -4.24106461700188e-21,
+        -2.611489630172172e-18
+      ]
+    },
+    "VIIh": {
+      "tau0": 32.59447500511321,
+      "raw_depth_change": [
+        -3.7109153482842235e-08,
+        -3.7109153545010185e-08,
+        -1.484337808040802e-07,
+        -1.4843378071175227e-07
+      ],
+      "even_depth_change": [
+        -3.710915351392623e-08,
+        -1.4843378075791612e-07
+      ],
+      "odd_depth_change": [
+        3.1083958370387104e-17,
+        -4.61639469029591e-17
+      ],
+      "conditional_depth_change": [
+        -2.509411346807455e-23,
+        -6.863946613321501e-33
+      ],
+      "conditional_max_relative": [
+        3.6789684902144815e-05,
+        9.527061014936902e-15
+      ],
+      "linear_part_depth": [
+        -1.3693494659493206e-07,
+        -1.1426533714125999e-08,
+        -6.980106578176622e-11,
+        -1.5988486731439675e-19,
+        -2.499382916500693e-12,
+        -4.652875363538492e-17,
+        4.306494902872781e-18,
+        -1.3422339251269066e-18,
+        -4.1816193502759206e-21,
+        -2.5952726259698086e-18
+      ]
+    }
+  },
+  "tables": {
+    "baseline": {
+      "sha256": "789d3f9b0c10e531ee2965e8d186a0f274ca942e68ddbefb1b7d33af03344e26",
+      "scope": "historical ZERO and conditional continuation"
+    },
+    "SHEAR_HALF_PLUS": {
+      "sha256": "34dd9b11dc31ae64cfe401a057872a60d40822365dd8ec93899e1bfbed59f492",
+      "case": "SHEAR_HALF_PLUS",
+      "join": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "SHEAR_HALF_PLUS",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0349192936354818e-05,
+        "rec_knots": 1580,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "scope": "archived source on [20,4] and donor-matched conditional tail; fixed HTT geometry"
+    },
+    "SHEAR_HALF_MINUS": {
+      "sha256": "77e2fe347152d3bcb1a09c09783ad20b877611727b70e3d343f508febf558b70",
+      "case": "SHEAR_HALF_MINUS",
+      "join": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "SHEAR_HALF_MINUS",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0349192936354818e-05,
+        "rec_knots": 1580,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "scope": "archived source on [20,4] and donor-matched conditional tail; fixed HTT geometry"
+    },
+    "native_plus": {
+      "sha256": "4636d2e27e95723099ce677d4721ebd147aef8e61667cd31586ac9482129c9f0",
+      "case": "SHEAR_PLUS",
+      "join": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "SHEAR_PLUS",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0349192936354818e-05,
+        "rec_knots": 1580,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "scope": "archived source on [20,4] and donor-matched conditional tail; fixed HTT geometry"
+    },
+    "native_minus": {
+      "sha256": "26475a694dc522c429a466947339e17cf9d8ec71f255a402ef72a9d182ffaf3d",
+      "case": "SHEAR_MINUS",
+      "join": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "SHEAR_MINUS",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0349192936354818e-05,
+        "rec_knots": 1580,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "scope": "archived source on [20,4] and donor-matched conditional tail; fixed HTT geometry"
+    },
+    "conditional_even": {
+      "sha256": "afed0746ad5a168ca2c88bde9a5ea39d40871a1f2c4af38ea981611ba67d0814",
+      "scope": "fixed-depth tapered counterfactual, not owner history",
+      "represented_depth_difference": 0.0
+    }
+  },
+  "raw_max_abs": [
+    6.611729235217467e-07,
+    6.61172925076059e-07,
+    2.644677206564694e-06,
+    2.6446772074528724e-06
+  ],
+  "raw_max_relative": [
+    1.050528194833452e-05,
+    1.0505281993304113e-05,
+    4.2018970048641135e-05,
+    4.2018970052712456e-05
+  ],
+  "even_max_abs": [
+    6.611729242989028e-07,
+    2.644677207008783e-06
+  ],
+  "odd_max_abs": [
+    2.6645352591003757e-15,
+    5.245803791353865e-15
+  ],
+  "odd_max_relative": [
+    2.684013671868149e-14,
+    2.1183062319138894e-14
+  ],
+  "scope": "all four exact case merges; separate conditional tail; projections not owner solutions"
+}
