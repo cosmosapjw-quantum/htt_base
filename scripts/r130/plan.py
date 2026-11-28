@@ -1,0 +1,4 @@
+import json
+def make():
+    return {"schema":"htt.r130.bounded_nuisance/1","families":["VII0","VIIh"],"m":[0,1,2],"bands":["full","high"],"metrics":["M_tau","M_clock"],"directions":["raw","profiled"],"amplitudes":[.001,.01,.03],"radii":[0.,.001,.005,.01,.05,.1],"finite_cases":[{"key":"VII0_m0","direction":"raw"},{"key":"VIIh_m2","direction":"profiled"}],"finite_amplitude":.03,"finite_radii":[.005,.05],"native":{"family":"VIIh","m":2,"k":.01,"a":.005,"eps":5e-5,"amplitude":.03,"radius":.05,"baseline_coeff":[0.,1.],"subspace":["shear_real","metric_real"],"shape":"early_rec"},"base_steps":1600,"fine_steps":3200,"ell_max":8,"harmonic_lmax":8,"los_grid":[16,32],"scope":"conditional fixed-depth finite-start bounded nuisance, aligned native tensor chart"}
+if __name__=="__main__":print(json.dumps(make(),indent=2,allow_nan=False))
