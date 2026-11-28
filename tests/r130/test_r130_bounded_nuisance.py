@@ -48,3 +48,10 @@ def test_monotonic_and_perturbation():
 def test_invalid():
     with pytest.raises(ValueError):solve_bounded([[1.]],[1.],-1.)
     with pytest.raises(ValueError):solve_bounded([[1.]],[1.,2.],1.)
+
+def test_cancellation_sensitive_source_dual():
+    from scripts.r130.grid import prior,direction
+    p,a,_,_=prior();key="VIIh_m2";pre=key+"_full"
+    f,_=direction(p,a,key,"full","M_clock","raw")
+    r=solve_bounded(a[pre+"_TL"],.001*(a[pre+"_ZL"]@f),.1)
+    assert r["gap"]<2e-11

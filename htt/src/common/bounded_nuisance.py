@@ -35,6 +35,16 @@ def solve_bounded(T,b,rho,cutoff=0.):
     if cn>rho+1e-14*max(1.,rho):raise ArithmeticError("infeasible")
     r=b+T@c;up=float(np.linalg.norm(r));q=r/up if up>0 else np.zeros_like(r)
     lo=float(max(0.,q@b-rho*np.linalg.norm(T.T@q)))
+    if rho>0 and len(sv):
+        # An alternative dual vector avoids cancellation in b+T c for a
+        # small residual with ill-conditioned inactive compensation.
+        Q=u[:,keep];z=b-Q@beta
+        z-=Q@(Q.T@z);z-=Q@(Q.T@z)
+        if mu>0:z+=Q@(beta*mu/(sv*sv+mu))
+        nz=np.linalg.norm(z)
+        if nz>0:
+            q2=z/nz
+            lo=max(lo,float(q2@b-rho*np.linalg.norm(T.T@q2)))
     # Near a zero residual, cancellation can make the chosen dual direction noisy.
     # Feasible c and any unit q still give a valid numerical certificate.
     lo=min(lo,up) if lo-up<=1e-13*(1+np.linalg.norm(b)) else lo
