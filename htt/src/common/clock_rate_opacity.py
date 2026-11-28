@@ -51,6 +51,7 @@ def rate_vertices(t,cap,active):
         b[:,j]=np.asarray([int(x)/(den*diff) for x in nj[ok]])
         rows.append(b);pairs.extend([(i,j)]*len(b))
     beta=np.vstack(rows);alpha=np.cumsum(beta,axis=1)[:,:-1]
+    alpha[:,:act[0]]=0.;alpha[:,act[-1]:]=0.
     return {"alpha":alpha,"beta":beta,"pairs":np.asarray(pairs),"depth":t.copy(),"cap":cap.copy(),"active":act,"candidates":math.comb(m,2)*2**(m-3),"accepted":len(alpha),
             "max_depth_residual":float(np.max(abs(alpha@t))),"max_endpoint_residual":float(np.max(abs(beta.sum(axis=1)))),"max_cap_excess":float(max(0.,np.max(abs(beta)-cap)))}
 
