@@ -1,0 +1,519 @@
+{
+  "design": {
+    "schema": "htt.r131.robust_extrema/1",
+    "families": [
+      "VII0",
+      "VIIh"
+    ],
+    "m": [
+      0,
+      1,
+      2
+    ],
+    "bands": [
+      "full",
+      "high"
+    ],
+    "levels": [
+      4,
+      8,
+      16
+    ],
+    "amplitude": 0.03,
+    "radii": [
+      0.0,
+      0.005,
+      0.05
+    ],
+    "finite_cases": [
+      {
+        "key": "VII0_m0"
+      },
+      {
+        "key": "VIIh_m2"
+      }
+    ],
+    "finite_radius": 0.005,
+    "native": {
+      "family": "VIIh",
+      "m": 2,
+      "k": 0.01,
+      "a": 0.005,
+      "eps": 5e-05,
+      "amplitude": 0.03,
+      "radius": 0.05,
+      "baseline_coeff": [
+        0.0,
+        1.0
+      ],
+      "subspace": [
+        "shear_real",
+        "metric_real"
+      ],
+      "shape": "optimized_aligned_16"
+    },
+    "base_steps": 1600,
+    "fine_steps": 3200,
+    "ell_max": 8,
+    "harmonic_lmax": 8,
+    "los_grid": [
+      16,
+      32
+    ],
+    "scope": "global finite-map robust box extrema; finite verification not global nonlinear maximum"
+  },
+  "points": [
+    {
+      "name": "baseline_neg",
+      "N6": [
+        0.0099995,
+        0.0100005,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": -5e-05,
+        "m": 2,
+        "h": 0.250000000625,
+        "coeff": [
+          0.0,
+          1.0
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "baseline",
+      "opacity_sign": 0,
+      "table_key": "baseline"
+    },
+    {
+      "name": "baseline_pos",
+      "N6": [
+        0.0100005,
+        0.0099995,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": 5e-05,
+        "m": 2,
+        "h": 0.250000000625,
+        "coeff": [
+          0.0,
+          1.0
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "baseline",
+      "opacity_sign": 0,
+      "table_key": "baseline"
+    },
+    {
+      "name": "minus_raw_neg",
+      "N6": [
+        0.0099995,
+        0.0100005,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": -5e-05,
+        "m": 2,
+        "h": 0.250000000625,
+        "coeff": [
+          0.0,
+          1.0
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_minus",
+      "opacity_sign": -1,
+      "table_key": "native_minus"
+    },
+    {
+      "name": "minus_raw_pos",
+      "N6": [
+        0.0100005,
+        0.0099995,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": 5e-05,
+        "m": 2,
+        "h": 0.250000000625,
+        "coeff": [
+          0.0,
+          1.0
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_minus",
+      "opacity_sign": -1,
+      "table_key": "native_minus"
+    },
+    {
+      "name": "minus_comp_neg",
+      "N6": [
+        0.009999500073772982,
+        0.010000499926227018,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        -9.342460530191376e-10,
+        9.342460530191376e-10,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": -5e-05,
+        "m": 2,
+        "h": 0.2500000006248156,
+        "coeff": [
+          1.868492106038275e-05,
+          0.9998524540356903
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_minus",
+      "opacity_sign": -1,
+      "table_key": "native_minus"
+    },
+    {
+      "name": "minus_comp_pos",
+      "N6": [
+        0.010000499926227018,
+        0.009999500073772982,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        9.342460530191376e-10,
+        -9.342460530191376e-10,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": 5e-05,
+        "m": 2,
+        "h": 0.2500000006248156,
+        "coeff": [
+          1.868492106038275e-05,
+          0.9998524540356903
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_minus",
+      "opacity_sign": -1,
+      "table_key": "native_minus"
+    },
+    {
+      "name": "plus_raw_neg",
+      "N6": [
+        0.0099995,
+        0.0100005,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": -5e-05,
+        "m": 2,
+        "h": 0.250000000625,
+        "coeff": [
+          0.0,
+          1.0
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_plus",
+      "opacity_sign": 1,
+      "table_key": "native_plus"
+    },
+    {
+      "name": "plus_raw_pos",
+      "N6": [
+        0.0100005,
+        0.0099995,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": 5e-05,
+        "m": 2,
+        "h": 0.250000000625,
+        "coeff": [
+          0.0,
+          1.0
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_plus",
+      "opacity_sign": 1,
+      "table_key": "native_plus"
+    },
+    {
+      "name": "plus_comp_neg",
+      "N6": [
+        0.009999499926167865,
+        0.010000500073832136,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        9.296557508733088e-10,
+        -9.296557508733088e-10,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": -5e-05,
+        "m": 2,
+        "h": 0.25000000062518457,
+        "coeff": [
+          -1.8593115017466176e-05,
+          1.0001476642693583
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_plus",
+      "opacity_sign": 1,
+      "table_key": "native_plus"
+    },
+    {
+      "name": "plus_comp_pos",
+      "N6": [
+        0.010000500073832136,
+        0.009999499926167865,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "A3": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "shear6": [
+        -9.296557508733088e-10,
+        9.296557508733088e-10,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_type": "VII_h",
+      "kind": "oracle",
+      "parameters": {
+        "k": 0.01,
+        "A0": 0.005,
+        "eps": 5e-05,
+        "m": 2,
+        "h": 0.25000000062518457,
+        "coeff": [
+          -1.8593115017466176e-05,
+          1.0001476642693583
+        ]
+      },
+      "recombination": "table",
+      "observer_frame": "host",
+      "window": "native_plus",
+      "opacity_sign": 1,
+      "table_key": "native_plus"
+    }
+  ],
+  "base": [
+    "baseline_neg",
+    "baseline_pos",
+    "minus_raw_neg",
+    "minus_raw_pos",
+    "minus_comp_neg",
+    "minus_comp_pos",
+    "plus_raw_neg",
+    "plus_raw_pos",
+    "plus_comp_neg",
+    "plus_comp_pos"
+  ],
+  "fine": [
+    "baseline_neg",
+    "baseline_pos",
+    "minus_raw_neg",
+    "minus_raw_pos",
+    "minus_comp_neg",
+    "minus_comp_pos",
+    "plus_raw_neg",
+    "plus_raw_pos",
+    "plus_comp_neg",
+    "plus_comp_pos"
+  ],
+  "base_steps": 1600,
+  "fine_steps": 3200,
+  "ell_max": 8,
+  "harmonic_lmax": 8,
+  "los_grid": [
+    16,
+    32
+  ]
+}
