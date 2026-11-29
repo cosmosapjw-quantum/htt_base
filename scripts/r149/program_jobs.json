@@ -192,7 +192,20 @@
         "{out}/INPUT_TRACE.jsonl"
       ],
       "input_files": [
-        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/CF4/CF3_TABLE3_OVERLAP.json"
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.agent-harness/runs/R9-SELECTED-LAW-20260913/artifacts/calibration_candidate/sources/CF3_ReadMe.txt",
+        "/mnt/extdrive/workdir/raw/cf4_full/table2.dat",
+        "/home/cosmosapjw/Downloads/htt_r105_coras/deps/CORAS/configuration.hpp",
+        "/home/cosmosapjw/Downloads/htt_r105_coras/deps/CORAS/src/transformations.cpp",
+        "/home/cosmosapjw/Downloads/htt_r106_analysis/cf3/SIXDF_CF3_2MRS_CROSSTABLE.tsv",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R106_RESEARCH_20261124/CF3/CF3_OVERLAP.json.gz",
+        "/home/cosmosapjw/Downloads/htt_r100/source_intake/table1.txt",
+        "/home/cosmosapjw/Downloads/htt_r108/cf4/D02/J_MNRAS_445_2677_table1.vot",
+        "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/J_AJ_152_50_table2.vot",
+        "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/J_AJ_152_50_table3.vot",
+        "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/vizier_J_AJ_152_50_meta.html",
+        "/home/cosmosapjw/Downloads/htt_r108/cf4/D02/vizier_J_MNRAS_445_2677_meta.html",
+        "/home/cosmosapjw/Downloads/htt_r105_coras/deps/CORAS/src/cosmology.cpp",
+        "/home/cosmosapjw/Downloads/htt_r105_coras/deps/CORAS/data/calibrated_parameters_CR1-50.dat"
       ],
       "kind": "data_analysis",
       "launchable": true,
@@ -202,7 +215,7 @@
         "CF3_TABLE3_SIXDFV_ROWS.tsv"
       ],
       "source_sha256_at_review": "c28bc6b941fc56198b95329efd92a83e96d01408a15ae1250a3288bcb5ab6c06",
-      "input_contract": "cf4_cf3_table3_overlap.build resolves D01/D02 raw and R106 pinned source; missing raw stops execution"
+      "input_contract": "All14 transitive science inputs are preflighted. Two original metadata HTML files are missing and3VOT bytes changed; exact replay is unresolved. See CF4_OVERLAP_PREFLIGHT.json."
     },
     {
       "id": "cf4_kband",
@@ -336,15 +349,16 @@
       ],
       "argv": [
         "--flags",
-        "{gaia_flags}",
-        "--agn",
-        "{gaia_agn}",
+        "{gaia_agn_flags}",
         "--out",
         "{out}/AGN_SPLIT.json"
       ],
       "input_files": [
-        "{gaia_flags}",
-        "{gaia_agn}"
+        "{gaia_agn_flags}",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R98_FOURTH_RESEARCH_CYCLE_20261123/GAIA_FULL_SHARED_PATCH.json",
+        "/home/cosmosapjw/Downloads/htt_r98_full_data/gaia_joint_patch_statistics.npz",
+        "/mnt/extdrive/workdir/htt_open_data/a22_20261023/quaia_join/quaia_crf3_join.npz",
+        "/mnt/extdrive/workdir/raw/observational_bundles/Gaia_CRF3_astrometry/gaia_crf3_astrometry_full.fits"
       ],
       "kind": "data_analysis",
       "launchable": true,
@@ -354,9 +368,9 @@
       ],
       "source_sha256_at_review": "cf7f5d1f133e1c49330b053123dfafcada4c93233289a083e94bcc0743444dff",
       "bindings_required": [
-        "gaia_flags",
-        "gaia_agn"
-      ]
+        "gaia_agn_flags"
+      ],
+      "input_contract": "Distinct source roles: AGN flags, counterpart astrometry, and ICRF3 reference. Optional D10 is omitted explicitly; shared Gaia sources are individually pinned. See INPUT_BINDINGS.json."
     },
     {
       "id": "gaia_frame",
@@ -370,18 +384,19 @@
       ],
       "argv": [
         "--flags",
-        "{gaia_flags}",
+        "{gaia_frame_flags}",
         "--icrf3",
         "{icrf3}",
-        "--agn",
-        "{gaia_agn}",
         "--out",
         "{out}/FRAME_LEAKAGE.json"
       ],
       "input_files": [
-        "{gaia_flags}",
+        "{gaia_frame_flags}",
         "{icrf3}",
-        "{gaia_agn}"
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R98_FOURTH_RESEARCH_CYCLE_20261123/GAIA_FULL_SHARED_PATCH.json",
+        "/home/cosmosapjw/Downloads/htt_r98_full_data/gaia_joint_patch_statistics.npz",
+        "/mnt/extdrive/workdir/htt_open_data/a22_20261023/quaia_join/quaia_crf3_join.npz",
+        "/mnt/extdrive/workdir/raw/observational_bundles/Gaia_CRF3_astrometry/gaia_crf3_astrometry_full.fits"
       ],
       "kind": "data_analysis",
       "launchable": true,
@@ -391,10 +406,10 @@
       ],
       "source_sha256_at_review": "b2d7537004954f35e1723562fa6799fd91985c6bcf241fe7ccdf942cad78c454",
       "bindings_required": [
-        "gaia_flags",
-        "icrf3",
-        "gaia_agn"
-      ]
+        "gaia_frame_flags",
+        "icrf3"
+      ],
+      "input_contract": "Distinct source roles: AGN flags, counterpart astrometry, and ICRF3 reference. Optional D10 is omitted explicitly; shared Gaia sources are individually pinned. See INPUT_BINDINGS.json."
     },
     {
       "id": "radio_c1",

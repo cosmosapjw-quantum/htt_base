@@ -1,0 +1,188 @@
+{
+  "schema": "htt.r149.analysis_input_bindings.1",
+  "device": "cosmosapjw",
+  "evidence_status": "Remote local files read-only, candidate catalogues SHA-256 rehashed, runner source and historical analysis receipts inspected. No downloads or scientific jobs executed.",
+  "bindings": {
+    "gaia_agn_flags": "/home/cosmosapjw/Downloads/htt_r108/gaia/D10F_gaia_crf3_xm_flags_only/gaia_crf3_xm_flags.fits",
+    "icrf3": "/home/cosmosapjw/Downloads/htt_r108/gaia/D08_icrf3_sx_vizier/icrf3_sx_table10.vot"
+  },
+  "binding_sha256": {
+    "gaia_agn_flags": "0f3615fe2c9d42d83401ad23e0ca4f28a98f57c2beb9161e2cc5fca8f6133289",
+    "icrf3": "720043b5918e76fb103ba8e1b36ac55d4e872ef8af5712d3e14e708e3c09c5db"
+  },
+  "jobs": {
+    "gaia_agn_split": {
+      "status": "inputs_available_for_fresh_optional_D10_omitted_run",
+      "module": "scripts.r108.gaia_agn_split",
+      "runner_sha256": "cf7f5d1f133e1c49330b053123dfafcada4c93233289a083e94bcc0743444dff",
+      "required_bindings": [
+        "gaia_agn_flags"
+      ],
+      "argv": [
+        "--flags",
+        "{gaia_agn_flags}",
+        "--out",
+        "{out}/AGN_SPLIT.json"
+      ],
+      "defaults": {
+        "draws": 200,
+        "seed": 108400
+      },
+      "required_output": "AGN_SPLIT.json",
+      "required_flag_columns": [
+        "source_id",
+        "dr14q",
+        "lamost5",
+        "cat2qz",
+        "lqrf",
+        "icrf3sx",
+        "icrf3k",
+        "icrf3xka",
+        "ocars",
+        "alma19",
+        "bzcat5",
+        "cat2whspj",
+        "aw15",
+        "r90",
+        "c75",
+        "guw",
+        "b19",
+        "m65",
+        "lqac5"
+      ],
+      "available_flags": {
+        "path": "/home/cosmosapjw/Downloads/htt_r108/gaia/D10F_gaia_crf3_xm_flags_only/gaia_crf3_xm_flags.fits",
+        "sha256": "0f3615fe2c9d42d83401ad23e0ca4f28a98f57c2beb9161e2cc5fca8f6133289",
+        "bytes": 75885120,
+        "rows_in_current_receipt": 1614173,
+        "source_receipt": {
+          "path": "/home/cosmosapjw/Downloads/htt_r108/gaia/D10F_gaia_crf3_xm_flags_only/RECEIPT.json",
+          "sha256": "6500eb4dd63a7d4f65c1db9aa66ae506eb5806b761ddf0310023b615fd3584d8"
+        }
+      },
+      "historical_result": {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/GAIA/AGN_SPLIT.json",
+        "sha256": "ec5af28a838f4d99c191adaee08244131b98f5f6bb5bcc07ea1af73237d48fd0",
+        "historical_flags_sha256": "f9e7c0d8b6288ccf87a81e392a04dfa268c1ed76db7321a5bcb5d220d93d7352"
+      },
+      "comparison": "Current flags match their newer acquisition receipt and have the documented required columns. The historical command used the same pathname with different bytes. Semantic equivalence and unchanged scientific results have not been demonstrated."
+    },
+    "gaia_frame": {
+      "status": "blocked_missing_counterpart_astrometry",
+      "module": "scripts.r108.gaia_frame_leakage",
+      "runner_sha256": "b2d7537004954f35e1723562fa6799fd91985c6bcf241fe7ccdf942cad78c454",
+      "required_bindings": [
+        "gaia_frame_flags",
+        "icrf3"
+      ],
+      "argv": [
+        "--flags",
+        "{gaia_frame_flags}",
+        "--icrf3",
+        "{icrf3}",
+        "--out",
+        "{out}/FRAME_LEAKAGE.json"
+      ],
+      "defaults": {
+        "draws": 1000,
+        "seed": 108201
+      },
+      "required_output": "FRAME_LEAKAGE.json",
+      "reference_catalogue": {
+        "path": "/home/cosmosapjw/Downloads/htt_r108/gaia/D08_icrf3_sx_vizier/icrf3_sx_table10.vot",
+        "sha256": "720043b5918e76fb103ba8e1b36ac55d4e872ef8af5712d3e14e708e3c09c5db",
+        "bytes": 2148506,
+        "rows_in_source_receipt": 4536,
+        "source_receipt": {
+          "path": "/home/cosmosapjw/Downloads/htt_r108/gaia/D08_icrf3_sx_vizier/RECEIPT.json",
+          "sha256": "4999f16d2bdd8f1cd6b59abae092cce5306b369cdefa09f9e86cffd1e91e87d9"
+        }
+      },
+      "missing_flag_table": {
+        "historical_path": "/home/cosmosapjw/Downloads/htt_r108/gaia/D08G_icrf3sx_gaia_dr3_counterparts_attempt2/icrf3sx_gaia_dr3_astrometry.fits",
+        "historical_expected_sha256": "914013c61ced4bb544c19e5a34d82183e5d7849a3b0e76ed29150bef7867b7d7",
+        "historical_expected_bytes": 345600,
+        "present_at_historical_path": false,
+        "required_columns": [
+          "source_id",
+          "ra",
+          "dec",
+          "ra_error",
+          "dec_error",
+          "ra_dec_corr",
+          "icrf3sx"
+        ],
+        "historical_role": "ICRF3 S/X Gaia DR3 matched-counterpart astrometry table, R108 D08G. The D10F flags-only artifact lacks position and error columns; substituting it raises KeyError."
+      },
+      "historical_result": {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/GAIA/FRAME_LEAKAGE.json",
+        "sha256": "276bbc940074e248e9df65159782228ea9cb0e1c55245c4651a6e41b18e2a622"
+      }
+    },
+    "cf4_twompp": {
+      "status": "blocked_missing_released_velocity_grid_and_convention",
+      "module": "scripts.r108.cf4_2mpp_field",
+      "runner_sha256": "6b24f23caf5f1f5bae3b7b48874947457d9c1da678ab0553e20a0e55feff6e67",
+      "required_bindings": [
+        "twompp_velocity",
+        "twompp_sha256"
+      ],
+      "argv": [
+        "--velocity",
+        "{twompp_velocity}",
+        "--expected-sha256",
+        "{twompp_sha256}",
+        "--output",
+        "{out}/TWOMPP_FIELD.json"
+      ],
+      "required_output": "TWOMPP_FIELD.json",
+      "velocity_expected_basename": "twompp_velocity.npy",
+      "verified_local_path": null,
+      "verified_velocity_sha256": null,
+      "D04_directory": "/home/cosmosapjw/Downloads/htt_r108/cf4/D04",
+      "D04_directory_entries": [],
+      "historical_result": {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/CF4/TWOMPP_FIELD.json",
+        "sha256": "0b2653fc13f5f19730e4f2a0ab9274c2e949fa779e9e947c001a8f76114ff0ca",
+        "historical_status": "BLOCKED"
+      },
+      "convention_inputs": "Published README or equivalent documented axis order, units, box, beta scaling, external velocity and valid radius needed to interpret projection. The script consumes the velocity array; density appears in the historical release request but is not opened for this calculation.",
+      "execution_semantics": "Its --gate-only/no-velocity route may exit zero after writing scientific status BLOCKED. Keep the field-projection job blocked; the R104 2MRS replay and a successful exit cannot constitute a 2M++ field result."
+    }
+  },
+  "shared_gaia_context": {
+    "verified_at_current_device": [
+      {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R98_FOURTH_RESEARCH_CYCLE_20261123/GAIA_FULL_SHARED_PATCH.json",
+        "sha256": "0a56bc358b6048f4b018d93d2b55be2f2ac5526e22191a44ca6a9f1148a9d800"
+      },
+      {
+        "path": "/home/cosmosapjw/Downloads/htt_r98_full_data/gaia_joint_patch_statistics.npz",
+        "sha256": "70d1bc9c959ccfa0197923fc7d7e950ac790eaa1345ca0aca507ade446464c92",
+        "bytes": 924116
+      },
+      {
+        "path": "/mnt/extdrive/workdir/htt_open_data/a22_20261023/quaia_join/quaia_crf3_join.npz",
+        "sha256": "2fbaa40a8afe58066064efa8a7784ac508c5b2c67b41c779676eab7df8cf9ef4",
+        "bytes": 95846569
+      },
+      {
+        "path": "/mnt/extdrive/workdir/raw/observational_bundles/Gaia_CRF3_astrometry/gaia_crf3_astrometry_full.fits",
+        "sha256": "e69cfff82f762c00d1d6a259c6d003fd20f805f3b1fcd4acc81d847c485120c0",
+        "bytes": 143677440
+      }
+    ]
+  },
+  "optional_D10": {
+    "binding_omitted_from_both_default_argv": true,
+    "optional_flag": "--agn",
+    "historical_commands_omitted_D10": true,
+    "existing_shards": {
+      "/home/cosmosapjw/Downloads/htt_r108/gaia/bulk/agn_cross_id": 1972,
+      "/home/cosmosapjw/Downloads/htt_r108/gaia/bulk/gaia_crf3_xm": 1972
+    },
+    "effect": "The split job reports D10 membership unchecked; the frame job reports its D10 consistency comparison blocked, continuing its other computations when D08G exists. Bulk shards and AIP slices were inventoried only. They are not an assembled optional joined FITS input and were not processed."
+  },
+  "search_scope": "R108/R106 download trees, all /mnt/extdrive/htt_downloads exact velocity/astrometry filename variants, and named R108 source and result receipts. Missing means no reusable input identified in this inventory; wider storage claims are not implied.",
+  "catalogue_change": "Separate gaia_agn_flags and gaia_frame_flags. Remove gaia_agn from mandatory inputs and argv of both normal jobs. Keep fresh execution for the newly acquired D10F identity."
+}
