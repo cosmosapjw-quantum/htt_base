@@ -1,0 +1,58 @@
+{
+  "schema": "htt.r150.projection_cache_benchmark.v1",
+  "samples": 450,
+  "fields": [
+    "native_tqu",
+    "matrix_tqu",
+    "difference_tqu",
+    "B3_stokes",
+    "B4_stokes",
+    "M0_stokes",
+    "M1_stokes",
+    "M2_stokes"
+  ],
+  "lmax": 8,
+  "repeats": 3,
+  "baseline_seconds": [
+    0.10376244608778507,
+    0.10316015698481351,
+    0.10043879400473088
+  ],
+  "cached_batch_seconds": [
+    0.002059411024674773,
+    0.001933886087499559,
+    0.002013595076277852
+  ],
+  "baseline_median_s": 0.10316015698481351,
+  "cached_batch_median_s": 0.002013595076277852,
+  "speedup_median_ratio": 51.23182818638291,
+  "cached_projector_setup_s": 0.012731784023344517,
+  "max_abs_array_difference": 0.0,
+  "max_abs_difference_by_field": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+      "version": "0.3.34.106.0",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "scope": "same actual quadrature and eight existing carrier/observer fields; repeated basis construction versus one cached projector/batch; excludes native physics, file I/O and warm-up; mixed field units are not combined into a physical statistic",
+  "inputs": {
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/RESULTS/VIh_z0_actual_he30_s2048_l12_t256_m0/attempt_0000/NATIVE.npz": "f42e64ee3c7f9fc99e9f067514f6b64c52a7d479fb38d57f6b59b809ef145b27",
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/RESULTS/VIh_z0_actual_he30_s2048_l12_t256_m0/attempt_0000/FIELDS.npz": "4482f76566344649087176ea9fab447f79d3f311593fe29fd4504e9c6519cb3c"
+  }
+}
