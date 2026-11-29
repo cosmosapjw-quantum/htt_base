@@ -610,16 +610,20 @@
       "argv": [
         "--sources",
         "{cycle}/DOWNLOAD_SOURCES.json",
-        "--plan"
+        "--plan",
+        "--inventory",
+        "{cycle}/DOWNLOAD_INVENTORY.json"
       ],
       "input_files": [
-        "{cycle}/DOWNLOAD_SOURCES.json"
+        "{cycle}/DOWNLOAD_SOURCES.json",
+        "{cycle}/DOWNLOAD_INVENTORY.json"
       ],
       "kind": "acquisition_plan",
       "launchable": true,
       "scientific_scope": "Preparation only, prints unresolved additional-source requests and verification contract. Raw transfers opt in through the separate reviewed acquisition CLI.",
       "output_files": [],
-      "source_sha256_at_review": null
+      "source_sha256_at_review": null,
+      "integration_note": "Offline source checks include discovered local paths; five source products are checksum-verified, SDSS catalogue is a different byte version, mock archive is not verified. No transfer."
     }
   ],
   "terminal_research_decisions": [

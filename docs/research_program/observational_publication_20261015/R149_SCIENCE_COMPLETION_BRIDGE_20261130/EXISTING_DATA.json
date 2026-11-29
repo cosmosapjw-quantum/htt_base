@@ -1,0 +1,106 @@
+{
+  "candidate_paths": {
+    "sdss_pv_randoms": [
+      "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_randoms_public.dat"
+    ],
+    "sdss_pv_catalog": [
+      "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_PV_public.dat"
+    ],
+    "planck_pr3_smica_full": [
+      "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits"
+    ],
+    "pantheon_stat": [
+      "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STATONLY.cov"
+    ],
+    "pantheon_full_cov": [
+      "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES_STAT+SYS.cov",
+      "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STAT+SYS.cov"
+    ],
+    "pantheon_catalog": [
+      "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES.dat",
+      "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES.dat"
+    ]
+  },
+  "state": "Local inventory, not a new scientific source qualification. acquire --inventory verifies identity before reuse; no transfer executed.",
+  "already_used": {
+    "Commander": "300same-estimator pairs archived in this cycle",
+    "SMICA": "Observed map and cached harmonic/Gram products already present and analyzed",
+    "Gaia": "Full DR3 source,277AIP slices and new3142counterpartFITSalready present",
+    "RACS": "Local registered source strips rehashed by actual analysis"
+  },
+  "missing_exact_inputs": "CF4_OVERLAP_PREFLIGHT.json;2M++velocity grid/convention. Existing maps or new unrelated surveys do not replace missing covariance/source-law information.",
+  "checksum_verified_against_requested_source": {
+    "pantheon_catalog": {
+      "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES.dat",
+      "bytes": 579283,
+      "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "published_checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul"
+    },
+    "pantheon_full_cov": {
+      "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES_STAT+SYS.cov",
+      "bytes": 33284960,
+      "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "published_checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul"
+    },
+    "pantheon_stat": {
+      "path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STATONLY.cov",
+      "bytes": 31827416,
+      "sha256": "9f177129a332735d3637affd20054080d5260815f3ca0809120c05b2c902297f",
+      "published_checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul"
+    },
+    "sdss_pv_catalog": null,
+    "sdss_pv_randoms": {
+      "path": "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_randoms_public.dat",
+      "bytes": 284000071,
+      "sha256": "2ec2853acd263b91bf679764fed22fd2b1edc34d4d08dd5d1c4f4e311e44f848",
+      "published_checksum": {
+        "algorithm": "md5",
+        "value": "8627b4063e8a71572e333e0ac65d6657"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul"
+    },
+    "sdss_pv_mocks": null,
+    "planck_pr3_smica_full": {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "bytes": 2013312960,
+      "sha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+      "published_checksum": {
+        "algorithm": "sha256",
+        "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "fits",
+      "type_check": "signature_and_block_length"
+    }
+  },
+  "network_calls": 0,
+  "note": "Already verified local sources need no download. Candidate files with a different checksum need source-version/semantic comparison; do not overwrite them. Large mock acquisition remains opt-in.",
+  "sdss_pv_catalog_candidate": {
+    "path": "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_PV_public.dat",
+    "bytes": 20231640,
+    "sha256": "a48cfd9a9a3c27ff908f98972b2e26536e514b6635f9ed14c656dff3e5075485",
+    "md5": "b5b6e31caf7ea469c2ac2cb775fa8d14",
+    "state": "Different bytes than the requested pinned release; preserve candidate and review source-version/row equivalence before deciding acquisition."
+  },
+  "verified_product_count": 5
+}

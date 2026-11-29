@@ -212,8 +212,11 @@
       "relative_path": "planck_pr3_smica/COM_CMB_IQU-smica_2048_R3.00_full.fits",
       "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/maps/component-maps/cmb/COM_CMB_IQU-smica_2048_R3.00_full.fits",
       "version": "R3.00",
-      "expected_bytes": null,
-      "checksum": null,
+      "expected_bytes": 2013312960,
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+      },
       "purpose": "Matched signed lowell data map with embedded masks/beam; acquire only if absent.",
       "requirements": [
         "IRSA HTML168MB conflicts with FITS main payload2013265920bytes; measure actual Content-Length and bytes, do not use advertised size as hard integrity target.",
@@ -230,7 +233,8 @@
         "B02"
       ],
       "content_kind": "fits",
-      "acquisition_status": "prepared_not_downloaded"
+      "acquisition_status": "existing_local_map_full_rehash_in_C10",
+      "checksum_provenance": "Existing R95 full map receipt, inherited by COMPONENT_PROVENANCE.json; C10 inventory rehash checks the complete local file. A local source pin, not a newly published IRSA checksum."
     }
   ],
   "queries_not_submitted": [
