@@ -1,0 +1,38 @@
+{
+  "source_path": "r150_spectral/bandpass.py",
+  "source_sha256": "00c7afb429f6c6cbc857e16351822ccd35bf049ef9296b58c6de5b2bc410ae1d",
+  "scope": "independent GHz adaptive quadrature versus cm^-1 input/Hz trapezoid; gray amplitude, signed response and IQU",
+  "actual_K": [
+    0.012941013417848007,
+    0.0020259627551414746,
+    0.002260623282624839
+  ],
+  "expected_K": [
+    0.012941013417848151,
+    0.0020259627551413037,
+    0.0022606232826247303
+  ],
+  "absolute_residual_K": [
+    1.43982048506075e-16,
+    1.708702623837155e-16,
+    1.0885389811754465e-16
+  ],
+  "relative_residual": [
+    1.1126025749072789e-14,
+    8.434027819617933e-14,
+    4.8152161819353734e-14
+  ],
+  "negative_response_rows": 1295,
+  "review_harness_failure_fixed": "Initial print-only diagnostic called abs(expected_list), raising TypeError after integration; converted expected to numpy array and reran unchanged calculation.",
+  "remote_source_path": "scripts/r150/bandpass.py",
+  "remote_source_sha256": "aa8d860d48a714ee893926d73197a286bba7393de5f2ddbcc1952e7c5db53397",
+  "remote_import_glue_only_byte_identity_verified": true,
+  "apply_source_path": "scripts/r150/apply_bandpasses.py",
+  "apply_source_sha256": "6aa026c877839267cebd2f281abaf1592bedd9a2fd8928ed744720be47a41c36",
+  "remote_suite_evidence": {
+    "file": "C8_BANDPASS_TEST.txt",
+    "passed": 6,
+    "elapsed_s": 0.76,
+    "independently_rerun": false
+  }
+}

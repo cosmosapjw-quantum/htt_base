@@ -1,0 +1,85 @@
+{
+  "schema": "htt.r150.independent_code_review.v1",
+  "verdict": "no_blocking_defect_found_in_reviewed_code",
+  "scope": "read-only C5 source, R3/R5/R6/R9/R10, targeted actual R7 and finite Lorentz checks",
+  "observed_head": "1e6693d1c8f2a8c89f028c22c18a6fbbdc23e073",
+  "branch": "research/r69-observable-physics-bridges-20261118",
+  "code_sha256": {
+    "htt/obsstat/spectral_observables.py": "0ecb21c65a65d17f1ebb37cf5dab3caf14a87caf28240fa4a35a3cc592b065ad",
+    "scripts/r150/lateionization.py": "43519171899422ff7a824c2d8ac8caa6db627520437062a06177835c0dce20b9",
+    "scripts/r150/projection.py": "437d3879a0e71759d0fd682efd80ade7f6f947249aa7a4f9693da67c4e8ff594",
+    "scripts/r150/native_io.py": "66f44a38a803982963484c414e2a9e5673b4dc92545d5f2d0bda988ba445e61e",
+    "scripts/r150/analyze_observer.py": "941e58e9e8cf4525941cf0757997aa1f536cf27d2839562c920d79db6ea2acc0",
+    "scripts/r150/analyze_mixture.py": "290b7a1ba785ee238c25171b04c06d5f847f38ee3c8d20b59bb0f740a885884b",
+    "scripts/r150/campaign.py": "f5cbd79c65a8fb2e1b4a281c02f395562bc64cd665e94a645a6112ae778a2527",
+    "scripts/r150/plan.py": "b4f413b5d3151437774c5b069aeaff96f72077daa87dc15804432832ac311484",
+    "scripts/r150/prepare.py": "012371bddfd939b6d63d3c6aad068d61db3bc3cf93d252485d6cb24b7ea5bb15"
+  },
+  "blocking_findings": [],
+  "minor_findings": [
+    {
+      "id": "DOC-1",
+      "file": "R5.md",
+      "line": 204,
+      "issue": "WOLFRAM_CHECK.json does not name the actual R6_WOLFRAM.json artifact",
+      "action": "correct pointer; no numerical rerun"
+    },
+    {
+      "id": "DOC-2",
+      "file": "R9.md",
+      "line": 15,
+      "issue": "analyze.py is not the implemented module",
+      "action": "name analyze_observer.py, analyze_mixture.py and actual comparison module"
+    }
+  ],
+  "suite_evidence": {
+    "source": "C5_TEST.txt",
+    "passed": 48,
+    "subtests_passed": 48,
+    "elapsed_s": 2.92,
+    "independently_rerun": false
+  },
+  "actual_R7_matrix_transform": {
+    "B3": {
+      "absolute_max": 2.220446049250313e-16,
+      "relative_l2": 1.4414034303095585e-16
+    },
+    "B4": {
+      "absolute_max": 2.220446049250313e-16,
+      "relative_l2": 1.484278988123209e-16
+    },
+    "M0": {
+      "absolute_max": 1.1102230246251565e-16,
+      "relative_l2": 9.458091244350751e-17
+    },
+    "M1": {
+      "absolute_max": 2.0816681711721685e-17,
+      "relative_l2": 1.3840539855043814e-16
+    },
+    "M2": {
+      "absolute_max": 1.734723475976807e-18,
+      "relative_l2": 1.3865550509056386e-16
+    }
+  },
+  "synthetic_100_finite_boost_check": {
+    "four_vector_gauge_residual": 7.494005416219807e-16,
+    "screen_isometry_error": 2.3314683517128287e-15,
+    "screen_transversality_error": 3.807206995017214e-15,
+    "direction_unit_error": 6.217248937900877e-15
+  },
+  "pending": [
+    "final native campaign",
+    "time/angular/table comparisons",
+    "mixture resolution comparisons",
+    "supplementary frame_tensor.py implementation verification"
+  ],
+  "non_claims": [
+    "continuum convergence proof",
+    "observational significance",
+    "family identification",
+    "new spectral-model uniqueness"
+  ],
+  "mutations_remote": false,
+  "native_runs_by_reviewer": 0,
+  "report_sha256": "17c153787e824dd665f20f79e4ee30855b9146c4420809d239580c725aa9ff6c"
+}
