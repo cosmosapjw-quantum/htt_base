@@ -31,11 +31,11 @@ def read_donors(s):
     for k,x in out.items():assert x.shape==(1001,2) and np.all(np.diff(x[:,0])>0)
     for k,x in out.items():np.testing.assert_array_equal(x[:,0],out["ZERO"][:,0])
     return out
-def native_sky(s,b,l,geo,steps,tab,tag,early=False):
+def native_sky(s,b,l,geo,steps,tab,tag,early=False,duration=None):
     root=s/"skies";root.mkdir(exist_ok=True);out=root/tag;assert not out.exists()
     a=l["anchors"];p=next(p for p in json.loads((R120/"SCAN_PLAN.json").read_text())["points"] if p["name"]==geo)
     geom=initial_geometry(p,a["omega_lambda_emit"]);lie=root/(tag+".lie");lie.write_text(lie_text(p,a["omega_lambda_emit"]))
-    dur=JOIN if early else END
+    dur=(JOIN if early else END) if duration is None else float(duration)
     args=[b["binaries"]["homogeneous_sky"]["path"],"--out",str(out),"--lie-ic",str(lie),"--duration",repr(dur),"--steps",str(steps),"--feedback","recoil","--collision","sdirk2","--lie-update","congruence","--omega-lambda",repr(a["omega_lambda_emit"]),"--dust-fraction",repr(a["dust_fraction"]),"--baryon-fraction","0.157","--neutrino-fraction",repr(l["neutrino_fraction"]),"--ionization",str(tab),"--n-h-emit-m3",repr(a["n_h_emit_m3"]),"--h-emit-s",repr(a["h_emit_s"]),"--observer-frame","host","--route","harmonic","--harmonic-lmax","8","--nmu","8","--nphi","16","--lmax","4","--los-lmax","8","--los-ntheta","16","--los-nphi","32","--recombination","matched" if early else "table"]
     if early:args+=["--t-unit-k",repr(2.72548*1601)]
     if geo=="FLRW":
