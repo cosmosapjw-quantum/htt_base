@@ -1,0 +1,3885 @@
+{
+  "schema": "htt.r150.science_program_handoff.1",
+  "date_kst": "2026-11-30",
+  "scope": "R150 native observer/spectral application plus retained R149 local data-analysis contracts",
+  "canonical_dag": {
+    "path": "docs/research_program/observational_publication_20261015/R78_UNIFIED_SCIENCE_DAG_20261119/INTEGRATED_DAG.json",
+    "sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+    "original_42_payload_sha256": "e3264e105cabf78ddac37addc36cacc3cfa05ee942e33e54b431b22e3e87de0d",
+    "node_count": 60,
+    "edge_count": 129,
+    "new_node_acceptances": 0,
+    "original_state_counts": {
+      "completed_scoped": 18,
+      "blocked_input": 1,
+      "pending": 23,
+      "ready_scoped": 4,
+      "blocked_physical_anchor": 1,
+      "blocked_source": 3,
+      "pending_conditional": 1,
+      "pending_dependency": 1,
+      "blocked_external": 1,
+      "theory_verified_physical_data_pending": 7
+    },
+    "authority_note": "Original acceptance/state strings are preserved. Historical no-native operational clauses are superseded by the user's continuing native-development authorization and R101; physical source/coverage/benchmark obligations remain."
+  },
+  "classification": {
+    "papers": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "R67_axes": [
+      {
+        "id": "A1",
+        "name": "Tensorized five-variable inference",
+        "paper": "P1",
+        "prior": [
+          "R39",
+          "R58",
+          "R60"
+        ],
+        "role": "typed likelihood, nonlinear identified set"
+      },
+      {
+        "id": "A2",
+        "name": "Low-ell morphology to radiation observables",
+        "paper": "P2",
+        "prior": [
+          "R66"
+        ],
+        "role": "signed photon-stress and DQ quotient"
+      },
+      {
+        "id": "A3",
+        "name": "Radio/source-count dipole anomaly",
+        "paper": "P4",
+        "prior": [
+          "R65"
+        ],
+        "role": "population/flux-selection observer template"
+      },
+      {
+        "id": "A4",
+        "name": "Beyond-FLRW kinematical measurement",
+        "paper": "P6",
+        "prior": [
+          "R61"
+        ],
+        "role": "congruence-compatible sigma,omega,A,beta"
+      },
+      {
+        "id": "A5",
+        "name": "Anisotropy and Bianchi classification",
+        "paper": "P5",
+        "prior": [
+          "R62"
+        ],
+        "role": "source-matched class/equivalence"
+      },
+      {
+        "id": "A6",
+        "name": "Redshift/directional Hubble factor",
+        "paper": "P3",
+        "prior": [
+          "R64"
+        ],
+        "role": "H_D(z,n), calibration & depth"
+      },
+      {
+        "id": "A7",
+        "name": "Local observer boost versus global tilt",
+        "paper": "P4",
+        "prior": [
+          "R63"
+        ],
+        "role": "frame/history and independent probe"
+      }
+    ],
+    "PHY_routes": [
+      {
+        "id": "PHY-01",
+        "axes": [
+          "P3",
+          "P6",
+          "P5"
+        ]
+      },
+      {
+        "id": "PHY-02",
+        "axes": [
+          "P2",
+          "P6",
+          "P5"
+        ]
+      },
+      {
+        "id": "PHY-03",
+        "axes": [
+          "P2",
+          "P4"
+        ]
+      },
+      {
+        "id": "PHY-04",
+        "axes": [
+          "P6",
+          "P4",
+          "P5"
+        ]
+      },
+      {
+        "id": "PHY-05",
+        "axes": [
+          "P5",
+          "P6"
+        ]
+      },
+      {
+        "id": "PHY-06",
+        "axes": [
+          "P1",
+          "P2",
+          "P5",
+          "P6"
+        ]
+      },
+      {
+        "id": "PHY-07",
+        "axes": [
+          "P1",
+          "P3",
+          "RADIO_DIPOLE"
+        ]
+      }
+    ],
+    "note": "The seven R67 axes and seven PHY routes are distinct classifications."
+  },
+  "directly_supported_nodes": [
+    "B02",
+    "PHY-02",
+    "PHY-06",
+    "SQ-FRAME",
+    "SQ-NATIVE",
+    "SQ-PHOTON-FLUX",
+    "V03",
+    "X01",
+    "X02"
+  ],
+  "prerequisite_supported_nodes": [
+    "B01",
+    "B03",
+    "B04",
+    "B05",
+    "K01",
+    "K04",
+    "L01",
+    "L02",
+    "PHY-03",
+    "PHY-04",
+    "PHY-05",
+    "S01",
+    "SQ-LIE-FLUX",
+    "SQ-OPTICAL",
+    "V01",
+    "V02",
+    "V04"
+  ],
+  "execution_contract": {
+    "r150_plan": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/PLAN.json",
+    "r150_planned_jobs": 37,
+    "actual_status": "Read the final per-attempt RUN.json and aggregate receipt; never infer completion from the plan.",
+    "portable_results": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/RESULTS/<job_id>/attempt_<index>/",
+    "analysis_inputs": [
+      "NATIVE.npz",
+      "FIELDS.npz",
+      "OBSERVER.json",
+      "MIXTURE.json when present"
+    ],
+    "aggregate_cli": ".venv/bin/python -m scripts.r150.aggregate --plan <R150_DOC>/PLAN.json --results-root <R150_DOC>/RESULTS --output-dir <NEW_REPORT_DIRECTORY>",
+    "aggregate_outputs": [
+      "AGGREGATE.json",
+      "SUMMARY.csv"
+    ],
+    "aggregate_selection": "Numerically latest completed attempt; preserve later failed history; verify all artifact SHA256/bytes; refuse corruption rather than falling back; missing completed input remains explicit.",
+    "portable_reanalysis_cli": ".venv/bin/python -m scripts.r150.reanalyse --attempt <R150_DOC>/RESULTS/VIh_z0_actual_he30_s2048_l12_t256_m0/attempt_0000 --output-dir <NEW_NONEXISTENT_ANALYSIS_DIRECTORY>",
+    "portable_reanalysis_outputs": [
+      "FIELDS.npz",
+      "OBSERVER.json",
+      "FRAME_TENSORS.json",
+      "MIXTURE.json when applicable",
+      "REANALYSIS.json"
+    ],
+    "portable_reanalysis_native_or_network_required": false,
+    "portable_reanalysis_validation": {
+      "receipt": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/C7_PORTABLE_CHECK.json",
+      "actual_job": "VIh_z0_actual_he30_s2048_l12_t256_m0",
+      "derived_array_count": 32,
+      "exact_array_replay": true,
+      "native_executed": false,
+      "source_npz_sha256": "f42e64ee3c7f9fc99e9f067514f6b64c52a7d479fb38d57f6b59b809ef145b27",
+      "scope": "Observed C7 receipt for this input and then-current analysis code; does not imply every possible input has identical replay."
+    },
+    "r149_plan": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/ANALYSIS_PLAN.json",
+    "r149_execution": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/EXECUTION_SUMMARY.json",
+    "r149_counts_reused": {
+      "planned_jobs": 19,
+      "completed_jobs": 17,
+      "blocked_input_jobs": 2,
+      "actual_execution_receipts": 20,
+      "historical_failed_attempts": 2,
+      "new_scientific_node_acceptances": 0
+    },
+    "r149_run_root": "/home/cosmosapjw/htt-r149-local-analysis",
+    "native_rerun_note": "R150 native executable/raw scratch may be removed after verified backup; campaign verifies SOURCE_LOCK and binary even in default dry-run. Restore the verified archive to its original path and check SOURCE_LOCK before any campaign invocation. Portable aggregate/reanalyse do not require this restore.",
+    "analysis_priority": "Use portable outputs for local source/model/data analysis before rerunning completed native solves.",
+    "r150_completed_jobs": 37,
+    "r150_pilot_runs": 2,
+    "r150_actual_status_receipt": "C8_VALIDATION.json",
+    "integrated_tests": 68,
+    "integrated_subtests": 58,
+    "HFI_bandpass_application": {
+      "receipt": "C8_BANDPASSES/BANDPASS_APPLICATION.json",
+      "moment_jobs": 30,
+      "mixture_jobs": 5,
+      "channels_GHz": [
+        100,
+        143,
+        217,
+        353
+      ],
+      "array_count": 65,
+      "moment_scope": "second-order native log moments; unquantified third-order remainder",
+      "mixture_scope": "finite positive-mixture output; measured grid spread unresolved"
+    },
+    "restore_cli": ".venv/bin/python -m scripts.r150.closeout restore",
+    "convergence_cli": ".venv/bin/python -m scripts.r150.convergence --plan <R150_DOC>/PLAN.json --results-root <R150_DOC>/RESULTS --output-dir <NEW_DIRECTORY>"
+  },
+  "obligations": {
+    "late_history": {
+      "kind": [
+        "physical_input",
+        "theory"
+      ],
+      "need": "독립적으로 지정한 z<4 electron/helium history, electron thermal/recoil redistribution 범위와 REC+REI의 공동 chemistry closure",
+      "available": "R150 hold/he25/he30/he35 conditional tails; geometry-matched REC와 명시적 additive REI intervention",
+      "next": "같은 물리 source에서 tail/thermal closure를 변경하고 endpoint·source 응답을 비교한다. 합성한 electron table의 값만으로 공동 화학해를 주장하지 않는다."
+    },
+    "native_resolution": {
+      "kind": [
+        "numerical",
+        "theory"
+      ],
+      "need": "선택한 family/mode의 source/IC validation, angular/time/temperature support error와 독립 물리 benchmark",
+      "available": "VIh/VIIh/FLRW z4/z0, 고정된 source arm, time/angular/table 및 positive-mixture 해상도 비교",
+      "next": "실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다."
+    },
+    "planck_operator": {
+      "kind": [
+        "observational_input",
+        "implementation"
+      ],
+      "need": "detector별 polarization leakage, 실제 component-separation weights, source별 mask/beam/pixel, joint null/covariance, ell>8 및 higher-log-moment remainder를 포함한 native→관측 추정기",
+      "available": "R150 ell2..8 signed all-m T/E/B, matrix bolometric map, 6개 monochromatic K_CMB point; R149 same-estimator compact data; C8에서 공식 PR3 HFI RIMO를 확보하고 4개 common-channel bandpass를 실제 적분했다. Native M0/M1/M2에서 K 단위 all-m 근사장과 coarse mixture에서 microK ray 출력을 보존했다.",
+      "next": "관측·주입·null에 같은 연산자를 적용하고 high-ell leakage와 spectral closure를 전파한다. monochromatic calibration을 실제 bandpass로 취급하지 않는다."
+    },
+    "cmb_null": {
+      "kind": [
+        "observational_input",
+        "statistical_model"
+      ],
+      "need": "same-release foreground/noise/component-weight selection joint law, full-map과 split common-mode를 함께 예측하는 모델",
+      "available": "R149 Commander300 paired law, SMICA 비교, HM/OE 7개씩의 split noise",
+      "next": "새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다."
+    },
+    "normal_multifluid": {
+      "kind": [
+        "physical_input",
+        "theory"
+      ],
+      "need": "같은 normal frame의 rho_gamma/rho_total, 다른 matter의 flux/stress, 독립 normal shear/flux 및 covariance",
+      "available": "R149 Codazzi image/derivative 및 R150 photon moment·normal/host 변환",
+      "next": "P-ff^T PSD와 전체 Codazzi balance를 함께 평가한다. photon-only total momentum 가정은 별도 모델로 둔다."
+    },
+    "optical_drift": {
+      "kind": [
+        "theory",
+        "implementation",
+        "physical_input"
+      ],
+      "need": "Sachs/Jacobi, emitter velocity/clock, position-drift T_C(z),T_G(z)와 finite-z remainder",
+      "available": "R150 named observer의 photon transport와 R149 frame/kinematic source contracts",
+      "next": "같은 native geometry의 optical/Jacobi와 Gaia drift Jacobian을 구성하고 z→0 limit 및 held-out finite-z prediction을 검증한다."
+    },
+    "cf4_selection": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "method/group calibration, targeting/rejection/selection, peculiar-velocity field와 coherent covariance; changed/missing CF3 provenance",
+      "available": "R149 cf4_joint, cf4_kband actual results, 14-file overlap preflight, 2M++ adapter",
+      "next": "같은 object/window의 calibration·PV·selection covariance를 비교한다. metadata/source version과 velocity-grid convention부터 채운다."
+    },
+    "gaia_source": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "AGN/redshift/scan-law/patch 별 source motion·frame null, optical position-drift response",
+      "available": "복구된 ICRF3 S/X 3142-row FITS, frame·AGN·replay results",
+      "next": "동일 source ID와 선택을 유지한 calibration 분할 및 held-out prediction을 진행한다. 정적 radio-optical offset/baseline을 proper-motion 상한으로 쓰지 않는다."
+    },
+    "radio_selection": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "source별 flux/spectral selection의 k,kappa, LSS/completeness/noise 및 공통 beta 가정",
+      "available": "R149 radio_c1, radio_racs 및 selection response",
+      "next": "Doppler/aberration 후 같은 source를 재선택하고 paired covariance와 독립 injection을 평가한다."
+    },
+    "cross_cov": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "같은 source/sky/calibration/clock에 기초한 cross-probe covariance",
+      "available": "R149 source registry/overlap와 sector covariance",
+      "next": "공유 nuisance를 explicit하게 넣고 추정 또는 정당화한 bounds를 사용한다. 미측정 off-diagonal을 독립성으로 zero-fill하지 않는다."
+    },
+    "physical_anchor": {
+      "kind": [
+        "physical_input",
+        "statistical_model"
+      ],
+      "need": "P1 selected source의 physical x anchor와 joint law 또는 외부 보정된 identified interval",
+      "available": "P1 2048 coupled draws와 physical unknown mass 1",
+      "next": "실제로 식별된 functional부터 source-law·selection sensitivity를 계산한다. 새 native 데이터가 unknown mass를 자동으로 소거하지 않는다."
+    }
+  },
+  "data_acquisition": {
+    "script": "scripts/r149/acquire.py",
+    "sources": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_SOURCES.json",
+    "inventory": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_INVENTORY.json",
+    "reuse_receipt": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/C10_DOWNLOAD_READY.json",
+    "verified_existing_in_r149": [
+      {
+        "id": "pantheon_catalog",
+        "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES.dat",
+        "bytes": 579283,
+        "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+        "published_checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      {
+        "id": "pantheon_full_cov",
+        "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES_STAT+SYS.cov",
+        "bytes": 33284960,
+        "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+        "published_checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      {
+        "id": "pantheon_stat",
+        "path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STATONLY.cov",
+        "bytes": 31827416,
+        "sha256": "9f177129a332735d3637affd20054080d5260815f3ca0809120c05b2c902297f",
+        "published_checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      {
+        "id": "sdss_pv_randoms",
+        "path": "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_randoms_public.dat",
+        "bytes": 284000071,
+        "sha256": "2ec2853acd263b91bf679764fed22fd2b1edc34d4d08dd5d1c4f4e311e44f848",
+        "published_checksum": {
+          "algorithm": "md5",
+          "value": "8627b4063e8a71572e333e0ac65d6657"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      {
+        "id": "planck_pr3_smica_full",
+        "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+        "bytes": 2013312960,
+        "sha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+        "published_checksum": {
+          "algorithm": "sha256",
+          "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "fits",
+        "type_check": "signature_and_block_length"
+      }
+    ],
+    "not_verified_for_requested_release": [
+      {
+        "id": "sdss_pv_catalog",
+        "url": "https://zenodo.org/records/6640513/files/SDSS_PV_public.dat?download=1",
+        "checksum": {
+          "algorithm": "md5",
+          "value": "5bec1b6fe331ac225d396633d31b91a9"
+        },
+        "expected_bytes": null
+      },
+      {
+        "id": "sdss_pv_mocks",
+        "url": "https://zenodo.org/records/6640513/files/mocks.tar.gz?download=1",
+        "checksum": {
+          "algorithm": "md5",
+          "value": "9ba3e8876f6f08a2af00d30cbf1c6cd9"
+        },
+        "expected_bytes": null
+      }
+    ],
+    "gaia_queries": [
+      {
+        "id": "gaia_dr3_crf3_query",
+        "url": "https://gea.esac.esa.int/tap-server/tap/async",
+        "method": "POST",
+        "request_fields": {
+          "REQUEST": "doQuery",
+          "LANG": "ADQL",
+          "FORMAT": "csv",
+          "QUERY": "SELECT g.source_id,g.ra,g.dec,g.parallax,g.parallax_error,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.pmra_pmdec_corr,g.phot_g_mean_mag,g.bp_rp,g.astrometric_params_solved,g.ruwe,a.catalogue_name FROM gaiadr3.gaia_source AS g JOIN gaiadr3.agn_cross_id AS a ON g.source_id=a.source_id ORDER BY g.source_id"
+        },
+        "state": "prepared_not_submitted",
+        "reason": "Generic direct-file downloader cannot submit TAP queries."
+      }
+    ],
+    "cf4_overlap_changed_or_missing": [
+      {
+        "key": "sixdfv_vizier",
+        "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D02/J_MNRAS_445_2677_table1.vot",
+        "expected_sha256": "3a9fa69ffba01dc32720dcc034b0bfbb8c600a9604ee7fa89ed8fbf8e7371ef4",
+        "original_bytes": 1811691,
+        "original_url": "https://vizier.idia.ac.za/viz-bin/votable",
+        "present": true,
+        "actual_bytes": 1811701,
+        "actual_sha256": "2d30d8e40373a616d457d69a3282f181c77ee287e39510994ee89391b4c02e16",
+        "state": "CHANGED_BYTES"
+      },
+      {
+        "key": "table2",
+        "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/J_AJ_152_50_table2.vot",
+        "expected_sha256": "17124d39f6a09ba86e5506969a22963c278db7d786ebdeec07d6eea6e20b7e90",
+        "original_bytes": 5182516,
+        "original_url": "https://vizier.cfa.harvard.edu/viz-bin/votable",
+        "present": true,
+        "actual_bytes": 5182516,
+        "actual_sha256": "0a521ad2367215e1b95b6289ebb1ec5aba10cbfd09876d61c4b204dd85596379",
+        "state": "CHANGED_BYTES"
+      },
+      {
+        "key": "table3",
+        "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/J_AJ_152_50_table3.vot",
+        "expected_sha256": "8ff91a41f05458892be2c5dd8a3855b99079c1362c17defba6ca8a2f58b9ffc4",
+        "original_bytes": 15946452,
+        "original_url": "https://vizier.cfa.harvard.edu/viz-bin/votable",
+        "present": true,
+        "actual_bytes": 15946443,
+        "actual_sha256": "c060a4290ee7c1bdae3de116c509c716ead1793e26b6625c57d8ceb8d5523a65",
+        "state": "CHANGED_BYTES"
+      },
+      {
+        "key": "vizier_meta_D01",
+        "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/vizier_J_AJ_152_50_meta.html",
+        "expected_sha256": "37e6e2230a5d95ac0331def97c4073f65506163d3afd5e3727c631ce60dc2ea1",
+        "original_bytes": 21325,
+        "original_url": "https://vizier.idia.ac.za/viz-bin/VizieR?-source=J/AJ/152/50&-meta.all",
+        "present": false,
+        "state": "MISSING"
+      },
+      {
+        "key": "vizier_meta_D02",
+        "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D02/vizier_J_MNRAS_445_2677_meta.html",
+        "expected_sha256": "3a1b1c43cd729dcf8ae0264004f73a77e15ba86a1d3ea3c2ddcdb7311d0c8826",
+        "original_bytes": 36109,
+        "original_url": "https://vizier.idia.ac.za/viz-bin/VizieR?-source=J/MNRAS/445/2677&-meta.all",
+        "present": false,
+        "state": "MISSING"
+      }
+    ],
+    "twompp": {
+      "state": "missing_verified_velocity_grid",
+      "bindings": [
+        "twompp_velocity",
+        "twompp_sha256"
+      ],
+      "required_conventions": [
+        "axis order",
+        "position and velocity units",
+        "box origin/extent",
+        "beta normalization",
+        "external bulk velocity",
+        "frame"
+      ]
+    },
+    "network_transfers_by_this_handoff": "One small R150 instrument response acquired and verified; R149 large catalog/map inventory reused without retransfers.",
+    "qualification_note": "Downloading a catalog does not supply selection law, cross-covariance or qualified physical null.",
+    "r150_new_acquisition": {
+      "product": "HFI_RIMO_R3.00.fits",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/HFI_RIMO_R3.00.fits",
+      "bytes": 1005120,
+      "sha256": "deb55a5c6f76a8578e86c122f56c3f61998b803818b09c4f3e709897881fe222",
+      "receipt": "OBSERVATIONAL_INPUTS/HFI_RIMO_RECEIPT.json",
+      "status": "downloaded_structure_verified_and_applied"
+    }
+  },
+  "source_documents": {
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/SCIENCE60_HANDOFF.md": {
+      "sha256": "7d1dd06f9b3a758f5444eaaf296b0e7ea835d2e1dc9906d263aff52b1e2da14e"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/NODE_JOB_MAP.json": {
+      "sha256": "e0dd2d88f66a597a0c0e59feac4e22f986a0a59c7432e2ae4aa981b79471f327"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/ANALYSIS_PLAN.json": {
+      "sha256": "5c68182eb5e7a7526170ce5d7e7ec78ee08e48f54dc66538cfcf1aa7344f2eee"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/EXECUTION_SUMMARY.json": {
+      "sha256": "c9e65802533662c265f464e54ffe82dcaedd9a90922e58653a14158d8c19a580"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/CF4_OVERLAP_PREFLIGHT.json": {
+      "sha256": "034071f3ab759712fe6bfc198854e9ce03af69dbc178fb2fab16e073a572f875"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/LOCAL_ANALYSIS_HANDOFF.md": {
+      "sha256": "3eefe0e591dea16a0f44bfa5beb0d4c37c2bc9d8680de22cd6b2354463a69406"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/C10_DOWNLOAD_READY.json": {
+      "sha256": "a84158adfbe76a87ac65518d0d92b0ee64b18fdfcc195c034b862916a427454a"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_SOURCES.json": {
+      "sha256": "914817aeccfbcc5472d5b19e86e3abf4ab6a3dd98c5ccf8ef877be6110da6c4c"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_INVENTORY.json": {
+      "sha256": "7873a34522ab80742552dd152409435d5cea24f11f6bd40f55ae4480bbac9599"
+    },
+    "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/R9.md": {
+      "sha256": "372569090ae585e5f994165fc0203c03138a3ea51ce41c256e1dfc886c994c27"
+    },
+    "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/R10.md": {
+      "sha256": "2bb9e1ac3b60e3b378d8c490810a3c7ade655d548ab6a113bdc17ebc1047e978"
+    },
+    "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/C4_EXECUTION_PLAN.json": {
+      "sha256": "8280e1489bebc5cc93f44258a79e8c865f83032eb75c2881436313005b61abc4"
+    },
+    "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/C7.md": {
+      "sha256": "06e38cc852322eaeeefda13b03c2388383895fa609e2ce85d900b8779677d353"
+    },
+    "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/C7_PORTABLE_CHECK.json": {
+      "sha256": "fe9d7e4e8cf0a7767022939234d3e228b71fc7a7eed1a4e3eda814dfaffb0eef"
+    }
+  },
+  "nodes": [
+    {
+      "id": "E0",
+      "paper": "COMMON",
+      "node_class": "original_science",
+      "title": "과거 dossier의 evidence anchor",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Reused published solver-free dossier (NOT newly revalidated astrophysical claims)",
+      "canonical_acceptance": "PR533@13d8d85f source identity available",
+      "all_inbound_edges": [],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "기존 정의·결과를 재사용할 때 원래 source/commit을 명시하고, 새 actual native 결과와 관측 inference의 근거를 별도로 붙인다. 과거 solver-free 범위의 상태를 새 물리 검증으로 바꾸지 않는다."
+    },
+    {
+      "id": "E1",
+      "paper": "COMMON",
+      "node_class": "original_science",
+      "title": "CF4 35,970-group Schur 기반",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Reused real CF4 35,970-group Schur diagnostic only",
+      "canonical_acceptance": "17 scenarios/12 tests conditional; not physical shear",
+      "all_inbound_edges": [
+        {
+          "from": "E0",
+          "to": "E1",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "source ID 교집합과 weight를 유지한 채 covariance/window sensitivity를 확장한다. R77 full-catalog geometry의 counts를 selected-group 결과로 옮기지 않는다."
+    },
+    {
+      "id": "E2",
+      "paper": "COMMON",
+      "node_class": "original_science",
+      "title": "같은-sky Planck/FFP 기반",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Reused Planck 9 same-sky + FFP10 999 signal / 300 noise MES conditioning",
+      "canonical_acceptance": "13 tests and 26,846 same-mask pixels conditional",
+      "all_inbound_edges": [
+        {
+          "from": "E1",
+          "to": "E2",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "과거 signal-only/noise-only 통계를 현재 15D paired law와 구분해 source별로 비교한다. realization ID, component 공통 하늘, split의 common-mode 취소를 동시에 기록한다."
+    },
+    {
+      "id": "E3",
+      "paper": "COMMON",
+      "node_class": "original_science",
+      "title": "고정 functional operator",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Frozen PR066/PR521 samplewise functional operators (not physical likelihood)",
+      "canonical_acceptance": "Original code/ledger present at ancestor",
+      "all_inbound_edges": [
+        {
+          "from": "E0",
+          "to": "E3",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "physical input의 새 admitted domain이 정해지면 동일 operator에 넣어 변화와 결측 mass를 계산한다. operator 구현 존재를 likelihood 존재로 해석하지 않는다."
+    },
+    {
+      "id": "X01",
+      "paper": "COMMON",
+      "node_class": "original_science",
+      "title": "여섯 논문의 source identity/overlap",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Bind physical source identities and overlaps across all 6 papers",
+      "canonical_acceptance": "Each claim connected to immutable release/estimator/shared-sky or marked local-uncommitted",
+      "all_inbound_edges": [
+        {
+          "from": "E0",
+          "to": "X01",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "provenance",
+      "r150_contribution": "binary/source/table/observer/attempt의 실제 identity를 연결한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "모든 joint fit에서 source-ID overlap과 shared calibration/sky index를 구성한다. 새 source version은 raw byte identity와 table semantic identity를 따로 검증한다. 최종 경로·hash는 C10 receipt를 사용한다."
+    },
+    {
+      "id": "X02",
+      "paper": "COMMON",
+      "node_class": "original_science",
+      "title": "문헌 novelty comparator",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Complete precise six-paper primary literature novelty comparator",
+      "canonical_acceptance": "Six comparable estimands, releases and matched null/likelihoods with contrasts",
+      "all_inbound_edges": [
+        {
+          "from": "E0",
+          "to": "X02",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "literature",
+      "r150_contribution": "10개 근접 원전의 가정·범위와 R150 실제 응용을 비교한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "각 paper의 source/estimator/likelihood를 기존 연구의 정확한 조건과 맞춰 비교한다. 기여 후보는 geometry별 source-response 차이, signed joint adequacy, source-coupled identified interval이며 우선 실제 held-out 성능으로 검증한다."
+    },
+    {
+      "id": "X03",
+      "paper": "COMMON",
+      "node_class": "original_science",
+      "title": "과거 선택과 다음 검정의 구분",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Freeze prospective statistics versus known historical choices",
+      "canonical_acceptance": "Retrospective p=.039 and previous exploratory ranks never promoted to confirmatory",
+      "all_inbound_edges": [
+        {
+          "from": "E0",
+          "to": "X03",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R150 고정 비교 계획을 보존하되 이미 본 실제 하늘·R149 ranks와 새로운 confirmatory null을 구분한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "새 독립 source/null을 열기 전에 statistic·selection family·threshold·validation split을 파일로 고정한다. 이후 선택을 추가하면 selection correction에 포함하고 원래 확인 시점과 provenance를 보존한다."
+    },
+    {
+      "id": "S01",
+      "paper": "P1",
+      "node_class": "original_science",
+      "title": "typed `x,F,Π,Q,G_F`",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Define typed common x,F,Pi,Q,G_F and boundary domains",
+      "canonical_acceptance": "Signed x, Q source anchor, F sign-clean samplewise, strict Pi unknown mass, G_F fixed floor/depth; F4 separate",
+      "all_inbound_edges": [
+        {
+          "from": "E3",
+          "to": "S01",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "physical_anchor"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "p1_ordering",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "P1 결과의 각 functional에 단위·domain·source ID·정규화 measure를 붙인다. 새 normal-frame 변수는 FLUX의 정의를 쓰되 apparent CF4를 물리적 shear로 치환하지 않는다."
+    },
+    {
+      "id": "S02",
+      "paper": "P1",
+      "node_class": "original_science",
+      "title": "실제 source 공동 pushforward",
+      "canonical_state": "blocked_input",
+      "canonical_objective": "Run actual-data conditional finite draw pushforward, retaining unknown physical sectors",
+      "canonical_acceptance": "One joint source, exact normalized weights; posterior unknown mass not silently renormalized",
+      "all_inbound_edges": [
+        {
+          "from": "S01",
+          "to": "S02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "E2",
+          "to": "S02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-P1-ANCHOR",
+          "to": "S02",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "physical_anchor",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "p1_ordering",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "**물리 입력:** 동일 congruence의 optical-to-kinematic response, finite-z/PV remainder, 방향 calibration과 selected covariance. 확보되면 보존한 draw ID에 같은 source transformation을 적용하고 unknown/known mass를 따로 계산한다. `SQ-P1-ANCHOR` 선행."
+    },
+    {
+      "id": "S03",
+      "paper": "P1",
+      "node_class": "original_science",
+      "title": "anchor/floor/depth/selection 민감도",
+      "canonical_state": "pending",
+      "canonical_objective": "Evaluate nontrivial anchor/floor, depth and selection sensitivity",
+      "canonical_acceptance": "Outputs change on declared denominator/selection, zero/missing distinct",
+      "all_inbound_edges": [
+        {
+          "from": "S02",
+          "to": "S03",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X01",
+          "to": "S03",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "physical_anchor",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "p1_ordering",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "threshold·anchor·floor를 선언한 grid에서 같은 draw와 weight를 유지해 차이의 covariance를 구한다. zero, 결측, domain 밖 mass를 분리하고 `S02`가 허용한 물리적 mapping만 적용한다."
+    },
+    {
+      "id": "S04",
+      "paper": "P1",
+      "node_class": "original_science",
+      "title": "실제 관측 법칙 또는 identified interval",
+      "canonical_state": "pending",
+      "canonical_objective": "Qualify real observational law or rigorous externally calibrated identified interval",
+      "canonical_acceptance": "At least one actual selected likelihood or justified outer interval, not synthetic-only",
+      "all_inbound_edges": [
+        {
+          "from": "S03",
+          "to": "S04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X03",
+          "to": "S04",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "physical_anchor",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "p1_ordering",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "하나의 실제로 식별되는 functional을 선택하고 calibration/PV nuisance 집합에 대한 outer interval을 구한다. 독립 held-out source의 coverage 또는 외부 calibration bound가 필요하다. null sector에 임의 prior를 넣어 유한 interval을 만들지 않는다."
+    },
+    {
+      "id": "S05",
+      "paper": "P1",
+      "node_class": "original_science",
+      "title": "P1 논문 차별성",
+      "canonical_state": "pending",
+      "canonical_objective": "Write P1 real-data statistical-functional paper",
+      "canonical_acceptance": "Distinct from standard pushforward; model comparison and source-linked robustness",
+      "all_inbound_edges": [
+        {
+          "from": "S04",
+          "to": "S05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X02",
+          "to": "S05",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "physical_anchor",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "표준 pushforward/민감도 분석을 comparator로 두고 source-coupled ordering의 안정성, 경계 mass 처리, 실제 calibration 변경에 대한 predictive 차이를 제시한다. 주장할 범위는 `S04`의 실제 admitted functional에 맞춘다."
+    },
+    {
+      "id": "S06",
+      "paper": "P1",
+      "node_class": "original_science",
+      "title": "P1 원고 결정",
+      "canonical_state": "pending",
+      "canonical_objective": "Decide publication readiness without submitting",
+      "canonical_acceptance": "All P1 gates shown with actual evidence or HOLD",
+      "all_inbound_edges": [
+        {
+          "from": "S05",
+          "to": "S06",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "physical_anchor",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "`S01–S05` 결과를 근거로 실제 source-conditional 방법 논문 또는 물리적 identified-set 논문의 범위를 선택한다. 각각의 acceptance를 평가하고 남은 항목은 HOLD로 남긴다. 제출 행위는 이 job에 포함되지 않는다."
+    },
+    {
+      "id": "L01",
+      "paper": "P2",
+      "node_class": "original_science",
+      "title": "실제 Planck harmonic/STF 응답",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Map real Planck low-l harmonic/STF/beam/mask/transfer response",
+      "canonical_acceptance": "Match selected T/E/B source supports, corrected NESTED->RING and ell>5 remainder",
+      "all_inbound_edges": [
+        {
+          "from": "E2",
+          "to": "L01",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "같은 estimator를 사용할 추가 component의 signed score·mask·beam receipt를 채운다. SEVEM/NILC는 이번 bounded 조사에서 동일 estimator 입력을 확보하지 못했다. 누락 ell과 고차 leakage를 zero로 대체하지 말고 잔여 응답으로 보관한다."
+    },
+    {
+      "id": "L02",
+      "paper": "P2",
+      "node_class": "original_science",
+      "title": "invariant/orbit statistic family",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Predefine tensor invariant/orbit morphology and selection family",
+      "canonical_acceptance": "Conservation under SO3/O3 and no posthoc pre-registration",
+      "all_inbound_edges": [
+        {
+          "from": "L01",
+          "to": "L02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X03",
+          "to": "L02",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "다음 독립 null bank를 보기 전에 statistic family·공통 rotation·마스크·tie 처리·look-elsewhere 범위를 고정한다. 개별 T/E/B를 따로 회전해 relative morphology를 제거하지 않는다."
+    },
+    {
+      "id": "L03",
+      "paper": "P2",
+      "node_class": "original_science",
+      "title": "release-matched null adequacy",
+      "canonical_state": "pending",
+      "canonical_objective": "Establish release-matched Planck signal+noise+foreground null adequacy",
+      "canonical_acceptance": "Simulation IDs independent units; actual and null same mask/beam/foreground law",
+      "all_inbound_edges": [
+        {
+          "from": "L01",
+          "to": "L03",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X01",
+          "to": "L03",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-CMB-NULL",
+          "to": "L03",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        },
+        {
+          "id": "split_reduction",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "**입력:** 실제 component별 foreground residual, 공동 weight-selection/transfer law, full-map과 split의 대응 stochastic model. COMP residual을 source contamination 후보와 비교하고 새 모델마다 statistic-specific coverage를 확인한다. `SQ-CMB-NULL` 선행."
+    },
+    {
+      "id": "L04",
+      "paper": "P2",
+      "node_class": "original_science",
+      "title": "corrected joint rarity",
+      "canonical_state": "pending",
+      "canonical_objective": "Compute corrected joint large-angle morphology rarity",
+      "canonical_acceptance": "Correct finite MC ranks, nuisance sensitivity and look elsewhere",
+      "all_inbound_edges": [
+        {
+          "from": "L02",
+          "to": "L04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "L03",
+          "to": "L04",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "`L03`에서 채택한 null마다 동일 mask/beam/선택 전체를 실행해 corrected rank와 Monte Carlo 해상도를 함께 제시한다. calibration adequacy가 확보되기 전에는 cosmic detection PTE로 이름을 바꾸지 않는다."
+    },
+    {
+      "id": "L05",
+      "paper": "P2",
+      "node_class": "original_science",
+      "title": "anomaly 또는 유익한 null 해석",
+      "canonical_state": "pending",
+      "canonical_objective": "Analyze anomaly versus robust negative null interpretation",
+      "canonical_acceptance": "No independent-sky multiplication or historical p reuse",
+      "all_inbound_edges": [
+        {
+          "from": "L04",
+          "to": "L05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X02",
+          "to": "L05",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "foreground/systematic/common-sky 가설별로 joint signed residual과 component 차이, split difference를 동시에 예측한다. 같은 sky의 component를 독립 시행으로 곱하지 말고 shared covariance를 추정하거나 허용 구간으로 남긴다."
+    },
+    {
+      "id": "L06",
+      "paper": "P2",
+      "node_class": "original_science",
+      "title": "P2 원고 결정",
+      "canonical_state": "pending",
+      "canonical_objective": "Decide and draft P2 manuscript",
+      "canonical_acceptance": "Qualified simulations, method novelty over Planck VII and reporting of null results",
+      "all_inbound_edges": [
+        {
+          "from": "L05",
+          "to": "L06",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "Planck 관련 기존 low-ell 분석과 같은 source/estimator/모형 조건에서 비교한다. 검증된 기여가 source-model inadequacy의 위치와 범위를 밝히는 것이라면 그 결과를 그대로 보고하고 `L03–L05`의 미해결을 명시한다."
+    },
+    {
+      "id": "H01",
+      "paper": "P3",
+      "node_class": "original_science",
+      "title": "survey-window `H_W(z,n)`",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Define H_W(z,n) under survey radial/angular window and velocity law",
+      "canonical_acceptance": "Not Theta/3 unless independent physical mapping derived; isotropic window null returns zero spurious dipole",
+      "all_inbound_edges": [
+        {
+          "from": "E1",
+          "to": "H01",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "동일 selected group ID와 window weight에서 monopole/dipole/STF2 response를 적분한다. registry의 속도 frame을 일치시키고 optical remainder를 붙인 뒤에만 `Θ/3`와의 관계를 검토한다."
+    },
+    {
+      "id": "H02",
+      "paper": "P3",
+      "node_class": "original_science",
+      "title": "method/selection/PV covariance",
+      "canonical_state": "pending",
+      "canonical_objective": "Build empirical CF4 method-selection/calibration/velocity covariance model",
+      "canonical_acceptance": "Use method-group overlap and correlated errors, reproduce source null simulations",
+      "all_inbound_edges": [
+        {
+          "from": "H01",
+          "to": "H02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X01",
+          "to": "H02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-CF4",
+          "to": "H02",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_overlap",
+          "r149_status": "blocked_input"
+        },
+        {
+          "id": "cf4_kband",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_twompp",
+          "r149_status": "blocked_input"
+        },
+        {
+          "id": "download_plan",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "먼저 `CF4_OVERLAP_PREFLIGHT.json`의 missing metadata를 공식 source로 확보하고 changed VOT의 새 version/semantic 차이를 검토한다. 이어 method-group genealogy로 `N+S_PV+J_cal Σ_cal J_calᵀ+C_sel`을 구성한다. targeting/rejection law와 공동 calibration covariance는 여전히 외부 입력이다."
+    },
+    {
+      "id": "H03",
+      "paper": "P3",
+      "node_class": "original_science",
+      "title": "depth window와 patch 비교",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Fit observed depth windows monopole/dipole/STF2 with method and patch comparisons",
+      "canonical_acceptance": "No physical global tilt inferred; nested sky/redshift windows correlated",
+      "all_inbound_edges": [
+        {
+          "from": "H01",
+          "to": "H03",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "동일 object·오차 모형으로 window를 하나씩 제외한 fit과 method/sky-patch contrast를 계산한다. overlapping window의 cross-covariance를 유지하고 여러 window를 독립 검정으로 세지 않는다."
+    },
+    {
+      "id": "H04",
+      "paper": "P3",
+      "node_class": "original_science",
+      "title": "physical H/PV 대안 추론",
+      "canonical_state": "pending",
+      "canonical_objective": "Infer physical H(z,n) alternatives with peculiar-velocity and survey covariance",
+      "canonical_acceptance": "False-positive calibration plus shared calibration posterior predictive checks",
+      "all_inbound_edges": [
+        {
+          "from": "H02",
+          "to": "H04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "H03",
+          "to": "H04",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_kband",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_twompp",
+          "r149_status": "blocked_input"
+        }
+      ],
+      "next_local_analysis": "`H02` covariance로 bulk·expansion·공동 모델의 profile residual과 held-out prediction을 비교한다. 2M++는 velocity array의 checksum, 축 순서, 단위, box/radius, beta scaling와 external velocity를 확보해야 투영할 수 있다."
+    },
+    {
+      "id": "H05",
+      "paper": "P3",
+      "node_class": "original_science",
+      "title": "문헌의 CF4 추정량 비교",
+      "canonical_state": "pending",
+      "canonical_objective": "Compare 2025–26 CF4 conflicting null and anisotropic papers",
+      "canonical_acceptance": "Real novel difference is covariance/window/calibration robustness, not a recycled dipole",
+      "all_inbound_edges": [
+        {
+          "from": "H04",
+          "to": "H05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X02",
+          "to": "H05",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_overlap",
+          "r149_status": "blocked_input"
+        },
+        {
+          "id": "cf4_kband",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "각 논문의 object cut, redshift/radial window, TF zero point·slope, PV 처리와 calibration prior를 표로 고정한다. 같은 object로 가능한 부분부터 재현하고 차이의 원인을 순차적으로 분해한다."
+    },
+    {
+      "id": "H06",
+      "paper": "P3",
+      "node_class": "original_science",
+      "title": "P3 원고 결정",
+      "canonical_state": "pending",
+      "canonical_objective": "Decide and draft P3 manuscript",
+      "canonical_acceptance": "Actual full law, competing models, independent data validation or scientifically informative null",
+      "all_inbound_edges": [
+        {
+          "from": "H05",
+          "to": "H06",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "covariance/window/calibration 변경에 견딘 contrast 또는 실제로 넓어지는 identified interval을 제시한다. 물리적 anisotropic H의 증거가 부족하면 source-conditional 제한 또는 유익한 null 결과를 원고의 결론으로 선택한다."
+    },
+    {
+      "id": "V01",
+      "paper": "P4",
+      "node_class": "original_science",
+      "title": "observer/matter/radiation frame",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Fix beta_RO, beta_RM, beta_MO, windowed B and rapidity with congruence",
+      "canonical_acceptance": "Intrinsic radiation eps1 not raw solar CMB dipole; beta fraction != rapidity",
+      "all_inbound_edges": [
+        {
+          "from": "E1",
+          "to": "V01",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "E2",
+          "to": "V01",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "normal_multifluid"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "frame_registry",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "object release별 reference frame을 고정하고 `β_RO,β_RM,β_MO`와 survey bulk를 각각 전파한다. photon intrinsic dipole 또는 total normal flux 자리에 raw solar dipole을 대입하지 않는다."
+    },
+    {
+      "id": "V02",
+      "paper": "P4",
+      "node_class": "original_science",
+      "title": "finite local boost response",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Inject finite local observer boost through the actual processed Planck source",
+      "canonical_acceptance": "Matched mask/beam/input and mode leakage",
+      "all_inbound_edges": [
+        {
+          "from": "V01",
+          "to": "V02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "L01",
+          "to": "V02",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "해당 column을 새 공통 데이터 공간·mask·beam에 연결하고 source 변환 전후 단위와 leakage를 검증한다. 새 global-history response와 연산자가 일치할 때만 공동 fit에 쓴다."
+    },
+    {
+      "id": "V03",
+      "paper": "P4",
+      "node_class": "original_science",
+      "title": "global tilt source-history response",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Obtain physically distinct global tilt source-history response (not endpoint copy)",
+      "canonical_acceptance": "Same-frame, different radial/temporal transfer and exact source units",
+      "all_inbound_edges": [
+        {
+          "from": "V01",
+          "to": "V03",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "native_history",
+      "r150_contribution": "같은 geometry-matched source를 실제 z0 관측자까지 시간 전송하고 raw/REC/REC+REI arm을 비교한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "late_history",
+        "planck_operator",
+        "native_resolution"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "같은 물리 source에서 tail/thermal closure를 변경하고 endpoint·source 응답을 비교한다. 합성한 electron table의 값만으로 공동 화학해를 주장하지 않는다. 관측·주입·null에 같은 연산자를 적용하고 high-ell leakage와 spectral closure를 전파한다. monochromatic calibration을 실제 bandpass로 취급하지 않는다. 실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다."
+    },
+    {
+      "id": "V04",
+      "paper": "P4",
+      "node_class": "original_science",
+      "title": "local/global 식별 부분공간",
+      "canonical_state": "pending",
+      "canonical_objective": "Measure projected local-global information and stable singular values",
+      "canonical_acceptance": "Do not identify from a normalization of a null column",
+      "all_inbound_edges": [
+        {
+          "from": "V02",
+          "to": "V04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "V03",
+          "to": "V04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "H04",
+          "to": "V04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-FRAME",
+          "to": "V04",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        },
+        {
+          "from": "SQ-RADIO",
+          "to": "V04",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "radio_selection",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_c1",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_racs",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "동일 covariance 아래 `[local boost, global-history response]`를 만들고 calibration·amplitude·공통 rotation nuisance를 profile한다. 안정적인 singular spectrum과 held-out residual을 보고한다. null column은 미식별로 남기며 `SQ-FRAME`, `SQ-RADIO`, `H04` 선행을 유지한다."
+    },
+    {
+      "id": "V05",
+      "paper": "P4",
+      "node_class": "original_science",
+      "title": "calibrated inference/injection",
+      "canonical_state": "pending",
+      "canonical_objective": "Calibrated local/global joint inference and independent injections",
+      "canonical_acceptance": "No unqualified Bayes evidence; calibrated null and prior family",
+      "all_inbound_edges": [
+        {
+          "from": "V04",
+          "to": "V05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X03",
+          "to": "V05",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "radio_selection",
+        "planck_operator",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "radio_c1",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "같은 source에서 Doppler/aberration 후 reselection을 실행하고 LSS·survey systematic을 포함한 null과 독립 injection으로 false-positive를 측정한다. 선택 응답 `k,κ`, spectral/flux law와 paired covariance가 필요하다."
+    },
+    {
+      "id": "V06",
+      "paper": "P4",
+      "node_class": "original_science",
+      "title": "P4 원고 결정",
+      "canonical_state": "pending",
+      "canonical_objective": "Decide and draft P4 manuscript",
+      "canonical_acceptance": "Actual distinct transfer or physical non-identifiability statement and real-data significance",
+      "all_inbound_edges": [
+        {
+          "from": "V05",
+          "to": "V06",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X02",
+          "to": "V06",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "radio_selection",
+        "planck_operator",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "실제 분리되는 모드 또는 구체적 physical non-identifiability를 제시한다. Bayes evidence는 qualified likelihood와 선언한 prior family에서만 계산하고, CMB·radio·CF4 shared sky/cross-covariance를 반영한다."
+    },
+    {
+      "id": "B01",
+      "paper": "P5",
+      "node_class": "original_science",
+      "title": "admissible family/mode inventory",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Inventory admissible Bianchi I–IX and exceptional VI_-1/9 source/mode templates",
+      "canonical_acceptance": "Do not count partial synthetic or scalar templates as physically verified T/E/B",
+      "all_inbound_edges": [
+        {
+          "from": "E2",
+          "to": "B01",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "native_resolution"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_lie",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "초기자료별 family·mode·source history·epoch·제약 residual을 붙여 비교 대상을 선택한다. isotropic-N IX의 rank 0을 일반 IX에 적용하지 말고 exceptional VI₋₁/₉를 별도 stratum으로 유지한다."
+    },
+    {
+      "id": "B02",
+      "paper": "P5",
+      "node_class": "original_science",
+      "title": "native polarized transfer qualification",
+      "canonical_state": "pending",
+      "canonical_objective": "Qualify external native polarized all-m and high-ell Bianchi transfer atlas",
+      "canonical_acceptance": "Einstein/Boltzmann physics, recombination, constraints, IC and mode test actual",
+      "all_inbound_edges": [
+        {
+          "from": "B01",
+          "to": "B02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-NATIVE",
+          "to": "B02",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "native_atlas",
+      "r150_contribution": "VIh/VIIh와 FLRW 제어에서 z0 signed polarized finite atlas 및 해상도 비교를 제공한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "late_history",
+        "native_resolution",
+        "planck_operator",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "b03_projection",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "같은 물리 source에서 tail/thermal closure를 변경하고 endpoint·source 응답을 비교한다. 합성한 electron table의 값만으로 공동 화학해를 주장하지 않는다. 실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다. 관측·주입·null에 같은 연산자를 적용하고 high-ell leakage와 spectral closure를 전파한다. monochromatic calibration을 실제 bandpass로 취급하지 않는다. 새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다."
+    },
+    {
+      "id": "B03",
+      "paper": "P5",
+      "node_class": "original_science",
+      "title": "native atlas의 actual Planck convolution",
+      "canonical_state": "pending",
+      "canonical_objective": "Convolve physical Bianchi atlas with actual Planck response and null",
+      "canonical_acceptance": "No fake T/E/B source or forged full-sky score",
+      "all_inbound_edges": [
+        {
+          "from": "B02",
+          "to": "B03",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "L03",
+          "to": "B03",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-CMB-NULL",
+          "to": "B03",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "B03",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null",
+        "native_resolution"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        },
+        {
+          "id": "b03_projection",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "R150의 source·frame·spectral 정의를 보존한 뒤 실제 Planck bandpass/component·mask·beam에 투영한다. ell>8 remainder와 source별 covariance를 전파하고 B02/L03 및 qualification overlay를 함께 따른다."
+    },
+    {
+      "id": "B04",
+      "paper": "P5",
+      "node_class": "original_science",
+      "title": "family equivalence/confusion",
+      "canonical_state": "pending",
+      "canonical_objective": "Evaluate family equivalence, confusion/injection recovery and Bayes evidence",
+      "canonical_acceptance": "Degenerate families reported equivalence class and compared Saadeh 2016",
+      "all_inbound_edges": [
+        {
+          "from": "B03",
+          "to": "B04",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null",
+        "native_resolution"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "held-out source history와 calibrated data covariance에서 각 family의 amplitude/공통 orientation을 동일 방식으로 profile하고 confusion/injection matrix를 계산한다. 현재 같은-orientation 표를 전역 family odds로 해석하지 말고 퇴화한 경우 equivalence class를 보고한다."
+    },
+    {
+      "id": "B05",
+      "paper": "P5",
+      "node_class": "original_science",
+      "title": "P5 원고 또는 검증된 subset",
+      "canonical_state": "pending",
+      "canonical_objective": "Decide/draft independent Bianchi identification paper or verified subset",
+      "canonical_acceptance": "Real Planck likelihood and family physical mode calibration, hold if unavailable",
+      "all_inbound_edges": [
+        {
+          "from": "B04",
+          "to": "B05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X02",
+          "to": "B05",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "planck_operator",
+        "cmb_null",
+        "native_resolution"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "검증된 family/mode subset의 예측 차이와 실제 source 오차 예산을 정한다. 전체 분류 주장을 하려면 `B02–B04` qualification과 likelihood가 필요하며, 부족하면 finite-transfer 방법 및 제한된 식별 결과로 범위를 고정한다."
+    },
+    {
+      "id": "K01",
+      "paper": "P6",
+      "node_class": "original_science",
+      "title": "공통 congruence의 운동학",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Freeze one-congruence sigma_ab, omega_a, A_a and beta_a; units and radial blindness",
+      "canonical_acceptance": "n^i Omega_ij n^j=0, apparent STF≠geometry sigma; 4accel dipole not assumed",
+      "all_inbound_edges": [
+        {
+          "from": "E1",
+          "to": "K01",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "E2",
+          "to": "K01",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "normal_multifluid",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "gaia_replay",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_registry",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_lie",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "radial apparent STF, proper-motion E/B, normal shear와 observer boost의 정의·단위·epoch를 각 design column에 기록한다. `nᵢΩᵢⱼnⱼ=0`인 방사방향 vorticity 무감도를 보존한다."
+    },
+    {
+      "id": "K02",
+      "paper": "P6",
+      "node_class": "original_science",
+      "title": "CF4 identified subspace",
+      "canonical_state": "completed_scoped",
+      "canonical_objective": "Determine identified subspace from actual CF4 apparent STF and safe physics bridges",
+      "canonical_acceptance": "No measured omega from radial redshift and no manufactured A posterior",
+      "all_inbound_edges": [
+        {
+          "from": "K01",
+          "to": "K02",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "H01",
+          "to": "K02",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "gaia_source",
+        "optical_drift",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_replay",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "physical optical/Jacobi bridge가 허용하는 projection만 가져오고 CF4 remainder와 selection nuisance를 함께 profile한다. radial 자료만으로 측정되지 않는 curl/acceleration 성분은 새 비방사 source에 맡긴다."
+    },
+    {
+      "id": "K03",
+      "paper": "P6",
+      "node_class": "original_science",
+      "title": "비방사 관측량과 covariance",
+      "canonical_state": "pending",
+      "canonical_objective": "Secure nonradial physical observables and matching covariance for omega/A/beta",
+      "canonical_acceptance": "Independent source qualification and nonradial response demonstrated",
+      "all_inbound_edges": [
+        {
+          "from": "K01",
+          "to": "K03",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-GAIA",
+          "to": "K03",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "gaia_source",
+        "optical_drift",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "gaia_replay",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_agn_split",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_frame",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "완료한 frame rotation/glide·E2/B2 leakage 결과를 AGN/redshift/scan/patch 분할과 비교한다. source physical motion과 observer-frame response를 포함하는 source-specific null이 필요하다. `SQ-GAIA` 선행."
+    },
+    {
+      "id": "K04",
+      "paper": "P6",
+      "node_class": "original_science",
+      "title": "physical partial identification",
+      "canonical_state": "pending",
+      "canonical_objective": "Fit physical partial-identification for available kinematic modes",
+      "canonical_acceptance": "Output unbounded or undefined for genuinely null sectors; no zero fill",
+      "all_inbound_edges": [
+        {
+          "from": "K02",
+          "to": "K04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "H04",
+          "to": "K04",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "K04",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "optical_drift",
+        "cf4_selection",
+        "gaia_source",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "실제 source covariance가 있는 column만 모아 singular subspace를 찾고 identified combination의 interval을 계산한다. zero singular sector는 unbounded/undefined로 반환한다. `H04`, `K02`, `SQ-OPTICAL`의 미해결을 그대로 전파한다."
+    },
+    {
+      "id": "K05",
+      "paper": "P6",
+      "node_class": "original_science",
+      "title": "공통 congruence에서 결합",
+      "canonical_state": "pending",
+      "canonical_objective": "Combine physically independent sector signals with common congruence",
+      "canonical_acceptance": "Calibration, source clock, observer frame and shared sky treatment exact",
+      "all_inbound_edges": [
+        {
+          "from": "K03",
+          "to": "K05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "K04",
+          "to": "K05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "V03",
+          "to": "K05",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "SQ-CROSS-COV",
+          "to": "K05",
+          "kind": "new_qualification_overlay",
+          "hard": true,
+          "changes_original_node_payload": false
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "gaia_source",
+        "optical_drift",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "같은 epoch/congruence로 전송한 response와 전체 block covariance를 구성한다. shared objects·sky·calibration·clock 항을 평가하고 미측정 off-diagonal을 독립성으로 zero-fill하지 않는다. `SQ-CROSS-COV` 선행."
+    },
+    {
+      "id": "K06",
+      "paper": "P6",
+      "node_class": "original_science",
+      "title": "P6 원고 결정",
+      "canonical_state": "pending",
+      "canonical_objective": "Decide/draft P6 paper",
+      "canonical_acceptance": "Source-supported physical identified combinations with independent error budget",
+      "all_inbound_edges": [
+        {
+          "from": "K05",
+          "to": "K06",
+          "kind": "original_science",
+          "hard": true
+        },
+        {
+          "from": "X02",
+          "to": "K06",
+          "kind": "original_science",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "gaia_source",
+        "optical_drift",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [],
+      "next_local_analysis": "물리적으로 지지되는 combination과 영공간을 함께 제시한다. 독립 error budget과 source-specific predictive check가 있는 sector로 범위를 제한하고 전체 `σ,ω,A,β` 측정을 주장하려면 남은 input을 충족한다."
+    },
+    {
+      "id": "SQ-CF4",
+      "paper": "P3",
+      "node_class": "source_qualification",
+      "title": "selected-method/PV source law",
+      "canonical_state": "ready_scoped",
+      "canonical_objective": "CF4 selected-group method/PV calibration",
+      "canonical_acceptance": "Match exact group/method IDs, form source-level C=N+S_PV+Jcal Sigma_cal Jcal^T+Csel, compare heldout contrast/coverage with an explicit missing-source remainder.",
+      "all_inbound_edges": [
+        {
+          "from": "E1",
+          "to": "SQ-CF4",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "X01",
+          "to": "SQ-CF4",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "H01",
+          "to": "SQ-CF4",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cf4_overlap",
+          "r149_status": "blocked_input"
+        },
+        {
+          "id": "cf4_kband",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_twompp",
+          "r149_status": "blocked_input"
+        },
+        {
+          "id": "download_plan",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "D01 `vizier_J_AJ_152_50_meta.html`, D02 `vizier_J_MNRAS_445_2677_meta.html`을 공식 source에서 확보하고 VOT 3개의 version 차이를 확인한다. 그 뒤 실제 rejected/targeted source와 calibration overlap, PV field 및 covariance로 coverage를 검증한다."
+    },
+    {
+      "id": "SQ-GAIA",
+      "paper": "P6",
+      "node_class": "source_qualification",
+      "title": "quasar/redshift/scan/AGN law",
+      "canonical_state": "ready_scoped",
+      "canonical_objective": "Gaia quasar redshift/scan/AGN source calibration",
+      "canonical_acceptance": "Reproduce 16D fit on registered subset with stable cross-hemisphere/patch forecast and a source-specific null; keep local cosmic shear unqualified.",
+      "all_inbound_edges": [
+        {
+          "from": "X01",
+          "to": "SQ-GAIA",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "K01",
+          "to": "SQ-GAIA",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "gaia_source"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "gaia_replay",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_agn_split",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_frame",
+          "r149_status": "completed"
+        },
+        {
+          "id": "download_plan",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "완료한 frame leakage와 AGN 결과를 redshift, scan-law 및 남북/patch 분할의 예측 안정성으로 확장한다. optional D10 결합이 없으면 해당 membership 비교만 미검증으로 남긴다. source-specific astrometric null이 최종 결손이다."
+    },
+    {
+      "id": "SQ-RADIO",
+      "paper": "P4",
+      "node_class": "source_qualification",
+      "title": "selection response/LSS law",
+      "canonical_state": "ready_scoped",
+      "canonical_objective": "Radio same-source selection response k,kappa and LSS null",
+      "canonical_acceptance": "Estimate one physically selected k,kappa and paired covariance; source-preserving Lorentz aberration/reselection/heldout validation; distinguish log-count vs count-density.",
+      "all_inbound_edges": [
+        {
+          "from": "V01",
+          "to": "SQ-RADIO",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "X01",
+          "to": "SQ-RADIO",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "radio_selection"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "radio_c1",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_racs",
+          "r149_status": "completed"
+        },
+        {
+          "id": "download_plan",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "실제 동일 source의 flux/spectral selection에서 `k,κ`와 paired covariance를 추정하고 Lorentz 변환 후 reselection을 시행한다. LSS·survey completeness·mask/noise law를 포함한 held-out null이 필요하다."
+    },
+    {
+      "id": "SQ-FRAME",
+      "paper": "COMMON",
+      "node_class": "source_qualification",
+      "title": "observer/emitter/normal frame",
+      "canonical_state": "ready_scoped",
+      "canonical_objective": "Observer/emitter normal and source frame matching",
+      "canonical_acceptance": "Produce a unit-tested local proper Lorentz/Fermi frame dictionary, source frame identity and redshift-dependent applicability; no unmeasured beta.",
+      "all_inbound_edges": [
+        {
+          "from": "X01",
+          "to": "SQ-FRAME",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "V01",
+          "to": "SQ-FRAME",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "K01",
+          "to": "SQ-FRAME",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "frame",
+      "r150_contribution": "같은 ray의 normal/host direction·weight·Doppler와 moment 변환을 검증한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "normal_multifluid",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "gaia_frame",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_registry",
+          "r149_status": "completed"
+        },
+        {
+          "id": "download_plan",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "P-ff^T PSD와 전체 Codazzi balance를 함께 평가한다. photon-only total momentum 가정은 별도 모델로 둔다. 같은 native geometry의 optical/Jacobi와 Gaia drift Jacobian을 구성하고 z→0 limit 및 held-out finite-z prediction을 검증한다."
+    },
+    {
+      "id": "SQ-P1-ANCHOR",
+      "paper": "P1",
+      "node_class": "source_qualification",
+      "title": "physical `x`와 공동 법칙",
+      "canonical_state": "blocked_physical_anchor",
+      "canonical_objective": "P1 selected 274-row source physical anchor and null",
+      "canonical_acceptance": "One identified physical x with actual source covariance and partial identified interval; original P1 F/common-scale null.",
+      "all_inbound_edges": [
+        {
+          "from": "S01",
+          "to": "SQ-P1-ANCHOR",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "X01",
+          "to": "SQ-P1-ANCHOR",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "physical_anchor"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "p1_ordering",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "selected source의 실제 optical/kinematic anchor 하나, 그 covariance와 selection-aware null을 확보한다. 제한된 identified functional부터 interval을 구축하고 전체 physical `x`의 posterior를 임의로 보간하지 않는다."
+    },
+    {
+      "id": "SQ-CMB-NULL",
+      "paper": "P2",
+      "node_class": "source_qualification",
+      "title": "T/E/B null qualification",
+      "canonical_state": "blocked_source",
+      "canonical_objective": "Qualified release-matched CMB T/E/B Monte Carlo/null",
+      "canonical_acceptance": "Same-release source-qualified T/E/B null and actual matched cosmic/instrument simulation coverage, no invented PTE.",
+      "all_inbound_edges": [
+        {
+          "from": "E2",
+          "to": "SQ-CMB-NULL",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "L01",
+          "to": "SQ-CMB-NULL",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        },
+        {
+          "id": "split_reduction",
+          "r149_status": "completed"
+        },
+        {
+          "id": "download_plan",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "component별 residual foreground와 instrument/weight-selection law를 수집하고 same-release injection/coverage를 수행한다. split 차이와 full-map common residual의 공동 모델을 구성한다. simulation 파일명 또는 수량 증가만으로 qualification을 선언하지 않는다."
+    },
+    {
+      "id": "SQ-PHOTON-FLUX",
+      "paper": "P2",
+      "node_class": "source_qualification",
+      "title": "photon moments/normal source",
+      "canonical_state": "blocked_source",
+      "canonical_objective": "Photon flux/kinetic higher moments and common normal source",
+      "canonical_acceptance": "Check P-ff^T PSD and Einstein-Codazzi joint photon-only vs multifluid constraints with independently defined frame.",
+      "all_inbound_edges": [
+        {
+          "from": "L01",
+          "to": "SQ-PHOTON-FLUX",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "B01",
+          "to": "SQ-PHOTON-FLUX",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "photon_moments",
+      "r150_contribution": "실제 native B3/B4/log moments와 finite Planck mixture, PSD/normal-host consistency를 평가한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "normal_multifluid",
+        "native_resolution",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "P-ff^T PSD와 전체 Codazzi balance를 함께 평가한다. photon-only total momentum 가정은 별도 모델로 둔다. 실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다. 새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다."
+    },
+    {
+      "id": "SQ-LIE-FLUX",
+      "paper": "P5",
+      "node_class": "source_qualification",
+      "title": "독립 normal flux residual",
+      "canonical_state": "blocked_source",
+      "canonical_objective": "Independent normal-frame rho,j,pi and Bianchi family source",
+      "canonical_acceptance": "Rank-aware normal Codazzi residual using independently sourced shear+u with covariance and Hamiltonian consistency.",
+      "all_inbound_edges": [
+        {
+          "from": "B01",
+          "to": "SQ-LIE-FLUX",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "K01",
+          "to": "SQ-LIE-FLUX",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "normal_multifluid"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "frame_lie",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "**독립 관측 입력:** 같은 normal frame의 shear와 total flux, 공동 covariance, 구조상수/epoch, group-to-sky orientation. 이 입력으로 residual covariance의 실제 rank를 계산한다. map rank 2를 noisy residual의 자유도 2로 고정하지 않는다."
+    },
+    {
+      "id": "SQ-OPTICAL",
+      "paper": "COMMON",
+      "node_class": "source_qualification",
+      "title": "finite-z Sachs/Jacobi/drift",
+      "canonical_state": "pending_conditional",
+      "canonical_objective": "Finite-redshift Sachs/Jacobi + position-drift transfer",
+      "canonical_acceptance": "Validate z->0 local H and same-tensor scalar/E2 consistency; compute T_C(z), T_G(z), and precise finite-z optical remainder with heldout prediction.",
+      "all_inbound_edges": [
+        {
+          "from": "H01",
+          "to": "SQ-OPTICAL",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "K01",
+          "to": "SQ-OPTICAL",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "B01",
+          "to": "SQ-OPTICAL",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-FRAME",
+          "to": "SQ-OPTICAL",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "native source history에서 geodesic/Sachs/Jacobi와 position-drift response를 같은 observer/clock으로 계산한다. `z→0` local-H 및 scalar/E2 consistency를 확인하고 finite-z, source-velocity, lensing/selection remainder를 명시한다."
+    },
+    {
+      "id": "SQ-CROSS-COV",
+      "paper": "COMMON",
+      "node_class": "source_qualification",
+      "title": "실제 cross-probe covariance",
+      "canonical_state": "pending_dependency",
+      "canonical_objective": "Actual cross-probe source covariance and null/heldout",
+      "canonical_acceptance": "Independent source-level cross-covariance and calibrated heldout predictive test; report identifiable target rank and nuisance profile.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-CF4",
+          "to": "SQ-CROSS-COV",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-GAIA",
+          "to": "SQ-CROSS-COV",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-RADIO",
+          "to": "SQ-CROSS-COV",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-FRAME",
+          "to": "SQ-CROSS-COV",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "SQ-CROSS-COV",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "같은 source-ID/sky/clock에서 joint residual 또는 paired simulation으로 CF4–Gaia–radio–CMB block을 추정한다. calibration nuisance를 공유한 뒤 PSD, target rank, held-out prediction을 검사한다. 알려지지 않은 block은 bound 또는 미식별 항으로 둔다."
+    },
+    {
+      "id": "SQ-NATIVE",
+      "paper": "P5",
+      "node_class": "source_qualification",
+      "title": "physical native atlas qualification",
+      "canonical_state": "blocked_external",
+      "canonical_objective": "External native polarized Bianchi transfer/atlas qualification",
+      "canonical_acceptance": "Qualify actual external solver provenance, CMB/Planck response family confusion and injection with heldout calibrated null.",
+      "all_inbound_edges": [
+        {
+          "from": "B01",
+          "to": "SQ-NATIVE",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "L01",
+          "to": "SQ-NATIVE",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "native_atlas",
+      "r150_contribution": "pinned producer code를 htt_base에서 응용한 z0 source/observer atlas를 보강한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "late_history",
+        "native_resolution",
+        "planck_operator",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "b03_projection",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "같은 물리 source에서 tail/thermal closure를 변경하고 endpoint·source 응답을 비교한다. 합성한 electron table의 값만으로 공동 화학해를 주장하지 않는다. 실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다. 관측·주입·null에 같은 연산자를 적용하고 high-ell leakage와 spectral closure를 전파한다. monochromatic calibration을 실제 bandpass로 취급하지 않는다. 새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다."
+    },
+    {
+      "id": "PHY-01",
+      "paper": "CROSS",
+      "node_class": "physical_cross_route",
+      "title": "hemisphere shear leakage `(P3,P6,P5)`",
+      "canonical_state": "theory_verified_physical_data_pending",
+      "canonical_objective": "Hemisphere shear leakage exact, Type V j0 chi0 still nonzero masked contrast",
+      "canonical_acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-CF4",
+          "to": "PHY-01",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "PHY-01",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-LIE-FLUX",
+          "to": "PHY-01",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "normal_multifluid",
+        "optical_drift"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_kband",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_lie",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "R61의 **35,970 selected group**과 실제 weight로 hemisphere/window tensor를 다시 구성해 method별 leakage를 비교한다. R77의 full table4 geometric subset과 섞지 않는다. 독립 normal shear/flux 및 `SQ-CF4`, `SQ-OPTICAL`이 필요하다."
+    },
+    {
+      "id": "PHY-02",
+      "paper": "CROSS",
+      "node_class": "physical_cross_route",
+      "title": "photon PSD와 Codazzi flux body `(P2,P6,P5)`",
+      "canonical_state": "theory_verified_physical_data_pending",
+      "canonical_objective": "Photon moment covariance PSD plus Einstein normal-flux ellipsoid, exceptional Lie image",
+      "canonical_acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-CMB-NULL",
+          "to": "PHY-02",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-PHOTON-FLUX",
+          "to": "PHY-02",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-LIE-FLUX",
+          "to": "PHY-02",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "photon_moments",
+      "r150_contribution": "동일 프레임 photon moments의 실제 source를 보강하여 기존 PSD+Codazzi 조합에 입력한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "normal_multifluid",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_lie",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "P-ff^T PSD와 전체 Codazzi balance를 함께 평가한다. photon-only total momentum 가정은 별도 모델로 둔다. 새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다."
+    },
+    {
+      "id": "PHY-03",
+      "paper": "CROSS",
+      "node_class": "physical_cross_route",
+      "title": "같은 beta의 radio–photon tensor 관계 `(P2,P4)`",
+      "canonical_state": "theory_verified_physical_data_pending",
+      "canonical_objective": "Same beta implies Q_count=A(3+beta²)Sgamma/4 and d=k(3+beta²)m/4",
+      "canonical_acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-RADIO",
+          "to": "PHY-03",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-PHOTON-FLUX",
+          "to": "PHY-03",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-FRAME",
+          "to": "PHY-03",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "R150의 관측자·spectral·native 결과를 후속 입력으로 사용할 수 있다. 이 노드 고유의 관측 연산자·covariance·acceptance 작업은 별도로 남는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "radio_selection",
+        "normal_multifluid",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_c1",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_racs",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "source별 `k,κ`, spectral law, photon electron-frame moments를 구하고 실제 common 3D beta라는 가정을 검증한다. count-density/log-count와 photon energy measure를 분리하고 공동 source covariance 아래에서 예측 관계를 시험한다."
+    },
+    {
+      "id": "PHY-04",
+      "paper": "CROSS",
+      "node_class": "physical_cross_route",
+      "title": "Lie `N_STF`와 Gaia `B2` `(P6,P4,P5)`",
+      "canonical_state": "theory_verified_physical_data_pending",
+      "canonical_objective": "V_B=-c n×Nn, allsky B2 norm c²||N_STF||²/5 orthogonal local shear E2",
+      "canonical_acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-GAIA",
+          "to": "PHY-04",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-RADIO",
+          "to": "PHY-04",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "PHY-04",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-FRAME",
+          "to": "PHY-04",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "z0 photon sky는 position-drift Jacobian과 다른 관측량이다. R150 observer convention은 Gaia의 source/redshift/clock을 가진 drift 계산의 준비 입력이다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "gaia_source",
+        "optical_drift",
+        "normal_multifluid"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_replay",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_agn_split",
+          "r149_status": "completed"
+        },
+        {
+          "id": "gaia_frame",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_c1",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "복구 source로 frame/AGN/scan perturbation의 E2/B2 leakage를 먼저 계산한다. 다음에는 normal-frame null-geodesic position-drift를 Gaia observer와 redshift로 전달해 물리적 `N_STF` response를 만든다. formal p와 patch-law p를 같은 법칙으로 취급하지 않는다."
+    },
+    {
+      "id": "PHY-05",
+      "paper": "CROSS",
+      "node_class": "physical_cross_route",
+      "title": "exceptional VI₋₁/₉와 noisy residual `(P5,P6)`",
+      "canonical_state": "theory_verified_physical_data_pending",
+      "canonical_objective": "exceptional VI_-1/9 rank M2 left flux null; independent noisy residual covariance can rank3",
+      "canonical_acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-LIE-FLUX",
+          "to": "PHY-05",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "PHY-05",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "prerequisite_support",
+      "r150_component": null,
+      "r150_contribution": "일반 VIh/VIIh의 새 atlas를 exceptional VI_-1/9의 독립 검증으로 대체하지 않는다. R149 exact-point rank/left-null 결과를 재사용한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "normal_multifluid"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_lie",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "독립 `(Σ,u)`와 전체 joint covariance로 `r=MΣ−3Ω_Eu`를 만들고 그 covariance의 rank를 구한다. independent flux noise가 있으면 residual rank는 3일 수 있다. 물리적 orientation/optical transfer가 없으면 이 단계를 관측 검정으로 해석하지 않는다."
+    },
+    {
+      "id": "PHY-06",
+      "paper": "CROSS",
+      "node_class": "physical_cross_route",
+      "title": "eigenframe 회전과 photon hierarchy `(P1,P2,P5,P6)`",
+      "canonical_state": "theory_verified_physical_data_pending",
+      "canonical_objective": "commutator[D,sigma]!=0 can rotate eigenframe with dot chi=0; photon ell4 changes F and dot stress",
+      "canonical_acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-CMB-NULL",
+          "to": "PHY-06",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-PHOTON-FLUX",
+          "to": "PHY-06",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-LIE-FLUX",
+          "to": "PHY-06",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "PHY-06",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "direct_support_within_scope",
+      "r150_component": "native_history",
+      "r150_contribution": "REC/REI source와 observer epoch에 따른 signed photon hierarchy 변화를 실제 계산한다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "late_history",
+        "native_resolution",
+        "optical_drift",
+        "normal_multifluid",
+        "cmb_null"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "r149_commander",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_native",
+          "r149_status": "completed"
+        },
+        {
+          "id": "r149_components",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        },
+        {
+          "id": "frame_lie",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "같은 물리 source에서 tail/thermal closure를 변경하고 endpoint·source 응답을 비교한다. 합성한 electron table의 값만으로 공동 화학해를 주장하지 않는다. 실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다. 같은 native geometry의 optical/Jacobi와 Gaia drift Jacobian을 구성하고 z→0 limit 및 held-out finite-z prediction을 검증한다. P-ff^T PSD와 전체 Codazzi balance를 함께 평가한다. photon-only total momentum 가정은 별도 모델로 둔다. 새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다."
+    },
+    {
+      "id": "PHY-07",
+      "paper": "CROSS",
+      "node_class": "physical_cross_route",
+      "title": "radial leverage와 common beta `(P1,P3,RADIO_DIPOLE)`",
+      "canonical_state": "theory_verified_physical_data_pending",
+      "canonical_objective": "radius variation makes dipole n and (100Mpc/r)n design rank12 vs fixed r rank9",
+      "canonical_acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "all_inbound_edges": [
+        {
+          "from": "SQ-CF4",
+          "to": "PHY-07",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-RADIO",
+          "to": "PHY-07",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-OPTICAL",
+          "to": "PHY-07",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        },
+        {
+          "from": "SQ-FRAME",
+          "to": "PHY-07",
+          "kind": "new_source_or_physical_route",
+          "hard": true
+        }
+      ],
+      "r150_relation": "existing_evidence_reused",
+      "r150_component": null,
+      "r150_contribution": "R149의 실제 결과와 node별 다음 분석 계약을 재사용한다. R150에서 이 노드의 새로운 관측 분석을 수행했다고 주장하지 않는다.",
+      "r150_acceptance_change": false,
+      "remaining_obligations": [
+        "cf4_selection",
+        "radio_selection",
+        "optical_drift",
+        "cross_cov"
+      ],
+      "r149_analysis_jobs": [
+        {
+          "id": "cross_routes",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_kband",
+          "r149_status": "completed"
+        },
+        {
+          "id": "cf4_joint",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_c1",
+          "r149_status": "completed"
+        },
+        {
+          "id": "radio_racs",
+          "r149_status": "completed"
+        }
+      ],
+      "next_local_analysis": "실제 selected weight·calibration/PV covariance로 두 radial response의 singular spectrum을 계산하고 radio source response와 공통 beta를 fit한다. CF4–radio cross-covariance, Doppler source frame, selection law 및 finite-z optical response를 먼저 확보한다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "E0",
+      "to": "E1",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E1",
+      "to": "E2",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E0",
+      "to": "E3",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E0",
+      "to": "X01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E0",
+      "to": "X02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E0",
+      "to": "X03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E3",
+      "to": "S01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "S01",
+      "to": "S02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E2",
+      "to": "S02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "S02",
+      "to": "S03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "S03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "S03",
+      "to": "S04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X03",
+      "to": "S04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "S04",
+      "to": "S05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X02",
+      "to": "S05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "S05",
+      "to": "S06",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E2",
+      "to": "L01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L01",
+      "to": "L02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X03",
+      "to": "L02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L01",
+      "to": "L03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "L03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L02",
+      "to": "L04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L03",
+      "to": "L04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L04",
+      "to": "L05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X02",
+      "to": "L05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L05",
+      "to": "L06",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E1",
+      "to": "H01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H01",
+      "to": "H02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "H02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H01",
+      "to": "H03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H02",
+      "to": "H04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H03",
+      "to": "H04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H04",
+      "to": "H05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X02",
+      "to": "H05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H05",
+      "to": "H06",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E1",
+      "to": "V01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E2",
+      "to": "V01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "V01",
+      "to": "V02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L01",
+      "to": "V02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "V01",
+      "to": "V03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "V02",
+      "to": "V04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "V03",
+      "to": "V04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H04",
+      "to": "V04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "V04",
+      "to": "V05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X03",
+      "to": "V05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "V05",
+      "to": "V06",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X02",
+      "to": "V06",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E2",
+      "to": "B01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "B01",
+      "to": "B02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "B02",
+      "to": "B03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "L03",
+      "to": "B03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "B03",
+      "to": "B04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "B04",
+      "to": "B05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X02",
+      "to": "B05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E1",
+      "to": "K01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E2",
+      "to": "K01",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "K01",
+      "to": "K02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H01",
+      "to": "K02",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "K01",
+      "to": "K03",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "K02",
+      "to": "K04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "H04",
+      "to": "K04",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "K03",
+      "to": "K05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "K04",
+      "to": "K05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "V03",
+      "to": "K05",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "K05",
+      "to": "K06",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "X02",
+      "to": "K06",
+      "kind": "original_science",
+      "hard": true
+    },
+    {
+      "from": "E1",
+      "to": "SQ-CF4",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "SQ-CF4",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "H01",
+      "to": "SQ-CF4",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "SQ-GAIA",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "K01",
+      "to": "SQ-GAIA",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "V01",
+      "to": "SQ-RADIO",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "SQ-RADIO",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "SQ-FRAME",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "V01",
+      "to": "SQ-FRAME",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "K01",
+      "to": "SQ-FRAME",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "S01",
+      "to": "SQ-P1-ANCHOR",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "X01",
+      "to": "SQ-P1-ANCHOR",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "E2",
+      "to": "SQ-CMB-NULL",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "L01",
+      "to": "SQ-CMB-NULL",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "L01",
+      "to": "SQ-PHOTON-FLUX",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "B01",
+      "to": "SQ-PHOTON-FLUX",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "B01",
+      "to": "SQ-LIE-FLUX",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "K01",
+      "to": "SQ-LIE-FLUX",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "H01",
+      "to": "SQ-OPTICAL",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "K01",
+      "to": "SQ-OPTICAL",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "B01",
+      "to": "SQ-OPTICAL",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-FRAME",
+      "to": "SQ-OPTICAL",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-CF4",
+      "to": "SQ-CROSS-COV",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-GAIA",
+      "to": "SQ-CROSS-COV",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-RADIO",
+      "to": "SQ-CROSS-COV",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-FRAME",
+      "to": "SQ-CROSS-COV",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "SQ-CROSS-COV",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "B01",
+      "to": "SQ-NATIVE",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "L01",
+      "to": "SQ-NATIVE",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-CF4",
+      "to": "PHY-01",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "PHY-01",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-LIE-FLUX",
+      "to": "PHY-01",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-CMB-NULL",
+      "to": "PHY-02",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-PHOTON-FLUX",
+      "to": "PHY-02",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-LIE-FLUX",
+      "to": "PHY-02",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-RADIO",
+      "to": "PHY-03",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-PHOTON-FLUX",
+      "to": "PHY-03",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-FRAME",
+      "to": "PHY-03",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-GAIA",
+      "to": "PHY-04",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-RADIO",
+      "to": "PHY-04",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "PHY-04",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-FRAME",
+      "to": "PHY-04",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-LIE-FLUX",
+      "to": "PHY-05",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "PHY-05",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-CMB-NULL",
+      "to": "PHY-06",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-PHOTON-FLUX",
+      "to": "PHY-06",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-LIE-FLUX",
+      "to": "PHY-06",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "PHY-06",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-CF4",
+      "to": "PHY-07",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-RADIO",
+      "to": "PHY-07",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "PHY-07",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-FRAME",
+      "to": "PHY-07",
+      "kind": "new_source_or_physical_route",
+      "hard": true
+    },
+    {
+      "from": "SQ-P1-ANCHOR",
+      "to": "S02",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-CF4",
+      "to": "H02",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-CMB-NULL",
+      "to": "L03",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-FRAME",
+      "to": "V04",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-RADIO",
+      "to": "V04",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-NATIVE",
+      "to": "B02",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-CMB-NULL",
+      "to": "B03",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "B03",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-GAIA",
+      "to": "K03",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-OPTICAL",
+      "to": "K04",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    },
+    {
+      "from": "SQ-CROSS-COV",
+      "to": "K05",
+      "kind": "new_qualification_overlay",
+      "hard": true,
+      "changes_original_node_payload": false
+    }
+  ]
+}

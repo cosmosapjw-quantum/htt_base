@@ -1,0 +1,69 @@
+{
+  "schema": "htt.r150.external_input_handoff.1",
+  "date_KST": "2026-11-30",
+  "acquired_and_applied": [
+    {
+      "id": "planck_pr3_hfi_rimo",
+      "path": "OBSERVATIONAL_INPUTS/HFI_RIMO_R3.00.fits",
+      "sha256": "deb55a5c6f76a8578e86c122f56c3f61998b803818b09c4f3e709897881fe222",
+      "bytes": 1005120,
+      "official_url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/HFI_RIMO_R3.00.fits",
+      "receipt": "OBSERVATIONAL_INPUTS/HFI_RIMO_RECEIPT.json",
+      "status": "downloaded_FITS_verified_applied"
+    }
+  ],
+  "prepared_reused_manifests": [
+    "../R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_SOURCES.json",
+    "../R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_INVENTORY.json",
+    "../R149_SCIENCE_COMPLETION_BRIDGE_20261130/C10_DOWNLOAD_READY.json"
+  ],
+  "specific_remaining": [
+    {
+      "id": "helium_low_z_source_constraints",
+      "kind": "physical_input_and_forward_model",
+      "metadata_source": "https://esdcdoi.esac.esa.int/doi/html/data/astronomy/hst/13013.html",
+      "dataset_doi": "10.5270/esa-napmqkj",
+      "archive_selection": "HST proposal13013, Worseck, COS; select science exposures and calibration version before downloading",
+      "primary_study": "https://arxiv.org/abs/1808.05247",
+      "download_status": "official dataset and proposal selection identified; individual exposure manifests not fabricated or downloaded",
+      "required_model": "HeII Ly-alpha effective optical depth plus IGM density/temperature/UV background; not a direct replacement for mean xe or Thomson depth"
+    },
+    {
+      "id": "planck_full_observational_operator",
+      "kind": "instrument_response_and_statistics",
+      "available": "common-channel HFI response applied; original maps and R149 split comparisons reused",
+      "missing": [
+        "detector-specific polarization and bandpass mismatch",
+        "component-separation response weights",
+        "release-matched joint physical-null simulations and covariance",
+        "beam/mask/pixel/high-ell operator and higher-log-moment remainder"
+      ]
+    },
+    {
+      "id": "cf3_cf4_overlap",
+      "kind": "source_version_metadata",
+      "status": "R149 exact9 of14 input identities;3 VOT byte changes and2 missing metadata pages",
+      "action": "retrieve missing official metadata as documentation, compare table semantics of changed versions, then bind a new source version"
+    },
+    {
+      "id": "twompp",
+      "kind": "data_and_convention",
+      "status": "verified velocity grid not present",
+      "required": [
+        "grid product/version/SHA",
+        "axis and units",
+        "box geometry",
+        "beta and external velocity convention",
+        "frame"
+      ]
+    },
+    {
+      "id": "spectral_positive_mixture",
+      "kind": "numerical_method",
+      "status": "finite grid spread unresolved at64/128bins",
+      "available": "native moment route, direct finite-mixture route, actual response integrals and refinement arrays",
+      "action": "validate a converged positive temperature measure or independently bounded higher moments before a physical frequency-distortion claim"
+    }
+  ],
+  "network_scope": "one small1MB official response acquired; large existing observations reused, no bulk transfer"
+}
