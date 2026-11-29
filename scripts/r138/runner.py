@@ -27,7 +27,7 @@ def saved_builds(scratch):
     for r in b.values():
         e=Path(r["path"]);assert e.is_relative_to(scratch) and shafile(e)==r["binary_sha256"]
     return b
-def key(s):return f'{s["window"]}__{s["variant"]}__s{s["split"]}__q{s["source_split"]}__n{s["steps"]}'+("__adaptive" if s["adaptive"] else "")
+def key(s):return f'{s["window"]}__{s["variant"]}__s{s["split"]}__q{s["source_split"]}__n{s["steps"]}'+("__adaptive" if s["adaptive"] else "")+("__resume_caps" if s.get("resume_caps",False) else "")
 def spec(w,v,n,s=1,q=1,adaptive=False):return {"window":w,"variant":v,"steps":n,"split":s,"source_split":q,"adaptive":adaptive}
 def job(scratch,l,ref,b,s,energy=None):
     w,v,steps,split,q,ad=(s[k] for k in ("window","variant","steps","split","source_split","adaptive"))
@@ -44,7 +44,22 @@ def job(scratch,l,ref,b,s,energy=None):
         if path.exists():assert path.read_text()==data
         else:path.write_text(data)
         gridfile=str(path)
-    cmd=[str(exe),str(root/"config.cfg"),cp or "-",str(ep),v,str(split),str(q),str(steps),"adaptive" if ad else "fixed",gridfile]
+    cfg=root/"config.cfg";cap_override=None
+    if s.get("resume_caps",False):
+        assert ad and cp
+        counts=[int(x) for x in Path(cp).read_text().splitlines()[2].split()]
+        original=cfg.read_text();params=dict(x.split("=",1) for x in original.splitlines() if x and not x.startswith("#"))
+        caps={"max_steps":max(int(params["max_steps"]),counts[0]+steps+1),
+              "max_attempts":max(int(params["max_attempts"]),counts[1]+3*(steps*20+100))}
+        assert counts[4]+1000000<int(params["max_rhs"])
+        new="".join((k+"="+str(caps[k]) if k in caps else line)+"\n" for line in original.splitlines() for k in [line.split("=",1)[0]])
+        cfg=scratch/(n+"_config.cfg")
+        if cfg.exists():assert cfg.read_text()==new
+        else:cfg.write_text(new)
+        qparams=dict(x.split("=",1) for x in new.splitlines() if x and not x.startswith("#"))
+        assert {k for k in params if params[k]!=qparams[k]}=={k for k in caps if str(caps[k])!=params[k]}
+        cap_override={"original_sha256":r["config_sha256"],"new_sha256":shafile(cfg),"changes":{k:[int(params[k]),x] for k,x in caps.items()},"initial_counters":counts}
+    cmd=[str(exe),str(cfg),cp or "-",str(ep),v,str(split),str(q),str(steps),"adaptive" if ad else "fixed",gridfile]
     start=time.monotonic()
     result=subprocess.run(cmd,capture_output=True,text=True,timeout=300)
     log=scratch/(n+".tsv");log.write_text(result.stdout);(scratch/(n+".err")).write_text(result.stderr)
@@ -93,6 +108,7 @@ def job(scratch,l,ref,b,s,energy=None):
          "max_N_residual":float(np.max(abs(a[:,9]))),"max_U_residual_eV":float(np.max(abs(a[:,10]))),"max_relative_J1":float(np.max(abs(a[:,12])/np.maximum(a[:,11],1e-30))),"terminal_ray_stock_relative":parity,
          "max_accepted_nodes":int(a[:,17].max()),"packet_audit":au.tolist(),"rhs_evaluations":int(a[-1,16]-a[0,16]),"elapsed_s":time.monotonic()-start,"z_range":(1/a[[0,-1],0]-1).tolist(),
          "chemistry_stages":steps*2*split if not ad else None}
+    if cap_override is not None:out["resource_cap_override"]=cap_override
     print("RUN",n,"z",out["z_range"][-1],"nodes",out["max_accepted_nodes"],"audit",au[:7].tolist(),"s",round(out["elapsed_s"],2),flush=True)
     return n,out
 def get(scratch,r):

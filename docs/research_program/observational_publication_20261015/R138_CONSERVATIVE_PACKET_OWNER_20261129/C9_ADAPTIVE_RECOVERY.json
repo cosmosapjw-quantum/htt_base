@@ -1,0 +1,157 @@
+{
+  "initial_failures": {
+    "ZERO_late__native__s1__q1__n128__adaptive": "ZERO_late__native__s1__q1__n128__adaptive 101 \nthread 'main' (797018) panicked at examples/r138_packet.rs:33:40:\ncalled `Result::unwrap()` on an `Err` value: InvalidInput(\"AXBI_STEP_CAP\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+    "ZERO_late__guard4__s1__q1__n128__adaptive": "ZERO_late__guard4__s1__q1__n128__adaptive 101 \nthread 'main' (797019) panicked at examples/r138_packet.rs:33:40:\ncalled `Result::unwrap()` on an `Err` value: InvalidInput(\"AXBI_STEP_CAP\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "runs": {
+    "ZERO_late__native__s1__q1__n128__adaptive__resume_caps": {
+      "window": "ZERO_late",
+      "variant": "native",
+      "steps": 128,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": true,
+      "resume_caps": true,
+      "npz_path": "ZERO_late__native__s1__q1__n128__adaptive__resume_caps.npz",
+      "npz_sha256": "b42e21542583639d1a12e07ac476cdbb24d2f1fe473c50decf6ce0c86fbb5ab8",
+      "stdout_sha256": "9814a8233339095172808d8b4df085bc4057d875cf6413112f1d4bd457ab3539",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "native_saved_state_exact": true,
+      "budget": {
+        "max_species_abs": 1.3225753825452102e-11,
+        "max_charge_abs": 1.3904850361401433e-11,
+        "max_photon_abs": 1.750354960798617e-14,
+        "max_absorption_abs": 1.1431827706687159e-15,
+        "terminal_species_residual": [
+          1.3225753825452102e-11,
+          6.771681739653479e-13,
+          9.431677986358744e-16
+        ],
+        "terminal_charge_residual": 1.3904850361401433e-11,
+        "terminal_photon_residual": -4.5764715801699385e-15,
+        "terminal_absorption_residual": -1.700029006457271e-16
+      },
+      "max_N_residual": 2.3803181647963356e-13,
+      "max_U_residual_eV": 4.183502296320474e-09,
+      "max_relative_J1": 2.806980668189802e-16,
+      "terminal_ray_stock_relative": 0.0,
+      "max_accepted_nodes": 49,
+      "packet_audit": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        128.0
+      ],
+      "rhs_evaluations": 2688,
+      "elapsed_s": 1.8973458639811724,
+      "z_range": [
+        6.0007756147528735,
+        5.989583329984839
+      ],
+      "chemistry_stages": null,
+      "resource_cap_override": {
+        "original_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+        "new_sha256": "ee14d2bef267277772507a1807c469bbda22637421c131ec2a7ed8b219142830",
+        "changes": {
+          "max_steps": [
+            200000,
+            285669
+          ],
+          "max_attempts": [
+            650000,
+            864654
+          ]
+        },
+        "initial_counters": [
+          285540,
+          856674,
+          18,
+          0,
+          5996760,
+          285558
+        ]
+      }
+    },
+    "ZERO_late__guard4__s1__q1__n128__adaptive__resume_caps": {
+      "window": "ZERO_late",
+      "variant": "guard4",
+      "steps": 128,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": true,
+      "resume_caps": true,
+      "npz_path": "ZERO_late__guard4__s1__q1__n128__adaptive__resume_caps.npz",
+      "npz_sha256": "9095bba66bd6bfb3a280cbb7e0cb4b1aef40ba77a6913e96fae448411ecc7dff",
+      "stdout_sha256": "2056710c63486a7f17bd0095ee456e12db5ed3ad7b28a8f0cfcc610d75271624",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "native_saved_state_exact": false,
+      "budget": {
+        "max_species_abs": 1.1102230246251565e-15,
+        "max_charge_abs": 9.939694466803983e-16,
+        "max_photon_abs": 4.851268041797252e-14,
+        "max_absorption_abs": 1.1831356207248067e-15,
+        "terminal_species_residual": [
+          -9.992007221626409e-16,
+          8.345222706233543e-17,
+          -3.537222822623759e-19
+        ],
+        "terminal_charge_residual": -8.920273374124488e-16,
+        "terminal_photon_residual": 3.671650657122161e-16,
+        "terminal_absorption_residual": 1.1831356207248067e-15
+      },
+      "max_N_residual": 2.2581936320875684e-13,
+      "max_U_residual_eV": 3.9624557818945805e-09,
+      "max_relative_J1": 4.1382856454717025e-16,
+      "terminal_ray_stock_relative": 0.0,
+      "max_accepted_nodes": 195,
+      "packet_audit": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.0,
+        135.0
+      ],
+      "rhs_evaluations": 2835,
+      "elapsed_s": 2.0943280239589512,
+      "z_range": [
+        6.0007756147528735,
+        6.000688105604541
+      ],
+      "chemistry_stages": null,
+      "resource_cap_override": {
+        "original_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+        "new_sha256": "ee14d2bef267277772507a1807c469bbda22637421c131ec2a7ed8b219142830",
+        "changes": {
+          "max_steps": [
+            200000,
+            285669
+          ],
+          "max_attempts": [
+            650000,
+            864654
+          ]
+        },
+        "initial_counters": [
+          285540,
+          856674,
+          18,
+          0,
+          5996760,
+          285558
+        ]
+      }
+    }
+  },
+  "retry_failures": {},
+  "npz_sha256": "0df4ecdfcb7c29ca1da8ecb0c6af9e162b047387e603f45034d0f6043e8efe58",
+  "scope": "only cumulative max_steps/max_attempts resource allocations changed in scratch config; exact checkpoint, physics and local error target unchanged; independent accepted schedules, not matched endpoints"
+}
