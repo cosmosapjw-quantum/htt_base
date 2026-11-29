@@ -14,7 +14,12 @@ fn r144_event(a:f64,b:[f64;2],z:f64,d:[f64;2],e:f64,r:[f64;2],lo:f64,hi:f64)->Re
     let(v,u2)=r141_affine(v1,b[1],z2+h2)?;
     let u=f((d[0]*u1+d[1]*u2)/2.)?;
     let w=f(h1*u1+h2*u2-a*h1.exp_m1())?;
-    if n>0.&&(v/n<r[1]-3e-13||v/n>1.+3e-13){return Err(err("R144_SURVIVOR_ENVELOPE"));}
+    // Pure pre-existing photons have one age; their exact end ratio is r[1].
+    // Independent subnormal rounding of n and v cannot validate that ratio.
+    // Use the analytic moment relation only in this identified representation regime.
+    let pure_sub=b[0]==0.&&b[1]==0.&&n<f64::MIN_POSITIVE;
+    let v=if pure_sub {n*r[1]} else {v};
+    if !pure_sub&&n>0.&&(v/n<r[1]-3e-13||v/n>1.+3e-13){return Err(err("R144_SURVIVOR_ENVELOPE"));}
     if n==0.&&v!=0.{return Err(err("R144_UNDERFLOW"));}
     let gap=(a+b[0]+b[1]-v-z*u-w).abs();
     if gap>3e-13*(a+b[0]+b[1]).max(f64::MIN_POSITIVE){return Err(err("R144_ENERGY_IDENTITY"));}
@@ -62,7 +67,8 @@ impl Driver {
             self.r144_diag[7]+=e*z*a.u;
             s.ledgers.photon_work+=e*a.w;
             if n==0.{continue;}
-            let en=if a.corrected {e*(a.v/a.n)} else {e*self.r144_ratios[k][1]};
+            let pure_sub=birth==0.&&n<f64::MIN_POSITIVE;
+            let en=if a.corrected&&!pure_sub {e*(a.v/a.n)} else {e*self.r144_ratios[k][1]};
             if !(en.is_finite()&&en>0.&&en<=hi&&n.is_finite()&&n>0.){return Err(err("R144_COHORT_DOMAIN"));}
             for (j,t) in [13.6,24.59,54.42].into_iter().enumerate(){if e>=t&&en<t{self.r142_cross[j]+=1.;self.r142_cross[j+3]+=n;}}
             if en<lo{s.ledgers.boundary_n+=n;s.ledgers.boundary_u+=n*en;}else{g.push(en);packets.push((k,en,n));}

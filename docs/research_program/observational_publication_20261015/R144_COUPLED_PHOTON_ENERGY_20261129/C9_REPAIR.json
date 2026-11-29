@@ -1,0 +1,300 @@
+{
+  "original_energy_rs_sha256": "fa7c53ea0cae9723fac688a85d8262dc0376bd38bf18053f560a483f53f6321a",
+  "repaired_energy_rs_sha256": "12af8a432ed10ec45ea29f2ff73bb63b159152e247f78967b83e975879b509cc",
+  "diagnosis": {
+    "failure": "RuntimeError('diagnosis_energy_g4_n32_o0__ZERO_early.tsv EOF: 101 R144_DIAG a=5.14342423541353332e-239 b=[0.0, 0.0] z=1.74763293808165429e2 z1=8.73857430147831735e1 z2=8.73775509853829391e1 n=6.49408731139123245e-315 v=6.49388437392720316e-315 r=[0.9999687504882762, 0.9999687504882762] E=1.36504913323212449e1\\n\\nthread \\'main\\' (1734293) panicked at examples/r144_energy.rs:26:123:\\ncalled `Result::unwrap()` on an `Err` value: InvalidInput(\"R144_SURVIVOR_ENVELOPE\")\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\\n')",
+    "stderr": "R144_DIAG a=5.14342423541353332e-239 b=[0.0, 0.0] z=1.74763293808165429e2 z1=8.73857430147831735e1 z2=8.73775509853829391e1 n=6.49408731139123245e-315 v=6.49388437392720316e-315 r=[0.9999687504882762, 0.9999687504882762] E=1.36504913323212449e1\n\nthread 'main' (1734293) panicked at examples/r144_energy.rs:26:123:\ncalled `Result::unwrap()` on an `Err` value: InvalidInput(\"R144_SURVIVOR_ENVELOPE\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+    "build": {
+      "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185": {
+        "path": "/home/cosmosapjw/htt-r144-native.812tlwwr/diag/replay_d7676b9309ac/rust/rei_microphysics/target/release/examples/r144_energy",
+        "binary_sha256": "cdb0ad17b7e6d069465429ad76fd862812d0ccec3ea3a265b2870aaf5c6b8622",
+        "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+        "original_revision": "56dc609ea9b801c88d3364aed3eee140b3a20d46",
+        "driver_sha256": "d892faa0df0a68e6792e842983ca665639dcdf6e4b60b238476ba6e3915b9b29",
+        "build_log_sha256": "dd416878819d0d423e91cd6503be7d37f4781d0f3ab034850979e3b015f771ab",
+        "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+      }
+    }
+  },
+  "builds": {
+    "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185": {
+      "path": "/home/cosmosapjw/htt-r144-native.812tlwwr/repair/replay_d7676b9309ac/rust/rei_microphysics/target/release/examples/r144_energy",
+      "binary_sha256": "57e0ab1017f99002982ecd000c4198e7cc95b268bdd83a4323004dac47982186",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "original_revision": "56dc609ea9b801c88d3364aed3eee140b3a20d46",
+      "driver_sha256": "d892faa0df0a68e6792e842983ca665639dcdf6e4b60b238476ba6e3915b9b29",
+      "build_log_sha256": "16411271792e81a6d47f1a9f3b1b86d58f95d453624c2192601d8a69e4f90c7a",
+      "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+    },
+    "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1": {
+      "path": "/home/cosmosapjw/htt-r144-native.812tlwwr/repair/replay_4de69c1e68eb/rust/rei_microphysics/target/release/examples/r144_energy",
+      "binary_sha256": "f230380e6ea7985bd7a1213c5cbf92a888f6a3eaf500d551a9709a9cb974d90c",
+      "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1",
+      "original_revision": "56dc609ea9b801c88d3364aed3eee140b3a20d46",
+      "driver_sha256": "54c76f62afab87a453819ca7c831add3059840e4612a0805a850490171b0f385",
+      "build_log_sha256": "a9ea4c0d9cad59a6115603205eff5cde3a14ba50e5c3d4142926d09e6fd5d138",
+      "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+    }
+  },
+  "runs": {
+    "early_energy_g4_n32_o0": {
+      "path": "repair_energy_g4_n32_o0__ZERO_early.npz",
+      "sha256": "79103dce3af2f7e2722e65d87adb1c1357f09be87358ae3b59f56ddbda706608",
+      "stdout_sha256": "d54f5c75d023978d2b564178cb2e18afbb1ac805d5fde3eb37a90be9c5440ccc",
+      "a_range": [
+        0.047619047619047616,
+        0.04771438101590477
+      ],
+      "accepted": 32,
+      "rhs_all": 418,
+      "rhs_accepted_state": 418,
+      "max_nodes": 15372,
+      "terminal_dense_slots": 122976,
+      "terminal_nonzero": 36168,
+      "stage_count": 32,
+      "stage_max_abs_residual": 1.574534383761263e-14,
+      "stage_max_absorption_residual": 2.286988957586611e-20,
+      "stage_max_reevaluation_stock_gap": 0.0,
+      "budget": {
+        "max_species_abs": 5.021989226382251e-14,
+        "max_charge_abs": 5.567815902340206e-14,
+        "max_photon_abs": 3.7802153993673365e-19,
+        "max_absorption_abs": 2.0328790734103208e-20,
+        "terminal_species_residual": [
+          5.0219865158768195e-14,
+          5.458243042657032e-15,
+          4.2060441820798705e-21
+        ],
+        "terminal_charge_residual": 5.567810481329344e-14,
+        "terminal_photon_residual": -3.7802153993673365e-19,
+        "terminal_absorption_residual": -1.3552527156068805e-20
+      },
+      "elapsed_s": 1.8079317210940644,
+      "crossings": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "failed_trials": [],
+      "events": [
+        683240.0,
+        0.0,
+        7.291376027448358e-05,
+        0.0,
+        -9.204718249072299e-10,
+        9.880729094571921e-10,
+        4.334528429469874e-23,
+        0.0014782651302182503
+      ],
+      "window": "ZERO_early",
+      "mode": "energy",
+      "rule": "g4",
+      "order": 0,
+      "steps": 32
+    },
+    "early_energy_g4_n128_o2": {
+      "path": "repair_energy_g4_n128_o2__ZERO_early.npz",
+      "sha256": "7f82312e766c0c5af16ffe26e824c7c5ec488ef59f440197a83ef948acf8d5d9",
+      "stdout_sha256": "2bdd05d279865d3329c61176ca034fa2b2f70cf9fc46cdd73737b585fb6b1e01",
+      "a_range": [
+        0.047619047619047616,
+        0.04771438101590477
+      ],
+      "accepted": 128,
+      "rhs_all": 1024,
+      "rhs_accepted_state": 1024,
+      "max_nodes": 1039,
+      "terminal_dense_slots": 7928,
+      "terminal_nonzero": 3072,
+      "stage_count": 128,
+      "stage_max_abs_residual": 3.3386002668770853e-15,
+      "stage_max_absorption_residual": 5.399835038746165e-21,
+      "stage_max_reevaluation_stock_gap": 0.0,
+      "budget": {
+        "max_species_abs": 1.856969981429979e-14,
+        "max_charge_abs": 2.0314248872464746e-14,
+        "max_photon_abs": 2.7019027528432096e-20,
+        "max_absorption_abs": 4.0657581468206416e-20,
+        "terminal_species_residual": [
+          1.856969981429979e-14,
+          1.7445465170661152e-15,
+          1.694108707567649e-21
+        ],
+        "terminal_charge_residual": 2.0314248872464746e-14,
+        "terminal_photon_residual": 5.505714157152952e-21,
+        "terminal_absorption_residual": -4.0657581468206416e-20
+      },
+      "elapsed_s": 1.9353546120692044,
+      "crossings": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "failed_trials": [],
+      "events": [
+        574632.0,
+        0.0,
+        7.291375775892563e-05,
+        0.0,
+        -7.201946285648131e-10,
+        9.656080081692706e-10,
+        1.0627337850781791e-23,
+        0.0014782650691585709
+      ],
+      "window": "ZERO_early",
+      "mode": "energy",
+      "rule": "g4",
+      "order": 2,
+      "steps": 128
+    },
+    "late_energy_g4_n32_o0": {
+      "path": "repair_energy_g4_n32_o0__ZERO_late.npz",
+      "sha256": "56ebd389df9b20e69a585380863cadcd4ae40325ba6cea5914fa3de64d1c849e",
+      "stdout_sha256": "4537b7ce2e436e8e16613db58e7589709a1c3364f7c011e4005cccffba6ad03f",
+      "a_range": [
+        0.14284131573831335,
+        0.1431272842429718
+      ],
+      "accepted": 32,
+      "rhs_all": 448,
+      "rhs_accepted_state": 448,
+      "max_nodes": 22013,
+      "terminal_dense_slots": 176104,
+      "terminal_nonzero": 49536,
+      "stage_count": 32,
+      "stage_max_abs_residual": 6.537739100087592e-16,
+      "stage_max_absorption_residual": 5.9631119486702744e-18,
+      "stage_max_reevaluation_stock_gap": 0.0,
+      "budget": {
+        "max_species_abs": 3.3306690738754696e-16,
+        "max_charge_abs": 3.5084782301630923e-16,
+        "max_photon_abs": 8.306885995040814e-16,
+        "max_absorption_abs": 3.7383290907300193e-16,
+        "terminal_species_residual": [
+          -1.1102230246251565e-16,
+          -1.566672139241554e-17,
+          1.452661504541125e-19
+        ],
+        "terminal_charge_residual": -1.0928757898653885e-16,
+        "terminal_photon_residual": 8.306885995040814e-16,
+        "terminal_absorption_residual": 1.0755285551056204e-16
+      },
+      "elapsed_s": 2.1270502160768956,
+      "crossings": [
+        8.0,
+        8.0,
+        8.0,
+        2.5399812958592253e-10,
+        4.970801499248007e-06,
+        1.3041944037791826e-07
+      ],
+      "failed_trials": [],
+      "events": [
+        823280.0,
+        16.0,
+        0.009078751757424942,
+        3.6908388251554907e-06,
+        -7.10633837271362e-07,
+        3.1823619090823862e-06,
+        4.2313235810223836e-21,
+        0.18413051378802647
+      ],
+      "window": "ZERO_late",
+      "mode": "energy",
+      "rule": "g4",
+      "order": 0,
+      "steps": 32
+    },
+    "late_energy_g4_n128_o2": {
+      "path": "repair_energy_g4_n128_o2__ZERO_late.npz",
+      "sha256": "9b35be8b071b482e92d83b5a835a576004700b8a8a3db38ee066e9ef10573e9c",
+      "stdout_sha256": "d3a28bc642926a8f8396703507a7ec80758028a627f288e3d083781d4e5b923d",
+      "a_range": [
+        0.14284131573831335,
+        0.1431272842429718
+      ],
+      "accepted": 128,
+      "rhs_all": 1024,
+      "rhs_accepted_state": 1024,
+      "max_nodes": 1227,
+      "terminal_dense_slots": 8968,
+      "terminal_nonzero": 3072,
+      "stage_count": 128,
+      "stage_max_abs_residual": 8.242960350748896e-13,
+      "stage_max_absorption_residual": 5.827586677109586e-19,
+      "stage_max_reevaluation_stock_gap": 0.0,
+      "budget": {
+        "max_species_abs": 3.601741127567948e-11,
+        "max_charge_abs": 3.742973465892252e-11,
+        "max_photon_abs": 9.041161916356621e-16,
+        "max_absorption_abs": 9.224392083506672e-16,
+        "terminal_species_residual": [
+          3.601741127567948e-11,
+          1.40967386418403e-12,
+          1.3468450665724344e-15
+        ],
+        "terminal_charge_residual": 3.742973465892252e-11,
+        "terminal_photon_residual": -5.782321236408317e-16,
+        "terminal_absorption_residual": 4.822531263215524e-16
+      },
+      "elapsed_s": 1.9166916090762243,
+      "crossings": [
+        8.0,
+        8.0,
+        8.0,
+        2.5399812958592253e-10,
+        4.970801499248007e-06,
+        1.3041944037791826e-07
+      ],
+      "failed_trials": [],
+      "events": [
+        585968.0,
+        16.0,
+        0.009081004562023709,
+        1.4178956145715634e-06,
+        -1.0851342977725122e-07,
+        3.1786465669768353e-06,
+        5.592499804968218e-21,
+        0.18413010145470815
+      ],
+      "window": "ZERO_late",
+      "mode": "energy",
+      "rule": "g4",
+      "order": 2,
+      "steps": 128
+    }
+  },
+  "packet128_parity": {
+    "early": {
+      "rows": true,
+      "stages": true,
+      "trials": true,
+      "mom": true,
+      "energy": true,
+      "stock": true,
+      "source": true,
+      "kt": true,
+      "cross": true,
+      "event": true
+    },
+    "late": {
+      "rows": true,
+      "stages": true,
+      "trials": true,
+      "mom": true,
+      "energy": true,
+      "stock": true,
+      "source": true,
+      "kt": true,
+      "cross": true,
+      "event": true
+    }
+  },
+  "scope": "analytic ratio only for birth-free subnormal endpoint; no enlarged envelope tolerance; failed original moving retained"
+}
