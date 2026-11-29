@@ -1,0 +1,52 @@
+{
+  "schema": "htt.r149.analysis_execution/1",
+  "job_id": "b03_projection",
+  "contract_sha256": "140a795bb043ee35b0cb3c0c35669a3b16e7507beed59bf428dfbc723efbc43c",
+  "status": "completed",
+  "exit_code": 0,
+  "error": null,
+  "command": [
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+    "-m",
+    "scripts.r149.analyze_projection",
+    "--input",
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/PROJECTION_INPUTS.json",
+    "--basis",
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/PROJECTION_BASIS.npz",
+    "--output-dir",
+    "/home/cosmosapjw/htt-r149-analysis/b03_projection/attempt-q61w7xbd"
+  ],
+  "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+  "environment": {
+    "PYTHONPATH": ".:htt:htt/src",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "seconds": 0.1684587779454887,
+  "outputs": [
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/b03_projection/attempt-q61w7xbd/PROJECTION_ANALYSIS.npz",
+      "bytes": 281576,
+      "sha256": "efe3791e2731ee09f28435fbd18d07c9481a27c2c0d1b7d58d951a063a4d5ff0"
+    },
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/b03_projection/attempt-q61w7xbd/PROJECTION_RESULT.json",
+      "bytes": 24701,
+      "sha256": "a9d1e8ad94126c7a8643eddfa748259e472a72a64c15a9da3fa7a83322973683"
+    },
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/b03_projection/attempt-q61w7xbd/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/b03_projection/attempt-q61w7xbd/stdout.log",
+      "bytes": 142,
+      "sha256": "474d2cf5a32df6cc09c46ddda0f4bd72c7dd63c4e74e38eec098023f08436f44"
+    }
+  ],
+  "reused": false,
+  "reuse_enabled": true,
+  "scientific_acceptance": "not_inferred_from_execution_status"
+}

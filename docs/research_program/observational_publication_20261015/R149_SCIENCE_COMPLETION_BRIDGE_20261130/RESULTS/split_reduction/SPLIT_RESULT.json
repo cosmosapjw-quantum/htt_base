@@ -1,0 +1,207 @@
+{
+  "schema": "htt.r149.split_noise_support.1",
+  "input_sha256": "cc5dd3c84a1c45d879774a4580d80512bf4fae0edf57dc2c5e48f488fd873bd8",
+  "input_bytes": 12996,
+  "source_schema": "htt.r108.commander_split_difference.1",
+  "source_estimator": "scripts/r105/commander_transfer.py",
+  "source_estimator_sha256": "8cd655f2e95a4cc53027aa67122bdd15265f641222cc91ab6fab60cdd2ee8102",
+  "response_TP": [
+    0.9999103152636716,
+    0.9988205806955991
+  ],
+  "source_provenance": {
+    "schema": "htt.r149.split_input_identity.1",
+    "snapshot_file": "SPLIT_INPUTS.json",
+    "original_repo_path": "docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/SPLIT_DIFFERENCE.json",
+    "snapshot_sha256": "cc5dd3c84a1c45d879774a4580d80512bf4fae0edf57dc2c5e48f488fd873bd8",
+    "snapshot_bytes": 12996,
+    "git_status_at_intake": "?? docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/SPLIT_DIFFERENCE.json",
+    "original_reducer_path": "scripts/r108/commander_splits.py",
+    "inspected_reducer_sha256": "01926d899d66e06d6831f47346c6449d5face457d72f4af56fe19489fad5643c",
+    "estimator": "scripts/r105/commander_transfer.py",
+    "estimator_sha256": "8cd655f2e95a4cc53027aa67122bdd15265f641222cc91ab6fab60cdd2ee8102",
+    "definition": "For each available split d=(X1-X2)/2. Source reducer uses 0.5*(a-b)*1e6 on thermodynamic kelvin maps before the masked Galactic real ell=2 fit.",
+    "raw_product_identities": "32 SHA-256 identities transcribed by the original source in SPLIT_INPUTS.json. No FITS reread."
+  },
+  "source_git": {
+    "diff_head_sha256": "3cad78190920d7d619652f9d38fbeb3de81bdec9d32023d38f1c432597737943",
+    "dirty_code_paths": [
+      " M scripts/r105/commander_ensemble.py",
+      "?? scripts/r108/gaia_bulk_fetch.py"
+    ],
+    "dirty_code_sha256": {
+      "scripts/r105/commander_ensemble.py": "7b0c23fbc716efae7d84122a20b9eb0c16f50540de756924f4e9a5fca6cc0dce",
+      "scripts/r108/gaia_bulk_fetch.py": "114d7a9df370a6a5985ba5940ab17a5a4ffb7c7f7fba5729c31084ca86137cdd"
+    },
+    "head": "e810a4f705c3785e06f9f998f5c57e64c3baef22"
+  },
+  "source_raw_fits_hashes": {
+    "COM_CMB_IQU-commander_2048_R3.00_hm1.fits": "060dac34ff3afaf8914096af5f460db5a69cbbee6fe76d375f1b397ff4fca7b2",
+    "COM_CMB_IQU-commander_2048_R3.00_hm2.fits": "712022ff9b484130cdbf146f4071f2c5bb6cfdf8eb24e681fecb8dcf94ab7648",
+    "COM_CMB_IQU-commander_2048_R3.00_oe1.fits": "ba60c166ba8d7516af25142d6b9acdec618c9cf4e6f3f87508a0ec0b939073d9",
+    "COM_CMB_IQU-commander_2048_R3.00_oe2.fits": "1f20920e2e71e6751b7805296c00c46cc6647d762a1d791d4fe3b5e072664acd",
+    "dx12_v3_commander_noise_hm1_mc_00000_raw.fits": "e696522343414de34fcac48da76f4d9804b144fee7c8c504b3233ee71e9f7e02",
+    "dx12_v3_commander_noise_hm1_mc_00001_raw.fits": "4b889a2267e6b3366bf0f180dd82ae324fe8fa1ea750056fb267364e779f2aa2",
+    "dx12_v3_commander_noise_hm1_mc_00002_raw.fits": "c7242f7ffd1270985002e16008854a771826c3cca3778aa9b194868255f6a4ea",
+    "dx12_v3_commander_noise_hm1_mc_00003_raw.fits": "62fe898c46e9afc65593016a25a9f224bbab0f5bffa66e572177cacf71acf0dc",
+    "dx12_v3_commander_noise_hm1_mc_00004_raw.fits": "25041be21d179a848d17ed6fa143e225b99c67a0ec0d09c2d7ff047b818a8562",
+    "dx12_v3_commander_noise_hm1_mc_00005_raw.fits": "11b22391541b3504ff7a84e119f20caa2350a35d55087e50630c6c96d0cd96b5",
+    "dx12_v3_commander_noise_hm1_mc_00006_raw.fits": "968103b1324c3089d10b7861f37d0fd8c9a0123faba9ff7c331685b8ac7df722",
+    "dx12_v3_commander_noise_hm2_mc_00000_raw.fits": "e9a021e1f60bad4506d6657fafaab319216d34f9c5aa9e06670d952b3b945a37",
+    "dx12_v3_commander_noise_hm2_mc_00001_raw.fits": "b9111d9d087b091df5cdc70268b86eaa1d24cbe882953aee614447cd596253b2",
+    "dx12_v3_commander_noise_hm2_mc_00002_raw.fits": "40fc7d07d742955688575a57fdb9e18aa8b50c2726cca6dae33286a54cb55cbe",
+    "dx12_v3_commander_noise_hm2_mc_00003_raw.fits": "5b202e9517f1b3f99d85b39ebdc0f5d4d10633f5b34cd258ba000891891b6957",
+    "dx12_v3_commander_noise_hm2_mc_00004_raw.fits": "c9f16fb799427f588e04840b063884ce2d651e7b39d1c96712041c56864fd57a",
+    "dx12_v3_commander_noise_hm2_mc_00005_raw.fits": "4f0ce37441469b401b44c39d42e2baa574f4d61c63af1e88f5e07fdfe5f18f09",
+    "dx12_v3_commander_noise_hm2_mc_00006_raw.fits": "c4a563d6fadd59e1197d8f75fe55fb4435d54d68050771fa5d2519f475773a62",
+    "dx12_v3_commander_noise_oe1_mc_00000_raw.fits": "f538722ef6333618298306f072cc03a0a25fd77f8069f682c8f86385ce1efd79",
+    "dx12_v3_commander_noise_oe1_mc_00001_raw.fits": "eb4828f1f83417b366d7ad3db154ca40050fb1c70213cfc72fc01aa3df6c7aed",
+    "dx12_v3_commander_noise_oe1_mc_00002_raw.fits": "e6ca3c143270f9f171927d2befc75f7991d1805819b4c2ea08c7760fa5c965f8",
+    "dx12_v3_commander_noise_oe1_mc_00003_raw.fits": "2717ada344b6db7987861739d909a022a47dc659e092e3d026e5a2b662c4b934",
+    "dx12_v3_commander_noise_oe1_mc_00004_raw.fits": "23a69c004163838fde65c45681e1e937df5e5e2f9c485eba5f6eb78c892cdd6c",
+    "dx12_v3_commander_noise_oe1_mc_00005_raw.fits": "6db7bb46771a95a780f5ada440cc24d9f2ee7a6536ebb83da4cdf764888e69cb",
+    "dx12_v3_commander_noise_oe1_mc_00006_raw.fits": "69edc6ec2779691dbc5622d25e183c4341a501f4fb877d96269bafaa8f52aa95",
+    "dx12_v3_commander_noise_oe2_mc_00000_raw.fits": "3d15d038aa790d7036846664ca502d2c5261bab73507ccc1d2f7314c69abb65c",
+    "dx12_v3_commander_noise_oe2_mc_00001_raw.fits": "d0a1e9459d2eb2f707259cfd066b0c622cea141438b5878c29c61d417c568e15",
+    "dx12_v3_commander_noise_oe2_mc_00002_raw.fits": "1fa047bbf55a35bd547e22249dd3152a8698407d7a185780f648d8b86b0b1d9e",
+    "dx12_v3_commander_noise_oe2_mc_00003_raw.fits": "232e642ac2372beb51d4569bfe21893b9896df15a0121312145d0163b6c7baa3",
+    "dx12_v3_commander_noise_oe2_mc_00004_raw.fits": "ff5c0612c28814ce75458d7b0b93189b70bf1f598bee38d4474aa0429d05c17d",
+    "dx12_v3_commander_noise_oe2_mc_00005_raw.fits": "e2defc1b676848445b998efafa2552178ef99b2306689ee7e4365bb3c4104d51",
+    "dx12_v3_commander_noise_oe2_mc_00006_raw.fits": "30f3a70cbe644239ad7939b0427bd147f9c728f488ebc2abf42d97579b314257"
+  },
+  "half_difference": "(X1-X2)/2 in thermodynamic microkelvin",
+  "field_order": [
+    "T",
+    "E",
+    "B"
+  ],
+  "field_basis": [
+    "m0",
+    "sqrt2 Re Y21",
+    "sqrt2 Im Y21",
+    "sqrt2 Re Y22",
+    "sqrt2 Im Y22"
+  ],
+  "splits": {
+    "hm1-hm2": {
+      "noise_rows": 7,
+      "feature_dimension": 15,
+      "centered_rank": 6,
+      "maximum_centered_rank": 6,
+      "complement_dimension": 9,
+      "noise_mean_uK": [
+        -0.0297452265153701,
+        -0.0028094946165135555,
+        0.16234753538252103,
+        -0.008614911494402706,
+        0.0038630894064381385,
+        0.00870786178534079,
+        0.021208383125990826,
+        -0.03475399461210148,
+        -0.011436312667971658,
+        -0.0011604316101182129,
+        0.027591574746379476,
+        -0.054363707813885255,
+        -0.1370541993231555,
+        -0.06113302361143055,
+        0.003039165518775186
+      ],
+      "centered_observed_norm_uK": 0.2669014141927271,
+      "support_norm_uK": 0.17163827567564108,
+      "orthogonal_residual_norm_uK": 0.20439341286149684,
+      "orthogonal_fraction_of_centered_squared_norm": 0.5864514181898921,
+      "support_pseudoinverse_quadratic": 40.344239699791885,
+      "sample_singular_cutoff_uK": 7.426533277557302e-16,
+      "positive_sample_covariance_eigenvalues_uK2": [
+        0.008286250217076515,
+        0.004254594114197614,
+        0.0018450418802183203,
+        0.00117581051639455,
+        0.0005220044326578636,
+        0.00038774416249462646
+      ],
+      "power_observed_uK2_TEB": [
+        0.003520914198953498,
+        0.0032097297348622046,
+        0.0024509430134985483
+      ],
+      "power_noise_median_uK2_TEB": [
+        0.006446901211065358,
+        0.001409348559937679,
+        0.0054028206357604105
+      ],
+      "power_upper_count_including_observation_TEB": [
+        7,
+        1,
+        8
+      ],
+      "rank_denominator": 8,
+      "power_upper_rank_TEB": [
+        0.875,
+        0.125,
+        1.0
+      ]
+    },
+    "oe1-oe2": {
+      "noise_rows": 7,
+      "feature_dimension": 15,
+      "centered_rank": 6,
+      "maximum_centered_rank": 6,
+      "complement_dimension": 9,
+      "noise_mean_uK": [
+        -0.017439685012651057,
+        -0.002535344059107849,
+        -0.0004238822724566412,
+        0.0074666793251168435,
+        -0.0008225250662759337,
+        0.009230526380603869,
+        0.012873319937411157,
+        -0.007206856820089848,
+        0.020860189576527903,
+        0.014942695118841165,
+        0.022207456838936518,
+        -0.014607304532766797,
+        -0.012451053022277218,
+        0.02803448592602134,
+        0.026885202527962334
+      ],
+      "centered_observed_norm_uK": 0.0876192106359369,
+      "support_norm_uK": 0.07162451004052348,
+      "orthogonal_residual_norm_uK": 0.050468362702980885,
+      "orthogonal_fraction_of_centered_squared_norm": 0.3317720211805667,
+      "support_pseudoinverse_quadratic": 2.620406912344582,
+      "sample_singular_cutoff_uK": 7.102491198935136e-16,
+      "positive_sample_covariance_eigenvalues_uK2": [
+        0.007578917664729714,
+        0.00620318505392824,
+        0.004755495934885444,
+        0.0016589758962461372,
+        0.0014838283493919205,
+        0.00036549181695281135
+      ],
+      "power_observed_uK2_TEB": [
+        0.00028473099901765665,
+        0.0011628858943691796,
+        0.0004283199599940739
+      ],
+      "power_noise_median_uK2_TEB": [
+        0.0005269461246171452,
+        0.0010670008075533393,
+        0.0010097443158928981
+      ],
+      "power_upper_count_including_observation_TEB": [
+        6,
+        3,
+        8
+      ],
+      "rank_denominator": 8,
+      "power_upper_rank_TEB": [
+        0.75,
+        0.375,
+        1.0
+      ]
+    }
+  },
+  "interpretation": "The seven centered draws span at most six of fifteen coordinates. The Moore-Penrose quadratic weights only this fitted sample support. The residual is the Euclidean component outside it. Neither value calibrates a full noise law, and the residual is not evidence of a violation of an underlying zero-variance constraint. The two split diagnostics refer to the same sky.",
+  "analysis_npz_sha256": "1ec9bf2b86ddf64cc18be0cd0eb65274d961910b4a17773fe9cdc6203a5fc319"
+}
