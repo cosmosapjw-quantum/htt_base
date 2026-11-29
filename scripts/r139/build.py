@@ -4,7 +4,7 @@ from pathlib import Path
 from scripts.r134.owner_sources import shafile,sha,REPO,REV
 from scripts.r135.owner_lock import COMPONENTS
 DOC=Path("docs/research_program/observational_publication_20261015/R139_COMMON_MOMENT_ADAPTIVE_20261129")
-def build(scratch,r):
+def build(scratch,r,sparse=False):
     root=Path(r["source_root"]);ident=r["source_identity_sha256"]
     p=root/"source_identity.txt";assert shafile(p)==ident
     dest=scratch/("replay_"+ident[:12]);dest.mkdir()
@@ -14,6 +14,11 @@ def build(scratch,r):
     for n,b in zip(COMPONENTS,orig):(dest/n).write_bytes(b)
     assert sha(b"\nAXBI_SOURCE_BOUNDARY\n".join((dest/n).read_bytes() for n in COMPONENTS))==ident
     crate=dest/"rust/rei_microphysics";driver=crate/"src/axbi_driver.rs"
+    if sparse:
+        raw=driver.read_text();needle="        for (j, &nstar) in old.photons.iter().enumerate() {\n"
+        assert raw.count(needle)==1
+        # Skip exactly empty stocks. Retain zero stock vector entries and original gas solve.
+        driver.write_text(raw.replace(needle,needle+"            if nstar == 0.0 { stocks.push(0.0); continue; }\n"))
     for tag,src in [("r137_restart","scripts/r137/restart_impl.rs"),("r138_packet","scripts/r138/packet_impl.rs"),("r139_adaptive","scripts/r139/packet_adaptive.rs")]:
         (crate/"src"/(tag+".rs")).write_bytes(Path(src).read_bytes())
         with driver.open("ab") as f:f.write(('\ninclude!("'+tag+'.rs");\n').encode())
