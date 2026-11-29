@@ -1,0 +1,67 @@
+{
+  "scratch": "/home/cosmosapjw/htt-r145-consumer.v9ugewdq",
+  "binaries": {
+    "homogeneous_sky": {
+      "path": "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/target/release/examples/homogeneous_sky",
+      "sha256": "ddc43f13b1576a5939e72ffcc26533d761fa9523948322c33524404305e90667",
+      "cmd": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/bass_repo/_rustcore/Cargo.toml",
+        "--target-dir",
+        "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/target",
+        "--example",
+        "homogeneous_sky"
+      ],
+      "build_log_sha256": "b30799525774dc9b1cc105084f19efd5e72a406a29de493ad6621399c5a68a38"
+    },
+    "bass_ionization": {
+      "path": "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/target/release/examples/bass_ionization",
+      "sha256": "faa249fa4db0478476ae34d21e241f59411cf139ae3c75526680f8df6a9f53b3",
+      "cmd": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/rei_repo/rust/rei_microphysics/Cargo.toml",
+        "--target-dir",
+        "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/target",
+        "--example",
+        "bass_ionization"
+      ],
+      "build_log_sha256": "9d197f71027e118b204d778704728406c50c4c2a827dbb420ed397197b74b972"
+    },
+    "htt_r145_visibility": {
+      "path": "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/target/release/examples/htt_r145_visibility",
+      "sha256": "a03b5a58bf9a0b5dc19b7fb1e65d287dc598fd606afa91a6769ad923ce78bfb4",
+      "cmd": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/bass_repo/_rustcore/Cargo.toml",
+        "--target-dir",
+        "/home/cosmosapjw/htt-r145-consumer.v9ugewdq/target",
+        "--example",
+        "htt_r145_visibility"
+      ],
+      "build_log_sha256": "38e19472e48f8b06bf8db818fcf7a5eac60598fe423e8fb600b83dab986c2b06"
+    }
+  },
+  "crate_trees": {
+    "bass": "ff9d52b6bd872780506cc3271b415e563e8bfa62",
+    "rec": "877e918c0b92a9be456c26544bf75682be4879c0",
+    "rei": "66383db1ceee9667bea24f2a57a24609c31442e2"
+  },
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "scope": "actual current exact producer trees, unchanged R120 overlay; new HTT example directly invokes REC native integrate/tangent"
+}
