@@ -1,0 +1,148 @@
+{
+  "schema": "htt.r138.handoff/1",
+  "base": "eb7f2141a622be53e1ab75bc30e4d60a8e823201",
+  "C9_verified_remote": "816bb7a81c40173fd8750baa6929e7de0a457614",
+  "stage_commits": [
+    "cc54812ec212eab70935e6fec1d97b4a57f8f7dc R138 R1: conservative packet owner",
+    "2733b101de3ed7761a4a460e553407e1b7ac2985 R138 R2: conservative packet owner",
+    "f391ff987cda2df02e138ee47b9ac5e44ca12fc4 R138 R3: conservative packet owner",
+    "5b2389858867bab3c450d98461cc3c817a55e009 R138 R4: conservative packet owner",
+    "ecbf3d695909d5aa286639d1d3116c10489d986a R138 R5: conservative packet owner",
+    "0b92dd501c6843792e347c520f7049db82047316 R138 R6: conservative packet owner",
+    "4a35b134323c52b0ee664b06403fa07eda37e8f2 R138 R7: conservative packet owner",
+    "11191c424dda14b448396bef1758aaffc3d94633 R138 R8: conservative packet owner",
+    "56f263ce295325e053eb499a1f701abfb86baeb8 R138 R9: conservative packet owner",
+    "282081535ec86210e06562c51d02ddd22dfb55fa R138 R10: conservative packet owner",
+    "7753939dbf02710b19c6d73427743d5ec0a11a4a R138 C1: conservative packet owner",
+    "1142969178d1312ba2521a63fb13c55d3bd50f3d R138 C2: conservative packet owner",
+    "54fe6c930275d05ed6c9f9980ad748649f1c25da R138 C3: conservative packet owner",
+    "294d9d92b5bdc82db39665aa683b72e3a79eb660 R138 C4: conservative packet owner",
+    "7df366aefdfdf4b673b408e0f8edd5c37610f52e R138 C5: conservative threshold-separated packet compression and injection",
+    "f41e3617c2a0799cf9db26e7cb0e2174ba87f93f R138 C6: original IC and historical baseline with native packet smoke",
+    "68d50a2112f32ff751bd8e62d8c4ad62be332061 R138 C7: early and late conservative packet trajectories and moving references",
+    "19eb2b7de7caec3b9ee17a985de22bdc29ab8747 R138 C8: split source quadrature, time sensitivity and adaptive owner controls",
+    "816bb7a81c40173fd8750baa6929e7de0a457614 R138 C9: recover late adaptive resource cap and audit packet/source evidence"
+  ],
+  "scope": "actual original z20 IC and historical z6 restart, threshold-separated one/two moment packet representation, independent source quadrature and time sensitivity",
+  "counts": {
+    "native_baseline_steps": 3840,
+    "historical_checkpoint_matches": 27,
+    "C7_fixed_runs": 36,
+    "C7_moving_runs": 2,
+    "C7_macro_steps": 23104,
+    "C7_chemistry_stages": 46208,
+    "C8_time_source_runs": 10,
+    "C8_fixed_chemistry_stages": 17920,
+    "adaptive_initial_success": 2,
+    "adaptive_recovered": 2,
+    "unique_runs_including_smoke": 53,
+    "targeted_replays": 5,
+    "scoped_tests_passed": 201
+  },
+  "audit": {
+    "unique_run_receipts_verified": 53,
+    "native_baseline_steps": 3840,
+    "historical_checkpoint_matches": 27,
+    "source_and_comparisons_recalculated": true,
+    "targeted_exact_replays": [
+      "ZERO_early__packet4_two__s1__q1__n1024",
+      "ZERO_late__moving__s1__q1__n32",
+      "ZERO_late__packet4_two__s1__q4__n256",
+      "SHEAR_PLUS_late__packet4_two__s1__q1__n256",
+      "ZERO_late__guard4__s1__q1__n128__adaptive__resume_caps"
+    ],
+    "targeted_replay_count": 5,
+    "adaptive_resource_recoveries": 2,
+    "maxima": {
+      "species": 3.001887627362976e-11,
+      "charge": 3.121010394568913e-11,
+      "photon": 1.338574162536993e-13,
+      "absorption": 2.949029909160572e-15,
+      "N_residual": 2.751132655021138e-13,
+      "U_residual_eV": 4.436537555732589e-09,
+      "relative_J1": 2.1638352207808723e-15,
+      "stock_parity": 0.0,
+      "moments": [
+        2.2204264671364836e-16,
+        6.471835756744582e-16,
+        8.410719405263785e-16
+      ],
+      "oracle_compression_rel": [
+        5.776518728158272e-16,
+        5.28461794477504e-16,
+        6.404425580344345e-16
+      ]
+    },
+    "scope": "same-host verification all saved rows and terminal spectral stocks; independent Python coarse compression, five selected actual reruns, not full campaign or fresh reviewer"
+  },
+  "receipt_hashes": {
+    "C6_BASELINE.json": "924a9cc219b181a798461bec199e6e221d9fedad4714487d1c2cf64614f8ed42",
+    "C7_PACKET.json": "efc94fe4ed7cf2a9fc0a93beda432edea0576710ed31be20d4c4c0fbc62f31b4",
+    "C8_REFINEMENT.json": "f6ffdec0deabbb5f00e2c4982d71e0e61894252899897c86f55a4adaafa77326",
+    "C9_ADAPTIVE_RECOVERY.json": "1ec300791db724a97d04a94221a87e03dc81d8de597d77f748b12ec12ef0b3f3",
+    "C9_AUDIT.json": "ce971426362aa8c57d12f684907c8d9643e559ace52e310b0fcb98ab81bee0e6"
+  },
+  "backup": {
+    "path": "/home/cosmosapjw/research_cycle_backups/htt_r138_conservative_packets_816bb7a81_20261129.tar.gz",
+    "bytes": 41159663,
+    "sha256": "2be59e4efc6f04c5628b23ebf1ce13578958d0467b95c3be6a0af60ec3584169",
+    "verified_members": 267
+  },
+  "cleanup": {
+    "removed_scratch": "/home/cosmosapjw/htt-r138-native.LlIB5J",
+    "logical_file_bytes_removed": 278408050,
+    "backup_bytes_added": 41159663,
+    "net_logical_file_bytes": 237248387,
+    "primary_worktree_count": 1,
+    "preexisting_tracked_changes_preserved": [
+      "M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/ACQUISITION_STATUS.json",
+      " M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/MERGED.json",
+      " D legacy/research_supplements_20261123/COMPONENT_INDEX.json",
+      " D legacy/research_supplements_20261123/CONSOLIDATION_DECISIONS.md",
+      " D legacy/research_supplements_20261123/COVERAGE.json",
+      " D legacy/research_supplements_20261123/EXACT_HELPER_PROVENANCE.json",
+      " D legacy/research_supplements_20261123/FILE_CATALOGUE.json.gz",
+      " D legacy/research_supplements_20261123/README.md",
+      " D legacy/research_supplements_20261123/legacy_exact_helpers.py",
+      " D legacy/research_supplements_20261123/research_primitives.py",
+      " D legacy/research_supplements_20261123/response_primitives.py",
+      " M scripts/r100/source_intake.py",
+      " M scripts/r102/acquire_commander_pair.py",
+      " M scripts/r105/commander_ensemble.py",
+      " M tests/obsstat/test_r102_acquire_commander.py"
+    ],
+    "historical_inputs": "retained in place",
+    "older_unique_backups": "retained"
+  },
+  "producer_heads_at_closeout": {
+    "bass": {
+      "branch": "research/r109-native-nonlinear-sky-20261124",
+      "local_head": "417bbe20b6599932f44d78102f3067352a2cdad3",
+      "remote_head": "417bbe20b6599932f44d78102f3067352a2cdad3",
+      "intake_head": "e9a971106b2f203ff8ca54b2c04123411343e187"
+    },
+    "rec": {
+      "branch": "research/r109-finite-tilt-ray-thomson-20261124",
+      "local_head": "fe6b8687e3d99c93e42498758011890360eb1e90",
+      "remote_head": "fe6b8687e3d99c93e42498758011890360eb1e90",
+      "intake_head": "d9e7ebb56fa868f5ecaeb2bcea36cc3f1c88e200"
+    },
+    "rei": {
+      "branch": "research/htt-tilted-thomson-20261124",
+      "local_head": "76737a1d8d87c2243ba758e45652e10212ab4504",
+      "remote_head": "76737a1d8d87c2243ba758e45652e10212ab4504",
+      "intake_head": "d0b3f88f151dda4698b3f6750d963495de82bdab"
+    }
+  },
+  "R78": "unchanged",
+  "limitations": [
+    "Initial z20 window reaches z19.986585 only; late z6 runs inherit original checkpoint; not a full corrected evolution",
+    "C2 packet moment preservation is exact for represented packets up to rounding; future threshold escape and arbitrary rate/heat moments not exact; moving 32-step atomic reference only",
+    "Packet4 and packet8 two-point results identical in selected fixed source windows; no resolved bin convergence or general speedup claim; common grid union overhead",
+    "Source splitting uses actual blackbody cell subcentroids matched to original parent N/U; not all spectral moments invariant; source and time refinement effects remain",
+    "Adaptive late initial cap failure corrected only by increasing scratch resource limits; independent schedules not matched endpoints; original stock L1 adaptive controller not suitable for dynamic packet grids, not implemented",
+    "Paired accepted macro ledger increments, not full implicit half-stage paired JVP; source odd physically unresolved, no new coupled geometry/REC join/low-z or sky admission",
+    "Same-host audit, native subagent NOT_RUN; 201 scoped tests not full repository"
+  ],
+  "next": "R139: build a common-moment adaptive controller for dynamic packet grids using threshold-resolved N/U/M2, species photoionization and heat moments, and gas/error indicators. Compare full-vs-two-half trial at matched physical endpoints, report tolerance-weighted cost and separately verify moving point reference at 32/64/128 steps (bounded). Improve sparse per-ray representation to avoid large union grids. Test initial-source and late signed paired increments under matched adaptive schedules, including stage-level direct paired source/chemical residual instead of subtracting cumulative totals. Use verified full-history feasibility/cost before source substitution; keep original R78, AX11 odd and low-z gates."
+}
