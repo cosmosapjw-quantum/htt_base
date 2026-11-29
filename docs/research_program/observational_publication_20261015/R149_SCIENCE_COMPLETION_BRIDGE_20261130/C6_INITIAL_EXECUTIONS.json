@@ -1,0 +1,546 @@
+[
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "r149_native",
+    "contract_sha256": "b2a8048ae851fb7be1d7361b57036797b79618959f47eb72ec55f5ed40064b53",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r149.analyze_native",
+      "--output-dir",
+      "/home/cosmosapjw/htt-r149-analysis/r149_native/attempt-nx3g4sz2"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 0.7608197709778324,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_native/attempt-nx3g4sz2/NATIVE_ANALYSIS.npz",
+        "bytes": 150581,
+        "sha256": "d0398a699154124d3654bb38daa85dbb7e622ea286b880764b776ec255dc393e"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_native/attempt-nx3g4sz2/NATIVE_RESULT.json",
+        "bytes": 35591,
+        "sha256": "79216c7c4e290dd60f7b5a7d05e5f09686215ff7890a7f1096a212a29a61d955"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_native/attempt-nx3g4sz2/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_native/attempt-nx3g4sz2/stdout.log",
+        "bytes": 3642,
+        "sha256": "3922c4453970447d0707d97b2a7d02a937ef83bb2843f375dceb0c6e578150d7"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": true,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "r149_commander",
+    "contract_sha256": "cf9fcf690b65ac79973109964c39892ccd3b8e02dd4d0a2eed1f51d5e3060e38",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r149.analyze_commander",
+      "--input",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/COMMANDER_INPUTS.npz",
+      "--output-dir",
+      "/home/cosmosapjw/htt-r149-analysis/r149_commander/attempt-ltre01rs"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 1.1680770800448954,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_commander/attempt-ltre01rs/COMMANDER_ANALYSIS.npz",
+        "bytes": 35222,
+        "sha256": "bea8755f35e2615320768d649449263adee594c9a4d9167a89b77dbade3a1ece"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_commander/attempt-ltre01rs/COMMANDER_RESULT.json",
+        "bytes": 13609,
+        "sha256": "ae91f34d5d5ebc73b324a0419e7c85eeba48c494ef917cfdb2970a090c21acb3"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_commander/attempt-ltre01rs/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_commander/attempt-ltre01rs/stdout.log",
+        "bytes": 235,
+        "sha256": "840cada78e5c516cdd6f67176ccbc2670eb7c20f9bc29243a058bfab600f9291"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": true,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "r149_components",
+    "contract_sha256": "c45d8d68296d9948a818355189755303e85b29ad77bc539771856569c54de597",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r149.analyze_components",
+      "--input",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/COMPONENT_INPUTS.npz",
+      "--output-dir",
+      "/home/cosmosapjw/htt-r149-analysis/r149_components/attempt-j4jno3vj"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 0.11762178502976894,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_components/attempt-j4jno3vj/COMPONENT_COMPARISON.json",
+        "bytes": 4756,
+        "sha256": "1cbe654e3d64420e1f6dccaf447becb861533df568a41274456d2c628f99ba3f"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_components/attempt-j4jno3vj/COMPONENT_FITS.npz",
+        "bytes": 1064,
+        "sha256": "ee91837fa9ddff9fc8b73716f9259d00d788b618491f43f7f4e3e1fe137abf43"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_components/attempt-j4jno3vj/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/r149_components/attempt-j4jno3vj/stdout.log",
+        "bytes": 260,
+        "sha256": "f4e77052550db4961b3cc1b73ef9480dfb4ea7ea0d3d5d67382108bcbe8a77e8"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": true,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "p1_ordering",
+    "contract_sha256": "9433866f4d6b5e7dd57504745a80d2972a79711fd08286b25ed60df5ff487a26",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r105.p1_ordering",
+      "--output",
+      "/home/cosmosapjw/htt-r149-analysis/p1_ordering/attempt-1f08y3qn/P1_ORDERING.json"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 0.32268410304095596,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/p1_ordering/attempt-1f08y3qn/P1_ORDERING.json",
+        "bytes": 24523,
+        "sha256": "ef753ec867f7cf65bea4f9b6f6b7a77aaeb4075d74c573f6bd030b47e3d741df"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/p1_ordering/attempt-1f08y3qn/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/p1_ordering/attempt-1f08y3qn/stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "cross_routes",
+    "contract_sha256": "e042177bec3ad8c46dbb53607bfb84f857a6e62d2d642013c907410e7141d3b8",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r105.cross_routes",
+      "--output",
+      "/home/cosmosapjw/htt-r149-analysis/cross_routes/attempt-5kdvkr0a/CROSS_RESULTS.json"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 3.3522219330770895,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cross_routes/attempt-5kdvkr0a/CROSS_RESULTS.json",
+        "bytes": 17938,
+        "sha256": "38d99aec401ad93cd400c0feaa85051c3dfdde3b228e2d998bef2e42f3cd71ae"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cross_routes/attempt-5kdvkr0a/stderr.log",
+        "bytes": 320,
+        "sha256": "aebb6a9d0f88a97908635dbd55c29dc55a74937761334d1a46cba173f0ffb2bb"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cross_routes/attempt-5kdvkr0a/stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "cf4_overlap",
+    "contract_sha256": "93de174e84fd542f7e1e2cac2ef0dee4b57d61a9f0b8bc9000d33c814da5f0ee",
+    "status": "failed",
+    "exit_code": 1,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r108.cf4_cf3_table3_overlap",
+      "--directory",
+      "/home/cosmosapjw/Downloads/htt_r108/cf4",
+      "--output",
+      "/home/cosmosapjw/htt-r149-analysis/cf4_overlap/attempt-mfp4uqwy/CF3_TABLE3_OVERLAP.json",
+      "--rows-tsv",
+      "/home/cosmosapjw/htt-r149-analysis/cf4_overlap/attempt-mfp4uqwy/CF3_TABLE3_SIXDFV_ROWS.tsv",
+      "--trace-opens",
+      "/home/cosmosapjw/htt-r149-analysis/cf4_overlap/attempt-mfp4uqwy/INPUT_TRACE.jsonl"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 3.490685587981716,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_overlap/attempt-mfp4uqwy/INPUT_TRACE.jsonl",
+        "bytes": 304795,
+        "sha256": "d1694980146cd13c1432aa272246336547573658919d8e3acf3ccc7cd2e47627"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_overlap/attempt-mfp4uqwy/stderr.log",
+        "bytes": 895,
+        "sha256": "634249e330eed13bd3604d95e34e54d858e2c321b412a185bade4cb91f0dca07"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_overlap/attempt-mfp4uqwy/stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "cf4_kband",
+    "contract_sha256": "ff556b2da3fecfa98865ceaa5ff911850c73a994e223f2ee6324447a309a7f7f",
+    "status": "failed",
+    "exit_code": null,
+    "error": "job timeout; exact failed attempt and logs retained",
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r108.cf4_kband_contrast",
+      "--directory",
+      "/home/cosmosapjw/Downloads/htt_r108/cf4",
+      "--output",
+      "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-jjsem45b/KBAND_CONTRAST.json",
+      "--trace-opens",
+      "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-jjsem45b/INPUT_TRACE.jsonl",
+      "--jobs",
+      "1"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 601.1422223219415,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-jjsem45b/INPUT_TRACE.jsonl",
+        "bytes": 325685,
+        "sha256": "ee8d97f1e5602ca4b213462b3c1a64303d4b223e3b80b454c6c30f9ce65592f4"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-jjsem45b/stderr.log",
+        "bytes": 320,
+        "sha256": "aebb6a9d0f88a97908635dbd55c29dc55a74937761334d1a46cba173f0ffb2bb"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-jjsem45b/stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "cf4_joint",
+    "contract_sha256": "7fcec385260d8c19586ed22b62fbe6704c0209de0d39433d10c219782fd2bb53",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r108.frame_cf4_joint",
+      "--output",
+      "/home/cosmosapjw/htt-r149-analysis/cf4_joint/attempt-fftxgjy_/CF4_BULK_HDIPOLE_JOINT.json"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 2.9417161940364167,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_joint/attempt-fftxgjy_/CF4_BULK_HDIPOLE_JOINT.json",
+        "bytes": 58030,
+        "sha256": "14aa2fe252394dbde9a15c1a5deb63ecf49f06b9ffa73e58da01f0a985ef852d"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_joint/attempt-fftxgjy_/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/cf4_joint/attempt-fftxgjy_/stdout.log",
+        "bytes": 5094,
+        "sha256": "81773ed6c129499c1033e9b808bf25f520f447bc001c1db9732b984118612485"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "gaia_replay",
+    "contract_sha256": "9e61a41485a707fe9db161c9b1468a36aa55f4a510d4fddbdfd8d49d35580dcc",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r108.gaia_estimator",
+      "replay"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 3.2801249540643767,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/gaia_replay/attempt-39n2mhi9/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/gaia_replay/attempt-39n2mhi9/stdout.log",
+        "bytes": 278,
+        "sha256": "c23c029e8ff1f7e3879ea8d80f996c0697c802614a78088ae354e7701a0bbc15"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "radio_c1",
+    "contract_sha256": "3d13df8e5eb2678848b11d64bb96672446d9c17d2e28ec00c5c9028654136f1d",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r108.radio_p_of_c1",
+      "--theory",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/RADIO/THEORY_C1.json",
+      "--racs",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/RADIO/RACS_DIPOLE.json",
+      "--out",
+      "/home/cosmosapjw/htt-r149-analysis/radio_c1/attempt-mm0blclc/P_OF_C1.json"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 2.075575743918307,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/radio_c1/attempt-mm0blclc/P_OF_C1.json",
+        "bytes": 115868,
+        "sha256": "7349ca6b0fa6b42654c1541489e8e21ab4418460dd10bf72fe0cdcda05079c27"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/radio_c1/attempt-mm0blclc/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/radio_c1/attempt-mm0blclc/stdout.log",
+        "bytes": 11648,
+        "sha256": "8c713809ce5306fe9364717cd5eca5567cf59d42796dc74b7aa0df5336ed9b2c"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "frame_registry",
+    "contract_sha256": "46209036e290d66eeb56022fa80cb7239e92563743bccf495267e12354c04470",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r108.frame_registry_build",
+      "--downloads",
+      "/home/cosmosapjw/Downloads/htt_r108/frame",
+      "--replay-receipts",
+      "--output",
+      "/home/cosmosapjw/htt-r149-analysis/frame_registry/attempt-ybu8_i50/FRAME_REGISTRY.json"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 76.82096450601239,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/frame_registry/attempt-ybu8_i50/FRAME_REGISTRY.json",
+        "bytes": 141794,
+        "sha256": "8ab30da0edab5bff2950369b99ad8a6344dd4f578398d3881664ebf36ac88686"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/frame_registry/attempt-ybu8_i50/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/frame_registry/attempt-ybu8_i50/stdout.log",
+        "bytes": 3921,
+        "sha256": "2b0107378cd804450490db716e4cab719edc6aea6934e2af2f609b917bd4da07"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  },
+  {
+    "schema": "htt.r149.analysis_execution/1",
+    "job_id": "download_plan",
+    "contract_sha256": "bcd5b9e63fdc584eddccde6508d219a0280151c1ffb89f36ddca3ebae0ab5e96",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "command": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-m",
+      "scripts.r149.acquire",
+      "--sources",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_SOURCES.json",
+      "--plan"
+    ],
+    "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "environment": {
+      "PYTHONPATH": ".:htt:htt/src",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "seconds": 0.07424799096770585,
+    "outputs": [
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/download_plan/attempt-t0lv6z4u/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/cosmosapjw/htt-r149-analysis/download_plan/attempt-t0lv6z4u/stdout.log",
+        "bytes": 3798,
+        "sha256": "745bd7daeb0fbe4508c18cc375bf76d111b44a26cf1d6ee99d2857090c5261b8"
+      }
+    ],
+    "reused": false,
+    "reuse_enabled": false,
+    "scientific_acceptance": "not_inferred_from_execution_status"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "schema": "htt.r149.analysis_execution/1",
+  "job_id": "cf4_kband",
+  "contract_sha256": "2f330dc28d7bcefb08e97c39d02dbf8f56fc963f759e0069c142036f5ad77b59",
+  "status": "completed",
+  "exit_code": 0,
+  "error": null,
+  "command": [
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+    "-m",
+    "scripts.r108.cf4_kband_contrast",
+    "--directory",
+    "/home/cosmosapjw/Downloads/htt_r108/cf4",
+    "--output",
+    "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-wgwcv5oz/KBAND_CONTRAST.json",
+    "--trace-opens",
+    "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-wgwcv5oz/INPUT_TRACE.jsonl",
+    "--jobs",
+    "3"
+  ],
+  "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+  "environment": {
+    "PYTHONPATH": ".:htt:htt/src",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "seconds": 459.22292065806687,
+  "outputs": [
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-wgwcv5oz/INPUT_TRACE.jsonl",
+      "bytes": 327900,
+      "sha256": "683cdcc846aeb7614cbb6048990bac2f55eb973019044cf398881cc07093ca64"
+    },
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-wgwcv5oz/KBAND_CONTRAST.json",
+      "bytes": 713363,
+      "sha256": "1b5ae8840939989040a2f9a965eac893803a46e4130080e37840a0afb2f044e2"
+    },
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-wgwcv5oz/stderr.log",
+      "bytes": 320,
+      "sha256": "aebb6a9d0f88a97908635dbd55c29dc55a74937761334d1a46cba173f0ffb2bb"
+    },
+    {
+      "path": "/home/cosmosapjw/htt-r149-analysis/cf4_kband/attempt-wgwcv5oz/stdout.log",
+      "bytes": 549,
+      "sha256": "b1ad6f5ebc78f10b5fe9bc8832bd77937821af7e1f26a90459f7006baccaf695"
+    }
+  ],
+  "reused": false,
+  "reuse_enabled": false,
+  "scientific_acceptance": "not_inferred_from_execution_status"
+}

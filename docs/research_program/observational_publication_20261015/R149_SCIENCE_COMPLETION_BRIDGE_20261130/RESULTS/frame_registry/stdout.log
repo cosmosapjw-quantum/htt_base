@@ -1,0 +1,126 @@
+{
+ "releases": [
+  "6dFGSv_J_MNRAS_445_2677_table1",
+  "CF3_J_AJ_152_50_table3",
+  "CF4_galaxies_J_ApJ_944_94_table2",
+  "CF4_groups_J_ApJ_944_94_table4",
+  "GaiaDR3_gaia_source",
+  "ICRF3_J_A+A_644_A159",
+  "NVSS_VIII_65",
+  "Planck_PR3_Commander_2048_R3.00",
+  "Quaia_G20.0_J_ApJ_964_69",
+  "RACS_low_DR1"
+ ],
+ "references": [
+  "cf3_t3_helio_to_cmb",
+  "cf3_t3_helio_to_gsr",
+  "cf3_t3_helio_to_localsheet",
+  "cf4_t4_helio_to_cmb",
+  "cf4_t4_helio_to_localsheet",
+  "planck2018_solar_dipole"
+ ],
+ "recovered": {
+  "cf4_t4_helio_to_cmb": {
+   "formula": "linear_cz_sum",
+   "accepted": true,
+   "speed_kms": 370.9752172558147,
+   "apex_l_deg": 264.14759100995093,
+   "apex_b_deg": 48.25600927545066,
+   "residual_rms_kms": 0.2896662442426103,
+   "n_clipped": 0,
+   "n_rows": 38053
+  },
+  "cf4_t4_helio_to_localsheet": {
+   "formula": "linear_cz_sum",
+   "accepted": true,
+   "speed_kms": 318.16852878182675,
+   "apex_l_deg": 94.69144235882023,
+   "apex_b_deg": -1.4411796640646584,
+   "residual_rms_kms": 0.4093553483445112,
+   "n_clipped": 0,
+   "n_rows": 38053
+  },
+  "sixdfv_dr3cz_to_cmb": {
+   "formula": "linear_cz_sum",
+   "accepted": false,
+   "speed_kms": 370.5349223154594,
+   "apex_l_deg": 264.3947629541149,
+   "apex_b_deg": 48.04547899038816,
+   "residual_rms_kms": 5.734941762404882,
+   "n_clipped": 3058,
+   "n_rows": 8885
+  },
+  "cf3_t3_helio_to_cmb": {
+   "formula": "linear_cz_sum",
+   "accepted": true,
+   "speed_kms": 370.96526621960606,
+   "apex_l_deg": 264.14637780325717,
+   "apex_b_deg": 48.25687403064928,
+   "residual_rms_kms": 0.2959519132547444,
+   "n_clipped": 28,
+   "n_rows": 17669
+  },
+  "cf3_t3_helio_to_localsheet": {
+   "formula": "linear_cz_sum",
+   "accepted": true,
+   "speed_kms": 318.17441870179994,
+   "apex_l_deg": 94.69244259464817,
+   "apex_b_deg": -1.440211363464075,
+   "residual_rms_kms": 0.28996266472181653,
+   "n_clipped": 28,
+   "n_rows": 17669
+  },
+  "cf3_t3_helio_to_gsr": {
+   "formula": "linear_cz_sum",
+   "accepted": true,
+   "speed_kms": 251.3486616466804,
+   "apex_l_deg": 87.47151811260552,
+   "apex_b_deg": 1.6526559380200312,
+   "residual_rms_kms": 0.2919585815046682,
+   "n_clipped": 13,
+   "n_rows": 17669
+  }
+ },
+ "roundtrip": {
+  "CF3_J_AJ_152_50_table3|cf3_t3_helio_to_cmb": {
+   "velocity_max_abs": 1.1102230246251565e-16,
+   "z_max_abs": 0.0,
+   "n_max_abs": 0.0
+  },
+  "CF3_J_AJ_152_50_table3|cf3_t3_helio_to_localsheet": {
+   "velocity_max_abs": 1.1102230246251565e-16,
+   "z_max_abs": 0.0,
+   "n_max_abs": 0.0
+  },
+  "CF3_J_AJ_152_50_table3|cf3_t3_helio_to_gsr": {
+   "velocity_max_abs": 5.551115123125783e-17,
+   "z_max_abs": 0.0,
+   "n_max_abs": 0.0
+  },
+  "CF4_groups_J_ApJ_944_94_table4|cf4_t4_helio_to_cmb": {
+   "velocity_max_abs": 5.551115123125783e-17,
+   "z_max_abs": 0.0,
+   "n_max_abs": 0.0
+  },
+  "CF4_groups_J_ApJ_944_94_table4|cf4_t4_helio_to_localsheet": {
+   "velocity_max_abs": 8.326672684688674e-17,
+   "z_max_abs": 5.421010862427522e-20,
+   "n_max_abs": 0.0
+  },
+  "Planck_PR3_Commander_2048_R3.00|planck2018_solar_dipole": {
+   "velocity_max_abs": 1.1102230246251565e-16,
+   "z_max_abs": 2.6645352591003757e-15,
+   "n_max_abs": 3.3306690738754696e-16
+  }
+ },
+ "blocked": [
+  {
+   "release": "2MRS J/ApJS/199/26",
+   "reason": [
+    "attempt 1: no table in VOTable; QUERY_STATUS=[('QUERY_STATUS', \"-- no connection\\n Report from: stdb_pg,     Status: STDB_ERR\\nPostgres connect error\\n\\n -- no connection\\n Report from: stdb_pg_conn,     Status: STDB_ERR\\nCouldn't connect with server\\n\\n -- no connection\\n\")]",
+    "attempt 2: no table in VOTable; QUERY_STATUS=[('QUERY_STATUS', \"-- no connection\\n Report from: stdb_pg,     Status: STDB_ERR\\nPostgres connect error\\n\\n -- no connection\\n Report from: stdb_pg_conn,     Status: STDB_ERR\\nCouldn't connect with server\\n\\n -- no connection\\n\")]"
+   ],
+   "missing_input": "2MRS table3 VOTable/ReadMe (CDS ftp HTML 404; CfA mirror Postgres error)"
+  }
+ ]
+}

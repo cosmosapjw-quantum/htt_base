@@ -237,7 +237,7 @@
         "--trace-opens",
         "{out}/INPUT_TRACE.jsonl",
         "--jobs",
-        "1"
+        "3"
       ],
       "input_files": [
         "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/CF4/KBAND_CONTRAST.json"
@@ -249,7 +249,8 @@
         "KBAND_CONTRAST.json"
       ],
       "source_sha256_at_review": "7f6f67a4245fae903e6bf79b7ef82cce16baeab61a8799b04f0d4a92df558245",
-      "input_contract": "build_context validates R106 reproduction and raw cached paths; no transfer implemented in this runner"
+      "input_contract": "build_context validates R106 reproduction and raw cached paths; no transfer implemented in this runner",
+      "integration_note": "Same39scientific tasks and draw counts; three independent processes as in historical executions. Per BLAS one thread. A600s single-process timeout is a runtime-budget failure; use7200s for local full-scope rerun."
     },
     {
       "id": "cf4_joint",
@@ -340,8 +341,8 @@
     },
     {
       "id": "gaia_agn_split",
-      "module": "scripts.r108.gaia_agn_split",
-      "entrypoint_path": "scripts/r108/gaia_agn_split.py",
+      "module": "scripts.r149.analyze_gaia_agn",
+      "entrypoint_path": "scripts/r149/analyze_gaia_agn.py",
       "nodes": [
         "K03",
         "SQ-GAIA",
@@ -351,14 +352,17 @@
         "--flags",
         "{gaia_agn_flags}",
         "--out",
-        "{out}/AGN_SPLIT.json"
+        "{out}/AGN_SPLIT.json",
+        "--reference",
+        "{cycle}/RESULTS/gaia_agn_reference/AGN_SPLIT.json"
       ],
       "input_files": [
         "{gaia_agn_flags}",
         "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R98_FOURTH_RESEARCH_CYCLE_20261123/GAIA_FULL_SHARED_PATCH.json",
         "/home/cosmosapjw/Downloads/htt_r98_full_data/gaia_joint_patch_statistics.npz",
         "/mnt/extdrive/workdir/htt_open_data/a22_20261023/quaia_join/quaia_crf3_join.npz",
-        "/mnt/extdrive/workdir/raw/observational_bundles/Gaia_CRF3_astrometry/gaia_crf3_astrometry_full.fits"
+        "/mnt/extdrive/workdir/raw/observational_bundles/Gaia_CRF3_astrometry/gaia_crf3_astrometry_full.fits",
+        "{cycle}/RESULTS/gaia_agn_reference/AGN_SPLIT.json"
       ],
       "kind": "data_analysis",
       "launchable": true,
@@ -366,11 +370,12 @@
       "output_files": [
         "AGN_SPLIT.json"
       ],
-      "source_sha256_at_review": "cf7f5d1f133e1c49330b053123dfafcada4c93233289a083e94bcc0743444dff",
+      "source_sha256_at_review": "49ceab91747d57701d33d26a673becf1d4d5d11ead4cd12ea2f6af6ece0f442c",
       "bindings_required": [
         "gaia_agn_flags"
       ],
-      "input_contract": "Distinct source roles: AGN flags, counterpart astrometry, and ICRF3 reference. Optional D10 is omitted explicitly; shared Gaia sources are individually pinned. See INPUT_BINDINGS.json."
+      "input_contract": "Distinct source roles: AGN flags, counterpart astrometry, and ICRF3 reference. Optional D10 is omitted explicitly; shared Gaia sources are individually pinned. See INPUT_BINDINGS.json.",
+      "integration_note": "Same200draws and seed108400. Fixed-reference full/delete-one permutation path requires entire scientific output parity against the original fresh result. Generic execution without --reference retains original unused delete-two checks."
     },
     {
       "id": "gaia_frame",

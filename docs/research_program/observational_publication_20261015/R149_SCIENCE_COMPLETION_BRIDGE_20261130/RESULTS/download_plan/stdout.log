@@ -1,0 +1,97 @@
+{
+  "mode": "plan",
+  "network_calls": 0,
+  "download_executed": false,
+  "sources": [
+    {
+      "id": "pantheon_catalog",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES.dat",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES.dat",
+      "expected_bytes": 579283,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+      },
+      "existing_verified": null
+    },
+    {
+      "id": "pantheon_full_cov",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov",
+      "expected_bytes": 33284960,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+      },
+      "existing_verified": null
+    },
+    {
+      "id": "pantheon_stat",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STATONLY.cov",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES_STATONLY.cov",
+      "expected_bytes": 31827416,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+      },
+      "existing_verified": null
+    },
+    {
+      "id": "sdss_pv_catalog",
+      "url": "https://zenodo.org/records/6640513/files/SDSS_PV_public.dat?download=1",
+      "relative_path": "sdss_pv_v1_1_0/SDSS_PV_public.dat",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "5bec1b6fe331ac225d396633d31b91a9"
+      },
+      "existing_verified": null
+    },
+    {
+      "id": "sdss_pv_randoms",
+      "url": "https://zenodo.org/records/6640513/files/SDSS_randoms_public.dat?download=1",
+      "relative_path": "sdss_pv_v1_1_0/SDSS_randoms_public.dat",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "8627b4063e8a71572e333e0ac65d6657"
+      },
+      "existing_verified": null
+    },
+    {
+      "id": "sdss_pv_mocks",
+      "url": "https://zenodo.org/records/6640513/files/mocks.tar.gz?download=1",
+      "relative_path": "sdss_pv_v1_1_0/mocks.tar.gz",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "9ba3e8876f6f08a2af00d30cbf1c6cd9"
+      },
+      "existing_verified": null
+    },
+    {
+      "id": "planck_pr3_smica_full",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/maps/component-maps/cmb/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "relative_path": "planck_pr3_smica/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "expected_bytes": null,
+      "checksum": null,
+      "existing_verified": null
+    }
+  ],
+  "queries_not_submitted": [
+    {
+      "id": "gaia_dr3_crf3_query",
+      "url": "https://gea.esac.esa.int/tap-server/tap/async",
+      "method": "POST",
+      "request_fields": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "csv",
+        "QUERY": "SELECT g.source_id,g.ra,g.dec,g.parallax,g.parallax_error,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.pmra_pmdec_corr,g.phot_g_mean_mag,g.bp_rp,g.astrometric_params_solved,g.ruwe,a.catalogue_name FROM gaiadr3.gaia_source AS g JOIN gaiadr3.agn_cross_id AS a ON g.source_id=a.source_id ORDER BY g.source_id"
+      },
+      "state": "prepared_not_submitted",
+      "reason": "Generic direct-file downloader cannot submit TAP queries."
+    }
+  ],
+  "note": "Input acquisition is separate from source covariance/null qualification."
+}
