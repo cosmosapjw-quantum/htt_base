@@ -1,0 +1,2363 @@
+{
+  "historical_owner_lock": {
+    "owner_lock": {
+      "revision": "56dc609ea9b801c88d3364aed3eee140b3a20d46",
+      "git_blobs": {
+        "research/rei_axbi_owner_loop_20261115/INPUT_MANIFEST.json": "d51cabcbc8423e512a9a4b46bc99acdaa501fbbc8e07ccd2cac0e4c1a2858302",
+        "research/rei_axbi_owner_loop_20261115/ORIGINAL_SCENARIO_LOCK.json": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+        "research/rei_axbi_owner_loop_20261115/physics_consumer.py": "36ab1556010cd182790e924b1042227b36496c7a17d6d55ddfbff5935a58cfb8",
+        "research/rei_igm_sync_20261116/approximation_validity/incremental_fifth/INTERPRETATION_AND_CONTRACT.md": "cebcf769bbbe4704ade8f282a03a5017a356f19012bc2a7910e792205a8dfa4b",
+        "research/rei_igm_sync_20261116/approximation_validity/incremental_fifth/results_five/five_case_abundances.csv.gz": "f4bc0046d79faf2cd13ae7ed78135503306c7d76c11580e4601a757c407bc83d",
+        "research/rei_igm_sync_20261116/approximation_validity/incremental_fifth/results_five/responses_fixed_a.csv.gz": "8f0206c9a487d712ed9b3a4ad8b09d2ea3f748c97171bcca1cd45cb32805a027",
+        "research/rei_igm_sync_20261116/approximation_validity/incremental_fifth/results_five/responses_fixed_t.csv.gz": "7f4495420aa79db80275ef2d1b52be51a0bbe22fef09c3f4b89c1379d978727c",
+        "research/rei_igm_sync_20261116/approximation_validity/incremental_fifth/reviews/AX08_FIVE_CASE_ADMISSION_REVIEW.md": "ec60a42ea2122f6a63e8a248dab04c45242cdced74e1172e4f24799ed1da20f1",
+        "research/rei_igm_sync_20261116/plus_recovery/PLUS_COMPLETE_COMPOSITION_MANIFEST.json": "b1d7283a4b22c333e2a9b54bae3b8304a6735363755d5db19965c320eea64103",
+        "rust/rei_microphysics/src/igm_rates.rs": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+        "rust/rei_microphysics/src/igm_thermal.rs": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+        "rust/rei_microphysics/src/axbi_sources.rs": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+        "rust/rei_microphysics/src/axbi_driver.rs": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+        "rust/rei_microphysics/src/group_rates.rs": "393786f3c473d98dbf57752967ba63cf07f055dfff9027a1d00770d2ef73a6a4"
+      },
+      "cases": {
+        "ZERO": {
+          "history_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO_composed_001/history.csv",
+          "history_expected_sha256": "4f6852c3a5152b91224ce5fecad6ccdfe9f7ece4c8a6d39825c6f5e5ca8ae92f",
+          "rows": 312238,
+          "q_ref": 0.0,
+          "ledger_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO_composed_001/ledgers.csv",
+          "ledger_expected_sha256": "7389921870185588c5869f1dfa69387a1867123d983964b2eb0d92e146bf9f5a",
+          "composition_receipt_sha256": "d314dfbe1cf47aab7455021a593257b0df418f4ba33c6f845cf523beb26780ba",
+          "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185"
+        },
+        "SHEAR_HALF_PLUS": {
+          "history_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_HALF_PLUS_composed_002/history.csv",
+          "history_expected_sha256": "50efa302db22f58d55c17c0c18c4b0c94e2063cc729e12067a05b2337373031e",
+          "rows": 312238,
+          "q_ref": 0.005,
+          "ledger_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_HALF_PLUS_composed_002/ledgers.csv",
+          "ledger_expected_sha256": "02b5755f83aa54ebed7144853378bd4b86421349009ae0e9a32ec22e89953c82",
+          "composition_receipt_sha256": "8d66ffaa4bc12efa4d39d7ff34ecbe4b04de06fe2e3ecf5e2ebfe250d82536ae",
+          "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1"
+        },
+        "SHEAR_HALF_MINUS": {
+          "history_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_HALF_MINUS_composed_001/history.csv",
+          "history_expected_sha256": "5c8ff1e7f21f56a34514797415680256628279250c63219dccf8e317303ff83e",
+          "rows": 312238,
+          "q_ref": -0.005,
+          "ledger_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_HALF_MINUS_composed_001/ledgers.csv",
+          "ledger_expected_sha256": "5c32fe5547d13256703e91767bfd17a1dcf29d1ab91f0622f5e91705a265845f",
+          "composition_receipt_sha256": "7c08e7bcba950dfbc04e0a07fe765e91d42cb15bd957c2fd7408e0a657791f4e",
+          "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1"
+        },
+        "SHEAR_MINUS": {
+          "history_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS_composed_001/history.csv",
+          "history_expected_sha256": "0c1d2479eebef9b1ec2d4ff56417ee3395ecd122c17326d4a8d827e2ead76d11",
+          "rows": 312238,
+          "q_ref": -0.01,
+          "ledger_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS_composed_001/ledgers.csv",
+          "ledger_expected_sha256": "99ce8fa312c4a1f2ade7a58936283dbc64889251e23ab31f6c2ead4fb1078c59",
+          "composition_receipt_sha256": "e5d0a6b101acb2a85fb9378fafb8e5d4249bf7c2c2df92335fbfbbc31a7f7974",
+          "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1"
+        },
+        "SHEAR_PLUS": {
+          "segments": [
+            {
+              "history_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS/history.csv",
+              "history_expected_sha256": "1f29ed5dd6a7cc0588eceb9cc8748a3f3ab78e94c482f3758fd585f8910c1587",
+              "raw_rows": 200001,
+              "added_rows": 200001,
+              "ledger_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS/ledgers.csv",
+              "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185"
+            },
+            {
+              "history_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS_continuation_001/history.csv",
+              "history_expected_sha256": "dbe87394cb417ae18c700325a95f8e1ddebf1fed220375c3f4df947c992f66b3",
+              "raw_rows": 40528,
+              "added_rows": 40480,
+              "ledger_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS_continuation_001/ledgers.csv",
+              "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185"
+            },
+            {
+              "history_path": "/home/cosmosapjw/Dropbox/bianchi/rei_ax08_plus_recovery_20261115/SHEAR_PLUS_continuation_002/history.csv",
+              "history_expected_sha256": "7ddf62467da7e1d253ab538d4cb16872979833a7f1c606c525ab0dfa2e94c72a",
+              "raw_rows": 71758,
+              "added_rows": 71757,
+              "ledger_path": "/home/cosmosapjw/Dropbox/bianchi/rei_ax08_plus_recovery_20261115/SHEAR_PLUS_continuation_002/ledgers.csv",
+              "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185"
+            }
+          ],
+          "rows": 312238,
+          "q_ref": 0.01,
+          "history_expected_sha256": "e1b0c293302ec5ab9a56d525631098227205556e9902db6bf277e8d307460560",
+          "history_expected_bytes": 188890878,
+          "unsupported_rows_excluded": 47
+        }
+      },
+      "scope": "four exact expected history/ledger digests and plus admitted segments; actual large file hashes and numerical validation C6; source-identity includes exact rate/source/thermal text"
+    },
+    "checkpoint_roots": {
+      "ZERO": [
+        {
+          "root": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO",
+          "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+          "config_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+          "checkpoint_count": 3333,
+          "first_checkpoint": "00000060.txt",
+          "last_checkpoint": "00199980.txt",
+          "components": {
+            "rust/rei_microphysics/src/axbi_driver.rs": {
+              "source_sha256": "a614725c153ee21d88554573c15801087d8fb412954fa51d67b781f671475dbf",
+              "git_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "identical": false
+            },
+            "rust/rei_microphysics/src/axbi_background.rs": {
+              "source_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "git_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_sources.rs": {
+              "source_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "git_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_rates.rs": {
+              "source_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "git_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_rates.rs": {
+              "source_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "git_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_thermal.rs": {
+              "source_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "git_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_state.rs": {
+              "source_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "git_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_background.rs": {
+              "source_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "git_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/atomic_provider.rs": {
+              "source_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "git_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/bianchi_i.rs": {
+              "source_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "git_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/hhe_events.rs": {
+              "source_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "git_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "identical": true
+            },
+            "rust/rei_microphysics/examples/axbi_reionization.rs": {
+              "source_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "git_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/lib.rs": {
+              "source_sha256": "6d191fa7f206a6a29127041cc55fe285a53334deec0019771e5eca8d1672d3b1",
+              "git_sha256": "318600a1e3ace40247aaffda5dd25ffe34eafae50dbb49db5886389e14485e50",
+              "identical": false
+            },
+            "rust/rei_microphysics/Cargo.toml": {
+              "source_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "git_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "identical": true
+            },
+            "docs/fastest_track_chat/REI-AXBI-GOAL-20261014/OUTPUT_CONTRACT.json": {
+              "source_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "git_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/SCENARIO_LOCK.json": {
+              "source_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "git_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/AX05_NUMERICAL_CONTRACT.md": {
+              "source_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "git_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "identical": true
+            }
+          }
+        },
+        {
+          "root": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO_continuation_001",
+          "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+          "config_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+          "checkpoint_count": 1871,
+          "first_checkpoint": "00200040.txt",
+          "last_checkpoint": "00312237.txt",
+          "components": {
+            "rust/rei_microphysics/src/axbi_driver.rs": {
+              "source_sha256": "a614725c153ee21d88554573c15801087d8fb412954fa51d67b781f671475dbf",
+              "git_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "identical": false
+            },
+            "rust/rei_microphysics/src/axbi_background.rs": {
+              "source_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "git_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_sources.rs": {
+              "source_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "git_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_rates.rs": {
+              "source_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "git_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_rates.rs": {
+              "source_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "git_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_thermal.rs": {
+              "source_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "git_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_state.rs": {
+              "source_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "git_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_background.rs": {
+              "source_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "git_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/atomic_provider.rs": {
+              "source_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "git_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/bianchi_i.rs": {
+              "source_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "git_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/hhe_events.rs": {
+              "source_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "git_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "identical": true
+            },
+            "rust/rei_microphysics/examples/axbi_reionization.rs": {
+              "source_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "git_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/lib.rs": {
+              "source_sha256": "6d191fa7f206a6a29127041cc55fe285a53334deec0019771e5eca8d1672d3b1",
+              "git_sha256": "318600a1e3ace40247aaffda5dd25ffe34eafae50dbb49db5886389e14485e50",
+              "identical": false
+            },
+            "rust/rei_microphysics/Cargo.toml": {
+              "source_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "git_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "identical": true
+            },
+            "docs/fastest_track_chat/REI-AXBI-GOAL-20261014/OUTPUT_CONTRACT.json": {
+              "source_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "git_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/SCENARIO_LOCK.json": {
+              "source_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "git_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/AX05_NUMERICAL_CONTRACT.md": {
+              "source_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "git_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "identical": true
+            }
+          }
+        }
+      ],
+      "SHEAR_MINUS": [
+        {
+          "root": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS",
+          "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+          "config_sha256": "d5227c1925d27a89e71bf59e1e5abd0557061f910172ea5fa9baacaece46c677",
+          "checkpoint_count": 3333,
+          "first_checkpoint": "00000060.txt",
+          "last_checkpoint": "00199980.txt",
+          "components": {
+            "rust/rei_microphysics/src/axbi_driver.rs": {
+              "source_sha256": "a614725c153ee21d88554573c15801087d8fb412954fa51d67b781f671475dbf",
+              "git_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "identical": false
+            },
+            "rust/rei_microphysics/src/axbi_background.rs": {
+              "source_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "git_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_sources.rs": {
+              "source_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "git_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_rates.rs": {
+              "source_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "git_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_rates.rs": {
+              "source_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "git_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_thermal.rs": {
+              "source_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "git_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_state.rs": {
+              "source_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "git_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_background.rs": {
+              "source_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "git_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/atomic_provider.rs": {
+              "source_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "git_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/bianchi_i.rs": {
+              "source_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "git_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/hhe_events.rs": {
+              "source_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "git_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "identical": true
+            },
+            "rust/rei_microphysics/examples/axbi_reionization.rs": {
+              "source_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "git_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/lib.rs": {
+              "source_sha256": "6d191fa7f206a6a29127041cc55fe285a53334deec0019771e5eca8d1672d3b1",
+              "git_sha256": "318600a1e3ace40247aaffda5dd25ffe34eafae50dbb49db5886389e14485e50",
+              "identical": false
+            },
+            "rust/rei_microphysics/Cargo.toml": {
+              "source_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "git_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "identical": true
+            },
+            "docs/fastest_track_chat/REI-AXBI-GOAL-20261014/OUTPUT_CONTRACT.json": {
+              "source_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "git_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/SCENARIO_LOCK.json": {
+              "source_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "git_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/AX05_NUMERICAL_CONTRACT.md": {
+              "source_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "git_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "identical": true
+            }
+          }
+        },
+        {
+          "root": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS_continuation_001",
+          "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1",
+          "config_sha256": "d5227c1925d27a89e71bf59e1e5abd0557061f910172ea5fa9baacaece46c677",
+          "checkpoint_count": 1871,
+          "first_checkpoint": "00200040.txt",
+          "last_checkpoint": "00312237.txt",
+          "components": {
+            "rust/rei_microphysics/src/axbi_driver.rs": {
+              "source_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "git_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_background.rs": {
+              "source_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "git_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_sources.rs": {
+              "source_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "git_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_rates.rs": {
+              "source_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "git_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_rates.rs": {
+              "source_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "git_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_thermal.rs": {
+              "source_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "git_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_state.rs": {
+              "source_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "git_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_background.rs": {
+              "source_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "git_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/atomic_provider.rs": {
+              "source_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "git_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/bianchi_i.rs": {
+              "source_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "git_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/hhe_events.rs": {
+              "source_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "git_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "identical": true
+            },
+            "rust/rei_microphysics/examples/axbi_reionization.rs": {
+              "source_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "git_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/lib.rs": {
+              "source_sha256": "6d191fa7f206a6a29127041cc55fe285a53334deec0019771e5eca8d1672d3b1",
+              "git_sha256": "318600a1e3ace40247aaffda5dd25ffe34eafae50dbb49db5886389e14485e50",
+              "identical": false
+            },
+            "rust/rei_microphysics/Cargo.toml": {
+              "source_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "git_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "identical": true
+            },
+            "docs/fastest_track_chat/REI-AXBI-GOAL-20261014/OUTPUT_CONTRACT.json": {
+              "source_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "git_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/SCENARIO_LOCK.json": {
+              "source_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "git_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/AX05_NUMERICAL_CONTRACT.md": {
+              "source_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "git_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "identical": true
+            }
+          }
+        }
+      ],
+      "SHEAR_PLUS": [
+        {
+          "root": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS",
+          "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+          "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+          "checkpoint_count": 3333,
+          "first_checkpoint": "00000060.txt",
+          "last_checkpoint": "00199980.txt",
+          "components": {
+            "rust/rei_microphysics/src/axbi_driver.rs": {
+              "source_sha256": "a614725c153ee21d88554573c15801087d8fb412954fa51d67b781f671475dbf",
+              "git_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "identical": false
+            },
+            "rust/rei_microphysics/src/axbi_background.rs": {
+              "source_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "git_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_sources.rs": {
+              "source_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "git_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_rates.rs": {
+              "source_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "git_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_rates.rs": {
+              "source_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "git_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_thermal.rs": {
+              "source_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "git_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_state.rs": {
+              "source_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "git_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_background.rs": {
+              "source_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "git_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/atomic_provider.rs": {
+              "source_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "git_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/bianchi_i.rs": {
+              "source_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "git_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/hhe_events.rs": {
+              "source_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "git_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "identical": true
+            },
+            "rust/rei_microphysics/examples/axbi_reionization.rs": {
+              "source_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "git_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/lib.rs": {
+              "source_sha256": "6d191fa7f206a6a29127041cc55fe285a53334deec0019771e5eca8d1672d3b1",
+              "git_sha256": "318600a1e3ace40247aaffda5dd25ffe34eafae50dbb49db5886389e14485e50",
+              "identical": false
+            },
+            "rust/rei_microphysics/Cargo.toml": {
+              "source_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "git_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "identical": true
+            },
+            "docs/fastest_track_chat/REI-AXBI-GOAL-20261014/OUTPUT_CONTRACT.json": {
+              "source_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "git_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/SCENARIO_LOCK.json": {
+              "source_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "git_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/AX05_NUMERICAL_CONTRACT.md": {
+              "source_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "git_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "identical": true
+            }
+          }
+        },
+        {
+          "root": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS_continuation_001",
+          "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+          "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+          "checkpoint_count": 675,
+          "first_checkpoint": "00200040.txt",
+          "last_checkpoint": "00240480.txt",
+          "components": {
+            "rust/rei_microphysics/src/axbi_driver.rs": {
+              "source_sha256": "a614725c153ee21d88554573c15801087d8fb412954fa51d67b781f671475dbf",
+              "git_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "identical": false
+            },
+            "rust/rei_microphysics/src/axbi_background.rs": {
+              "source_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "git_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_sources.rs": {
+              "source_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "git_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_rates.rs": {
+              "source_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "git_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_rates.rs": {
+              "source_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "git_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_thermal.rs": {
+              "source_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "git_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_state.rs": {
+              "source_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "git_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_background.rs": {
+              "source_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "git_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/atomic_provider.rs": {
+              "source_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "git_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/bianchi_i.rs": {
+              "source_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "git_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/hhe_events.rs": {
+              "source_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "git_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "identical": true
+            },
+            "rust/rei_microphysics/examples/axbi_reionization.rs": {
+              "source_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "git_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/lib.rs": {
+              "source_sha256": "6d191fa7f206a6a29127041cc55fe285a53334deec0019771e5eca8d1672d3b1",
+              "git_sha256": "318600a1e3ace40247aaffda5dd25ffe34eafae50dbb49db5886389e14485e50",
+              "identical": false
+            },
+            "rust/rei_microphysics/Cargo.toml": {
+              "source_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "git_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "identical": true
+            },
+            "docs/fastest_track_chat/REI-AXBI-GOAL-20261014/OUTPUT_CONTRACT.json": {
+              "source_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "git_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/SCENARIO_LOCK.json": {
+              "source_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "git_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/AX05_NUMERICAL_CONTRACT.md": {
+              "source_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "git_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "identical": true
+            }
+          }
+        },
+        {
+          "root": "/home/cosmosapjw/Dropbox/bianchi/rei_ax08_plus_recovery_20261115/SHEAR_PLUS_continuation_002",
+          "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+          "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+          "checkpoint_count": 1196,
+          "first_checkpoint": "00240540.txt",
+          "last_checkpoint": "00312237.txt",
+          "components": {
+            "rust/rei_microphysics/src/axbi_driver.rs": {
+              "source_sha256": "a614725c153ee21d88554573c15801087d8fb412954fa51d67b781f671475dbf",
+              "git_sha256": "92bc6ca1540c927cde7452d218f666882ecdd651558b151b31e9a6a8e2d92c8f",
+              "identical": false
+            },
+            "rust/rei_microphysics/src/axbi_background.rs": {
+              "source_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "git_sha256": "65f10dced178aa85bb1c92da0b35350a0eec2d3d3de05630c900b5df4ec1e254",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_sources.rs": {
+              "source_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "git_sha256": "606e3c2ec367dd9951ebbf2f53486f2232b49c0218896d66d8dc13dd5ee83bfe",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/axbi_rates.rs": {
+              "source_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "git_sha256": "e0d4d7e5d3a1b704af95ae54b63bb5e0c49e1fb68fdc4b0e7465dc92feeaf361",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_rates.rs": {
+              "source_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "git_sha256": "310164e620617f3089d488bd1f9668996b4a4cbd191383e45303def176ef81cf",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_thermal.rs": {
+              "source_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "git_sha256": "30515d96270ec73a37829ba298513a42112991168479d3cb40f33b67fd469ab2",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_state.rs": {
+              "source_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "git_sha256": "1651b00a517d67aaa71b38d3c69af6413570adfc38b591a3ed25284f039e0ae0",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/igm_background.rs": {
+              "source_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "git_sha256": "ebe5d4ba0a61133512cecfe50791794a50aa22132bcc5189170e5668cbf1871f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/atomic_provider.rs": {
+              "source_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "git_sha256": "b0b572d3940a7a1f740e09d5f43c60236ec61511e8bdbcc68e60395ec7e107d3",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/bianchi_i.rs": {
+              "source_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "git_sha256": "0c0bb17168b36a67af6e3e2a3ada835bc77db3dbc73d06e13075f6019ec11289",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/hhe_events.rs": {
+              "source_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "git_sha256": "c100b08e034089c2d67b2102769ccdd51f1d29a2f388d6bb2dfe7984af93b290",
+              "identical": true
+            },
+            "rust/rei_microphysics/examples/axbi_reionization.rs": {
+              "source_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "git_sha256": "b45be75a3361e487063cd0b6488049ed179b703b35025b4a7ab70c51f406ef0f",
+              "identical": true
+            },
+            "rust/rei_microphysics/src/lib.rs": {
+              "source_sha256": "6d191fa7f206a6a29127041cc55fe285a53334deec0019771e5eca8d1672d3b1",
+              "git_sha256": "318600a1e3ace40247aaffda5dd25ffe34eafae50dbb49db5886389e14485e50",
+              "identical": false
+            },
+            "rust/rei_microphysics/Cargo.toml": {
+              "source_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "git_sha256": "e04b3802c2555b612305bb900e1e9d509c2a4039a6deacf20d65ddf7e5249407",
+              "identical": true
+            },
+            "docs/fastest_track_chat/REI-AXBI-GOAL-20261014/OUTPUT_CONTRACT.json": {
+              "source_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "git_sha256": "6d52963fc3bfe5dab9b78353c539ef38b87d9e0217495b2ccb6a5ce535cfca57",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/SCENARIO_LOCK.json": {
+              "source_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "git_sha256": "07aa11d2d3fd47d2ed95e9d9161f6205e4d9ba386c27ad43d2b298fcd86d1696",
+              "identical": true
+            },
+            "research/axbi_goal_20261014/scenario/AX05_NUMERICAL_CONTRACT.md": {
+              "source_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "git_sha256": "7403a1d0dcdbc3aa32d80c2f9bdd6ea5112e2b68432776c9de62bae5dd8c4054",
+              "identical": true
+            }
+          }
+        }
+      ]
+    },
+    "prior_C6_sha256": "8d3fd64ac480031dfa4832c2865f9164a92368f92f57e028d022b578e0a8f8fc",
+    "prior_C7_sha256": "6cebdba8b2f01ff669bc046387228ebdb17437231b8e298452d671813deeec94",
+    "prior_C9_sha256": "deed89371b5c4906c0df58cb67de1cbf3a0ea8064f6ddcd4fffeaeb3dc10c136",
+    "historical_git_rev": "56dc609ea9b801c88d3364aed3eee140b3a20d46",
+    "scope": "read-only original source identity and checkpoint roots; actual selected checkpoint hashes in C7"
+  },
+  "R135_replay_json_sha256": "62ffb491747c9f2bc13801988b5e52c5a4d020e06163d225b4b8553ae7324954",
+  "R135_replay_npz_sha256": "b9218bcdb956a93150ebc25e8cf204268b9cb34a3e2868382cc1b722eb5fd7aa",
+  "windows": {
+    "ZERO_z18.0": {
+      "case": "ZERO",
+      "target_z": 18.0,
+      "checkpoint_index": 32820,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO/checkpoints/00032820.txt",
+      "checkpoint_sha256": "fb30f77dac8fe882bad7a4207d5c9efa3df5c70e87dd9812116230d2ac43dc37",
+      "config_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 18.001557415250634,
+      "last_z": 18.000607361131404,
+      "macro_steps": 16,
+      "source_steps": [
+        32821,
+        32822,
+        32823,
+        32824,
+        32825,
+        32826,
+        32827,
+        32828,
+        32829,
+        32830,
+        32831,
+        32832,
+        32833,
+        32834,
+        32835,
+        32836
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 8.527504196482669e-19,
+      "max_stage_event_abs": 8.527504196482669e-19,
+      "sum": {
+        "ledger": [
+          2.5795664230006028e-06,
+          2.2147662039215205e-07,
+          6.120335007360582e-12
+        ],
+        "macro_trapezoid": [
+          2.506380326962399e-06,
+          2.2147520666017274e-07,
+          6.120219385671962e-12
+        ],
+        "geometry": [
+          7.318041755960129e-08,
+          9.12325943603044e-13,
+          4.3336033122184806e-17
+        ],
+        "rectangle": [
+          5.678484802672444e-12,
+          5.014065811558458e-13,
+          7.228605621781128e-17
+        ],
+        "midpoint": [
+          -6.20046646235869e-18,
+          -5.454296610276656e-19,
+          -4.0071968088726025e-22
+        ],
+        "gap": [
+          7.31860960382035e-08,
+          1.4137319793292289e-12,
+          1.156216886203152e-16
+        ],
+        "density": [
+          6.045851718915067e-12,
+          5.19085220740245e-13,
+          1.4344518363494918e-17
+        ],
+        "spectral": [
+          7.317437170788236e-08,
+          3.932407228652768e-13,
+          2.8991514758516657e-17
+        ],
+        "stage_event_gap": [
+          -1.003813451835151e-18,
+          -6.238927052119956e-20,
+          -2.8956370149149383e-24
+        ],
+        "actual_gap": [
+          7.318609603719968e-08,
+          1.4137319169399583e-12,
+          1.1562168572467818e-16
+        ]
+      },
+      "refinement": null
+    },
+    "ZERO_z12.0": {
+      "case": "ZERO",
+      "target_z": 12.0,
+      "checkpoint_index": 154260,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO/checkpoints/00154260.txt",
+      "checkpoint_sha256": "fc3ff806631f35abb241383832709ff236e6f7ff454003562e320cb14a47a9ec",
+      "config_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 12.00093067163907,
+      "last_z": 12.000280641356369,
+      "macro_steps": 16,
+      "source_steps": [
+        154261,
+        154262,
+        154263,
+        154264,
+        154265,
+        154266,
+        154267,
+        154268,
+        154269,
+        154270,
+        154271,
+        154272,
+        154273,
+        154274,
+        154275,
+        154276
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 5.989158211798344e-18,
+      "max_stage_event_abs": 5.989158211798344e-18,
+      "sum": {
+        "ledger": [
+          1.3648038323927779e-05,
+          1.1743749948474362e-06,
+          4.096130659701041e-10
+        ],
+        "macro_trapezoid": [
+          1.3317992691514764e-05,
+          1.1743675076121413e-06,
+          4.096076420251933e-10
+        ],
+        "geometry": [
+          3.3001546385602896e-07,
+          4.837749520909668e-12,
+          2.899733945085262e-15
+        ],
+        "rectangle": [
+          3.016858993892123e-11,
+          2.6494886037433096e-12,
+          2.5242229773033753e-15
+        ],
+        "midpoint": [
+          -3.295159335144201e-17,
+          -2.829725318539804e-18,
+          -1.2011618921853226e-20
+        ],
+        "gap": [
+          3.300456324130163e-07,
+          7.487235294927659e-12,
+          5.4239449107697155e-15
+        ],
+        "density": [
+          3.1987552335387035e-11,
+          2.752438168582258e-12,
+          9.600294983056787e-16
+        ],
+        "spectral": [
+          3.2998347630369366e-07,
+          2.085311352379462e-12,
+          1.939704446775554e-15
+        ],
+        "stage_event_gap": [
+          -2.3634336810763115e-18,
+          1.592210182601271e-18,
+          6.519540320110328e-23
+        ],
+        "actual_gap": [
+          3.3004563241065285e-07,
+          7.487236887137842e-12,
+          5.423944975965119e-15
+        ]
+      },
+      "refinement": null
+    },
+    "ZERO_z8.0": {
+      "case": "ZERO",
+      "target_z": 8.0,
+      "checkpoint_index": 245700,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO_continuation_001/checkpoints/00245700.txt",
+      "checkpoint_sha256": "82bc4e98fd706ca43b85bf23f013cf908eb397aa8bb984a3e8f4b94aedd692d6",
+      "config_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 8.001429922763771,
+      "last_z": 8.000529824777148,
+      "macro_steps": 16,
+      "source_steps": [
+        245701,
+        245702,
+        245703,
+        245704,
+        245705,
+        245706,
+        245707,
+        245708,
+        245709,
+        245710,
+        245711,
+        245712,
+        245713,
+        245714,
+        245715,
+        245716
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 5.4035619837140836e-17,
+      "max_stage_event_abs": 5.4035619837140836e-17,
+      "sum": {
+        "ledger": [
+          0.00013732169758682222,
+          1.168342188263271e-05,
+          2.4803369513749556e-08
+        ],
+        "macro_trapezoid": [
+          0.00013413611119489124,
+          1.1683274192965778e-05,
+          2.4802710752815048e-08
+        ],
+        "geometry": [
+          3.184979549066777e-06,
+          9.626935567350146e-11,
+          3.5073837536918877e-13
+        ],
+        "rectangle": [
+          6.068441827247962e-10,
+          5.1420402800767315e-11,
+          3.08025824917615e-13
+        ],
+        "midpoint": [
+          -1.3185609423977188e-15,
+          -9.154266225803488e-17,
+          -3.2657735784471324e-18
+        ],
+        "gap": [
+          3.185586391930941e-06,
+          1.4768966693160651e-10,
+          6.587609345132253e-13
+        ],
+        "density": [
+          6.436939487785915e-10,
+          5.476591171706974e-11,
+          1.162655220980323e-13
+        ],
+        "spectral": [
+          3.184335855118e-06,
+          4.150344395631272e-11,
+          2.3447285327094047e-13
+        ],
+        "stage_event_gap": [
+          -3.2522677042776116e-17,
+          2.1976269816512822e-18,
+          -5.4407804790675395e-21
+        ],
+        "actual_gap": [
+          3.185586391898418e-06,
+          1.476896691292335e-10,
+          6.587609290724449e-13
+        ]
+      },
+      "refinement": null
+    },
+    "ZERO_z6.0": {
+      "case": "ZERO",
+      "target_z": 6.0,
+      "checkpoint_index": 285540,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO_continuation_001/checkpoints/00285540.txt",
+      "checkpoint_sha256": "f7e5ead8465c66b29cbebc8de55ceb3079027016bc7d26ffa793836869591723",
+      "config_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 6.0007756147528735,
+      "last_z": 5.999375599636111,
+      "macro_steps": 16,
+      "source_steps": [
+        285541,
+        285542,
+        285543,
+        285544,
+        285545,
+        285546,
+        285547,
+        285548,
+        285549,
+        285550,
+        285551,
+        285552,
+        285553,
+        285554,
+        285555,
+        285556
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 9.124916534181127e-17,
+      "max_stage_event_abs": 9.124916534181127e-17,
+      "sum": {
+        "ledger": [
+          0.0008211230833287584,
+          6.554471692802032e-05,
+          6.240786801262446e-07
+        ],
+        "macro_trapezoid": [
+          0.0008090692768885815,
+          6.5543251188131e-05,
+          6.240422267493132e-07
+        ],
+        "geometry": [
+          1.2046449133071906e-05,
+          1.0795969543697802e-09,
+          1.7570251840414048e-11
+        ],
+        "rectangle": [
+          7.357343082460435e-09,
+          3.861270362303504e-10,
+          1.8883698294875716e-11
+        ],
+        "midpoint": [
+          -3.5977622790672736e-14,
+          1.5898732186997964e-14,
+          -5.732038382809096e-16
+        ],
+        "gap": [
+          1.2053806440176744e-05,
+          1.4657398893323177e-09,
+          3.645337693145148e-11
+        ],
+        "density": [
+          7.69799282168138e-09,
+          6.144788408159066e-10,
+          5.8507102008393395e-12
+        ],
+        "spectral": [
+          1.2038751140250247e-05,
+          4.651181135534922e-10,
+          1.1719541639586066e-11
+        ],
+        "stage_event_gap": [
+          -4.6288656501553005e-17,
+          -4.428627061424384e-17,
+          1.4735726304264656e-19
+        ],
+        "actual_gap": [
+          1.2053806440130455e-05,
+          1.465739845046047e-09,
+          3.6453377078808746e-11
+        ]
+      },
+      "refinement": [
+        [
+          1.0,
+          1.0726500393798803e-06,
+          1.73580044980729e-10,
+          4.4646876611375215e-12,
+          1.0717186905985225e-06,
+          1.3490863828764643e-10,
+          2.194072085797545e-12,
+          9.313488197536528e-10,
+          3.867141059562682e-11,
+          2.270615600222196e-12,
+          0.7988709256844386,
+          0.8187736407750325,
+          0.0026355446107544267,
+          0.00012309719157592132,
+          5.1618628576721726e-05,
+          4.0953201602828004e-06,
+          3.8966170806664906e-08
+        ],
+        [
+          2.0,
+          7.538217024566986e-07,
+          9.16094715044465e-11,
+          2.275821367694037e-12,
+          7.533620646072827e-07,
+          6.745351788698031e-11,
+          1.0969944811759747e-12,
+          4.596379036672086e-10,
+          2.41559539843025e-11,
+          1.1788268966968832e-12,
+          0.7988706070194413,
+          0.8187736400942978,
+          0.002635544590436654,
+          0.00012309750004519461,
+          5.1299788164538285e-05,
+          4.095247831195636e-06,
+          3.896406894278882e-08
+        ],
+        [
+          4.0,
+          4.728268350446505e-07,
+          4.710057498583593e-11,
+          1.1492881813434195e-12,
+          4.725929939397259e-07,
+          3.372652333290167e-11,
+          5.484864751249798e-13,
+          2.338411718827535e-10,
+          1.3374047181117404e-11,
+          6.008017157958168e-13,
+          0.7988703260734649,
+          0.8187736397193496,
+          0.0026355445799251553,
+          0.0001230976804462887,
+          5.101875392499178e-05,
+          4.095208798474137e-06,
+          3.8962989049181555e-08
+        ],
+        [
+          8.0,
+          2.708877577865986e-07,
+          2.3886480255330433e-11,
+          5.775559705189961e-13,
+          2.707686365487418e-07,
+          1.686319761260742e-11,
+          2.7424049523090344e-13,
+          1.1912122519027253e-10,
+          7.023264343635428e-12,
+          3.0331540516730044e-13,
+          0.7988701241547395,
+          0.8187736395221644,
+          0.002635544574575358,
+          0.0001230977776170307,
+          5.0816790829188996e-05,
+          4.095188472108546e-06,
+          3.896244131116559e-08
+        ]
+      ]
+    },
+    "ZERO_z4.5": {
+      "case": "ZERO",
+      "target_z": 4.5,
+      "checkpoint_index": 304560,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/flrw/32d11e733155/ZERO_continuation_001/checkpoints/00304560.txt",
+      "checkpoint_sha256": "1683b5befa16e21991a6e9d67e233c42be52acd002d37769532cd2dca1937bce",
+      "config_sha256": "b83ac8f4e93704b249f08e2114501db56e3e5de039b99056c7c10efa9a782e41",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 4.503564344792826,
+      "last_z": 4.502463741987824,
+      "macro_steps": 16,
+      "source_steps": [
+        304561,
+        304562,
+        304563,
+        304564,
+        304565,
+        304566,
+        304567,
+        304568,
+        304569,
+        304570,
+        304571,
+        304572,
+        304573,
+        304574,
+        304575,
+        304576
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 1.9135151904832448e-16,
+      "max_stage_event_abs": 1.9135151904832448e-16,
+      "sum": {
+        "ledger": [
+          0.00019268695442748536,
+          1.57953427555601e-05,
+          2.5808463624554536e-06
+        ],
+        "macro_trapezoid": [
+          0.00019268466726487163,
+          1.579509874074111e-05,
+          2.5807517029453636e-06
+        ],
+        "geometry": [
+          3.4247435184785153e-09,
+          3.4745565715982414e-10,
+          7.251160823469537e-11
+        ],
+        "rectangle": [
+          -1.1375733255449433e-09,
+          -1.0344108972630196e-10,
+          2.2147968527623292e-11
+        ],
+        "midpoint": [
+          -7.579188131593383e-15,
+          2.515607385215283e-16,
+          -6.667163087450089e-17
+        ],
+        "gap": [
+          2.2871626137454403e-09,
+          2.440148189942607e-10,
+          9.465951009068779e-11
+        ],
+        "density": [
+          1.8064317300817188e-09,
+          1.4808064420312483e-10,
+          2.4195321232086974e-11
+        ],
+        "spectral": [
+          1.6183117883926393e-09,
+          1.993750129574394e-10,
+          4.8316287002591534e-11
+        ],
+        "stage_event_gap": [
+          -1.7291161178659836e-16,
+          -2.880737877788194e-17,
+          6.504154243728959e-19
+        ],
+        "actual_gap": [
+          2.2871624408338286e-09,
+          2.440147901868819e-10,
+          9.465951074110322e-11
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_PLUS_z18.0": {
+      "case": "SHEAR_PLUS",
+      "target_z": 18.0,
+      "checkpoint_index": 32820,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS/checkpoints/00032820.txt",
+      "checkpoint_sha256": "9f9b25a9ddeea1e30bdc97f9ac7fff03b4d06ecd1a4e9465ecad3f85ca5a520b",
+      "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 18.001557415250634,
+      "last_z": 18.000607361131404,
+      "macro_steps": 16,
+      "source_steps": [
+        32821,
+        32822,
+        32823,
+        32824,
+        32825,
+        32826,
+        32827,
+        32828,
+        32829,
+        32830,
+        32831,
+        32832,
+        32833,
+        32834,
+        32835,
+        32836
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 6.638620724105579e-19,
+      "max_stage_event_abs": 6.638620724105579e-19,
+      "sum": {
+        "ledger": [
+          2.5794702730237128e-06,
+          2.2146841489657466e-07,
+          6.1198508150618394e-12
+        ],
+        "macro_trapezoid": [
+          2.5062874528531556e-06,
+          2.214670012169615e-07,
+          6.1197352021481626e-12
+        ],
+        "geometry": [
+          7.317714190237951e-08,
+          9.122921427053074e-13,
+          4.3332604762478104e-17
+        ],
+        "rectangle": [
+          5.6782743777448986e-12,
+          5.013880158529663e-13,
+          7.228070960278756e-17
+        ],
+        "midpoint": [
+          -6.2002017645626734e-18,
+          -5.4538830199703795e-19,
+          -4.006873691445824e-22
+        ],
+        "gap": [
+          7.318282017055706e-08,
+          1.4136796131699717e-12,
+          1.1561291367789652e-16
+        ],
+        "density": [
+          6.0456263676708145e-12,
+          5.190659891325226e-13,
+          1.4343383539124615e-17
+        ],
+        "spectral": [
+          7.317109627601184e-08,
+          3.93226153570549e-13,
+          2.8989221223325835e-17
+        ],
+        "stage_event_gap": [
+          -1.1572587641861878e-19,
+          4.137391987867734e-20,
+          8.991752142071181e-26
+        ],
+        "actual_gap": [
+          7.318282017044133e-08,
+          1.4136796545438916e-12,
+          1.1561291376781404e-16
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_PLUS_z12.0": {
+      "case": "SHEAR_PLUS",
+      "target_z": 12.0,
+      "checkpoint_index": 154260,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_PLUS/checkpoints/00154260.txt",
+      "checkpoint_sha256": "649b0c905f4b9d230269cb0dbd86f8454d66c36adf83dded1272192fdad31869",
+      "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 12.00093067163907,
+      "last_z": 12.000280641356369,
+      "macro_steps": 16,
+      "source_steps": [
+        154261,
+        154262,
+        154263,
+        154264,
+        154265,
+        154266,
+        154267,
+        154268,
+        154269,
+        154270,
+        154271,
+        154272,
+        154273,
+        154274,
+        154275,
+        154276
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 5.890902389916845e-18,
+      "max_stage_event_abs": 5.890902389916845e-18,
+      "sum": {
+        "ledger": [
+          1.3647874943731947e-05,
+          1.1743610821759887e-06,
+          4.096005414139166e-10
+        ],
+        "macro_trapezoid": [
+          1.3317834415169189e-05,
+          1.1743535950293072e-06,
+          4.0959511762070367e-10
+        ],
+        "geometry": [
+          3.3001036036437654e-07,
+          4.837692204956219e-12,
+          2.8996452957803544e-15
+        ],
+        "rectangle": [
+          3.0168231330794106e-11,
+          2.649457305558271e-12,
+          2.52415992806551e-15
+        ],
+        "midpoint": [
+          -3.2949475769073876e-17,
+          -2.828931225151753e-18,
+          -1.201098561169674e-20
+        ],
+        "gap": [
+          3.3004052856275786e-07,
+          7.487146681583265e-12,
+          5.4237932128602526e-15
+        ],
+        "density": [
+          3.19871694135018e-11,
+          2.7524055607967667e-12,
+          9.60000143911515e-16
+        ],
+        "spectral": [
+          3.2997837319496276e-07,
+          2.085286644141478e-12,
+          1.9396451518757542e-15
+        ],
+        "stage_event_gap": [
+          1.602565160381455e-17,
+          -5.713501927026273e-20,
+          2.4571141601946264e-22
+        ],
+        "actual_gap": [
+          3.300405285787835e-07,
+          7.487146624448246e-12,
+          5.423793458571669e-15
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_PLUS_z8.0": {
+      "case": "SHEAR_PLUS",
+      "target_z": 8.0,
+      "checkpoint_index": 245700,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_ax08_plus_recovery_20261115/SHEAR_PLUS_continuation_002/checkpoints/00245700.txt",
+      "checkpoint_sha256": "bbf99410f772e1fa737169ac245f87c901de7b7586fc71e0c8ed8baef25e18e0",
+      "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 8.001429922763771,
+      "last_z": 8.000529824777148,
+      "macro_steps": 16,
+      "source_steps": [
+        245701,
+        245702,
+        245703,
+        245704,
+        245705,
+        245706,
+        245707,
+        245708,
+        245709,
+        245710,
+        245711,
+        245712,
+        245713,
+        245714,
+        245715,
+        245716
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 5.2292426031691486e-17,
+      "max_stage_event_abs": 5.2292426031691486e-17,
+      "sum": {
+        "ledger": [
+          0.00013732115394218778,
+          1.1683376990387663e-05,
+          2.48030806730296e-08
+        ],
+        "macro_trapezoid": [
+          0.0001341355817367353,
+          1.1683229301282483e-05,
+          2.480242191907712e-08
+        ],
+        "geometry": [
+          3.184965364988303e-06,
+          9.626898562026515e-11,
+          3.507342951107726e-13
+        ],
+        "rectangle": [
+          6.068417827230087e-10,
+          5.1420211109693934e-11,
+          3.080229231492078e-13
+        ],
+        "midpoint": [
+          -1.3185643305295078e-15,
+          -9.155208549957309e-17,
+          -3.265786399746627e-18
+        ],
+        "gap": [
+          3.1855722054524616e-06,
+          1.476891051778736e-10,
+          6.587539524735807e-13
+        ],
+        "density": [
+          6.436914004503402e-10,
+          5.476570128516429e-11,
+          1.1626416816033075e-13
+        ],
+        "spectral": [
+          3.184321673587848e-06,
+          4.1503284334851024e-11,
+          2.344701269508639e-13
+        ],
+        "stage_event_gap": [
+          1.9466680600387781e-16,
+          8.013990472209749e-18,
+          -7.38279376218891e-21
+        ],
+        "actual_gap": [
+          3.1855722056471284e-06,
+          1.4768911319186406e-10,
+          6.587539450907869e-13
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_PLUS_z6.0": {
+      "case": "SHEAR_PLUS",
+      "target_z": 6.0,
+      "checkpoint_index": 285540,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_ax08_plus_recovery_20261115/SHEAR_PLUS_continuation_002/checkpoints/00285540.txt",
+      "checkpoint_sha256": "ca0360589d305bf34cae81bb2eaa87ec090720d1e2ec502298add1e582b8eeb3",
+      "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 6.0007756147528735,
+      "last_z": 5.999375599636111,
+      "macro_steps": 16,
+      "source_steps": [
+        285541,
+        285542,
+        285543,
+        285544,
+        285545,
+        285546,
+        285547,
+        285548,
+        285549,
+        285550,
+        285551,
+        285552,
+        285553,
+        285554,
+        285555,
+        285556
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 7.98514900035574e-17,
+      "max_stage_event_abs": 7.98514900035574e-17,
+      "sum": {
+        "ledger": [
+          0.0008211216104342049,
+          6.554463803810092e-05,
+          6.240744827487691e-07
+        ],
+        "macro_trapezoid": [
+          0.000809067753495774,
+          6.55431722970707e-05,
+          6.240380296068667e-07
+        ],
+        "geometry": [
+          1.2046499645976956e-05,
+          1.0795956627597322e-09,
+          1.757013413873402e-11
+        ],
+        "rectangle": [
+          7.35732843177878e-09,
+          3.8612946935705537e-10,
+          1.888358096470566e-11
+        ],
+        "midpoint": [
+          -3.597785318363439e-14,
+          1.589809775932047e-14,
+          -5.732008670481493e-16
+        ],
+        "gap": [
+          1.2053856938430882e-05,
+          1.4657410302145469e-09,
+          3.645314190257263e-11
+        ],
+        "density": [
+          7.697979013359667e-09,
+          6.144781012263789e-10,
+          5.850670850609964e-12
+        ],
+        "spectral": [
+          1.2038801666963607e-05,
+          4.651175615324078e-10,
+          1.1719463288116277e-11
+        ],
+        "stage_event_gap": [
+          3.419980227833963e-17,
+          -5.6192165720850284e-18,
+          9.68793933422106e-20
+        ],
+        "actual_gap": [
+          1.2053856938465081e-05,
+          1.4657410245953303e-09,
+          3.6453141999452024e-11
+        ]
+      },
+      "refinement": [
+        [
+          1.0,
+          1.0726526481303966e-06,
+          1.735801207164859e-10,
+          4.464658882399045e-12,
+          1.0717213016230104e-06,
+          1.3490847660984664e-10,
+          2.1940573851893014e-12,
+          9.313465318837543e-10,
+          3.867163797727508e-11,
+          2.270601511322747e-12,
+          0.798868513066482,
+          0.8187713513635969,
+          0.002635528289058317,
+          0.00012309570417178253,
+          5.1618535975572755e-05,
+          4.095315222635287e-06,
+          3.8965908684201415e-08
+        ],
+        [
+          2.0,
+          7.538248476546611e-07,
+          9.160955548945729e-11,
+          2.275806704279862e-12,
+          7.533652107222075e-07,
+          6.74534370423829e-11,
+          1.09698713111696e-12,
+          4.596369879285612e-10,
+          2.4156105198588976e-11,
+          1.1788195707919452e-12,
+          0.7988681944020207,
+          0.8187713506828627,
+          0.0026355282687408857,
+          0.00012309601264217347,
+          5.129969610029317e-05,
+          4.09524289363139e-06,
+          3.896380683387785e-08
+        ],
+        [
+          4.0,
+          4.7282953343877093e-07,
+          4.7100612459632306e-11,
+          1.1492808121435435e-12,
+          4.725956926838227e-07,
+          3.37264829120943e-11,
+          5.484828001764086e-13,
+          2.3384075774412773e-10,
+          1.337413342711389e-11,
+          6.007979792712281e-13,
+          0.7988679134556119,
+          0.8187713503079552,
+          0.0026355282582294247,
+          0.0001230961930438737,
+          5.101866141432598e-05,
+          4.095203860909891e-06,
+          3.8962726947263694e-08
+        ],
+        [
+          8.0,
+          2.708896025157054e-07,
+          2.388649201955928e-11,
+          5.77552280862503e-13,
+          2.7077048142580185e-07,
+          1.6863177400316244e-11,
+          2.742386577971527e-13,
+          1.1912102749875235e-10,
+          7.02331035814763e-12,
+          3.033135178814744e-13,
+          0.7988677115360183,
+          0.8187713501107498,
+          0.0026355282528796467,
+          0.00012309629021491346,
+          5.081669746509476e-05,
+          4.0951835345443e-06,
+          3.8962179212771383e-08
+        ]
+      ]
+    },
+    "SHEAR_PLUS_z4.5": {
+      "case": "SHEAR_PLUS",
+      "target_z": 4.5,
+      "checkpoint_index": 304560,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_ax08_plus_recovery_20261115/SHEAR_PLUS_continuation_002/checkpoints/00304560.txt",
+      "checkpoint_sha256": "2f16f0fd4142564db23c127264516e198e4d6d6d28fb0d1eeac60d1454d7efdc",
+      "config_sha256": "b9a8bdeaf61a68839e23486fa8ad0740fe1318c55cbc7f522e11cacbb4ff21c0",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 4.503564344792826,
+      "last_z": 4.502463741987824,
+      "macro_steps": 16,
+      "source_steps": [
+        304561,
+        304562,
+        304563,
+        304564,
+        304565,
+        304566,
+        304567,
+        304568,
+        304569,
+        304570,
+        304571,
+        304572,
+        304573,
+        304574,
+        304575,
+        304576
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 1.3341954765381386e-16,
+      "max_stage_event_abs": 1.3341954765381386e-16,
+      "sum": {
+        "ledger": [
+          0.00019268660192352173,
+          1.579531570277322e-05,
+          2.5808440547859795e-06
+        ],
+        "macro_trapezoid": [
+          0.00019268431476170296,
+          1.5795071689807028e-05,
+          2.580749395360503e-06
+        ],
+        "geometry": [
+          3.4247385738406765e-09,
+          3.4745492195746054e-10,
+          7.25115434037465e-11
+        ],
+        "rectangle": [
+          -1.1375696808943084e-09,
+          -1.034408013380532e-10,
+          2.2147948747789317e-11
+        ],
+        "midpoint": [
+          -7.074231134153626e-15,
+          -1.154429038867648e-15,
+          -6.667581309967795e-17
+        ],
+        "gap": [
+          2.287161818715234e-09,
+          2.4401296619036847e-10,
+          9.465942547572272e-11
+        ],
+        "density": [
+          1.806428425372551e-09,
+          1.4808039058443665e-10,
+          2.419529959778706e-11
+        ],
+        "spectral": [
+          1.618310148467473e-09,
+          1.9937453137207596e-10,
+          4.83162438059567e-11
+        ],
+        "stage_event_gap": [
+          -1.3203549581800034e-17,
+          -3.24896427578332e-17,
+          1.1884931041161902e-20
+        ],
+        "actual_gap": [
+          2.2871618055116843e-09,
+          2.440129337007257e-10,
+          9.465942548760765e-11
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_MINUS_z18.0": {
+      "case": "SHEAR_MINUS",
+      "target_z": 18.0,
+      "checkpoint_index": 32820,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS/checkpoints/00032820.txt",
+      "checkpoint_sha256": "d1403bcd6772855db54f82a3c128ee11c79c3e3787012409e5e77c77b4e368fc",
+      "config_sha256": "d5227c1925d27a89e71bf59e1e5abd0557061f910172ea5fa9baacaece46c677",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 18.001557415250634,
+      "last_z": 18.000607361131404,
+      "macro_steps": 16,
+      "source_steps": [
+        32821,
+        32822,
+        32823,
+        32824,
+        32825,
+        32826,
+        32827,
+        32828,
+        32829,
+        32830,
+        32831,
+        32832,
+        32833,
+        32834,
+        32835,
+        32836
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 6.638356026309562e-19,
+      "max_stage_event_abs": 6.638356026309562e-19,
+      "sum": {
+        "ledger": [
+          2.579470273023713e-06,
+          2.2146841489657471e-07,
+          6.119850815061752e-12
+        ],
+        "macro_trapezoid": [
+          2.506287452853155e-06,
+          2.2146700121696152e-07,
+          6.119735202148077e-12
+        ],
+        "geometry": [
+          7.317714190237986e-08,
+          9.122921427201967e-13,
+          4.333260476040813e-17
+        ],
+        "rectangle": [
+          5.678274377824308e-12,
+          5.01388015851312e-13,
+          7.228070960248464e-17
+        ],
+        "midpoint": [
+          -6.199460610733826e-18,
+          -5.453717583847869e-19,
+          -4.0068741963168033e-22
+        ],
+        "gap": [
+          7.318282017055822e-08,
+          1.4136796131997502e-12,
+          1.1561291367547314e-16
+        ],
+        "density": [
+          6.045626367670814e-12,
+          5.190659891325228e-13,
+          1.434338353912441e-17
+        ],
+        "spectral": [
+          7.317109627601214e-08,
+          3.9322615358384596e-13,
+          2.898922122120689e-17
+        ],
+        "stage_event_gap": [
+          -1.1612292311264424e-19,
+          4.131932595824884e-20,
+          1.7776507182612368e-25
+        ],
+        "actual_gap": [
+          7.31828201704421e-08,
+          1.4136796545190762e-12,
+          1.1561291385323821e-16
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_MINUS_z12.0": {
+      "case": "SHEAR_MINUS",
+      "target_z": 12.0,
+      "checkpoint_index": 154260,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS/checkpoints/00154260.txt",
+      "checkpoint_sha256": "9351eb38a8bf4491631ab0827cdcb2d0b15049414d51a24110bde709484a8571",
+      "config_sha256": "d5227c1925d27a89e71bf59e1e5abd0557061f910172ea5fa9baacaece46c677",
+      "source_identity_sha256": "d7676b9309ac9b084499bbf599e803baecd661c80765489be45839ef5a7cf185",
+      "initial_z": 12.00093067163907,
+      "last_z": 12.000280641356369,
+      "macro_steps": 16,
+      "source_steps": [
+        154261,
+        154262,
+        154263,
+        154264,
+        154265,
+        154266,
+        154267,
+        154268,
+        154269,
+        154270,
+        154271,
+        154272,
+        154273,
+        154274,
+        154275,
+        154276
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 5.891537664627286e-18,
+      "max_stage_event_abs": 5.891537664627286e-18,
+      "sum": {
+        "ledger": [
+          1.3647874943731945e-05,
+          1.174361082175989e-06,
+          4.0960054141391134e-10
+        ],
+        "macro_trapezoid": [
+          1.3317834415169182e-05,
+          1.1743535950293076e-06,
+          4.095951176206986e-10
+        ],
+        "geometry": [
+          3.300103603643792e-07,
+          4.837692204837105e-12,
+          2.899645295735118e-15
+        ],
+        "rectangle": [
+          3.016823133153526e-11,
+          2.649457305558271e-12,
+          2.5241599280816658e-15
+        ],
+        "midpoint": [
+          -3.294534648345601e-17,
+          -2.8289444600415538e-18,
+          -1.201103084813649e-20
+        ],
+        "gap": [
+          3.300405285627654e-07,
+          7.487146681450916e-12,
+          5.4237932127859356e-15
+        ],
+        "density": [
+          3.19871694135018e-11,
+          2.752405560796768e-12,
+          9.600001439115027e-16
+        ],
+        "spectral": [
+          3.2997837319496604e-07,
+          2.0852866440317703e-12,
+          1.9396451518298496e-15
+        ],
+        "stage_event_gap": [
+          1.602723979059065e-17,
+          -5.767764975209751e-20,
+          1.450280258352738e-22
+        ],
+        "actual_gap": [
+          3.300405285787926e-07,
+          7.487146623773267e-12,
+          5.4237933578139614e-15
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_MINUS_z8.0": {
+      "case": "SHEAR_MINUS",
+      "target_z": 8.0,
+      "checkpoint_index": 245700,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS_continuation_001/checkpoints/00245700.txt",
+      "checkpoint_sha256": "15f7954f8349d90c017fe1a8b3ae1acf362154a0692781e89cc190f3a2f1658e",
+      "config_sha256": "d5227c1925d27a89e71bf59e1e5abd0557061f910172ea5fa9baacaece46c677",
+      "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1",
+      "initial_z": 8.001429922763771,
+      "last_z": 8.000529824777148,
+      "macro_steps": 16,
+      "source_steps": [
+        245701,
+        245702,
+        245703,
+        245704,
+        245705,
+        245706,
+        245707,
+        245708,
+        245709,
+        245710,
+        245711,
+        245712,
+        245713,
+        245714,
+        245715,
+        245716
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 5.228564976811345e-17,
+      "max_stage_event_abs": 5.228564976811345e-17,
+      "sum": {
+        "ledger": [
+          0.0001373211539421877,
+          1.1683376990387712e-05,
+          2.480308067302902e-08
+        ],
+        "macro_trapezoid": [
+          0.00013413558173673524,
+          1.1683229301282536e-05,
+          2.4802421919076548e-08
+        ],
+        "geometry": [
+          3.1849653649882945e-06,
+          9.626898561973576e-11,
+          3.5073429510870466e-13
+        ],
+        "rectangle": [
+          6.068417827213146e-10,
+          5.142021111001157e-11,
+          3.0802292314796705e-13
+        ],
+        "midpoint": [
+          -1.3185507780023517e-15,
+          -9.155219137869149e-17,
+          -3.2657917764206086e-18
+        ],
+        "gap": [
+          3.185572205452465e-06,
+          1.4768910517755595e-10,
+          6.587539524648953e-13
+        ],
+        "density": [
+          6.436914004503399e-10,
+          5.47657012851645e-11,
+          1.1626416816032802e-13
+        ],
+        "spectral": [
+          3.1843216735878454e-06,
+          4.1503284334778426e-11,
+          2.3447012694845905e-13
+        ],
+        "stage_event_gap": [
+          1.947227101783966e-16,
+          7.966768385400322e-18,
+          -6.796115912735675e-21
+        ],
+        "actual_gap": [
+          3.1855722056471877e-06,
+          1.4768911314432434e-10,
+          6.587539456687794e-13
+        ]
+      },
+      "refinement": null
+    },
+    "SHEAR_MINUS_z6.0": {
+      "case": "SHEAR_MINUS",
+      "target_z": 6.0,
+      "checkpoint_index": 285540,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS_continuation_001/checkpoints/00285540.txt",
+      "checkpoint_sha256": "850be3bc1438c1bf60dc94aa723e9fd189f14118e0a5d8735c653ef6049562f6",
+      "config_sha256": "d5227c1925d27a89e71bf59e1e5abd0557061f910172ea5fa9baacaece46c677",
+      "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1",
+      "initial_z": 6.0007756147528735,
+      "last_z": 5.999375599636111,
+      "macro_steps": 16,
+      "source_steps": [
+        285541,
+        285542,
+        285543,
+        285544,
+        285545,
+        285546,
+        285547,
+        285548,
+        285549,
+        285550,
+        285551,
+        285552,
+        285553,
+        285554,
+        285555,
+        285556
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 7.987859505786954e-17,
+      "max_stage_event_abs": 7.987859505786954e-17,
+      "sum": {
+        "ledger": [
+          0.0008211216104342057,
+          6.554463803809979e-05,
+          6.240744827487804e-07
+        ],
+        "macro_trapezoid": [
+          0.000809067753495775,
+          6.554317229706958e-05,
+          6.240380296068778e-07
+        ],
+        "geometry": [
+          1.2046499645976807e-05,
+          1.0795956627597322e-09,
+          1.7570134138555348e-11
+        ],
+        "rectangle": [
+          7.357328431805885e-09,
+          3.8612946936213756e-10,
+          1.8883580964672573e-11
+        ],
+        "midpoint": [
+          -3.59778193023165e-14,
+          1.589809775932047e-14,
+          -5.73200754551586e-16
+        ],
+        "gap": [
+          1.2053856938430794e-05,
+          1.465741030219629e-09,
+          3.645314190247337e-11
+        ],
+        "density": [
+          7.697979013359675e-09,
+          6.144781012263684e-10,
+          5.850670850610067e-12
+        ],
+        "spectral": [
+          1.2038801666963462e-05,
+          4.651175615341078e-10,
+          1.17194632879083e-11
+        ],
+        "stage_event_gap": [
+          3.310882384227609e-17,
+          -4.496050884025826e-18,
+          1.3997881197867356e-19
+        ],
+        "actual_gap": [
+          1.2053856938463902e-05,
+          1.4657410257235782e-09,
+          3.645314204245218e-11
+        ]
+      },
+      "refinement": [
+        [
+          1.0,
+          1.0726526481303153e-06,
+          1.7358012078678964e-10,
+          4.4646588816446565e-12,
+          1.0717213016228751e-06,
+          1.3490847661153582e-10,
+          2.1940573852288918e-12,
+          9.313465319006461e-10,
+          3.867163797811967e-11,
+          2.270601511322747e-12,
+          0.7988685130664888,
+          0.8187713513636075,
+          0.002635528289058374,
+          0.00012309570417178714,
+          5.1618535975572755e-05,
+          4.095315222635287e-06,
+          3.8965908684201415e-08
+        ],
+        [
+          2.0,
+          7.53824847654529e-07,
+          9.160955556018454e-11,
+          2.275806703515547e-12,
+          7.533652107221129e-07,
+          6.745343704660587e-11,
+          1.096987131090567e-12,
+          4.596369879572774e-10,
+          2.4156105199011278e-11,
+          1.1788195707869962e-12,
+          0.7988681944020274,
+          0.8187713506828734,
+          0.0026355282687409417,
+          0.00012309601264217819,
+          5.129969610029317e-05,
+          4.09524289363139e-06,
+          3.896380683387785e-08
+        ],
+        [
+          4.0,
+          4.7282953343870317e-07,
+          4.710061252845373e-11,
+          1.149280811362685e-12,
+          4.7259569268378214e-07,
+          3.372648291315004e-11,
+          5.484828001896055e-13,
+          2.3384075775003995e-10,
+          1.3374133427536185e-11,
+          6.007979792778265e-13,
+          0.7988679134556186,
+          0.8187713503079659,
+          0.0026355282582294806,
+          0.00012309619304387844,
+          5.101866141432598e-05,
+          4.095203860909891e-06,
+          3.8962726947263694e-08
+        ],
+        [
+          8.0,
+          2.7088960251562495e-07,
+          2.388649209261587e-11,
+          5.775522801163861e-13,
+          2.707704814258094e-07,
+          1.6863177401371988e-11,
+          2.7423865779385343e-13,
+          1.1912102749537394e-10,
+          7.023310357725331e-12,
+          3.0331351788724806e-13,
+          0.798867711536025,
+          0.8187713501107605,
+          0.002635528252879703,
+          0.00012309629021491802,
+          5.081669746509476e-05,
+          4.0951835345443e-06,
+          3.8962179212771383e-08
+        ]
+      ]
+    },
+    "SHEAR_MINUS_z4.5": {
+      "case": "SHEAR_MINUS",
+      "target_z": 4.5,
+      "checkpoint_index": 304560,
+      "checkpoint_path": "/home/cosmosapjw/Dropbox/bianchi/rei_bianchi/research/axbi_goal_20261014/runs/paired/32d11e733155/SHEAR_MINUS_continuation_001/checkpoints/00304560.txt",
+      "checkpoint_sha256": "0d7c9077224c042796950b18f57158d822c6b5ee89a9e381cd8c98346ce0c0f6",
+      "config_sha256": "d5227c1925d27a89e71bf59e1e5abd0557061f910172ea5fa9baacaece46c677",
+      "source_identity_sha256": "4de69c1e68ebd395fe2d0b5580d901b9a82bde86cadbd11bdd07e5ad2042b4a1",
+      "initial_z": 4.503564344792826,
+      "last_z": 4.502463741987824,
+      "macro_steps": 16,
+      "source_steps": [
+        304561,
+        304562,
+        304563,
+        304564,
+        304565,
+        304566,
+        304567,
+        304568,
+        304569,
+        304570,
+        304571,
+        304572,
+        304573,
+        304574,
+        304575,
+        304576
+      ],
+      "first_macro_uninstrumented_bit_equal": true,
+      "max_gas_abs": 0.0,
+      "max_T_abs_K": 0.0,
+      "max_stock_abs": 0.0,
+      "max_cumulative_photo_abs": 0.0,
+      "max_gap_replay_abs": 1.5135801141076544e-16,
+      "max_stage_event_abs": 1.5135801141076544e-16,
+      "sum": {
+        "ledger": [
+          0.00019268660192435386,
+          1.5795315698873883e-05,
+          2.5808440547859905e-06
+        ],
+        "macro_trapezoid": [
+          0.00019268431476296766,
+          1.5795071685855057e-05,
+          2.5807493953605157e-06
+        ],
+        "geometry": [
+          3.4247385739474026e-09,
+          3.474549218248999e-10,
+          7.251154340364062e-11
+        ],
+        "rectangle": [
+          -1.137569680858733e-09,
+          -1.0344123028125517e-10,
+          2.214794874855694e-11
+        ],
+        "midpoint": [
+          -7.506882011083967e-15,
+          -6.727146255005494e-16,
+          -6.667711011887844e-17
+        ],
+        "gap": [
+          2.2871613862066585e-09,
+          2.440130188290192e-10,
+          9.465942547508745e-11
+        ],
+        "density": [
+          1.8064284253803518e-09,
+          1.4808039054788057e-10,
+          2.4195299597787168e-11
+        ],
+        "spectral": [
+          1.6183101485659887e-09,
+          1.9937453127671887e-10,
+          4.831624380583391e-11
+        ],
+        "stage_event_gap": [
+          4.2849702735700546e-17,
+          -3.2813421101921154e-17,
+          1.5881867761018131e-22
+        ],
+        "actual_gap": [
+          2.287161429056361e-09,
+          2.440129860155981e-10,
+          9.465942547524627e-11
+        ]
+      },
+      "refinement": null
+    }
+  },
+  "scope": "same admitted actual checkpoints and macro endpoints"
+}
