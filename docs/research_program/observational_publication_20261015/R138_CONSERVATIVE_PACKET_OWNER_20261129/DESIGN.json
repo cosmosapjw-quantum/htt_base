@@ -1,0 +1,154 @@
+{
+  "schema": "htt.r138.conservative_packet/1",
+  "windows": [
+    "ZERO_early",
+    "SHEAR_PLUS_early",
+    "SHEAR_MINUS_early",
+    "ZERO_late",
+    "SHEAR_PLUS_late",
+    "SHEAR_MINUS_late"
+  ],
+  "variants": [
+    "native",
+    "guard4",
+    "guard8",
+    "packet4_one",
+    "packet4_two",
+    "packet8_two"
+  ],
+  "moving": [
+    {
+      "window": "ZERO_early",
+      "variant": "moving",
+      "steps": 32,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "moving",
+      "steps": 32,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": false
+    }
+  ],
+  "refinements": [
+    {
+      "window": "ZERO_early",
+      "variant": "guard4",
+      "steps": 1024,
+      "split": 2,
+      "source_split": 1,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_early",
+      "variant": "packet4_two",
+      "steps": 1024,
+      "split": 2,
+      "source_split": 1,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_early",
+      "variant": "packet4_two",
+      "steps": 1024,
+      "split": 1,
+      "source_split": 2,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_early",
+      "variant": "packet4_two",
+      "steps": 1024,
+      "split": 1,
+      "source_split": 4,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_early",
+      "variant": "guard4",
+      "steps": 1024,
+      "split": 1,
+      "source_split": 2,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "guard4",
+      "steps": 256,
+      "split": 2,
+      "source_split": 1,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "packet4_two",
+      "steps": 256,
+      "split": 2,
+      "source_split": 1,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "packet4_two",
+      "steps": 256,
+      "split": 1,
+      "source_split": 2,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "packet4_two",
+      "steps": 256,
+      "split": 1,
+      "source_split": 4,
+      "adaptive": false
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "guard4",
+      "steps": 256,
+      "split": 1,
+      "source_split": 2,
+      "adaptive": false
+    }
+  ],
+  "adaptive": [
+    {
+      "window": "ZERO_early",
+      "variant": "native",
+      "steps": 128,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": true
+    },
+    {
+      "window": "ZERO_early",
+      "variant": "guard4",
+      "steps": 128,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": true
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "native",
+      "steps": 128,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": true
+    },
+    {
+      "window": "ZERO_late",
+      "variant": "guard4",
+      "steps": 128,
+      "split": 1,
+      "source_split": 1,
+      "adaptive": true
+    }
+  ],
+  "scope": "same prescribed AX08 geometry, actual IC/history, source quadrature and compression separated"
+}
