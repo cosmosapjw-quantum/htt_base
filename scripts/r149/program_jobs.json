@@ -485,8 +485,8 @@
     },
     {
       "id": "frame_lie",
-      "module": "scripts.r108.frame_lie_flux",
-      "entrypoint_path": "scripts/r108/frame_lie_flux.py",
+      "module": "scripts.r149.analyze_native_flux",
+      "entrypoint_path": "scripts/r149/analyze_native_flux.py",
       "nodes": [
         "B01",
         "K01",
@@ -497,61 +497,83 @@
         "PHY-06"
       ],
       "argv": [
-        "--output",
-        "{out}/LIE_FLUX_FRAMES.json"
+        "--input",
+        "{cycle}/NATIVE_FLUX_INPUTS.json",
+        "--output-dir",
+        "{out}"
       ],
       "input_files": [
-        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/FRAME/CATALOGUE_FRAME_REGISTRY.json"
+        "{cycle}/NATIVE_FLUX_INPUTS.json",
+        "{cycle}/NATIVE_FLUX_PROVENANCE.json"
       ],
       "kind": "data_analysis",
-      "launchable": false,
-      "scientific_scope": "Rank-aware Codazzi frame diagnostic in inherited production convention; independent normal-frame shear/orientation is a required external physical input.",
+      "launchable": true,
+      "scientific_scope": "Independent current-convention Codazzi flux and Gauss denominator for63 frozen initial data points; exact replay of40R148 native receipts/12geometries. Rank belongs to each exact Lie algebra point. No observed shear/normal-frame/orientation inference.",
       "output_files": [
-        "LIE_FLUX_FRAMES.json"
+        "NATIVE_FLUX_RESULT.json",
+        "NATIVE_FLUX_ANALYSIS.npz"
       ],
-      "source_sha256_at_review": "d7dbcca814b4cd05cf3f7d6bc9d5f7bd99e95b3ea32bf6a1bc953a3fb9750444",
-      "required_modification": "R108 code contains historical opposite-sign comparison; reconcile current R109\u2013R148 production sign and update this diagnostic before automatic replay."
+      "source_sha256_at_review": "d9321f764717e594e21d7087b313abe1f9e59e02d2e9f8113c729cc890dd4eec",
+      "reuse_inputs_complete": true
     },
     {
       "id": "b03_projection",
-      "module": "scripts.r108.s6_b03_templates",
-      "entrypoint_path": "scripts/r108/s6_b03_templates.py",
+      "module": "scripts.r149.analyze_projection",
+      "entrypoint_path": "scripts/r149/analyze_projection.py",
       "nodes": [
         "B02",
         "B03",
         "SQ-NATIVE"
       ],
-      "argv": [],
+      "argv": [
+        "--input",
+        "{cycle}/PROJECTION_INPUTS.json",
+        "--basis",
+        "{cycle}/PROJECTION_BASIS.npz",
+        "--output-dir",
+        "{out}"
+      ],
       "input_files": [
-        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/SOLVER/S6_B03_TEMPLATES.json"
+        "{cycle}/PROJECTION_INPUTS.json",
+        "{cycle}/PROJECTION_BASIS.npz"
       ],
       "kind": "data_analysis",
-      "launchable": false,
-      "scientific_scope": "Existing actual native template projection through Commander; historical function main writes fixed R108 path.",
-      "output_files": [],
-      "source_sha256_at_review": "8bf0aeeab51bbd2efc92af82aea1829bb4dbaa7a166dff00286bb953cbeef23c",
-      "required_modification": "Add explicit output directory to s6_b03_templates.main/project before dispatch; do not overwrite R108 evidence."
+      "launchable": true,
+      "scientific_scope": "Replays all96 originalR108 projection summaries from8signed templates and384 orientations; calculates21noncontrol pairwise same-orientation signed-amplitude residuals. A finite deterministic grid comparison, without observation or noise likelihood.",
+      "output_files": [
+        "PROJECTION_RESULT.json",
+        "PROJECTION_ANALYSIS.npz"
+      ],
+      "source_sha256_at_review": "d73534a6c6574aae65614f916679f2efe0d4712a86ce1ef288b91e22c66f908a",
+      "reuse_inputs_complete": true
     },
     {
       "id": "split_reduction",
-      "module": "scripts.r108.commander_splits",
-      "entrypoint_path": "scripts/r108/commander_splits.py",
+      "module": "scripts.r149.analyze_splits",
+      "entrypoint_path": "scripts/r149/analyze_splits.py",
       "nodes": [
         "L03",
         "SQ-CMB-NULL"
       ],
       "argv": [
-        "reduce",
-        "--stop",
-        "7"
+        "--input",
+        "{cycle}/SPLIT_INPUTS.json",
+        "--output-dir",
+        "{out}"
       ],
-      "input_files": [],
+      "input_files": [
+        "{cycle}/SPLIT_INPUTS.json",
+        "{cycle}/SPLIT_PROVENANCE.json"
+      ],
       "kind": "data_analysis",
-      "launchable": false,
-      "scientific_scope": "Existing seven-noise split coefficients are adopted in current R149 source snapshot. Original runner writes fixed R108 path.",
-      "output_files": [],
-      "source_sha256_at_review": "01926d899d66e06d6831f47346c6449d5face457d72f4af56fe19489fad5643c",
-      "required_modification": "Add --input-root and --output to reduce before replay of raw FITS; existing split snapshot suffices for current analysis."
+      "launchable": true,
+      "scientific_scope": "Exact compact HM/OE half-difference analysis: reproduces original power ranks and resolves sample-supported versus unspanned directions of the15D vectors. Seven simulations imply centered rank at most6; no fullmap noise calibration.",
+      "output_files": [
+        "SPLIT_RESULT.json",
+        "SPLIT_ANALYSIS.npz"
+      ],
+      "source_sha256_at_review": "562c9762a87d83ab7d4ca5b38d10a40b42826aff215f7719c843798157a2e740",
+      "reuse_inputs_complete": true
     },
     {
       "id": "download_plan",
