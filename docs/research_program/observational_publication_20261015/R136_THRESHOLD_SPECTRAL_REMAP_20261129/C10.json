@@ -1,0 +1,122 @@
+{
+  "schema": "htt.r136.handoff/1",
+  "base": "9c11419284ae44973884edadc1d2473d1f0cc52b",
+  "C9_verified_remote": "3bbe4a2b0347d1cc558ea72b5216e4c5eabe6ae2",
+  "stage_commits": [
+    "4d407cc9fc1cf31be3110b76e20a78a804725ae2 R136 R1: threshold spectral remap",
+    "6f9eb197ef858fbf6ac87163a06a41869fe07516 R136 R2: threshold spectral remap",
+    "3eff3e5ef7ed69c3fad5c2c8d40b0abfb698f6ae R136 R3: threshold spectral remap",
+    "baadd201ee3618367c8a82fd4c826ffc714949a9 R136 R4: threshold spectral remap",
+    "a1d930dda2102b7d7fc6cd8f04c15071d9e40a39 R136 R5: threshold spectral remap",
+    "fcb8d1fd37dbcae8c8587109983a20994494a6a5 R136 R6: threshold spectral remap",
+    "7f35ece1bf8d7a1584019192d98e6fe8cb27e42c R136 R7: threshold spectral remap",
+    "82097ced629023425d6437f47946a282b6b9c43c R136 R8: threshold spectral remap",
+    "55b48c2910f62db77ae834849f625dd9d6770c03 R136 R9: threshold spectral remap",
+    "14c7d50499ea2bdd62926e0b9b31bcd88a059005 R136 R10: threshold spectral remap",
+    "ea3aa8bbbe261eae21bb77cf4850451f0530fdb6 R136 C1: threshold spectral remap",
+    "3ee2d161ac56470b382b07d3e558802f72ab9c79 R136 C2: threshold spectral remap",
+    "949f6898ee284ccefaf99977c348158864956217 R136 C3: threshold spectral remap",
+    "1d90922b62a6b59b73dfbb48ec8577f8fc22de48 R136 C4: threshold spectral remap",
+    "33ad5f1b309435bce732d9d7828fcca62ca5236b R136 C5: conservative remap and threshold-resolved spectral moments",
+    "61f8d350da8f3b4fea724ee7df9ff64403bcfd0d R136 C6: actual spectral stock capture from exact owner stages",
+    "de25812ceee2a1a3849ba82de1af96f075965e3b R136 C7: threshold crossing and spectral grid-time decomposition",
+    "2544ad76123578a0e5d9471e90a902482ce53e1c R136 C8: controlled native chemistry on alternate spectral representations",
+    "3bbe4a2b0347d1cc558ea72b5216e4c5eabe6ae2 R136 C9: replay threshold-resolved remap and local chemistry evidence"
+  ],
+  "scope": "actual historical AX08 represented point-mass spectral remap and local chemistry; 15 windows, no new full owner trajectory",
+  "counts": {
+    "checkpoint_windows": 15,
+    "macro_steps": 240,
+    "half_stages": 480,
+    "grid_time_cases": 300,
+    "local_native_chemistry_variants": 60,
+    "scoped_tests_passed": 187
+  },
+  "audit": {
+    "actual_windows_replayed": 15,
+    "macro_steps_replayed": 240,
+    "half_stages_replayed": 480,
+    "grid_time_cases_replayed": 300,
+    "chemistry_variants_replayed": 60,
+    "maxima": {
+      "sigma_relative": 0.0,
+      "stock_abs": 0.0,
+      "escape_N_abs": 1.675786923506853e-16,
+      "escape_U_abs": 1.2660770869199478e-15,
+      "work_abs": 9.643016094830481e-15,
+      "r135_spectral_abs": 6.432156443212343e-20,
+      "telescoping_event_abs": 7.792703114739563e-20,
+      "number_residual": 3.7133585594449625e-16,
+      "energy_residual_eV": 6.190550459403421e-15
+    },
+    "chemistry_number_closure": 1.7763568394002505e-15,
+    "chemistry_energy_residual_change_eV": 3.65152352799214e-13,
+    "scope": "same-host source/array replay, actual historical checkpoints and local counterfactual chemistry; no independent subagent, no global IVP"
+  },
+  "capture_receipt_sha256": "34b39a4df1c57cc9ab30463108f873b7881ea689485c9e6135ddaaa27bf33a90",
+  "spectral_receipt_sha256": "51a698c4f45d72dabcded2ca1c004d54bc5a7bcc42c6a1c343591044bbc79771",
+  "chemistry_receipt_sha256": "f8ab6fbd99d2e4d7e3d365309f1cc4be35546287c436192fd06ff891811d3340",
+  "backup": {
+    "path": "/home/cosmosapjw/research_cycle_backups/htt_r136_threshold_remap_3bbe4a2b0_20261129.tar.gz",
+    "bytes": 4369155,
+    "sha256": "ab17f19f870ee1d9b8026364e9232645e803a486af01aeace2ca4cc61b79d950",
+    "verified_members": 61
+  },
+  "cleanup": {
+    "removed_scratch": "/home/cosmosapjw/htt-r136-native.j2zJew",
+    "logical_file_bytes_removed": 31428327,
+    "backup_bytes_added": 4369155,
+    "net_logical_file_bytes": 27059172,
+    "primary_worktree_count": 1,
+    "preexisting_tracked_changes_preserved": [
+      "M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/ACQUISITION_STATUS.json",
+      " M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/MERGED.json",
+      " D legacy/research_supplements_20261123/COMPONENT_INDEX.json",
+      " D legacy/research_supplements_20261123/CONSOLIDATION_DECISIONS.md",
+      " D legacy/research_supplements_20261123/COVERAGE.json",
+      " D legacy/research_supplements_20261123/EXACT_HELPER_PROVENANCE.json",
+      " D legacy/research_supplements_20261123/FILE_CATALOGUE.json.gz",
+      " D legacy/research_supplements_20261123/README.md",
+      " D legacy/research_supplements_20261123/legacy_exact_helpers.py",
+      " D legacy/research_supplements_20261123/research_primitives.py",
+      " D legacy/research_supplements_20261123/response_primitives.py",
+      " M scripts/r100/source_intake.py",
+      " M scripts/r102/acquire_commander_pair.py",
+      " M scripts/r105/commander_ensemble.py",
+      " M tests/obsstat/test_r102_acquire_commander.py"
+    ],
+    "older_unique_backups": "retained",
+    "historical_owner_inputs": "retained in place"
+  },
+  "producer_heads_at_closeout": {
+    "bass": {
+      "branch": "research/r109-native-nonlinear-sky-20261124",
+      "local_head": "baf539ed727ce398bdb9f86b2d4279b36f43a1bf",
+      "remote_head": "baf539ed727ce398bdb9f86b2d4279b36f43a1bf",
+      "intake_head": "067fc15d17e9dfbe924e206e6d8431d06caedf48"
+    },
+    "rec": {
+      "branch": "research/r109-finite-tilt-ray-thomson-20261124",
+      "local_head": "0f14aab9473b13147f2106d8b1023b5573beeefb",
+      "remote_head": "0f14aab9473b13147f2106d8b1023b5573beeefb",
+      "intake_head": "9acca47dfb3bd77dbc54b2060c9a7159d9d8f2a2"
+    },
+    "rei": {
+      "branch": "research/htt-tilted-thomson-20261124",
+      "local_head": "270864451a83d076a6c51133e666d70a792cb5ab",
+      "remote_head": "270864451a83d076a6c51133e666d70a792cb5ab",
+      "intake_head": "154f910eb591c6f5f75a63d93990ddc623dd6b02"
+    }
+  },
+  "R78": "unchanged",
+  "limitations": [
+    "Exact moving reference is for represented atoms, not unknown original continuum spectrum; nodal mass at 13.6 escapes under any positive redshift",
+    "Guard4 uses two immediate-left binary64 threshold nodes, not yet integrated in actual full owner injection/redshift/chemistry sequence",
+    "Local alternative chemistry uses identical final gas, same elapsed half-stage duration, no injection or expansion; do not infer whole-history correction or new CMB effect",
+    "R135 stage attribution extended only over the same 15 windows, not all historical steps",
+    "C4T producer common-bin near-tie error is a different transport method; no claim it is fixed",
+    "No new HTT/BASS sky calculation or qualified source-history substitution; AX11 odd, REC join and low-z gates unresolved",
+    "C6 initial column-layout mismatch corrected and rerun before publication; independent native reviewer NOT_RUN; 187 tests scoped, not full repo"
+  ],
+  "next": "R137: implement threshold-aware multi-step transport on actual historical owner snapshots with a bounded autonomous restart. Compare native, guard and physically reconstructed subcell representations (especially 13.6 eV boundary mass) at matched injected N/U and independent spectral quadrature. Validate absorption, thermal balance, event topology, angular covariance and convergence of actual abundance differences over 16/64/256 macro steps at selected z, distinguish true source uncertainty from representation error. Only propagate validated source contrasts to HTT, retain all unresolved coupled/low-z gates."
+}
