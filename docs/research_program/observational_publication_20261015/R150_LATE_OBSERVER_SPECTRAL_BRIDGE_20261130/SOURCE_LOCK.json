@@ -1,0 +1,84 @@
+{
+  "schema": "htt.r150.sources.1",
+  "tables": {
+    "raw": {
+      "path": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/INPUTS/raw.tsv",
+      "sha256": "ef9f2af60ec413b5948504e9ae5f3b7c1caa330764d2bdc235a35b8bc5f2ef93",
+      "origin": "/home/cosmosapjw/htt-r148-consumer.9b1p9gs0/probes/raw.tsv",
+      "source_scope": "exact R147 archived table"
+    },
+    "VIh_actual": {
+      "path": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/INPUTS/VIh_actual.tsv",
+      "sha256": "906969287a85acaac968ecbd854e21ffc1665a51f440aad883bd664e5f903c74",
+      "origin": "/home/cosmosapjw/htt-r148-consumer.9b1p9gs0/probes/VIh_actual.tsv",
+      "source_scope": "actual independent VIh REC trace difference remapped to common grid; not new chemistry"
+    },
+    "REC_full": {
+      "path": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/INPUTS/REC_full.tsv",
+      "sha256": "180d711e7961dea4b8ecc74b281f679a894a5ac40dcab8073a7ac2fcc15c2017",
+      "origin": "/home/cosmosapjw/htt-r148-consumer.9b1p9gs0/probes/REC_full.tsv",
+      "source_scope": "exact R147 archived table"
+    },
+    "REI_full": {
+      "path": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/INPUTS/REI_full.tsv",
+      "sha256": "f801bc3c9b5a166ce87f574490e59840c231a51b07a2ab859f8943c944f95c4f",
+      "origin": "/home/cosmosapjw/htt-r148-consumer.9b1p9gs0/probes/REI_full.tsv",
+      "source_scope": "exact R147 archived table"
+    }
+  },
+  "geometries": {
+    "VIh": {
+      "path": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/INPUTS/VIh.lie",
+      "sha256": "b5aea477eb941067dd25c4653a72f22a879d5e1ed547957d9c730db9bdd02547",
+      "initial_geometry": {
+        "K": 5.833333333333333e-05,
+        "omega_E": 0.9999415873389712,
+        "required_flux_over_E": [
+          2.3001343569685143e-06,
+          4.1669100669719457e-07,
+          1.4118040459883446e-22
+        ],
+        "jacobi_norm": 0.0
+      }
+    },
+    "VIIh": {
+      "path": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/INPUTS/VIIh.lie",
+      "sha256": "0324905d35012b5e214bba32f06d5d8bb39a1617e6f27c499c7b7348c87d8879",
+      "initial_geometry": {
+        "K": 2.5e-05,
+        "omega_E": 0.9999749206723045,
+        "required_flux_over_E": [
+          1.500037619935026e-06,
+          1.0833605032864077e-06,
+          1.4117569846732122e-22
+        ],
+        "jacobi_norm": 0.0
+      }
+    }
+  },
+  "binary": {
+    "path": "/home/cosmosapjw/htt-r150-analysis/binaries/homogeneous_sky",
+    "sha256": "ddc43f13b1576a5939e72ffcc26533d761fa9523948322c33524404305e90667",
+    "origin": "/home/cosmosapjw/htt-r148-consumer.9b1p9gs0/binaries/homogeneous_sky"
+  },
+  "anchors": {
+    "z_emit": 1600.0,
+    "duration": 7.3783837129967145,
+    "n_h0_m3": 0.18971712352134673,
+    "n_h_emit_m3": 778539276.2839901,
+    "h_emit_s": 9.513811410961976e-14,
+    "omega_lambda_emit": 3.610288143119805e-10,
+    "dust_fraction": 0.6813875213068796,
+    "omega_matter_emit": 0.6813875210608791,
+    "omega_radiation_emit": 0.31861247857809205
+  },
+  "neutrino_fraction": 0.4082846699067635,
+  "baseline_for_geometry": {
+    "VIh": "VIh_actual",
+    "VIIh": "REC_full",
+    "FLRW": "raw"
+  },
+  "scope": "exact source copies; separate conditional late completion",
+  "prior_input_index_sha256": "5ebeeae2b18b126f61bf99264a0899f484fa9bbb138908560eae4d98c5ea2b24",
+  "R146_VIIh_baseline_sha256": "180d711e7961dea4b8ecc74b281f679a894a5ac40dcab8073a7ac2fcc15c2017"
+}
