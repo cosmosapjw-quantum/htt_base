@@ -1,0 +1,122 @@
+{
+  "original_receipts": 43,
+  "time_source_runs": 30,
+  "signed_runs": 8,
+  "smokes": 5,
+  "direct_stages": 6464,
+  "rhs": 51712,
+  "maxima": {
+    "moment_abs": 1.4907779871675686e-19,
+    "implicit_residual_abs": 1.4659165537261182e-14,
+    "species_abs": 8.548717289613705e-15,
+    "charge_abs": 8.528198763499417e-15,
+    "photon_abs": 1.0733120663942997e-12,
+    "absorption_abs": 3.317712857914268e-15,
+    "direct_source_cumulative_abs": 8.674551311635414e-12,
+    "stage_absorption_abs": 6.056285572868247e-20,
+    "reevaluation_gap": 0.0
+  },
+  "independent_finite_output_checks": {
+    "early": {
+      "finite_discrepancies": 15,
+      "q8_heat_HeII_relative": 6.330250044577053e-05,
+      "q8_parent_N_rel": 2.220446049250313e-16,
+      "q8_parent_U_rel": 4.440892098500626e-16
+    },
+    "late": {
+      "finite_discrepancies": 15,
+      "q8_heat_HeII_relative": 6.330250044577053e-05,
+      "q8_parent_N_rel": 2.220446049250313e-16,
+      "q8_parent_U_rel": 4.440892098500626e-16
+    }
+  },
+  "fresh_exact_replays": [
+    {
+      "original": "refine_exp_o2_q4_n32__ZERO_early.npz",
+      "replay": {
+        "path": "audit_exp_o2_q4_n32__ZERO_early.npz",
+        "sha256": "b12e38a50f1668c7d9503d2a882da55051fa4ebe28a3223438e81124201c58e3",
+        "stdout_sha256": "ae0bd592963ee501339c4f21841322da4532097fc9fde7bc3fd7313e6ae9b57f",
+        "a_range": [
+          0.047619047619047616,
+          0.047620000009523863
+        ],
+        "accepted": 32,
+        "rhs_all": 256,
+        "rhs_accepted_state": 256,
+        "max_nodes": 721,
+        "terminal_dense_slots": 4416,
+        "terminal_nonzero": 3072,
+        "stage_count": 32,
+        "stage_max_abs_residual": 1.0945031519153008e-16,
+        "stage_max_absorption_residual": 2.0514079191315086e-22,
+        "stage_max_reevaluation_stock_gap": 0.0,
+        "budget": {
+          "max_species_abs": 8.574228651435584e-17,
+          "max_charge_abs": 8.568775876837634e-17,
+          "max_photon_abs": 6.5843576759221e-21,
+          "max_absorption_abs": 1.0587911840678754e-22,
+          "terminal_species_residual": [
+            -8.574228651435584e-17,
+            6.5188449714079e-20,
+            -4.783085535484588e-29
+          ],
+          "terminal_charge_residual": -8.568775876837634e-17,
+          "terminal_photon_residual": -1.641126335305207e-21,
+          "terminal_absorption_residual": 1.0587911840678754e-22
+        },
+        "elapsed_s": 0.26002644503023475,
+        "window": "ZERO_early",
+        "method": "exp",
+        "order": 2,
+        "q": 4,
+        "steps": 32
+      },
+      "exact_arrays": true
+    },
+    {
+      "original": "signed_exp_o2_q8_n128__SHEAR_MINUS_late.npz",
+      "replay": {
+        "path": "audit_exp_o2_q8_n128__SHEAR_MINUS_late.npz",
+        "sha256": "36a9c26a892e0d951094669aafbb2d96a2dd6f88b53caaa1e5fab8aef01baad1",
+        "stdout_sha256": "31cd1ecb91a1ff44d16fb7c428b313c0bfee70f6e57ce29152cf590e147b5b8d",
+        "a_range": [
+          0.14284131573831335,
+          0.14284417259319657
+        ],
+        "accepted": 128,
+        "rhs_all": 1024,
+        "rhs_accepted_state": 1024,
+        "max_nodes": 1538,
+        "terminal_dense_slots": 12304,
+        "terminal_nonzero": 3072,
+        "stage_count": 128,
+        "stage_max_abs_residual": 2.3231869105875234e-15,
+        "stage_max_absorption_residual": 5.293955920339377e-21,
+        "stage_max_reevaluation_stock_gap": 0.0,
+        "budget": {
+          "max_species_abs": 1.5543122344752192e-15,
+          "max_charge_abs": 1.798908244587949e-15,
+          "max_photon_abs": 8.564318958875772e-14,
+          "max_absorption_abs": 6.331198586229103e-16,
+          "terminal_species_residual": [
+            -5.551115123125783e-16,
+            -2.138173739083503e-16,
+            2.8643941123731264e-19
+          ],
+          "terminal_charge_residual": -8.669280571194093e-16,
+          "terminal_photon_residual": 8.564318958875772e-14,
+          "terminal_absorption_residual": 4.536301889679351e-16
+        },
+        "elapsed_s": 1.3816213319078088,
+        "window": "SHEAR_MINUS_late",
+        "method": "exp",
+        "order": 2,
+        "q": 8,
+        "steps": 128
+      },
+      "exact_arrays": true
+    }
+  ],
+  "scope": "same-host independent raw-array audit; native subagent NOT_RUN; finite comparisons only"
+}
