@@ -1,0 +1,9 @@
+{
+  "tool": "Wolfram wolframlanguageevaluator",
+  "date_utc": "2026-11-29",
+  "query_scope": "independent symbolic spectral derivatives, cubic polarized matrix fourth-root replay, finite-bound kernel integral",
+  "input_code": "n=1/(Exp[x]-1); d[f_]:=-x D[f,x]; g=d[n]; yy=d[d[n]]-3g; identities={FullSimplify[yy-g*(x Coth[x/2]-4),x>0],FullSimplify[d[d[d[n]]]-(x^3 Exp[-x](1+4 Exp[-x]+Exp[-2x])/(1-Exp[-x])^4-3x^2 Exp[-x](1+Exp[-x])/(1-Exp[-x])^3+x Exp[-x]/(1-Exp[-x])^2),x>0]}; delta={{a+q,u},{u,a-q}}; th=delta e/4-3 MatrixPower[delta,2] e^2/32+7 MatrixPower[delta,3] e^3/128; expansion=Map[Normal[Series[#,{e,0,3}]]&,MatrixPower[IdentityMatrix[2]+th,4]-IdentityMatrix[2]-e delta,{2}]; integral=Integrate[t^2/12,{t,0,3}]+Integrate[t(1-t/4),{t,3,4}]; coeff=Table[Binomial[1/4,2 k],{k,1,4}]; {identities,expansion,integral,coeff}",
+  "output": "{{0, 0}, {{0, 0}, {0, 0}}, 7/6, {-3/32, -77/2048, -1463/65536, -129789/8388608}}",
+  "result": "both derivative identities zero; matrix replay zero through cubic order; kernel moment and coefficients match derivation",
+  "scope": "symbolic identities only; native execution and observational assumptions require separate evidence"
+}

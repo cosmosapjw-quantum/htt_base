@@ -1,0 +1,6 @@
+[
+  {"class":"runtime_environment", "command":"python -m pytest -q r150_spectral/test_spectral_observables.py", "exit_code":1, "stderr":"No module named pytest", "resolved_by":"Converted same independent tests to standard-library unittest; no dependency download required."},
+  {"class":"runtime_environment", "command":"python3 -m pytest -q r150_spectral/test_spectral_observables.py", "exit_code":1, "stderr":"No module named pytest", "interpreter":"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"},
+  {"class":"runtime_environment", "command":"uv pip install --offline --target r150_spectral/test_runtime pytest", "exit_code":1, "stderr":"pytest unavailable in offline package cache", "mutation":"No package installed; no network transfer"},
+  {"class":"test_reference_roundoff", "command":"python r150_spectral/test_spectral_observables.py -v", "exit_code":1, "observed":"fully polarized I=Q=8 fourth root scalar term -1.1102230246251565e-16 versus exact zero", "cause":"test used relative-only default tolerance at an exactly zero analytic reference", "correction":"Set explicit 2e-15 absolute roundoff tolerance for this boundary reference; production code unchanged; all nonzero and tiny-polarization checks retain original tolerances."}
+]
