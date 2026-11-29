@@ -1,0 +1,371 @@
+{
+  "schema": "htt.r150.observer_analysis.v1",
+  "scope": "dimensionless bolometric host-observer fields and cold spectral moments on accepted native history",
+  "units": "dimensionless; physical K_CMB needs a declared spectrum, temperature and instrument response",
+  "sample_count": 450,
+  "eta_end": 7.3783837129967145,
+  "proper_depth_end": 32.59394576612388,
+  "solid_angle": {
+    "normal_sum": 12.566370614359172,
+    "observer_sum": 12.56637061435917,
+    "normal_minus_4pi": 0.0,
+    "observer_minus_4pi": -1.7763568394002505e-15
+  },
+  "normalization": {
+    "Ibar_centered_B4": 1.0057389979527531,
+    "matrix_t0_in_Ibar_quarter_power_units": 0.995953195288349,
+    "matrix_monopole_in_centered_temperature_units": 0.9973790736167295,
+    "native_scalar_monopole_in_centered_temperature_units": 0.9973791363352612,
+    "native_temperature_mean": 7.113195277594935e-17,
+    "matrix_temperature_mean": 3.830746198377283e-18,
+    "matrix_common_rescaling": "[(1+theta_I)/t0-1,theta_Q/t0,theta_U/t0]"
+  },
+  "matrix_reconstruction": {
+    "before_monopole_rescaling": {
+      "max_abs": 1.1102230246251565e-15,
+      "l2": 1.0752555093181982e-14,
+      "relative_l2": 3.39001349002984e-16
+    },
+    "after_common_monopole_rescaling": {
+      "max_abs": 1.3322676295501878e-15,
+      "l2": 1.1636176096569143e-14,
+      "relative_l2": 3.6095723577830926e-16
+    }
+  },
+  "harmonics": {
+    "matrix_minus_native_bolometric": {
+      "ell_min": 2,
+      "ell_max": 8,
+      "first_channel_rms": [
+        0.051731085479338856,
+        0.00019842105143267662,
+        4.04585037359377e-05
+      ],
+      "second_channel_rms": [
+        0.05173105575734215,
+        0.00018462180520789455,
+        4.284951743258889e-05
+      ],
+      "difference_channel_rms": [
+        4.155490844443297e-08,
+        2.658858859171303e-05,
+        3.825144554184482e-06
+      ],
+      "difference_joint_rms": 2.686236216288872e-05,
+      "difference_relative_joint": 0.0005192660672555854,
+      "difference_relative_channels": [
+        8.032874611984912e-07,
+        0.14401651290199868,
+        0.08926925630381302
+      ],
+      "max_abs_coefficient_difference": 5.202649261814984e-05
+    },
+    "observer_grid_native_minus_native_LOS": {
+      "ell_min": 2,
+      "ell_max": 8,
+      "first_channel_rms": [
+        0.05173105575734215,
+        0.00018462180520789455,
+        4.284951743258889e-05
+      ],
+      "second_channel_rms": [
+        0.051731055449002125,
+        0.00018462180410915434,
+        4.2849519120979584e-05
+      ],
+      "difference_channel_rms": [
+        6.981113704175946e-09,
+        6.428245851061106e-11,
+        1.2614246335190862e-11
+      ],
+      "difference_joint_rms": 6.981421051928897e-09,
+      "difference_relative_joint": 1.3495518573964454e-07,
+      "difference_relative_channels": [
+        1.3495015022568242e-07,
+        3.481845431030736e-07,
+        2.94384781765609e-07
+      ],
+      "max_abs_coefficient_difference": 7.971078180388784e-09
+    },
+    "matrix_minus_native_LOS": {
+      "ell_min": 2,
+      "ell_max": 8,
+      "first_channel_rms": [
+        0.051731085479338856,
+        0.00019842105143267662,
+        4.04585037359377e-05
+      ],
+      "second_channel_rms": [
+        0.051731055449002125,
+        0.00018462180410915434,
+        4.2849519120979584e-05
+      ],
+      "difference_channel_rms": [
+        4.316999625718496e-08,
+        2.6588588428585e-05,
+        3.825145706159274e-06
+      ],
+      "difference_joint_rms": 2.686236471248594e-05,
+      "difference_relative_joint": 0.000519266119635916,
+      "difference_relative_channels": [
+        8.345083215969389e-07,
+        0.14401651287550502,
+        0.08926927967054926
+      ],
+      "max_abs_coefficient_difference": 5.202649232286681e-05
+    },
+    "LOS_comparison_scope": "independent spectral-B4 observer-grid projection versus bolometric backward-characteristic native LOS; angular and source-replay differences included"
+  },
+  "observer_moments": {
+    "number_temperature": {
+      "mean": 0.9973643539515877,
+      "min": 0.9160248894408928,
+      "max": 1.1125518369226235,
+      "rms": 0.9986979785710256,
+      "std": 0.05159455270263754
+    },
+    "energy_temperature": {
+      "mean": 0.9973791363352603,
+      "min": 0.9160528529066951,
+      "max": 1.1125855319196962,
+      "rms": 0.9987128089844312,
+      "std": 0.05159586449226071
+    },
+    "y_log": {
+      "mean": 1.481050710533017e-05,
+      "min": 7.372994612690233e-06,
+      "max": 3.246865308002833e-05,
+      "rms": 1.622268291394019e-05,
+      "std": 6.619993973502661e-06
+    },
+    "y_energy": {
+      "mean": 1.481103347075579e-05,
+      "min": 7.373103335858168e-06,
+      "max": 3.2470761598174e-05,
+      "rms": 1.622335530196954e-05,
+      "std": 6.620464091141559e-06
+    }
+  },
+  "normal_moments": {
+    "number_temperature": {
+      "mean": 0.9973643539507064,
+      "min": 0.9160248965607453,
+      "max": 1.1125518373141507,
+      "rms": 0.9986979785710255,
+      "std": 0.05159455271967016
+    },
+    "energy_temperature": {
+      "mean": 0.997379136334371,
+      "min": 0.9160528600267649,
+      "max": 1.1125855323112352,
+      "rms": 0.9987128089844312,
+      "std": 0.051595864509451944
+    },
+    "y_log": {
+      "mean": 1.4810507088663224e-05,
+      "min": 7.372994612761356e-06,
+      "max": 3.246865308004221e-05,
+      "rms": 1.622268289634684e-05,
+      "std": 6.619993967677063e-06
+    },
+    "y_energy": {
+      "mean": 1.4811033454087707e-05,
+      "min": 7.373103335929294e-06,
+      "max": 3.2470761598187875e-05,
+      "rms": 1.622335528437494e-05,
+      "std": 6.620464085315395e-06
+    }
+  },
+  "observer_variance": {
+    "mean": 2.8996274542321614e-05,
+    "min": 1.4258279519476072e-05,
+    "max": 7.639564943113901e-05,
+    "rms": 3.2215572580339176e-05,
+    "std": 1.403777686620689e-05
+  },
+  "observer_mean_log_temperature": {
+    "mean": -0.004001655047451834,
+    "min": -0.0877964472936743,
+    "max": 0.10655708766525206,
+    "rms": 0.05132830044589986,
+    "std": 0.05117207425486844
+  },
+  "observer_M0": {
+    "mean": 1.000000000000004,
+    "min": 1.0000000000000033,
+    "max": 1.0000000000000049,
+    "rms": 1.000000000000004,
+    "std": 2.884940263795114e-16
+  },
+  "moment_definition_residuals": {
+    "y_log_vs_native_y_m": {
+      "max_abs": 6.938893903907228e-17,
+      "l2": 4.6952695810308e-16,
+      "relative_l2": 1.430138490886589e-12
+    },
+    "screen_trace_vs_native_B4": {
+      "max_abs": 8.881784197001252e-16,
+      "l2": 5.617333549722722e-15,
+      "relative_l2": 2.490289204736603e-16
+    }
+  },
+  "moment_necessary_diagnostics": {
+    "history_ranges": {
+      "mean_variance": {
+        "initial": 0.0,
+        "final": 2.8996274509468665e-05,
+        "min": 0.0,
+        "max": 2.8996274509468665e-05
+      },
+      "min_variance": {
+        "initial": 0.0,
+        "final": 1.4258279519476058e-05,
+        "min": 0.0,
+        "max": 1.4258279519476058e-05
+      },
+      "max_variance": {
+        "initial": 0.0,
+        "final": 7.639564943114942e-05,
+        "min": 0.0,
+        "max": 7.639564943114942e-05
+      },
+      "mean_y_m": {
+        "initial": 0.0,
+        "final": 1.4810507088661999e-05,
+        "min": 0.0,
+        "max": 1.4810507088661999e-05
+      },
+      "min_y_m": {
+        "initial": 0.0,
+        "final": 7.372994612752683e-06,
+        "min": 0.0,
+        "max": 7.372994612752683e-06
+      },
+      "max_m0_defect": {
+        "initial": 2.220446049250313e-16,
+        "final": 4.6629367034256575e-15,
+        "min": 2.220446049250313e-16,
+        "max": 4.884981308350689e-15
+      },
+      "min_primary_eigenvalue": {
+        "initial": 0.0,
+        "final": 7.123952776668521e-06,
+        "min": 0.0,
+        "max": 7.2413625906471915e-06
+      },
+      "min_log_gram_eigenvalue": {
+        "initial": 0.0,
+        "final": 4.163492382091079e-06,
+        "min": 0.0,
+        "max": 4.209416572997715e-06
+      }
+    },
+    "observer_min_primary_eigenvalue": 7.123956050026471e-06,
+    "observer_min_log_gram_eigenvalue": 4.163492383442906e-06,
+    "observer_variance_negative_count": 0,
+    "observer_y_log_negative_count": 0,
+    "scope": "sampled necessary moment diagnostics; signed values retained without clipping"
+  },
+  "lorentz": {
+    "beta": [
+      7.772553767031424e-09,
+      -2.6576889969689255e-10,
+      -3.581940708163084e-11
+    ],
+    "beta_norm": 7.777178678631741e-09,
+    "doppler_min": 0.9999999922274465,
+    "doppler_max": 1.000000007772554,
+    "propagation_direction": {
+      "max_abs": 0.0,
+      "l2": 0.0,
+      "relative_l2": 0.0
+    },
+    "solid_angle_weights": {
+      "max_abs": 6.938893903907228e-18,
+      "l2": 5.1838924810684634e-17,
+      "relative_l2": 8.012116451790702e-17
+    },
+    "B3_scalar": {
+      "max_abs": 4.440892098500626e-16,
+      "l2": 3.933073774202345e-15,
+      "relative_l2": 1.7837582559254172e-16
+    },
+    "B4_scalar": {
+      "max_abs": 6.661338147750939e-16,
+      "l2": 3.8218127502839276e-15,
+      "relative_l2": 1.6942948020287244e-16
+    },
+    "M0_scalar": {
+      "max_abs": 4.440892098500626e-16,
+      "l2": 2.5799251709695548e-15,
+      "relative_l2": 1.2161883888976187e-16
+    },
+    "mean_log_temperature_shift": {
+      "max_abs": 4.163336342344337e-17,
+      "l2": 1.9131368688928664e-16,
+      "relative_l2": 1.8135325260492253e-16
+    },
+    "variance_invariance": {
+      "max_abs": 1.0408340855860843e-17,
+      "l2": 2.9658714266317205e-17,
+      "relative_l2": 4.443266239555797e-14
+    },
+    "y_log_invariance": {
+      "max_abs": 1.942890293094024e-16,
+      "l2": 1.3083751931597716e-15,
+      "relative_l2": 3.985197637677731e-12
+    },
+    "scope": "paired-ray finite Lorentz transformation; raw residuals without admission threshold"
+  },
+  "geometry_diagnostics": {
+    "gauss": {
+      "min": 0.0,
+      "max": 0.00019212938645996047,
+      "max_abs": 0.00019212938645996047
+    },
+    "jacobi_norm": {
+      "min": 0.0,
+      "max": 9.258466143774463e-20,
+      "max_abs": 9.258466143774463e-20
+    },
+    "min_screen_eigenvalue": {
+      "min": 5.3538473778319586e-14,
+      "max": 0.4999999925494193,
+      "max_abs": 0.4999999925494193
+    },
+    "max_screen_leak": {
+      "min": 2.0251804874048532e-29,
+      "max": 1.5109033182856192e-16,
+      "max_abs": 1.5109033182856192e-16
+    },
+    "collision_energy_defect": {
+      "min": 0.0,
+      "max": 5.020402090963654e-14,
+      "max_abs": 5.020402090963654e-14
+    },
+    "codazzi_norm_max": 7.250192311391476e-11
+  },
+  "native_report": {
+    "spectral_sampled_necessary_checks": "PASS_SCOPED",
+    "spectral_sampled_absolute_tolerance": "1e-9",
+    "spectral_route": "harmonic",
+    "spectral_lmax": "12",
+    "spectral_grid": "15x30",
+    "spectral_scope": "cold_fixed_accepted_history_independent_gain_normalization_no_feedback",
+    "spectral_center": "log(T/T_emit)+eta",
+    "spectral_collision_events": "9335",
+    "spectral_number_collision_defect": "2.00122015037291420e-16",
+    "spectral_rest_energy_collision_defect": "1.56870060062609979e-16",
+    "spectral_number_continuity_trapezoid_defect": "-3.85370554450937750e-10",
+    "spectral_bolometric_integral_relative_gap": "3.75144360020840395e-12",
+    "spectral_bolometric_screen_relative_gap": "3.84679559796912944e-12",
+    "spectral_wall_s": "12.022095962",
+    "observer_frame": "host",
+    "observer_beta_used": "[7.772553767031424e-9, -2.6576889969689255e-10, -3.581940708163084e-11]",
+    "duration": "7.3783837129967145",
+    "steps": "2048",
+    "route": "harmonic_lmax12_grid15x30",
+    "lie_type_initial": "VI_h",
+    "lie_type_final": "VI_h"
+  }
+}
