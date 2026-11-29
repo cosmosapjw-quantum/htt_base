@@ -1,0 +1,56 @@
+{
+  "schema": "r149.final_c9_independent_review.1",
+  "evidence_sha256": {
+    "program_delivery/program_plan.py": "e95cfe4ed815c4d42320c815fb61bf646f3d2006118fa264ff7d9c1794fa8a7f",
+    "program_delivery/program_jobs.json": "531a86226273a7ae0792373baa147a389c74c3df196215d241917d07bf4350e3",
+    "program_delivery/test_program_plan.py": "031cb04b1a7b8bb2bdb7f4e7c3135ccad01c186c2711afd5507a130689aa51fb",
+    "acquire_work/acquire.py": "c553f825d79793edd49757a4c70b969e8202da13339f8d3d97ac8cd7c90bb923",
+    "acquire_work/test_acquire.py": "eca4affb85e2cf539909e0cc180e10b5e9d7ac5976c4349e8ad4fb89f734bf1f",
+    "analyze_native.py": "4eb5c94ecfe63e7afa6bf24608461d40601f140547cbf2cf3a36909940d41d70",
+    "native_small.npz": "3a232ed5987c11afcad4894d7fea59e66e0a94217589503058de03ce0c2e0a04",
+    "program_delivery/analyze_components.py": "d17d7e1d3f500cdc5bfa7455194286cb807e71cdf0e1e4605ba9151818de041d",
+    "program_delivery/COMPONENT_INPUTS.npz": "616369bd633c27d322f89270586fa5e6bab00bb2fa81776b3a02908398dcbb48",
+    "program_delivery/COMPONENT_PROVENANCE.json": "ff82c8fded758cbb8a364f4d59d8a6fe35d4e3093dc8e089119a7d0e513a6ceb",
+    "codepack.json": "1428265a68bf376542a93fa1477dfc32fbd640b04d64afe04de75e07822142ca"
+  },
+  "prior_scientific_closeout_sha256": "c67a6a03f6802929821e7e2ba4760daa43e68dddf468663321b99531eed94219",
+  "operational": {
+    "D1": "addressed, actual native and Commander file products both explicitly required; components separate two-file job. Commander module/product execution must be verified in final assembled checkout.",
+    "D2": "addressed, lexical executable, executable preflight",
+    "D3": "addressed, --sources matches downloader",
+    "D4": "addressed, incomplete historical inputs disable cache reuse and execution remains explicit",
+    "D5": "addressed, flock lifetime and under-lock check; explicit non-destructive downloader restart after partial/checkpoint mismatch",
+    "D6": "addressed, explicit quarantine and retry after checksum mismatch; prior failure remains recoverable",
+    "D7": "addressed, statically reachable package initializers included and closure re-resolved at run time",
+    "unit_tests_rerun": {
+      "program_plan": 10,
+      "acquisition": 34
+    },
+    "raw_downloads": 0
+  },
+  "native": {
+    "packaged_source_arrays": 131,
+    "geometries": 12,
+    "original_producer_check": "R148 analysis.py computes finite difference columns divided by 2eps, predictor M@coeff, actual and shape differences from raw ell2..8 baseline, basis/linear error decomposition. Confirmed arrays in local reduced transfer package match these definitions. Original high-volume NPZ files not reopened locally.",
+    "maximum_prediction_vs_M_coeff_abs": 5.169878828456423e-26,
+    "max_relative_singular_spectrum_error_direct_generalized_eigenproblem": 9.554490340920804e-12,
+    "physical_scope": "Finite source chart, common proper-rotation representation, fixed reference depth. Observational comparison or physical family selection does not follow from these gains."
+  },
+  "components": {
+    "source_low_alm_and_Gram_bytevalue_parity": true,
+    "component_npz_pinned_sha_matches": true,
+    "commander_direct_fit_max_abs_uK": 5.1514348342607263e-14,
+    "smica_common_fit_max_delta_vs_source_conversion_uK": 1.3877787807814457e-17,
+    "SMICA_ell2_beam_times_pixwin": [
+      1.0002755725124808,
+      0.9991481082113607
+    ],
+    "relative_SMICA_minus_Commander_native_response_TEB": [
+      0.0710695305917871,
+      0.551491017348197,
+      0.17113546255046164
+    ],
+    "physical_scope": "One shared sky. Reparameterizing the ell2 column via Commander_response/SMICA_response retains the mask, omitted-alm leakage and measurement error. No SMICA/Commander joint noise or sky null is established."
+  },
+  "remaining_at_review": "Current r149_native catalogue enumerates C8_RESPONSES.npz and C6_ATLAS.npz; native load_sources verifies four data NPZ and four JSON receipts. Parent is adding the other six catalogue paths before target planning; reuse is already disabled. The science tests above directly use the local 131-array reduced package. Original-map FITS processing, target checkout output receipts and R78 acceptance are outside this local review."
+}

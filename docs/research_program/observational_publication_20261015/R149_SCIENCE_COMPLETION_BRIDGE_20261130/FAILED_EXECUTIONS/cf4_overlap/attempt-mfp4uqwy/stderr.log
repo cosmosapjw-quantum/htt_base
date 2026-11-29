@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r108/cf4_cf3_table3_overlap.py", line 510, in <module>
+    main()
+  File "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r108/cf4_cf3_table3_overlap.py", line 501, in main
+    res = build(a)
+          ^^^^^^^^
+  File "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r108/cf4_cf3_table3_overlap.py", line 228, in build
+    sha = {k: sha256_file(p) for k, p in paths.items()}
+              ^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r108/common.py", line 29, in sha256_file
+    with open(path, "rb") as fh:
+         ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/cosmosapjw/Downloads/htt_r108/cf4/D01/vizier_J_AJ_152_50_meta.html'
