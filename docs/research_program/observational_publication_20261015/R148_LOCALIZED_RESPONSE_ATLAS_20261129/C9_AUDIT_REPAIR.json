@@ -1,0 +1,18 @@
+{
+  "original_failure": "R145 independent dot-product audit: two zero-shear VIh ell2 TB sums exceed old absolute tolerance, original raw outputs intact",
+  "cases": [
+    {
+      "tag": "VIh_zero_shear_1600_high_raw",
+      "gap": 1.711486793246953e-24,
+      "sum_abs_products_per_m": 7.238339352657875e-08,
+      "eps_scale": 1.6072342018742247e-23
+    },
+    {
+      "tag": "VIh_zero_shear_1600_high_REI_full",
+      "gap": 1.6539158738360872e-24,
+      "sum_abs_products_per_m": 7.238299498891593e-08,
+      "eps_scale": 1.6072253525604358e-23
+    }
+  ],
+  "repair": "R148 consumer audit uses math.fsum of real products, scale-dependent conservative 64 epsilon sum|products| bound for l<=8, retains original tol and exact raw modes comparison. No producer or output change. Original R145 audit unchanged."
+}
