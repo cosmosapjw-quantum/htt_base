@@ -1,0 +1,188 @@
+{
+  "schema": "r149.independent_scientific_review.1",
+  "prepatch_scientific_disposition": {
+    "measurement_rank": "independently_reproduced",
+    "physical_null": "unqualified",
+    "orientation_stabilizer": "revision_required",
+    "small_sample_endpoint": "revision_required",
+    "floating_point_tie_semantics": "clarify"
+  },
+  "reviewed_files_sha256": {
+    "kernel_work/morphology_response.py": "554eaef2418ab6f5dc4253c9e17a0262284ceb79b96e81b30e54ca18584d6d5d",
+    "kernel_work/test_morphology_response.py": "0e7432ca7e2d38d65e81dcc633425e5c4b20d42cc7407305616eedd6d142f61c",
+    "kernel_work/DERIVATION.md": "e59836d028a7b8cad8b661dea65ddf4ece1fc8f7257f8d815e4ac1c1044623d3",
+    "mock_work/ensemble_response.py": "646ac3fef2512653c0d68f6b0bda3e89719bda567b91d886f64bc017a215a33f",
+    "mock_work/test_ensemble_response.py": "5ad7f05b573356a51f51387f43765aadaca4adc2c2fbfdbc9982c17d9a8d8c62",
+    "mock_work/DERIVATION.md": "58883cfd1d85f15388b8291d0dd2b5128f2bcf0b0fff18fee1bf26e6b3fbdd05",
+    "commander_receipts_snapshot.json": "cec6606a055d25b0eefadb48658bc6debef051cbc60853c8b2e121e38578b675",
+    "program_commander_samples.json": "b574faa1cd40ad9e7ea41b94b9898e1ab88bca311d13cf7c04ac2882d534746e",
+    "program_live_commander.json": "4d97377bd81d9a0c89444f5b46a11789527d220a3c1a9e3c4e053dd46942a6da"
+  },
+  "findings": [
+    {
+      "id": "R149-I1",
+      "severity": "high",
+      "finding": "Physical stabilizer spuriously gains a dimension after a common rotation",
+      "reproduction": "Set only each m=0 triplet to (ell/5,-0.3,1.25*ell), rotate about y by pi/2, and compare morphology nuisance profile rank.",
+      "correction": "Normalize the three radian tangent axes as a group before numerical rank selection; exercise rotated axisymmetric maps in both coordinate bases and under target weighting."
+    },
+    {
+      "id": "R149-I2",
+      "severity": "medium",
+      "finding": "Full-rank LOO endpoint N=p+2 rejected",
+      "reproduction": "Scalar rows 0,1,3 have finite directly computed squared distances 2, 1/18, 25/2.",
+      "correction": "Permit N>=p+2, retaining scatter and deletion-condition checks; update boundary tests and docs."
+    },
+    {
+      "id": "R149-I3",
+      "severity": "low",
+      "finding": "Inclusive rank compares floats; unequal roundoff can split exact algebraic ties",
+      "reproduction": "1D integer rows -3..3 assign different computed ranks to \u00b11.",
+      "correction": "Document tie semantics and their preservation of permutation equivariance."
+    }
+  ],
+  "evidence": {
+    "modules": {
+      "morphology": "554eaef2418ab6f5dc4253c9e17a0262284ceb79b96e81b30e54ca18584d6d5d",
+      "ensemble": "646ac3fef2512653c0d68f6b0bda3e89719bda567b91d886f64bc017a215a33f"
+    },
+    "input_count": {
+      "receipts": 299,
+      "unique_ids": 300,
+      "coordinate_observations": 15,
+      "paired_sources_with_exact_signal_plus_noise": 300
+    },
+    "original_source_hashes": {
+      "merged": "0dbdadf1fbe5e421f1fe8551a5a1515fd6bf007eebcc194aa9f1c6d05847114c",
+      "estimator": "8cd655f2e95a4cc53027aa67122bdd15265f641222cc91ab6fab60cdd2ee8102",
+      "split_receipt": "cc5dd3c84a1c45d879774a4580d80512bf4fae0edf57dc2c5e48f488fd873bd8"
+    },
+    "qr_refits": {
+      "joint15": {
+        "score": 49.6813691868123,
+        "max_deleted_raw_condition2": 189936.5397894678,
+        "max_deleted_correlation_condition2": 5.768504751117031,
+        "upper_rank": 1,
+        "winner": "observed"
+      },
+      "T5": {
+        "score": 1.095639085128434,
+        "max_deleted_raw_condition2": 1.6147511662619356,
+        "max_deleted_correlation_condition2": 1.5212982610090706,
+        "upper_rank": 287,
+        "winner": "00058"
+      },
+      "E5": {
+        "score": 4.506700747228199,
+        "max_deleted_raw_condition2": 1.966490689888034,
+        "max_deleted_correlation_condition2": 1.8170462941268664,
+        "upper_rank": 141,
+        "winner": "00018"
+      },
+      "B5": {
+        "score": 40.820943535133814,
+        "max_deleted_raw_condition2": 4.949779661658521,
+        "max_deleted_correlation_condition2": 3.8833646449371013,
+        "upper_rank": 1,
+        "winner": "observed"
+      },
+      "TE10": {
+        "score": 6.125730735963909,
+        "max_deleted_raw_condition2": 49844.24287161116,
+        "max_deleted_correlation_condition2": 4.232582936831211,
+        "upper_rank": 249,
+        "winner": "00058"
+      },
+      "TB10": {
+        "score": 42.01025670603641,
+        "max_deleted_raw_condition2": 187013.7081893245,
+        "max_deleted_correlation_condition2": 4.090532814676236,
+        "upper_rank": 1,
+        "winner": "observed"
+      },
+      "EB10": {
+        "score": 46.60101166697244,
+        "max_deleted_raw_condition2": 9.44612600765218,
+        "max_deleted_correlation_condition2": 4.3701832150670095,
+        "upper_rank": 1,
+        "winner": "observed"
+      }
+    },
+    "observed_global_rank": 3,
+    "n_score_comparisons": 2107,
+    "max_score_relative_error_vs_QR": 4.4699107131086555e-15,
+    "split_training_validation": {
+      "0": [
+        49.316321085285324,
+        1,
+        151
+      ],
+      "1": [
+        53.96458613623656,
+        1,
+        151
+      ]
+    },
+    "source_split_control": {
+      "hm1-hm2": {
+        "upper_counts": [
+          7,
+          1,
+          8
+        ],
+        "N": 8
+      },
+      "oe1-oe2": {
+        "upper_counts": [
+          6,
+          3,
+          8
+        ],
+        "N": 8
+      }
+    },
+    "rotation_sky_max_error": 2.0464845792949067e-14,
+    "rotation_reality_defect": 3.5108334685767013e-15,
+    "coords_inner_product_error": 3.3306690738754696e-16,
+    "signed_real_quadrupole_fit_max_error_vs_analytic_sign_convention": 3.552713678800501e-15,
+    "GLS_KKT_max_abs_Gram_error": 1.1546319456101628e-14,
+    "max_gain_error_vs_generalized_eigenproblem": 6.217248937900877e-15,
+    "source_depth_max_defect": 1.6653345369377348e-16,
+    "unit_source_metric_max_defect": 1.1144089353456912e-15,
+    "axisymmetric_before": {
+      "rank": 3,
+      "design_norms": [
+        5.092865807382649,
+        25.35103589838473,
+        25.35103589838473,
+        0.0
+      ],
+      "profiled_response_norm": 6.083881097226575
+    },
+    "axisymmetric_active_y_pi_over_two": {
+      "rank": 4,
+      "design_norms": [
+        5.09286580738265,
+        1.6005148941588386e-14,
+        25.351035898384737,
+        25.35103589838474
+      ],
+      "profiled_response_norm": 6.076938266058462
+    },
+    "N_eq_p_plus_two_outcome": "leave-one-out requires N>p+2",
+    "symmetric_1d_float_ranks": [
+      2,
+      4,
+      5,
+      7,
+      6,
+      4,
+      2
+    ],
+    "symmetric_minus_one_score_hex": "0x1.03b5cc0ed7303p-2",
+    "symmetric_plus_one_score_hex": "0x1.03b5cc0ed7301p-2"
+  },
+  "reproduction_script_sha256": "48bb25912303c43ba0ee10436e20d6cc651522e4e55c910306b873bea6c21022",
+  "review_md_sha256": "2b96f9a00d5f8258c886d265115e288b49522312f3272224dba7f5cfd2ca4895",
+  "scope": "Local byte-authenticated source receipts and estimator source, no full-resolution FITS rerun, remote jobs or external sources."
+}

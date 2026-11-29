@@ -1,0 +1,121 @@
+{
+  "schema": "r149.independent_scientific_review_closeout.1",
+  "prepatch_review_sha256": "c0dcf7855f424c6cf7271f3513ad0c4a1d361903e41635ec4619964b63520871",
+  "corrected_source_sha256": {
+    "kernel_work/morphology_response.py": "ce0645dc8101c58d2e814c964942d2d434b1eb613d8711f27bb5a351fd43e782",
+    "kernel_work/test_morphology_response.py": "d1da76daf9b1fd9e634c5921cf9e397d63c12eef7d664a26da0bcbda1c1b4c4a",
+    "kernel_work/DERIVATION.md": "53c652e8cdf4543f0fbd5cc47d78eecfafab53e70393ccae75f42f3e6f1cae9b",
+    "mock_work/ensemble_response.py": "c8a1760e4800d1bcc4dfeac691accf30175f0ec95dec254587e1744f592e504d",
+    "mock_work/test_ensemble_response.py": "c350dc4b4ce41b4de798c824d7803d02f6dabbd682f95030cc76752a7228141d",
+    "mock_work/DERIVATION.md": "928628f9542384e65a16ff86d9654d791bdad6ea01ba639ccfda33a6a3837228"
+  },
+  "independent_evidence_sha256": "d33d8d615e2272996061963ae2f72285087573b294d1e5207a9098f92e6df207",
+  "positive_test_counts": {
+    "morphology": 11,
+    "ensemble": 8
+  },
+  "closed_findings": {
+    "R149-I1": {
+      "status": "implementation_verified",
+      "independent_seeded_test": "rank remains 3; RMS 6.083881097226575 vs 6.083881097226573 after common active y rotation by pi/2. In additional ell-dependent, SO(3)-invariant GLS covariance with seed 331, rank stays 3 for angles 0,pi/2,pi in 231 and 462 coordinates; whitened residual norms 9.652149443238148 and 9.652149443238146 respectively at all three angles."
+    },
+    "R149-I2": {
+      "status": "implementation_verified",
+      "independent_endpoint_scores": [
+        1.9999999999999982,
+        0.05555555555555554,
+        12.50000000000002
+      ],
+      "exact": [
+        "2",
+        "1/18",
+        "25/2"
+      ]
+    },
+    "R149-I3": {
+      "status": "documented_computed_score_tie_semantics_verified",
+      "residual_semantics": "The two-ULP split persists as documented; neither finite-sample symmetry nor measured source ranks change."
+    }
+  },
+  "empirical_result": "All 2,107 independently refit scores retain matching ranks. Observed primary 1/301 and seven-view 3/301. Null exchangeability remains physically unqualified.",
+  "operational_review": {
+    "scope": "Initial prepared program handoff and offline acquisition API, local source inspection and one isolated in-memory response fixture only; no real download, launch, or scientific acceptance.",
+    "reviewed_sha256": {
+      "program_delivery/program_jobs.json": "5cd66023ea9d79b7b5297ab6ffff80178fb78abf60790d8373d063e172b5cda8",
+      "program_delivery/program_plan.py": "308c0ad714cc497f37f000d8d1e5abd6c132cae9557e42201a6986d2cf8045d9",
+      "acquire_work/acquire.py": "b26e2443b3f8c75a6d6ff00c9b205c70f9a662811e3990a121692197b0fdd38b",
+      "program_job_sources.json": "9eb9c7d210b778c14e1b883ad214e8cc4598b7dc31b44aab76270f2767aa2abf"
+    },
+    "findings_reviewed_revision": [
+      {
+        "id": "R149-D1",
+        "severity": "high",
+        "files": [
+          "program_plan.py",
+          "program_jobs.json"
+        ],
+        "reproduction": "Current-cycle Commander/native file-producing jobs declare output_files=[]; a zero exit with no scientific artifacts meets completed and is reused. The Commander filename/argv must be bound to the integrated producer.",
+        "remedy": "Declare and validate exact files; use separate explicit stdout-product contracts for real stdout-only jobs."
+      },
+      {
+        "id": "R149-D2",
+        "severity": "high",
+        "files": [
+          "program_plan.py"
+        ],
+        "reproduction": "Path.resolve() on .venv/bin/python follows the interpreter symlink, bypassing the project venv; the plan can also mark missing interpreter ready.",
+        "remedy": "Preserve a lexical absolute executable path and check its availability at planning and at execution."
+      },
+      {
+        "id": "R149-D3",
+        "severity": "medium",
+        "files": [
+          "program_jobs.json",
+          "acquire.py"
+        ],
+        "reproduction": "Catalogue download_plan invokes --manifest; actual acquisition parser uses --sources.",
+        "remedy": "Use --sources and adopted manifest path."
+      },
+      {
+        "id": "R149-D4",
+        "severity": "high",
+        "files": [
+          "program_jobs.json",
+          "program_plan.py",
+          "scripts/r108/frame_cf4_joint.py"
+        ],
+        "reproduction": "cf4_joint declares only CATALOGUE_FRAME_REGISTRY.json, but its source also reads R98_JSON, H05_AXES, and RAW_CF4/table4.dat. Changes to these actual inputs do not invalidate the cache. The early reuse path skips downstream internal checks.",
+        "remedy": "Fully fingerprint all dependencies of a reusable result; otherwise permit only a fresh run, with runtime input resolution exposed in readiness status."
+      },
+      {
+        "id": "R149-D5",
+        "severity": "medium",
+        "files": [
+          "program_plan.py",
+          "acquire.py"
+        ],
+        "reproduction": "Both O_EXCL PID-file locks persist after SIGKILL. A crashed transfer may leave more bytes in the part than recorded by its starting sidecar. The rerun then fails its checkpoint comparison.",
+        "remedy": "Use an OS-released advisory lock and recheck under it. Safely restart/quarantine unmatched checkpoints or checkpoint committed length/digest before reusing."
+      },
+      {
+        "id": "R149-D6",
+        "severity": "medium",
+        "files": [
+          "acquire.py"
+        ],
+        "reproduction": "A complete wrong file with published hash mismatch blocks an explicit subsequent retry even when the corrected entity is available. In-memory response fixture delivered invalid equal-length content then valid content: first error Published checksum mismatch with 1 fetch; next error identical with 0 fetches.",
+        "remedy": "Quarantine invalid complete partial and receipt without discarding evidence, then allow full fresh transfer."
+      },
+      {
+        "id": "R149-D7",
+        "severity": "medium",
+        "files": [
+          "program_plan.py"
+        ],
+        "reproduction": "source_closure includes tracked entry modules and static import targets but omits implicit parent-package __init__.py for a dotted entrypoint. Changing a package initializer can alter execution without changing any hashed file, allowing stale reuse.",
+        "remedy": "Fingerprint local package initialization files along each imported dotted path and re-evaluate closure for reuse."
+      }
+    ],
+    "status": "Reported to owner for integration; the listed hashes refer to the reviewed pre-fix operational drafts."
+  }
+}
