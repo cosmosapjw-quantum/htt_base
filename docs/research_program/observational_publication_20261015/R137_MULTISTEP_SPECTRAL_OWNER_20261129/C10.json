@@ -1,0 +1,141 @@
+{
+  "schema": "htt.r137.handoff/1",
+  "base": "a96e4ab4b1bf786c866263e59d9ff05fccdbf2c4",
+  "C9_verified_remote": "7f1f1f887994cfe398cddbba57109add54c2a242",
+  "stage_commits": [
+    "9792315c1650ac1ee1d3142f7e375ea3aeaf1f88 R137 R1: multistep spectral owner",
+    "ba0c1a0bbb5baca78335d0fe4967febb338c74ff R137 R2: multistep spectral owner",
+    "69c66abdd4438b074925da63dcba764e34de4e38 R137 R3: multistep spectral owner",
+    "e796da6475a25d8bca2251647122f7a84766f935 R137 R4: multistep spectral owner",
+    "e43216dfa4c93765de1af3b5460289d909c0db75 R137 R5: multistep spectral owner",
+    "8496af77cb9da78c371f2d2def84823811136ca4 R137 R6: multistep spectral owner",
+    "e37a8cd2fa4b49f3f50cb115cd36628ee56e47dc R137 R7: multistep spectral owner",
+    "c81d1a70b6bd801277722f768c00d1f6ee7dd2da R137 R8: multistep spectral owner",
+    "46afd71c672582691cbebcf0bae4e7da19995301 R137 R9: multistep spectral owner",
+    "a69113f6bd99d6868866ad7737b20c3f940e59cd R137 R10: multistep spectral owner",
+    "5fecbbc02c29c901ee3c526ca7badd24fa3de023 R137 C1: multistep spectral owner",
+    "670e61b8281a7a283c6d8f571d00752a0177e93c R137 C2: multistep spectral owner",
+    "57bf8e16b1ab060e1403e641f4401e35c3372539 R137 C3: multistep spectral owner",
+    "970eead946fc45c012eba79b69bc1796bb4ee0e9 R137 C4: multistep spectral owner",
+    "12025cf8f1b00a88d657c7f7d05b3fd9b163bb43 R137 C5: same-moment reconstruction and native multistep restart wrapper",
+    "105a652a75aa0a9ab42128d158b9f12280e09494 R137 C6: exact 1280-step historical baseline and guard smoke",
+    "acaa98acc4886faaeaa392817e5798ddd341c977 R137 C7: autonomous local spectral-grid and reconstruction comparison",
+    "daeb486dda1a8300ca95f6f4bb2dd421bac74870 R137 C8: temporal refinement and matched-a shear contrast",
+    "7f1f1f887994cfe398cddbba57109add54c2a242 R137 C9: audit multistep representation and temporal evidence"
+  ],
+  "scope": "fixed accepted endpoint gas-photon owner restarts under historical prescribed AX08 geometry, actual native chemistry, conditional spectral representations",
+  "counts": {
+    "native_baseline_steps": 1280,
+    "historical_checkpoint_matches": 25,
+    "fixed_restarts": 30,
+    "moving_restarts": 1,
+    "C7_macro_steps": 7696,
+    "C7_chemistry_stages": 15392,
+    "time_refinement_restarts": 11,
+    "C8_macro_endpoints": 2816,
+    "C8_chemistry_stages": 12288,
+    "unique_runs_including_smoke": 43,
+    "targeted_replays": 8,
+    "scoped_tests_passed": 194
+  },
+  "audit": {
+    "unique_runs_verified": 43,
+    "C7_restarts": 31,
+    "C8_time_refinement_runs": 11,
+    "historical_baseline_steps": 1280,
+    "checkpoint_stock_ledger_matches": 25,
+    "all_comparison_receipts_recalculated": true,
+    "same_clock_source_NU_byte_equal": true,
+    "maxima": {
+      "species": 2.993683079210996e-11,
+      "charge": 3.111333239658176e-11,
+      "photon": 1.6253665080512292e-13,
+      "absorption": 3.9686136321659404e-15,
+      "N_residual": 4.711786516509164e-13,
+      "U_residual_eV": 7.33249001256403e-08,
+      "relative_J1": 8.841285848244544e-16
+    },
+    "targeted_replays": [
+      "ZERO_z6.0__moving__s1__n16",
+      "ZERO_z6.0__guard8__s1__n256",
+      "ZERO_z6.0__centroid_control__s1__n256",
+      "ZERO_z6.0__centroid_reconstruct__s1__n256",
+      "SHEAR_PLUS_z6.0__guard4__s1__n256",
+      "SHEAR_MINUS_z6.0__guard4__s1__n256",
+      "ZERO_z6.0__native__s2__n256",
+      "ZERO_z6.0__guard4__s4__n256"
+    ],
+    "targeted_replay_count": 8,
+    "targeted_replay_array_exact": true,
+    "scope": "same-host audit, all saved rows and comparisons; eight targeted reexecutions, not full campaign or fresh-context reviewer"
+  },
+  "receipt_hashes": {
+    "C6_BASELINE.json": "a1fb8cdd54dfc0eb53fde56ee5e8f64da2a619429764c13f2b3b3aaba13fa950",
+    "C7_RESTART.json": "ef03c527f6cc7eef84dd23a607f83d0d972662d0690cd6fca78ca4f6c8a99051",
+    "C8_REFINEMENT.json": "59979c1307bd35814b2a35f644118306a416b531f86f9533a5a89f34bc74eba5",
+    "C9_AUDIT.json": "713601629291bcd24aa0625dc5d8405dc286a500c5b0e9c0c9c874ecc3cd8f33"
+  },
+  "backup": {
+    "path": "/home/cosmosapjw/research_cycle_backups/htt_r137_multistep_owner_7f1f1f887_20261129.tar.gz",
+    "bytes": 16472892,
+    "sha256": "c915e481b1623b91e39983a26339012c0f5f26f67ad5d08c041010372e6d091e",
+    "verified_members": 208
+  },
+  "cleanup": {
+    "removed_scratch": "/home/cosmosapjw/htt-r137-native.jBX9Gy",
+    "logical_file_bytes_removed": 244245211,
+    "backup_bytes_added": 16472892,
+    "net_logical_file_bytes": 227772319,
+    "primary_worktree_count": 1,
+    "preexisting_tracked_changes_preserved": [
+      "M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/ACQUISITION_STATUS.json",
+      " M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/MERGED.json",
+      " D legacy/research_supplements_20261123/COMPONENT_INDEX.json",
+      " D legacy/research_supplements_20261123/CONSOLIDATION_DECISIONS.md",
+      " D legacy/research_supplements_20261123/COVERAGE.json",
+      " D legacy/research_supplements_20261123/EXACT_HELPER_PROVENANCE.json",
+      " D legacy/research_supplements_20261123/FILE_CATALOGUE.json.gz",
+      " D legacy/research_supplements_20261123/README.md",
+      " D legacy/research_supplements_20261123/legacy_exact_helpers.py",
+      " D legacy/research_supplements_20261123/research_primitives.py",
+      " D legacy/research_supplements_20261123/response_primitives.py",
+      " M scripts/r100/source_intake.py",
+      " M scripts/r102/acquire_commander_pair.py",
+      " M scripts/r105/commander_ensemble.py",
+      " M tests/obsstat/test_r102_acquire_commander.py"
+    ],
+    "historical_inputs": "retained in place",
+    "older_unique_backups": "retained"
+  },
+  "producer_heads_at_closeout": {
+    "bass": {
+      "branch": "research/r109-native-nonlinear-sky-20261124",
+      "local_head": "6e72be1abc2db3cf582a8df2d20e6fd3c30bbf1b",
+      "remote_head": "6e72be1abc2db3cf582a8df2d20e6fd3c30bbf1b",
+      "intake_head": "3b902604803e1acc4899ae87ed5a9ed3695c982d"
+    },
+    "rec": {
+      "branch": "research/r109-finite-tilt-ray-thomson-20261124",
+      "local_head": "0023bce685f305b2e224c747574c047382ff38e8",
+      "remote_head": "0023bce685f305b2e224c747574c047382ff38e8",
+      "intake_head": "ba9d4769645ad10807284ff449dfb26fe83c7046"
+    },
+    "rei": {
+      "branch": "research/htt-tilted-thomson-20261124",
+      "local_head": "dbeb043ba54507743d54949ff5b8d5a3e11d428f",
+      "remote_head": "dbeb043ba54507743d54949ff5b8d5a3e11d428f",
+      "intake_head": "f656c84f34d9717cf254f3d5a1d9ab980ccabd74"
+    }
+  },
+  "R78": "unchanged",
+  "limitations": [
+    "All physical advances use prescribed AX08 background and fixed historical accepted endpoint schedule, not adaptive coupled Einstein dynamics",
+    "Moving reference 16 steps only, exact represented atoms and original source cell centroids, not continuum truth; accepted final moving stock energy grid is reproducible from wrapper but not separately emitted",
+    "Centroid pair is a conditional same-N/U alternative, not a unique physically justified reconstruction",
+    "Native baseline and guard fixed-clock source N/U exact; time subdivisions change source time quadrature",
+    "Common baseline correction does not determine paired shear response or whole-history change; AX11 odd unresolved; local tau trapezoid only",
+    "No new qualified full owner history or HTT/BASS sky computation; no production guard promotion",
+    "Same-host targeted audit, native subagent NOT_RUN; scoped tests only; initial multi-tool literature batch timeout, separate calls succeeded"
+  ],
+  "next": "R138: build an efficient threshold-aware finite-volume / packet moment transport with controlled subcell reconstruction and split source quadrature. Start from matched AX08 initial states at z20 (not only historical late-time checkpoints), use short representative early/late adaptive segments and extended guard/moving reference; separate spectral error, time error and physical response by paired evolution. Validate persistent injection spectral moments, threshold event ownership, conservation and covariance, plus stage-level paired source increment before attempting a full qualified REI history. Only then hand off corrected opacity to HTT; no fabricated AX11 odd or low-z history."
+}
