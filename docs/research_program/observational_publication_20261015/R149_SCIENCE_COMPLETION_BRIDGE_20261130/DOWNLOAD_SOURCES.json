@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "unit": "R149",
+  "default_mode": "plan",
+  "automatic_download": false,
+  "allowed_hosts": [
+    "raw.githubusercontent.com",
+    "zenodo.org",
+    "irsa.ipac.caltech.edu"
+  ],
+  "authorization_context": "R108 download STOP preserved; current task authorizes preparation. No real transfer or TAP submission was executed. Future explicit CLI download is separate from source scientific qualification.",
+  "sources": [
+    {
+      "id": "pantheon_catalog",
+      "group": "pantheon_plus",
+      "file_name": "Pantheon+SH0ES.dat",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES.dat",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES.dat",
+      "version": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "expected_bytes": 579283,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+      },
+      "purpose": "Source metadata and redshift/sky geometry for independent product analysis",
+      "requirements": [
+        "Deduplicate against existing local file inventory.",
+        "Preserve all1701 light-curve rows and repeated-SN identity; do not deduplicate light curves without covariance transformation.",
+        "zHD already includes VPEC corrections; model consistent chosen redshift. Shared calibrators/PV corrections mean independence from CF4 is conditional.",
+        "Validate Git blob as sha1(b'blob '+str(len(data))+b'\\0'+data), additionally record SHA256 after acquisition."
+      ],
+      "source_refs": [
+        "pantheon"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "prepared_not_downloaded"
+    },
+    {
+      "id": "pantheon_full_cov",
+      "group": "pantheon_plus",
+      "file_name": "Pantheon+SH0ES_STAT+SYS.cov",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov",
+      "version": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "expected_bytes": 33284960,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+      },
+      "purpose": "Full light-curve-order covariance, subset by row index",
+      "requirements": [
+        "Deduplicate against existing local file inventory.",
+        "Preserve all1701 light-curve rows and repeated-SN identity; do not deduplicate light curves without covariance transformation.",
+        "zHD already includes VPEC corrections; model consistent chosen redshift. Shared calibrators/PV corrections mean independence from CF4 is conditional.",
+        "Validate Git blob as sha1(b'blob '+str(len(data))+b'\\0'+data), additionally record SHA256 after acquisition."
+      ],
+      "source_refs": [
+        "pantheon"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "prepared_not_downloaded"
+    },
+    {
+      "id": "pantheon_stat",
+      "group": "pantheon_plus",
+      "file_name": "Pantheon+SH0ES_STATONLY.cov",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES_STATONLY.cov",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STATONLY.cov",
+      "version": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "expected_bytes": 31827416,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+      },
+      "purpose": "Full light-curve-order covariance, subset by row index",
+      "requirements": [
+        "Deduplicate against existing local file inventory.",
+        "Preserve all1701 light-curve rows and repeated-SN identity; do not deduplicate light curves without covariance transformation.",
+        "zHD already includes VPEC corrections; model consistent chosen redshift. Shared calibrators/PV corrections mean independence from CF4 is conditional.",
+        "Validate Git blob as sha1(b'blob '+str(len(data))+b'\\0'+data), additionally record SHA256 after acquisition."
+      ],
+      "source_refs": [
+        "pantheon"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "prepared_not_downloaded"
+    },
+    {
+      "id": "sdss_pv_catalog",
+      "group": "sdss_pv_v1_1_0",
+      "file_name": "SDSS_PV_public.dat",
+      "relative_path": "sdss_pv_v1_1_0/SDSS_PV_public.dat",
+      "url": "https://zenodo.org/records/6640513/files/SDSS_PV_public.dat?download=1",
+      "version": "Zenodo6640513/v1.1.0",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "5bec1b6fe331ac225d396633d31b91a9"
+      },
+      "purpose": "External release-matched PV source and identifier crossmatch",
+      "requirements": [
+        "Check local inventory before download.",
+        "SDSS FP objects are included in CF4; shared objects/calibrators must be excluded or joint covariance modeled for holdout.",
+        "Use catalogue and mock description PDFs before ingestion; objid is recommended crossmatch identifier.",
+        "Preflight disk/network budget; do not execute bulk download under existing R108 STOP."
+      ],
+      "source_refs": [
+        "sdss_pv",
+        "sdss_paper"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "prepared_not_downloaded"
+    },
+    {
+      "id": "sdss_pv_randoms",
+      "group": "sdss_pv_v1_1_0",
+      "file_name": "SDSS_randoms_public.dat",
+      "relative_path": "sdss_pv_v1_1_0/SDSS_randoms_public.dat",
+      "url": "https://zenodo.org/records/6640513/files/SDSS_randoms_public.dat?download=1",
+      "version": "Zenodo6640513/v1.1.0",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "8627b4063e8a71572e333e0ac65d6657"
+      },
+      "purpose": "Match SDSS selection geometry",
+      "requirements": [
+        "Check local inventory before download.",
+        "SDSS FP objects are included in CF4; shared objects/calibrators must be excluded or joint covariance modeled for holdout.",
+        "Use catalogue and mock description PDFs before ingestion; objid is recommended crossmatch identifier.",
+        "Preflight disk/network budget; do not execute bulk download under existing R108 STOP."
+      ],
+      "source_refs": [
+        "sdss_pv",
+        "sdss_paper"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "prepared_not_downloaded"
+    },
+    {
+      "id": "sdss_pv_mocks",
+      "group": "sdss_pv_v1_1_0",
+      "file_name": "mocks.tar.gz",
+      "relative_path": "sdss_pv_v1_1_0/mocks.tar.gz",
+      "url": "https://zenodo.org/records/6640513/files/mocks.tar.gz?download=1",
+      "version": "Zenodo6640513/v1.1.0",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "9ba3e8876f6f08a2af00d30cbf1c6cd9"
+      },
+      "purpose": "Selection/PV conditional null and pipeline validation",
+      "requirements": [
+        "Check local inventory before download.",
+        "SDSS FP objects are included in CF4; shared objects/calibrators must be excluded or joint covariance modeled for holdout.",
+        "Use catalogue and mock description PDFs before ingestion; objid is recommended crossmatch identifier.",
+        "Preflight disk/network budget; do not execute bulk download under existing R108 STOP."
+      ],
+      "source_refs": [
+        "sdss_pv",
+        "sdss_paper"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "gzip",
+      "acquisition_status": "prepared_not_downloaded"
+    },
+    {
+      "id": "planck_pr3_smica_full",
+      "group": "planck_pr3_smica",
+      "file_name": "COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "relative_path": "planck_pr3_smica/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/maps/component-maps/cmb/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "version": "R3.00",
+      "expected_bytes": null,
+      "checksum": null,
+      "purpose": "Matched signed lowell data map with embedded masks/beam; acquire only if absent.",
+      "requirements": [
+        "IRSA HTML168MB conflicts with FITS main payload2013265920bytes; measure actual Content-Length and bytes, do not use advertised size as hard integrity target.",
+        "Preserve NESTED Galactic COSMO K_CMB convention; finite native dimensionless bolometric T/E/B needs explicit calibrated unit/beam/mask mapping.",
+        "Need pipeline-matched CMB+noise/systematic MC; map acquisition alone leaves calibrated Pi unresolved."
+      ],
+      "source_refs": [
+        "planck_maps",
+        "planck_header"
+      ],
+      "relevant_nodes": [
+        "SQ-CMB-NULL",
+        "SQ-NATIVE",
+        "B02"
+      ],
+      "content_kind": "fits",
+      "acquisition_status": "prepared_not_downloaded"
+    }
+  ],
+  "queries_not_submitted": [
+    {
+      "id": "gaia_dr3_crf3_query",
+      "url": "https://gea.esac.esa.int/tap-server/tap/async",
+      "method": "POST",
+      "request_fields": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "csv",
+        "QUERY": "SELECT g.source_id,g.ra,g.dec,g.parallax,g.parallax_error,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.pmra_pmdec_corr,g.phot_g_mean_mag,g.bp_rp,g.astrometric_params_solved,g.ruwe,a.catalogue_name FROM gaiadr3.gaia_source AS g JOIN gaiadr3.agn_cross_id AS a ON g.source_id=a.source_id ORDER BY g.source_id"
+      },
+      "state": "prepared_not_submitted",
+      "reason": "Generic direct-file downloader cannot submit TAP queries."
+    }
+  ],
+  "metadata_observed_date_kst": "2026-11-30",
+  "source_references": [
+    {
+      "id": "hu_holder_2003",
+      "title": "Model-Independent Reionization Observables in the CMB",
+      "url": "https://arxiv.org/abs/astro-ph/0303400",
+      "doi": "10.1103/PhysRevD.68.023001",
+      "type": "original_research",
+      "supports": "Redshift-local ionization basis, linear CMB response, Fisher eigenmodes and fixed-depth history discrimination are established.",
+      "distinction": "Uses stochastic EE power spectra and cosmic-variance Fisher metric; not finite signed deterministic Bianchi all-m sky."
+    },
+    {
+      "id": "farhang_2012",
+      "title": "Semi-blind eigen analyses of recombination histories using cosmic microwave background data",
+      "url": "https://iopscience.iop.org/article/10.1088/0004-637X/752/2/88",
+      "doi": "10.1088/0004-637X/752/2/88",
+      "type": "original_research",
+      "supports": "Localized perturbations of Xe around recombination, eigenmode hierarchy and information-based truncation are established.",
+      "distinction": "Projection-only novelty is insufficient."
+    },
+    {
+      "id": "hart_chluba_2020",
+      "title": "Improved model-independent constraints on the recombination era and development of a direct projection method",
+      "url": "https://arxiv.org/abs/1912.04682",
+      "type": "original_research",
+      "supports": "FEARec++ eigenmodes, direct projection to physical perturbations, likelihood marginalisation and numerical derivative stability.",
+      "distinction": "Own application may contribute source-depth constrained deterministic response and chart transfer; do not relabel direct projection as new."
+    },
+    {
+      "id": "alsing_wandelt_2019",
+      "title": "Nuisance hardened data compression for fast likelihood-free inference",
+      "url": "https://arxiv.org/abs/1903.01473",
+      "doi": "10.1093/mnras/stz1900",
+      "type": "original_research",
+      "supports": "Score projection t_theta-F_theta_eta F_eta_eta^-1 t_eta and marginalized Fisher Schur complement are established.",
+      "distinction": "Exact in linear Gaussian case; local approximation for nonlinear nuisance manifolds. Deterministic Euclidean quotient does not itself establish Fisher information."
+    },
+    {
+      "id": "pontzen_challinor_2007",
+      "title": "Bianchi model CMB polarization and its implications for CMB anomalies",
+      "url": "https://academic.oup.com/mnras/article/380/4/1387/1060314",
+      "type": "original_research",
+      "supports": "Bianchi polarized radiation transfer with recombination and reionization in nearly-FRW limit.",
+      "distinction": "Bianchi polarization or reionization dependence alone is established. VIh nonlinear constrained finite chart and detailed source-shape responses need direct comparison."
+    },
+    {
+      "id": "saadeh_2016",
+      "title": "A framework for testing isotropy with the cosmic microwave background",
+      "url": "https://academic.oup.com/mnras/article/462/2/1802/2589609",
+      "type": "original_research",
+      "supports": "Bianchi scalar/vector/tensor shear degrees, orientation via Euler angles, handedness and low/high-l likelihood.",
+      "distinction": "One common physical orientation for full sky. Finite nuisance tangent removal is a computational diagnostic, not global orientation marginalisation."
+    },
+    {
+      "id": "cf4_paper",
+      "title": "Cosmicflows-4",
+      "url": "https://arxiv.org/abs/2209.11238",
+      "doi": "10.3847/1538-4357/ac94d8",
+      "type": "original_research",
+      "supports": "Original published 55,877 galaxy and 38,065 group distances, common-scale calibration and peculiar-velocity definitions."
+    },
+    {
+      "id": "cf4_cds",
+      "title": "J/ApJ/944/94 Cosmicflows-4 ReadMe",
+      "url": "https://cdsarc.cds.unistra.fr/ftp/J/ApJ/944/94/ReadMe",
+      "type": "original_data_archive",
+      "supports": "Fixed-width original publication tables and per-method moduli after MCMC registration to common scale."
+    },
+    {
+      "id": "cf4_current_edd",
+      "title": "CF4 All Groups kcf4allgroup",
+      "url": "https://edd.cosmicflows.net/catalog/kcf4allgroup",
+      "type": "original_data_archive",
+      "supports": "Current page reports 38,057 rows, updated 2023-05-02. Source-specific version differs from publication and frozen project sample."
+    },
+    {
+      "id": "edd_api",
+      "title": "EDD API",
+      "url": "https://edd.ifa.hawaii.edu/api/",
+      "type": "official_documentation",
+      "supports": "API documentation/free keys require sign-in; public website catalog queries remain accessible without sign-in.",
+      "access": "Metadata read successful; API credentials not requested or entered."
+    },
+    {
+      "id": "sdss_pv",
+      "title": "The SDSS Peculiar Velocity Catalogue",
+      "url": "https://zenodo.org/records/6640513",
+      "doi": "10.5281/zenodo.6640513",
+      "type": "original_data_archive",
+      "supports": "v1.1.0 catalogue, randoms, mock suite and docs. specObjID rounding error corrected; objid recommended crossmatch identifier."
+    },
+    {
+      "id": "sdss_paper",
+      "title": "The Sloan Digital Sky Survey Peculiar Velocity Catalogue",
+      "url": "https://arxiv.org/abs/2201.03112",
+      "type": "original_research",
+      "supports": "34,059 PV measurements, nontrivial zero-point direction dependence and public mocks."
+    },
+    {
+      "id": "pantheon",
+      "title": "Pantheon+ distances and covariance README",
+      "url": "https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/README",
+      "type": "original_data_repository",
+      "supports": "1701 light-curve covariance order, repeated SN statistical off-diagonal terms, systematic covariance, zHEL/zCMB/zHD distinctions, Cepheid calibration fields."
+    },
+    {
+      "id": "gaia_crf3",
+      "title": "Gaia EDR3: the celestial reference frame (Gaia-CRF3)",
+      "url": "https://www.aanda.org/articles/aa/full_html/2022/11/aa43483-22/aa43483-22.html",
+      "doi": "10.1051/0004-6361/202243483",
+      "type": "original_research",
+      "supports": "EDR3 and DR3 identical astrometric results; constrained reference spin, l=1 glide vs rotation, roughly12 microarcsec/year systematics above15deg."
+    },
+    {
+      "id": "gaia_astrometry",
+      "title": "Gaia EDR3: the astrometric solution",
+      "url": "https://www.aanda.org/articles/aa/full_html/2021/05/aa39709-20/aa39709-20.html",
+      "type": "original_research",
+      "supports": "Quasar angular proper-motion covariance depends on scale; per-row 2x2 measurement covariance is not the full source covariance."
+    },
+    {
+      "id": "gaia_tap",
+      "title": "Gaia Archive programmatic access",
+      "url": "https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access",
+      "type": "official_documentation",
+      "supports": "Public TAP sync/async ADQL endpoint; select only required columns to reduce volume."
+    },
+    {
+      "id": "gaia_model",
+      "title": "Gaia DR3 agn_cross_id",
+      "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_reference_frame/ssec_dm_agn_cross_id.html",
+      "type": "official_documentation",
+      "supports": "AGN reference source IDs crossmatch to gaia_source."
+    },
+    {
+      "id": "planck_maps",
+      "title": "Planck PR3 CMB maps",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/matrix_cmb.html",
+      "type": "official_data_archive",
+      "supports": "Map, mask, split and beam release identities; half-differences are approximate noise estimates with split caveats."
+    },
+    {
+      "id": "planck_header",
+      "title": "Planck SMICA R3.00 full FITS header",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/previews/COM_CMB_IQU-smica_2048_R3.00_full/header.txt",
+      "type": "official_data_archive",
+      "supports": "NSIDE2048 NESTED Galactic K_CMB COSMO conventions,10 fields and beam extension. Main image BINTABLE40*50331648 bytes."
+    },
+    {
+      "id": "planck_mc",
+      "title": "Planck PR3 CMB maps simulation products",
+      "url": "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/CMB_maps",
+      "type": "official_documentation",
+      "supports": "999 pipeline-processed CMB and300 noise realizations; exact filename patterns, missing corrupted realization."
+    },
+    {
+      "id": "planck_ffp10",
+      "title": "Planck simulation data",
+      "url": "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/Simulation_data",
+      "type": "official_documentation",
+      "supports": "FFP10 includes instrumental residuals processed through same timelines/algorithms."
+    },
+    {
+      "id": "planck_pr4",
+      "title": "Planck2020 NPIPE data at NERSC",
+      "url": "https://portal.nersc.gov/project/cmb/planck2020/",
+      "type": "official_data_archive",
+      "supports": "Public subset and NERSC full-release access. Lowell Lollipop EE/BB/EB likelihood; cannot mix PR4 data with PR3 MC."
+    },
+    {
+      "id": "nvss",
+      "title": "NRAO VLA Sky Survey",
+      "url": "https://www.cv.nrao.edu/nvss/",
+      "type": "original_data_archive",
+      "supports": "1.4GHz source catalogue, declination>-40deg,45arcsec resolution and approx2.5mJy completeness. Selection/LSS covariance requires analysis."
+    },
+    {
+      "id": "nvss_cds",
+      "title": "NVSS VizieR VIII/65",
+      "url": "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/VIII/65?format=html&tex=true",
+      "type": "official_data_archive",
+      "supports": "1,773,484-row nvss.dat,158-byte fixed-width format, flux and coordinate uncertainties."
+    },
+    {
+      "id": "act_dr6",
+      "title": "ACT DR6.02 data products",
+      "url": "https://act.princeton.edu/act-dr6-data-products",
+      "type": "original_data_archive",
+      "supports": "Maps, beams, NILC, masks, passbands, likelihood and tutorials. Coadds including Planck share sky/data and are not independent Planck tests."
+    },
+    {
+      "id": "act_ancillary",
+      "title": "ACT DR6.02 ancillary maps",
+      "url": "https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_maps_ancillary_get.html",
+      "type": "official_data_archive",
+      "supports": "beam_status.txt27.1MB and srcsamp_mask.fits27.9MB with exact direct URLs."
+    }
+  ]
+}

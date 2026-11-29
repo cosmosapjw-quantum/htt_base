@@ -1,0 +1,605 @@
+{
+  "schema": "htt.r149.program_jobs/1",
+  "date_kst": "2026-11-30",
+  "root_hint": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+  "cycle_dir_required": true,
+  "jobs": [
+    {
+      "id": "r149_commander",
+      "module": "scripts.r149.analyze_commander",
+      "entrypoint_path": "scripts/r149/analyze_commander.py",
+      "nodes": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "SQ-CMB-NULL",
+        "B03",
+        "PHY-02",
+        "PHY-06"
+      ],
+      "argv": [
+        "--input",
+        "{cycle}/COMMANDER_INPUTS.npz",
+        "--output-dir",
+        "{out}"
+      ],
+      "input_files": [
+        "{cycle}/COMMANDER_INPUTS.npz",
+        "{cycle}/COMMANDER_PROVENANCE.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "300 actual paired15D Commander vectors and seven-noise HM/OE split diagnostics. A numerical result is conditional until stochastic source-law adequacy is established.",
+      "output_files": [
+        "COMMANDER_RESULT.json",
+        "COMMANDER_ANALYSIS.npz"
+      ],
+      "source_sha256_at_review": null,
+      "integration_note": "Current-cycle module and adopted sources are checked at plan time; no remote/raw re-download.",
+      "reuse_inputs_complete": true
+    },
+    {
+      "id": "r149_native",
+      "module": "scripts.r149.analyze_native",
+      "entrypoint_path": "scripts/r149/analyze_native.py",
+      "nodes": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "SQ-NATIVE",
+        "SQ-PHOTON-FLUX",
+        "PHY-02",
+        "PHY-05",
+        "PHY-06",
+        "K04"
+      ],
+      "argv": [
+        "--output-dir",
+        "{out}"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C8_RESPONSES.npz",
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C8_ANALYSIS.json",
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C6_ATLAS.npz",
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C6_ATLAS.json",
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C5_DIRECTIONS.npz",
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C5_INPUTS.json",
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C9_REFINEMENT.npz",
+        "{repo}/docs/research_program/observational_publication_20261015/R148_LOCALIZED_RESPONSE_ATLAS_20261129/C9_AUDIT.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Actual BASS/REC/REI finite source-response morphology and common-rotation/fixed-depth tangent calculations. Native chart response is not source-calibrated observed family evidence.",
+      "output_files": [
+        "NATIVE_RESULT.json",
+        "NATIVE_ANALYSIS.npz"
+      ],
+      "source_sha256_at_review": null,
+      "integration_note": "All four NPZ arrays and their four source receipts are pinned. The runner also checks every NPZ against its own receipt.",
+      "reuse_inputs_complete": true
+    },
+    {
+      "id": "r149_components",
+      "module": "scripts.r149.analyze_components",
+      "entrypoint_path": "scripts/r149/analyze_components.py",
+      "nodes": [
+        "X01",
+        "L01",
+        "L02",
+        "L03",
+        "L05",
+        "SQ-CMB-NULL",
+        "B03",
+        "PHY-02",
+        "PHY-06"
+      ],
+      "argv": [
+        "--input",
+        "{cycle}/COMPONENT_INPUTS.npz",
+        "--output-dir",
+        "{out}"
+      ],
+      "input_files": [
+        "{cycle}/COMPONENT_INPUTS.npz",
+        "{cycle}/COMPONENT_PROVENANCE.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Existing exact masked harmonic scores plus saved9x9/5x5Gram reproduce R105 Commander and compare SMICA on same estimator, with each source beam/pixel response made explicit. Shared-sky component residuals remain correlated.",
+      "output_files": [
+        "COMPONENT_COMPARISON.json",
+        "COMPONENT_FITS.npz"
+      ],
+      "source_sha256_at_review": "d17d7e1d3f500cdc5bfa7455194286cb807e71cdf0e1e4605ba9151818de041d",
+      "reuse_inputs_complete": true
+    },
+    {
+      "id": "p1_ordering",
+      "module": "scripts.r105.p1_ordering",
+      "entrypoint_path": "scripts/r105/p1_ordering.py",
+      "nodes": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "SQ-P1-ANCHOR"
+      ],
+      "argv": [
+        "--output",
+        "{out}/P1_ORDERING.json"
+      ],
+      "input_files": [],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Re-evaluate source-conditioned2048 joint working draws with physical unknown mass1; exact input hashes enforced by analyze().",
+      "output_files": [
+        "P1_ORDERING.json"
+      ],
+      "source_sha256_at_review": "4bac6dd37a1ba6f7a0c11185722f6fc6008b5eb5decb80d7317ea22fe6c22ac3",
+      "input_contract": "scripts.r103.p1_joint_patterns.ARRAY/ARRAY_SHA and SOURCE/SOURCE_SHA; reader independently verifies both"
+    },
+    {
+      "id": "cross_routes",
+      "module": "scripts.r105.cross_routes",
+      "entrypoint_path": "scripts/r105/cross_routes.py",
+      "nodes": [
+        "PHY-01",
+        "PHY-02",
+        "PHY-03",
+        "PHY-04",
+        "PHY-05",
+        "PHY-06",
+        "PHY-07",
+        "SQ-OPTICAL",
+        "SQ-CROSS-COV"
+      ],
+      "argv": [
+        "--output",
+        "{out}/CROSS_RESULTS.json"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R104_DATA_SOLVER_CONTINUATION_20261124/R104_RESULTS.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Original source-bounded physical route discriminants and source geometry; reuse unchanged results unless new source or implementation changes.",
+      "output_files": [
+        "CROSS_RESULTS.json"
+      ],
+      "source_sha256_at_review": "eb52614b2e27bdcc8c3cd52640c3da0754ef9a29190c66f9e4c3c74959ed96e6",
+      "input_contract": "analyze() checks each R104 result hash from its committed source manifest"
+    },
+    {
+      "id": "cf4_overlap",
+      "module": "scripts.r108.cf4_cf3_table3_overlap",
+      "entrypoint_path": "scripts/r108/cf4_cf3_table3_overlap.py",
+      "nodes": [
+        "H02",
+        "H05",
+        "SQ-CF4"
+      ],
+      "argv": [
+        "--directory",
+        "{home}/Downloads/htt_r108/cf4",
+        "--output",
+        "{out}/CF3_TABLE3_OVERLAP.json",
+        "--rows-tsv",
+        "{out}/CF3_TABLE3_SIXDFV_ROWS.tsv",
+        "--trace-opens",
+        "{out}/INPUT_TRACE.jsonl"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/CF4/CF3_TABLE3_OVERLAP.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Actual CF3/6dFGSv genealogy and overlap; calibration dependence is measured, not erased by catalogue labels.",
+      "output_files": [
+        "CF3_TABLE3_OVERLAP.json",
+        "CF3_TABLE3_SIXDFV_ROWS.tsv"
+      ],
+      "source_sha256_at_review": "c28bc6b941fc56198b95329efd92a83e96d01408a15ae1250a3288bcb5ab6c06",
+      "input_contract": "cf4_cf3_table3_overlap.build resolves D01/D02 raw and R106 pinned source; missing raw stops execution"
+    },
+    {
+      "id": "cf4_kband",
+      "module": "scripts.r108.cf4_kband_contrast",
+      "entrypoint_path": "scripts/r108/cf4_kband_contrast.py",
+      "nodes": [
+        "H02",
+        "H04",
+        "H05",
+        "SQ-CF4",
+        "PHY-01",
+        "PHY-07"
+      ],
+      "argv": [
+        "--directory",
+        "{home}/Downloads/htt_r108/cf4",
+        "--output",
+        "{out}/KBAND_CONTRAST.json",
+        "--trace-opens",
+        "{out}/INPUT_TRACE.jsonl",
+        "--jobs",
+        "1"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/CF4/KBAND_CONTRAST.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Existing registered K-matched sample comparison and exact source-selection residual; conditional working covariance retained.",
+      "output_files": [
+        "KBAND_CONTRAST.json"
+      ],
+      "source_sha256_at_review": "7f6f67a4245fae903e6bf79b7ef82cce16baeab61a8799b04f0d4a92df558245",
+      "input_contract": "build_context validates R106 reproduction and raw cached paths; no transfer implemented in this runner"
+    },
+    {
+      "id": "cf4_joint",
+      "module": "scripts.r108.frame_cf4_joint",
+      "entrypoint_path": "scripts/r108/frame_cf4_joint.py",
+      "nodes": [
+        "H01",
+        "H03",
+        "H04",
+        "H05",
+        "V04",
+        "K02",
+        "K04",
+        "PHY-01",
+        "PHY-07"
+      ],
+      "argv": [
+        "--output",
+        "{out}/CF4_BULK_HDIPOLE_JOINT.json"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/FRAME/CATALOGUE_FRAME_REGISTRY.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Actual CF4 joint bulk/expansion-dipole GLS in release frames; unavailable coherent PV/selection terms remain in not_included.",
+      "output_files": [
+        "CF4_BULK_HDIPOLE_JOINT.json"
+      ],
+      "source_sha256_at_review": "51a39b27428abd53d256f22b442fa22279ec601d9fb68d95f4fc268b009eff21"
+    },
+    {
+      "id": "cf4_twompp",
+      "module": "scripts.r108.cf4_2mpp_field",
+      "entrypoint_path": "scripts/r108/cf4_2mpp_field.py",
+      "nodes": [
+        "H02",
+        "H04",
+        "SQ-CF4"
+      ],
+      "argv": [
+        "--velocity",
+        "{twompp_velocity}",
+        "--expected-sha256",
+        "{twompp_sha256}",
+        "--output",
+        "{out}/TWOMPP_FIELD.json"
+      ],
+      "input_files": [
+        "{twompp_velocity}"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "2M++ source-field projection after exact grid/readme/beta/frame conventions are bound. No network acquisition from the analysis job.",
+      "output_files": [
+        "TWOMPP_FIELD.json"
+      ],
+      "source_sha256_at_review": "6b24f23caf5f1f5bae3b7b48874947457d9c1da678ab0553e20a0e55feff6e67",
+      "bindings_required": [
+        "twompp_velocity",
+        "twompp_sha256"
+      ],
+      "launch_conditions": [
+        "source grid SHA and physical axis/beta/box conventions must match reviewed2M++ ReadMe; default parameters are conditional"
+      ]
+    },
+    {
+      "id": "gaia_replay",
+      "module": "scripts.r108.gaia_estimator",
+      "entrypoint_path": "scripts/r108/gaia_estimator.py",
+      "nodes": [
+        "K01",
+        "K02",
+        "K03",
+        "SQ-GAIA",
+        "PHY-04"
+      ],
+      "argv": [
+        "replay"
+      ],
+      "input_files": [],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Actual Gaia/Quaia pinned source sufficient-statistic replay and observed joint VSH fit comparison. Captures stdout; cosmological errors remain source-dependent.",
+      "output_files": [],
+      "source_sha256_at_review": "84cdf08db5c8ba4c84d1f5c0be97677b0f51de91610703da79d15f404ebd7402",
+      "input_contract": "load_context verifies r98_receipt,r98_patch_cache,quaia_crf3_join against pinned hashes; with_colour=False"
+    },
+    {
+      "id": "gaia_agn_split",
+      "module": "scripts.r108.gaia_agn_split",
+      "entrypoint_path": "scripts/r108/gaia_agn_split.py",
+      "nodes": [
+        "K03",
+        "SQ-GAIA",
+        "PHY-04"
+      ],
+      "argv": [
+        "--flags",
+        "{gaia_flags}",
+        "--agn",
+        "{gaia_agn}",
+        "--out",
+        "{out}/AGN_SPLIT.json"
+      ],
+      "input_files": [
+        "{gaia_flags}",
+        "{gaia_agn}"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Declared AGN/source membership and within-shell/patch diagnostics. An empty comparison group is explicitly unresolved.",
+      "output_files": [
+        "AGN_SPLIT.json"
+      ],
+      "source_sha256_at_review": "cf7f5d1f133e1c49330b053123dfafcada4c93233289a083e94bcc0743444dff",
+      "bindings_required": [
+        "gaia_flags",
+        "gaia_agn"
+      ]
+    },
+    {
+      "id": "gaia_frame",
+      "module": "scripts.r108.gaia_frame_leakage",
+      "entrypoint_path": "scripts/r108/gaia_frame_leakage.py",
+      "nodes": [
+        "K03",
+        "SQ-GAIA",
+        "SQ-FRAME",
+        "PHY-04"
+      ],
+      "argv": [
+        "--flags",
+        "{gaia_flags}",
+        "--icrf3",
+        "{icrf3}",
+        "--agn",
+        "{gaia_agn}",
+        "--out",
+        "{out}/FRAME_LEAKAGE.json"
+      ],
+      "input_files": [
+        "{gaia_flags}",
+        "{icrf3}",
+        "{gaia_agn}"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Actual source-centroid/frame leakage conditioned on G and colour cells; unmodelled scanning systematics remain explicit.",
+      "output_files": [
+        "FRAME_LEAKAGE.json"
+      ],
+      "source_sha256_at_review": "b2d7537004954f35e1723562fa6799fd91985c6bcf241fe7ccdf942cad78c454",
+      "bindings_required": [
+        "gaia_flags",
+        "icrf3",
+        "gaia_agn"
+      ]
+    },
+    {
+      "id": "radio_c1",
+      "module": "scripts.r108.radio_p_of_c1",
+      "entrypoint_path": "scripts/r108/radio_p_of_c1.py",
+      "nodes": [
+        "V04",
+        "V05",
+        "SQ-RADIO",
+        "PHY-03",
+        "PHY-04",
+        "PHY-07"
+      ],
+      "argv": [
+        "--theory",
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/RADIO/THEORY_C1.json",
+        "--racs",
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/RADIO/RACS_DIPOLE.json",
+        "--out",
+        "{out}/P_OF_C1.json"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/RADIO/THEORY_C1.json",
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/RADIO/RACS_DIPOLE.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Actual source-conditioned peak/integrated differential dipole tail as a function of clustering C1; cannot promote conditional tails to qualified physical p.",
+      "output_files": [
+        "P_OF_C1.json"
+      ],
+      "source_sha256_at_review": "08dd5bcc983c4ceec2153f1c67b6d30ac6a2092d9f34af2fb16fe1c4f32f8570",
+      "input_contract": "family_state reconstructs R106 same-estimator common-random-number simulations and reproduction gates"
+    },
+    {
+      "id": "radio_racs",
+      "module": "scripts.r108.radio_racs_dipole",
+      "entrypoint_path": "scripts/r108/radio_racs_dipole.py",
+      "nodes": [
+        "V04",
+        "SQ-RADIO",
+        "PHY-03",
+        "PHY-07"
+      ],
+      "argv": [
+        "--out",
+        "{out}/RACS_DIPOLE.json"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/RADIO/RACS_DIPOLE.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Actual RACS/NVSS common-footprint counts and paired jackknife; same physical sky and selection dependence preserved.",
+      "output_files": [
+        "RACS_DIPOLE.json"
+      ],
+      "source_sha256_at_review": "18f2f4088bb2a086b444d80100709bfb7b3fda65319e4493e41082015c911080",
+      "input_contract": "load_racs uses the registered CASDA file and current source receipts; raw source is required"
+    },
+    {
+      "id": "frame_registry",
+      "module": "scripts.r108.frame_registry_build",
+      "entrypoint_path": "scripts/r108/frame_registry_build.py",
+      "nodes": [
+        "V01",
+        "K01",
+        "SQ-FRAME"
+      ],
+      "argv": [
+        "--downloads",
+        "{home}/Downloads/htt_r108/frame",
+        "--replay-receipts",
+        "--output",
+        "{out}/FRAME_REGISTRY.json"
+      ],
+      "input_files": [
+        "{home}/Downloads/htt_r108/frame/RECEIPTS.jsonl"
+      ],
+      "kind": "data_analysis",
+      "launchable": true,
+      "scientific_scope": "Read-only source receipt replay and frame dictionary/Lorentz inverse checks; absent registered velocities remain missing.",
+      "output_files": [
+        "FRAME_REGISTRY.json"
+      ],
+      "source_sha256_at_review": "f05d0b22dae211cc48e9d0d969f1a112b3d1401974b960fc819c33007f2ef4a1",
+      "input_contract": "ReceiptReplay reads saved fetch results; --replay-receipts prevents remote queries"
+    },
+    {
+      "id": "frame_lie",
+      "module": "scripts.r108.frame_lie_flux",
+      "entrypoint_path": "scripts/r108/frame_lie_flux.py",
+      "nodes": [
+        "B01",
+        "K01",
+        "SQ-LIE-FLUX",
+        "PHY-01",
+        "PHY-02",
+        "PHY-05",
+        "PHY-06"
+      ],
+      "argv": [
+        "--output",
+        "{out}/LIE_FLUX_FRAMES.json"
+      ],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/FRAME/CATALOGUE_FRAME_REGISTRY.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": false,
+      "scientific_scope": "Rank-aware Codazzi frame diagnostic in inherited production convention; independent normal-frame shear/orientation is a required external physical input.",
+      "output_files": [
+        "LIE_FLUX_FRAMES.json"
+      ],
+      "source_sha256_at_review": "d7dbcca814b4cd05cf3f7d6bc9d5f7bd99e95b3ea32bf6a1bc953a3fb9750444",
+      "required_modification": "R108 code contains historical opposite-sign comparison; reconcile current R109\u2013R148 production sign and update this diagnostic before automatic replay."
+    },
+    {
+      "id": "b03_projection",
+      "module": "scripts.r108.s6_b03_templates",
+      "entrypoint_path": "scripts/r108/s6_b03_templates.py",
+      "nodes": [
+        "B02",
+        "B03",
+        "SQ-NATIVE"
+      ],
+      "argv": [],
+      "input_files": [
+        "{repo}/docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/SOLVER/S6_B03_TEMPLATES.json"
+      ],
+      "kind": "data_analysis",
+      "launchable": false,
+      "scientific_scope": "Existing actual native template projection through Commander; historical function main writes fixed R108 path.",
+      "output_files": [],
+      "source_sha256_at_review": "8bf0aeeab51bbd2efc92af82aea1829bb4dbaa7a166dff00286bb953cbeef23c",
+      "required_modification": "Add explicit output directory to s6_b03_templates.main/project before dispatch; do not overwrite R108 evidence."
+    },
+    {
+      "id": "split_reduction",
+      "module": "scripts.r108.commander_splits",
+      "entrypoint_path": "scripts/r108/commander_splits.py",
+      "nodes": [
+        "L03",
+        "SQ-CMB-NULL"
+      ],
+      "argv": [
+        "reduce",
+        "--stop",
+        "7"
+      ],
+      "input_files": [],
+      "kind": "data_analysis",
+      "launchable": false,
+      "scientific_scope": "Existing seven-noise split coefficients are adopted in current R149 source snapshot. Original runner writes fixed R108 path.",
+      "output_files": [],
+      "source_sha256_at_review": "01926d899d66e06d6831f47346c6449d5face457d72f4af56fe19489fad5643c",
+      "required_modification": "Add --input-root and --output to reduce before replay of raw FITS; existing split snapshot suffices for current analysis."
+    },
+    {
+      "id": "download_plan",
+      "module": "scripts.r149.acquire",
+      "entrypoint_path": "scripts/r149/acquire.py",
+      "nodes": [
+        "SQ-CF4",
+        "H02",
+        "SQ-GAIA",
+        "SQ-CMB-NULL",
+        "SQ-RADIO",
+        "SQ-FRAME"
+      ],
+      "argv": [
+        "--sources",
+        "{cycle}/DOWNLOAD_SOURCES.json",
+        "--plan"
+      ],
+      "input_files": [
+        "{cycle}/DOWNLOAD_SOURCES.json"
+      ],
+      "kind": "acquisition_plan",
+      "launchable": true,
+      "scientific_scope": "Preparation only, prints unresolved additional-source requests and verification contract. Raw transfers opt in through the separate reviewed acquisition CLI.",
+      "output_files": [],
+      "source_sha256_at_review": null
+    }
+  ],
+  "terminal_research_decisions": [
+    "B05",
+    "H06",
+    "K06",
+    "L06",
+    "S05",
+    "S06",
+    "V06"
+  ],
+  "all_node_policy": "Original states and acceptances are immutable; these are analysis/evidence jobs and source preparation. No script success promotes a science gate.",
+  "source_inventory": "program_api.json AST and full selected script reads; current-cycle modules validated dynamically",
+  "download_status_correction": {
+    "historical_report_pairs": 30,
+    "actual_dirty_reduction_pairs": 300,
+    "receipt_files": 299,
+    "first_receipt_indices": [
+      "00000",
+      "00002"
+    ],
+    "split_noise_samples_each": 7,
+    "raw_redownload_required_for_current_compact_analysis": false
+  }
+}
