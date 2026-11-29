@@ -1,0 +1,506 @@
+{
+  "tables": {
+    "raw": {
+      "path": "arms/raw.tsv",
+      "sha256": "ef9f2af60ec413b5948504e9ae5f3b7c1caa330764d2bdc235a35b8bc5f2ef93",
+      "rows": 4985,
+      "scope": "actual native REI ZERO with raw HYREC"
+    },
+    "REC_full": {
+      "path": "arms/REC_full.tsv",
+      "sha256": "180d711e7961dea4b8ecc74b281f679a894a5ac40dcab8073a7ac2fcc15c2017",
+      "rows": 4985,
+      "scope": "actual matched REC VIIh source and exact native REI ZERO"
+    },
+    "REI_full": {
+      "path": "arms/REI_full.tsv",
+      "sha256": "f801bc3c9b5a166ce87f574490e59840c231a51b07a2ab859f8943c944f95c4f",
+      "rows": 4985,
+      "scope": "even electron yield from actual AX08 PLUS/MINUS"
+    },
+    "REI_PLUS": {
+      "path": "arms/REI_PLUS.tsv",
+      "sha256": "2d4f37e311de93354c005a820f672b26814aa813c52d4dcc901a1a7994bc0a46",
+      "rows": 4985,
+      "scope": "actual AX08 PLUS"
+    },
+    "REI_MINUS": {
+      "path": "arms/REI_MINUS.tsv",
+      "sha256": "332773976132fd02dc7af9b73420e926a3bec7a78c3e586936015022bcb17f0c",
+      "rows": 4985,
+      "scope": "actual AX08 MINUS"
+    },
+    "REC_depth": {
+      "path": "arms/REC_depth.tsv",
+      "sha256": "316143e0f02eb101bcee3c347b8cc75a5f8d8de92d1a8503f930b936d8af0043",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "REC_shape": {
+      "path": "arms/REC_shape.tsv",
+      "sha256": "dc1c921c6540c9de07caa9e21e478a1d6b81de8664c62c655c61d343accf160b",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "REI_depth": {
+      "path": "arms/REI_depth.tsv",
+      "sha256": "2370cf9f082b4e1364e23b52a028974ad9fcb7958d58bd5289fa90a162b85813",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "REI_shape": {
+      "path": "arms/REI_shape.tsv",
+      "sha256": "c7bffaedd1739289752fba9e5301a8524610f7d65e605ed6a3011de226c6a42b",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "REC_alt_depth": {
+      "path": "arms/REC_alt_depth.tsv",
+      "sha256": "a91c24aeb8f1eac952f70e5e9a5f96c43e11a17bf04e8ea447313b9ad3097572",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "REC_alt_shape": {
+      "path": "arms/REC_alt_shape.tsv",
+      "sha256": "cc2438a5c02b521b38e4794fffbf525ae833ab9172649ffb77f94a32fbe01e70",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "REI_alt_depth": {
+      "path": "arms/REI_alt_depth.tsv",
+      "sha256": "4dacde1ee0aa441f27883b613038daec510905521fd4db192e94edd9ef9d263f",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "REI_alt_shape": {
+      "path": "arms/REI_alt_shape.tsv",
+      "sha256": "26393a32a7fd5524faa9e2de7a2f6b7482e22f4f6f30765c6b3764e032cc451a",
+      "rows": 4985,
+      "scope": "constructed bounded conditional electron-yield direction, not chemistry solution"
+    },
+    "I_actual": {
+      "path": "arms/I_actual.tsv",
+      "sha256": "3681f298a30f55f12dede9054f505c2c535d840bd0ca870404e03727bf7f204b",
+      "rows": 4985,
+      "scope": "actual R146 matched I source"
+    },
+    "FLRW_trace": {
+      "path": "arms/FLRW_trace.tsv",
+      "sha256": "90847094e0e1ab87da243e3e9603dd52a118e8a1858a0c32825df655032e389a",
+      "rows": 4985,
+      "scope": "actual R146 matched FLRW numerical control"
+    },
+    "I_minus_FLRW": {
+      "path": "arms/I_minus_FLRW.tsv",
+      "sha256": "6fa11e91e37d7e851c5889236d4c346bff95c6f494c5eb0ab57a6d86d26af651",
+      "rows": 4985,
+      "scope": "conditional I trace minus matched FLRW residual; not proved physical correction"
+    },
+    "V_own_raw": {
+      "path": "tables/r147_own_V_raw.tsv",
+      "sha256": "fca1bb315e03ee2058ca666f216ca585e2179334e6b2f9496d1adec26077dfbf",
+      "raw_merge_sha256": "3399405729b47ff940413132a5ee8f322805c765f7086ce4ad9f13b4d2ea9346",
+      "rec_sha256": "07a23b5bc901698a5032d3c2db0a98904d3857575ab32143cd08f73caeacae38",
+      "join_report": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "ZERO",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0349192936380297e-05,
+        "rec_knots": 2782,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "eta_receiver": 5.768945800562614,
+      "row_count": 3783,
+      "seam_left_width": 9.999999999621423e-06,
+      "donor_exact_after_join": true,
+      "argv": [
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/binaries/bass_ionization",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/tables/r147_own_V_raw_rec.tsv",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/AX08.csv",
+        "ZERO",
+        "--z-emit",
+        "1600"
+      ],
+      "scope": "actual native REI join, matched source-grid control"
+    },
+    "V_own_REC": {
+      "path": "tables/r147_own_V_REC.tsv",
+      "sha256": "a91961b32891f80cbce0accf812f1b8cb4a5d7b9f3ebb2f1a11cbd291ba537a9",
+      "raw_merge_sha256": "4d94296ff154e792dcb2944a61d76e4bd69f7c98b32a11aad4b5fdd2b1a8f6f4",
+      "rec_sha256": "129eb06911b8ca1aa52b817de4ddc9224719786a7c405be77d448327a19cb651",
+      "join_report": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "ZERO",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0466515372595827e-05,
+        "rec_knots": 2782,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "eta_receiver": 5.768945800562614,
+      "row_count": 3783,
+      "seam_left_width": 9.999999999621423e-06,
+      "donor_exact_after_join": true,
+      "argv": [
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/binaries/bass_ionization",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/tables/r147_own_V_REC_rec.tsv",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/AX08.csv",
+        "ZERO",
+        "--z-emit",
+        "1600"
+      ],
+      "scope": "actual native REI join, matched source-grid control"
+    },
+    "VIh_own_raw": {
+      "path": "tables/r147_own_VIh_raw.tsv",
+      "sha256": "fca1bb315e03ee2058ca666f216ca585e2179334e6b2f9496d1adec26077dfbf",
+      "raw_merge_sha256": "3399405729b47ff940413132a5ee8f322805c765f7086ce4ad9f13b4d2ea9346",
+      "rec_sha256": "07a23b5bc901698a5032d3c2db0a98904d3857575ab32143cd08f73caeacae38",
+      "join_report": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "ZERO",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0349192936380297e-05,
+        "rec_knots": 2782,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "eta_receiver": 5.768945800562614,
+      "row_count": 3783,
+      "seam_left_width": 9.999999999621423e-06,
+      "donor_exact_after_join": true,
+      "argv": [
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/binaries/bass_ionization",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/tables/r147_own_VIh_raw_rec.tsv",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/AX08.csv",
+        "ZERO",
+        "--z-emit",
+        "1600"
+      ],
+      "scope": "actual native REI join, matched source-grid control"
+    },
+    "VIh_own_REC": {
+      "path": "tables/r147_own_VIh_REC.tsv",
+      "sha256": "ec76cdd16343c6b12a9c04bd3a780d72f8f46ee8b9d82fadc7933ab7a6e335f2",
+      "raw_merge_sha256": "500574ccd0200e5dadcfde685205e4ba01d570cda1794186372dac8aa7388821",
+      "rec_sha256": "0028e61bf111da133fdfffa76a1f1a681b566fa33cc284ec4348d798802306a1",
+      "join_report": {
+        "schema": "rei.bass_ionization.v1",
+        "case": "ZERO",
+        "z_emit": 1600,
+        "f_he": 0.08130135170951498,
+        "z_heii": 3.5,
+        "dz_heii": 0.5,
+        "z_high": 20,
+        "z_low": 3.999999999999999,
+        "jump_at_z_high": 1.0417515522259733e-05,
+        "rec_knots": 2782,
+        "rei_knots": 1001,
+        "continuation_knots": 400,
+        "z_below_low_is_conditional_placeholder": true
+      },
+      "eta_receiver": 5.768945800562614,
+      "row_count": 3783,
+      "seam_left_width": 9.999999999621423e-06,
+      "donor_exact_after_join": true,
+      "argv": [
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/binaries/bass_ionization",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/tables/r147_own_VIh_REC_rec.tsv",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/AX08.csv",
+        "ZERO",
+        "--z-emit",
+        "1600"
+      ],
+      "scope": "actual native REI join, matched source-grid control"
+    }
+  },
+  "projection": {
+    "REC": {
+      "window": [
+        800,
+        1400
+      ],
+      "full_depth": 1.5687350159199807e-05,
+      "depth": 1.568735015923263e-05,
+      "shape": -3.2829971331617115e-17,
+      "equal_depth_gap": -3.2829971331617115e-17,
+      "rounding_bound": 1.1572076510012265e-13,
+      "template_depth": 26.23817973765106,
+      "max_depth_dxe": 5.97882150246698e-07,
+      "max_shape_dxe": 2.7531508334927013e-07
+    },
+    "REI": {
+      "window": [
+        5,
+        15
+      ],
+      "full_depth": -1.4884787133994073e-07,
+      "depth": -1.488478713399588e-07,
+      "shape": -2.330149774289691e-20,
+      "equal_depth_gap": 1.814737891644451e-20,
+      "rounding_bound": 1.1572076510012265e-13,
+      "template_depth": 0.04795742102223904,
+      "max_depth_dxe": 3.1037473095796297e-06,
+      "max_shape_dxe": 2.2513821320568894e-06
+    },
+    "REC_alt": {
+      "window": [
+        600,
+        1000
+      ],
+      "full_depth": 1.5687350159199807e-05,
+      "depth": 1.5687350159199793e-05,
+      "shape": 8.768114493062093e-21,
+      "equal_depth_gap": 8.768114493062093e-21,
+      "rounding_bound": 1.1572076510012265e-13,
+      "template_depth": 15.480226576582739,
+      "max_depth_dxe": 1.01337987957811e-06,
+      "max_shape_dxe": 9.75753533975516e-07
+    },
+    "REI_alt": {
+      "window": [
+        10,
+        18
+      ],
+      "full_depth": -1.4884787133994073e-07,
+      "depth": -1.4884787133998867e-07,
+      "shape": 5.75315998421565e-20,
+      "equal_depth_gap": 4.797435504471882e-20,
+      "rounding_bound": 1.1572076510012265e-13,
+      "template_depth": 0.04675462550351246,
+      "max_depth_dxe": 3.1835909703598064e-06,
+      "max_shape_dxe": 2.644677207008783e-06
+    }
+  },
+  "early": {
+    "V": {
+      "tag": "early_V",
+      "geo": "V",
+      "steps": 1202,
+      "level": "high",
+      "angular": [
+        12,
+        15,
+        30,
+        24,
+        48
+      ],
+      "early": true,
+      "argv": [
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/binaries/homogeneous_sky",
+        "--out",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/skies/early_V",
+        "--lie-ic",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/skies/early_V.lie",
+        "--duration",
+        "4.333861275273292",
+        "--steps",
+        "1202",
+        "--feedback",
+        "recoil",
+        "--collision",
+        "sdirk2",
+        "--lie-update",
+        "congruence",
+        "--omega-lambda",
+        "3.610288143119805e-10",
+        "--dust-fraction",
+        "0.6813875213068796",
+        "--baryon-fraction",
+        "0.157",
+        "--neutrino-fraction",
+        "0.4082846699067635",
+        "--ionization",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/hyrec_xe_1600.tsv",
+        "--n-h-emit-m3",
+        "778539276.2839901",
+        "--h-emit-s",
+        "9.513811410961976e-14",
+        "--observer-frame",
+        "host",
+        "--route",
+        "harmonic",
+        "--harmonic-lmax",
+        "12",
+        "--harmonic-ntheta",
+        "15",
+        "--harmonic-nphi",
+        "30",
+        "--nmu",
+        "8",
+        "--nphi",
+        "16",
+        "--lmax",
+        "4",
+        "--los-lmax",
+        "8",
+        "--los-ntheta",
+        "24",
+        "--los-nphi",
+        "48",
+        "--recombination",
+        "matched",
+        "--t-unit-k",
+        "4363.49348"
+      ],
+      "input_sha256": "80c76287222c1012a518075f12b54a4646abd14c64ed5c43454230e9284fc892",
+      "lie_sha256": "326ebcbf52c460e8c34b8b7b05ada993b0846d519de98ef2406eef87a90039d0",
+      "initial_geometry": {
+        "K": 0.0001,
+        "omega_E": 0.9998999206723046,
+        "required_flux_over_E": [
+          3.0003002680337094e-06,
+          1.5001501340168547e-06,
+          1.00010008934457e-06
+        ],
+        "jacobi_norm": 0.0
+      },
+      "path": "skies/early_V",
+      "exit_code": 0,
+      "REC_delta_final": 1.1732243621555738e-07,
+      "REC_delta_max": 2.0355671523641927e-06,
+      "status": "validated_scoped",
+      "depth": 32.540409387201095,
+      "rms": 7.393858255204371e-05,
+      "max_gauss": 2.2890939715747294e-05,
+      "max_codazzi": 1.0871769463345817e-10,
+      "max_jacobi": 0.0,
+      "min_screen": 1.4792785493305468e-08,
+      "hashes": {
+        "los_modes.tsv": "1d00de706f586516596bf2c82cc7f977123ac656478d3f2d3388a7aad1d18b97",
+        "los_cl.tsv": "8e4c27d02a09d394abcbdc57eaab3e80cd160e5987fbbae874c6ab3d4aabfc73",
+        "diagnostics.tsv": "6b7df1b930c7efa2778e468d616995623fb5771e55109af3bd0d704732b3f4cc",
+        "run.txt": "41f3247d837721271c8f6cd5a44297472be2bff63b9ec875b5c8baec0343b022",
+        "recombination.tsv": "4878e4319a006f3a1f026bbafc39ad72a05830d29435244a9fa306814b73776d"
+      },
+      "wall_s": 15.980882731033489
+    },
+    "VIh": {
+      "tag": "early_VIh",
+      "geo": "VIh",
+      "steps": 1202,
+      "level": "high",
+      "angular": [
+        12,
+        15,
+        30,
+        24,
+        48
+      ],
+      "early": true,
+      "argv": [
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/binaries/homogeneous_sky",
+        "--out",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/skies/early_VIh",
+        "--lie-ic",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/skies/early_VIh.lie",
+        "--duration",
+        "4.333861275273292",
+        "--steps",
+        "1202",
+        "--feedback",
+        "recoil",
+        "--collision",
+        "sdirk2",
+        "--lie-update",
+        "congruence",
+        "--omega-lambda",
+        "3.610288143119805e-10",
+        "--dust-fraction",
+        "0.6813875213068796",
+        "--baryon-fraction",
+        "0.157",
+        "--neutrino-fraction",
+        "0.4082846699067635",
+        "--ionization",
+        "/home/cosmosapjw/htt-r147-consumer._dxqvzrd/hyrec_xe_1600.tsv",
+        "--n-h-emit-m3",
+        "778539276.2839901",
+        "--h-emit-s",
+        "9.513811410961976e-14",
+        "--observer-frame",
+        "host",
+        "--route",
+        "harmonic",
+        "--harmonic-lmax",
+        "12",
+        "--harmonic-ntheta",
+        "15",
+        "--harmonic-nphi",
+        "30",
+        "--nmu",
+        "8",
+        "--nphi",
+        "16",
+        "--lmax",
+        "4",
+        "--los-lmax",
+        "8",
+        "--los-ntheta",
+        "24",
+        "--los-nphi",
+        "48",
+        "--recombination",
+        "matched",
+        "--t-unit-k",
+        "4363.49348"
+      ],
+      "input_sha256": "80c76287222c1012a518075f12b54a4646abd14c64ed5c43454230e9284fc892",
+      "lie_sha256": "b5aea477eb941067dd25c4653a72f22a879d5e1ed547957d9c730db9bdd02547",
+      "initial_geometry": {
+        "K": 5.833333333333333e-05,
+        "omega_E": 0.9999415873389712,
+        "required_flux_over_E": [
+          2.3001343569685143e-06,
+          4.1669100669719457e-07,
+          1.4118040459883446e-22
+        ],
+        "jacobi_norm": 0.0
+      },
+      "path": "skies/early_VIh",
+      "exit_code": 0,
+      "REC_delta_final": 6.832258587946322e-08,
+      "REC_delta_max": 1.183172604279914e-06,
+      "status": "validated_scoped",
+      "depth": 32.540524144580964,
+      "rms": 0.0032962504550936795,
+      "max_gauss": 2.294642377598244e-05,
+      "max_codazzi": 7.261148145753975e-11,
+      "max_jacobi": 1.3863053655436438e-20,
+      "min_screen": 1.447065017501123e-08,
+      "hashes": {
+        "los_modes.tsv": "e3b5f24b56f986ff35513e22abc580889c1cb9429f843e1d2db4ce15f4d2bb24",
+        "los_cl.tsv": "ae41f4ba31e1639963c3198f216d4aa3bc508b53425404b73c5b87ed602633ea",
+        "diagnostics.tsv": "7e1e2fd7688a8c83f159e0cec1515791305b24b747321db48cb4b2609e326fc0",
+        "run.txt": "ad964c44abf3ac029fcc2f1b6ae6ad33777dfb60a86e376048d563c16e78048c",
+        "recombination.tsv": "b866a5d269866fa7eb2f36f0cb036fb71e1d167d534796f40f679d78d388ff12"
+      },
+      "wall_s": 16.048615940962918
+    }
+  },
+  "source_control_max": {
+    "I": 3.2212071343629134e-09,
+    "FLRW": 1.5277754339404481e-09,
+    "I_minus_FLRW": 1.7551778919155936e-09
+  },
+  "compact_sha256": "abccf98e5b3f02b2b9f929a57cbed6592e9f340c4ffbc6a74502495a91aa00eb"
+}
