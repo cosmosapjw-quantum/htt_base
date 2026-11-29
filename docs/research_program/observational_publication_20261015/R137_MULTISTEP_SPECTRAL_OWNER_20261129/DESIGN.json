@@ -1,0 +1,89 @@
+{
+  "schema": "htt.r137.multistep_spectral_owner/1",
+  "windows": [
+    "ZERO_z8.0",
+    "ZERO_z6.0",
+    "ZERO_z4.5",
+    "SHEAR_PLUS_z6.0",
+    "SHEAR_MINUS_z6.0"
+  ],
+  "endpoints": [
+    16,
+    64,
+    256
+  ],
+  "fixed_variants": [
+    "native",
+    "guard1",
+    "guard4",
+    "guard8",
+    "centroid_control",
+    "centroid_reconstruct"
+  ],
+  "moving": [
+    {
+      "window": "ZERO_z6.0",
+      "steps": 16,
+      "time_split": 1
+    }
+  ],
+  "time_refinement": [
+    {
+      "window": "ZERO_z8.0",
+      "variant": "native",
+      "split": 2
+    },
+    {
+      "window": "ZERO_z8.0",
+      "variant": "guard4",
+      "split": 2
+    },
+    {
+      "window": "ZERO_z6.0",
+      "variant": "native",
+      "split": 2
+    },
+    {
+      "window": "ZERO_z6.0",
+      "variant": "guard4",
+      "split": 2
+    },
+    {
+      "window": "ZERO_z4.5",
+      "variant": "native",
+      "split": 2
+    },
+    {
+      "window": "ZERO_z4.5",
+      "variant": "guard4",
+      "split": 2
+    },
+    {
+      "window": "SHEAR_PLUS_z6.0",
+      "variant": "native",
+      "split": 2
+    },
+    {
+      "window": "SHEAR_PLUS_z6.0",
+      "variant": "guard4",
+      "split": 2
+    },
+    {
+      "window": "SHEAR_MINUS_z6.0",
+      "variant": "native",
+      "split": 2
+    },
+    {
+      "window": "SHEAR_MINUS_z6.0",
+      "variant": "guard4",
+      "split": 2
+    },
+    {
+      "window": "ZERO_z6.0",
+      "variant": "guard4",
+      "split": 4
+    }
+  ],
+  "macro_steps": 256,
+  "scope": "historical prescribed geometry, original source and chemistry, same-clock spectral and boundary reconstruction, controlled time refinement"
+}
