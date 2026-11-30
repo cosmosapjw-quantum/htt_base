@@ -1,0 +1,70 @@
+{
+  "schema": "htt.r151.firas_conditional_monopole.1",
+  "source": {
+    "url": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt",
+    "description_url": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+    "sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+    "bytes": 2388,
+    "rows": 43,
+    "columns": 5,
+    "release_version": "v1, May 2005 (file header)",
+    "reference_temperature_K": 2.725,
+    "usage": "conditional intensity-monopole diagnostic; full covariance and polarization unavailable in this file",
+    "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/firas_monopole_spec_v1.txt",
+    "header": [
+      "# COBE/FIRAS CMB monopole spectrum",
+      "# Reference1 = Table 4 of Fixsen et al. 1996 ApJ 473, 576.",
+      "# Reference2 = Fixsen & Mather 2002 ApJ 581, 817.",
+      "# Column 1 = frequency from Table 4 of Fixsen et al., units = cm^-1",
+      "# Column 2 = FIRAS monopole spectrum computed as the sum",
+      "#             of a 2.725 K BB spectrum and the",
+      "#             residual in column 3, units = MJy/sr",
+      "# Column 3 = residual monopole spectrum from Table 4 of Fixsen et al.,",
+      "#             units = kJy/sr",
+      "# Column 4 = spectrum uncertainty (1-sigma) from Table 4 of Fixsen et al.,",
+      "#             units = kJy/sr",
+      "# Column 5 = modeled Galaxy spectrum at the Galactic poles from Table 4 of",
+      "#             Fixsen et al., units = kJy/sr",
+      "#",
+      "# ",
+      "# Revision History: ",
+      "#  v1  : initial release, May 2005",
+      "# "
+    ],
+    "frequency_conversion": "nu_Hz = 100*c_SI*wavenumber_cm^-1",
+    "MJy_sr_to_SI": 1e-20,
+    "kJy_sr_to_SI": 1e-23,
+    "SI_units": "W m^-2 Hz^-1 sr^-1",
+    "released_residual_column": "column 3 retained exactly; not recomputed from rounded column 2",
+    "column2_current_SI_identity_max_abs_kJy_sr": 7.597571349453322
+  },
+  "reference_temperature_K": 2.72548,
+  "released_reference_temperature_K": 2.725,
+  "order": 6,
+  "center": "intensity",
+  "angular_average": "positive native weights divided by their sum; intensity only",
+  "model_native_reference_residual": {
+    "min_kJy_sr": -7.392395061598181,
+    "max_kJy_sr": -0.31257543425063633,
+    "diagonal_weighted_mean_kJy_sr": -5.228966603750652,
+    "diagonal_weighted_rms_kJy_sr": 5.681596820469964
+  },
+  "fixed_reference_offset": {
+    "min_kJy_sr": 9.837555355763518,
+    "max_kJy_sr": 232.1070760334026,
+    "diagonal_weighted_mean_kJy_sr": 164.20963378887114,
+    "diagonal_weighted_rms_kJy_sr": 178.41326559582748
+  },
+  "released_minus_model": {
+    "min_kJy_sr": -441.5249799215129,
+    "max_kJy_sr": 44.06470523808405,
+    "diagonal_weighted_mean_kJy_sr": -158.56635757539988,
+    "diagonal_weighted_rms_kJy_sr": 173.63411102456715
+  },
+  "fixed_offset_interpretation": "declared blackbody reference change, not a spectral distortion",
+  "conditional_weights": "tabulated diagonal 1/sigma^2 used only for descriptive RMS and optional nuisance fit",
+  "scope": "descriptive intensity-monopole curve; no full covariance, likelihood, polarization, p-value or detection claim",
+  "nuisance_fit": {
+    "performed": false
+  }
+}

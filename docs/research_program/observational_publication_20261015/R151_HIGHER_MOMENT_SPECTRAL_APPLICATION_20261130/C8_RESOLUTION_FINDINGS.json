@@ -1,0 +1,1940 @@
+{
+  "schema": "htt.r151.bounded_resolution_findings.1",
+  "observed_utc": "2026-11-30T04:26:48.761982+00:00",
+  "source_document_root": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130",
+  "source_remote_root": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+  "plan_sha256": "9fa74606157c74f8e67f1f95cb412297da7957ec7ae451ef528010997099bfbf",
+  "scope": {
+    "resolution_jobs": 10,
+    "baseline_controls": 3,
+    "native_runs_launched_by_this_task": 0,
+    "remote_mutations_by_this_task": 0,
+    "all_selected_attempts_completed": true,
+    "all_selected_artifact_hashes_match_run": true,
+    "all_selected_inputs_unchanged": true
+  },
+  "diagnostic_definition": "Per-ray 8x8 block Hankel H[(i,a),(j,b)]=M[i+j,a,b], i,j=0..3 and two transverse screen indices. Centered and positively congruence-scaled versions use the same seven moments. Ck denotes the centered intensity moment, not a closure fit.",
+  "skills_context_reused": [
+    "physmath-research-loop 1.3 SKILL",
+    "THEORY_LOOP R3/R4",
+    "POLICY_INTEGRATION",
+    "CODING_LOOP C2-C6 previously read; this task only interprets completed numerical artifacts"
+  ],
+  "comparisons": [
+    {
+      "geometry": "VIh",
+      "kind": "time_l12",
+      "first": "VIh_actual_he30_s2048_l12_spec12_harmonic",
+      "second": "VIh_actual_he30_s4096_l12_spec12_harmonic",
+      "control": "Only native time-step count changes.",
+      "even_mean_relative_change": {
+        "2": -0.00015908961226962504,
+        "4": -0.00034307447741177555,
+        "6": -0.0005318982974827913
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 18,
+          "6": 184
+        },
+        "second": {
+          "2": 0,
+          "4": 18,
+          "6": 184
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -5.3061823109375103e-8,
+        "second": -5.302728425434209e-8
+      },
+      "scaled_hankel_minimum": {
+        "first": -11.303474916879606,
+        "second": -11.301726498531727
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 1.5588864674191638e-9,
+          "second": 1.5578661155028227e-9
+        },
+        "B4": {
+          "first": 1.1245629506849368e-8,
+          "second": 1.1238352565237478e-8
+        }
+      }
+    },
+    {
+      "geometry": "VIh",
+      "kind": "coupled_angular_l12_l16",
+      "first": "VIh_actual_he30_s4096_l12_spec12_harmonic",
+      "second": "VIh_actual_he30_s4096_l16_spec16_harmonic",
+      "control": "Both background angular hierarchy and spectral replay angular hierarchy change; this does not isolate either one.",
+      "even_mean_relative_change": {
+        "2": 3.6767182631791684e-9,
+        "4": 0.000011669291469784682,
+        "6": -0.00008494421834948085
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 18,
+          "6": 184
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 43
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -5.302728425434209e-8,
+        "second": -3.726043193401691e-10
+      },
+      "scaled_hankel_minimum": {
+        "first": -11.301726498531727,
+        "second": -14.572607864044484
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 1.5578661155028227e-9,
+          "second": 1.3382832055111547e-10
+        },
+        "B4": {
+          "first": 1.1238352565237478e-8,
+          "second": 1.0323059530862e-9
+        }
+      }
+    },
+    {
+      "geometry": "VIh",
+      "kind": "time_l16",
+      "first": "VIh_actual_he30_s4096_l16_spec16_harmonic",
+      "second": "VIh_actual_he30_s8192_l16_spec16_harmonic",
+      "control": "Only native time-step count changes.",
+      "even_mean_relative_change": {
+        "2": -0.00003980517697621533,
+        "4": -0.00008584691188118221,
+        "6": -0.00013309700244035216
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 0,
+          "6": 43
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 43
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -3.726043193401691e-10,
+        "second": -3.7253264285244107e-10
+      },
+      "scaled_hankel_minimum": {
+        "first": -14.572607864044484,
+        "second": -14.571293543874235
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 1.3382832055111547e-10,
+          "second": 1.3380717812905655e-10
+        },
+        "B4": {
+          "first": 1.0323059530862e-9,
+          "second": 1.032133508055892e-9
+        }
+      }
+    },
+    {
+      "geometry": "VIh",
+      "kind": "isolated_spectral_angle",
+      "first": "VIh_actual_he30_s4096_l16_spec16_harmonic",
+      "second": "VIh_actual_he30_s4096_l16_spec20_harmonic",
+      "control": "Background, time steps, and source are fixed; only spectral replay angular hierarchy/quadrature changes.",
+      "even_mean_relative_change": {
+        "2": 6.800116025829084e-12,
+        "4": 4.090617489183046e-8,
+        "6": -1.9398537620674006e-7
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 0,
+          "6": 43
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -3.726043193401691e-10,
+        "second": -1.5872352284768627e-12
+      },
+      "scaled_hankel_minimum": {
+        "first": -14.572607864044484,
+        "second": -0.0003285997377486906
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 1.3382832055111547e-10,
+          "second": 1.2750014262553188e-10
+        },
+        "B4": {
+          "first": 1.0323059530862e-9,
+          "second": 9.883244004717427e-10
+        }
+      }
+    },
+    {
+      "geometry": "VIh",
+      "kind": "coarse_ray_statistics",
+      "first": "VIh_actual_he30_s2048_l12_spec12_harmonic",
+      "second": "VIh_actual_he30_s2048_l12_spec12_rays",
+      "control": "Same native geometry, different spectral angular representation/quadrature. Compare weighted summaries only; no pointwise field subtraction or harmonic reconstruction from 32 rays.",
+      "even_mean_relative_change": {
+        "2": -0.004541005683688093,
+        "4": -0.017663437219580302,
+        "6": -0.0676153656093732
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 18,
+          "6": 184
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -5.3061823109375103e-8,
+        "second": 1.1088565851219112e-11
+      },
+      "scaled_hankel_minimum": {
+        "first": -11.303474916879606,
+        "second": 0.0003899678172495357
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 1.5588864674191638e-9,
+          "second": 9.866441829681086e-11
+        },
+        "B4": {
+          "first": 1.1245629506849368e-8,
+          "second": 7.635429050571503e-10
+        }
+      }
+    },
+    {
+      "geometry": "VIIh",
+      "kind": "time_l12",
+      "first": "VIIh_actual_he30_s2048_l12_spec12_harmonic",
+      "second": "VIIh_actual_he30_s4096_l12_spec12_harmonic",
+      "control": "Only native time-step count changes.",
+      "even_mean_relative_change": {
+        "2": -0.0015716605128359706,
+        "4": -0.0011129664045926857,
+        "6": -0.0010888629660951166
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 7,
+          "6": 66
+        },
+        "second": {
+          "2": 0,
+          "4": 7,
+          "6": 66
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -4.871600356767011e-18,
+        "second": -4.876918910855236e-18
+      },
+      "scaled_hankel_minimum": {
+        "first": -11.20034538709404,
+        "second": -11.254623162092745
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 4.229153439349079e-15,
+          "second": 2.5031073295574264e-15
+        },
+        "B4": {
+          "first": 5.263444923467612e-15,
+          "second": 6.746418953687948e-15
+        }
+      }
+    },
+    {
+      "geometry": "VIIh",
+      "kind": "coupled_angular_l12_l16",
+      "first": "VIIh_actual_he30_s4096_l12_spec12_harmonic",
+      "second": "VIIh_actual_he30_s4096_l16_spec16_harmonic",
+      "control": "Both background angular hierarchy and spectral replay angular hierarchy change; this does not isolate either one.",
+      "even_mean_relative_change": {
+        "2": -4.748423876321795e-13,
+        "4": 0.000001061620938047625,
+        "6": -0.0008504968475332442
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 7,
+          "6": 66
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -4.876918910855236e-18,
+        "second": -1.5456854182668093e-25
+      },
+      "scaled_hankel_minimum": {
+        "first": -11.254623162092745,
+        "second": -1.248054241861092
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 2.5031073295574264e-15,
+          "second": 2.9829004682364888e-15
+        },
+        "B4": {
+          "first": 6.746418953687948e-15,
+          "second": 5.84196010559653e-15
+        }
+      }
+    },
+    {
+      "geometry": "VIIh",
+      "kind": "time_l16",
+      "first": "VIIh_actual_he30_s4096_l16_spec16_harmonic",
+      "second": "VIIh_actual_he30_s8192_l16_spec16_harmonic",
+      "control": "Only native time-step count changes.",
+      "even_mean_relative_change": {
+        "2": -0.00038578392303822984,
+        "4": -0.0002729149517921581,
+        "6": -0.000267291613448295
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -1.5456854182668093e-25,
+        "second": -1.5458585775169995e-25
+      },
+      "scaled_hankel_minimum": {
+        "first": -1.248054241861092,
+        "second": -1.2493502895072428
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 2.9829004682364888e-15,
+          "second": 5.01003212760388e-15
+        },
+        "B4": {
+          "first": 5.84196010559653e-15,
+          "second": 7.451347660173025e-15
+        }
+      }
+    },
+    {
+      "geometry": "VIIh",
+      "kind": "isolated_spectral_angle",
+      "first": "VIIh_actual_he30_s4096_l16_spec16_harmonic",
+      "second": "VIIh_actual_he30_s4096_l16_spec20_harmonic",
+      "control": "Background, time steps, and source are fixed; only spectral replay angular hierarchy/quadrature changes.",
+      "even_mean_relative_change": {
+        "2": 6.217248937900877e-15,
+        "4": 5.3131499200276266e-11,
+        "6": -3.817855700471995e-7
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -1.5456854182668093e-25,
+        "second": -8.905726943886297e-25
+      },
+      "scaled_hankel_minimum": {
+        "first": -1.248054241861092,
+        "second": 0.003304724559348956
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 2.9829004682364888e-15,
+          "second": 3.68229934716577e-15
+        },
+        "B4": {
+          "first": 5.84196010559653e-15,
+          "second": 7.466293425649688e-15
+        }
+      }
+    },
+    {
+      "geometry": "VIIh",
+      "kind": "coarse_ray_statistics",
+      "first": "VIIh_actual_he30_s2048_l12_spec12_harmonic",
+      "second": "VIIh_actual_he30_s2048_l12_spec12_rays",
+      "control": "Same native geometry, different spectral angular representation/quadrature. Compare weighted summaries only; no pointwise field subtraction or harmonic reconstruction from 32 rays.",
+      "even_mean_relative_change": {
+        "2": -0.0016216614446485922,
+        "4": -0.03644600101436268,
+        "6": -0.1287121952168191
+      },
+      "central_negative_counts": {
+        "first": {
+          "2": 0,
+          "4": 7,
+          "6": 66
+        },
+        "second": {
+          "2": 0,
+          "4": 0,
+          "6": 0
+        }
+      },
+      "centered_hankel_minimum": {
+        "first": -4.871600356767011e-18,
+        "second": 1.2636264259845404e-26
+      },
+      "scaled_hankel_minimum": {
+        "first": -11.20034538709404,
+        "second": 0.007945887411104462
+      },
+      "centered6_mellin_relative_joint_rms": {
+        "B3": {
+          "first": 4.229153439349079e-15,
+          "second": 6.920835883187304e-15
+        },
+        "B4": {
+          "first": 5.263444923467612e-15,
+          "second": 7.52704684327598e-15
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "job": {
+        "geometry": "VIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 2048,
+        "harmonic_lmax": 12,
+        "spectral_lmax": 12,
+        "spectral_route": "harmonic",
+        "group": "main",
+        "id": "VIh_actual_he30_s2048_l12_spec12_harmonic",
+        "ntheta": 15,
+        "nphi": 30,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 15,
+        "spectral_nphi": 30,
+        "table_key": "VIh_actual_he30_t256",
+        "prior_id": "VIh_z0_actual_he30_s2048_l12_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "ff75ccb89a71f74d936540700a97c7762026f63d912a0fab941b27132589faef",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "842b3205719a168d334fc6d9f9b7eb8367364233e5893d665b1ca314ccab7030",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "06aa547f1bba73a82c0df0386783b1a03da3fefab89cf5938552bc01438ea283",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "5312ca9f2505f4cd16139793c8125842b7fc3c7bdf54cce40cd0193e29695f63",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 450,
+      "negative_counts": {
+        "2": 0,
+        "4": 18,
+        "6": 184
+      },
+      "hankel_min": {
+        "raw": -4.4788848373672915e-8,
+        "centered": -5.3061823109375103e-8,
+        "centered_scaled": -11.303474916879606
+      },
+      "hankel_negative_counts": {
+        "raw": 380,
+        "centered": 380,
+        "centered_scaled": 380
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 0.000028996274040173385,
+          "min": 0.000014258279512512612,
+          "max": 0.0000763956480128293,
+          "rms": 0.000032215572002192454,
+          "std": 0.000014037776576638252
+        },
+        "4": {
+          "mean": 1.1892965725863498e-7,
+          "min": -3.965531347323036e-8,
+          "max": 5.106132090744287e-7,
+          "rms": 1.609879664958677e-7,
+          "std": 1.0850282015145149e-7
+        },
+        "6": {
+          "mean": 1.1987219664192237e-9,
+          "min": -4.5089328879581855e-8,
+          "max": 3.333829954408494e-8,
+          "rms": 1.1345189719814254e-8,
+          "std": 1.128168406869307e-8
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 1.5588864674191638e-9,
+          "max_abs": 7.143135527520883e-9,
+          "weighted_rms_IQU": [
+            1.5775065065292252e-9,
+            4.1863546702541274e-11,
+            4.022613425816981e-11
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 1.1245629506849368e-8,
+          "max_abs": 5.1113924981471826e-8,
+          "weighted_rms_IQU": [
+            1.1556277642385213e-8,
+            3.385668092574371e-10,
+            2.926631975589123e-10
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "f42e64ee3c7f9fc99e9f067514f6b64c52a7d479fb38d57f6b59b809ef145b27",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 2048,
+        "harmonic_lmax": 12,
+        "spectral_lmax": 12,
+        "spectral_route": "harmonic",
+        "group": "main",
+        "id": "VIIh_actual_he30_s2048_l12_spec12_harmonic",
+        "ntheta": 15,
+        "nphi": 30,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 15,
+        "spectral_nphi": 30,
+        "table_key": "VIIh_actual_he30_t256",
+        "prior_id": "VIIh_z0_actual_he30_s2048_l12_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "c248373a7626c34a8066f87716631bc6067b9c2602a506eb355329876eba36fb",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "3d05d8409e6d56e402577b10fd56db0073ad513592bb0832100141c96c5ec98b",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "3a8ad6b1e05c051987632da1e9bf6084a4e81df7151d3e7f553b4995b4d0c168",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "6121f587d954c6c94b2bcdc607ab68c0f50fd453c7f72b19122c413b75c7e779",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 450,
+      "negative_counts": {
+        "2": 0,
+        "4": 7,
+        "6": 66
+      },
+      "hankel_min": {
+        "raw": -4.871579752007938e-18,
+        "centered": -4.871600356767011e-18,
+        "centered_scaled": -11.20034538709404
+      },
+      "hankel_negative_counts": {
+        "raw": 219,
+        "centered": 219,
+        "centered_scaled": 219
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 1.4072442538635846e-9,
+          "min": 1.020126108136951e-9,
+          "max": 2.654223418340337e-9,
+          "rms": 1.4611972342232649e-9,
+          "std": 3.933967047010463e-10
+        },
+        "4": {
+          "mean": 1.7258352294910416e-17,
+          "min": -4.39402434059638e-18,
+          "max": 5.843568331106886e-17,
+          "rms": 2.136969151161521e-17,
+          "std": 1.2602102656555347e-17
+        },
+        "6": {
+          "mean": 5.610723406152424e-25,
+          "min": -1.7291395067327932e-24,
+          "max": 5.7852066454268716e-24,
+          "rms": 9.932570428472427e-25,
+          "std": 8.196080659450483e-25
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 4.229153439349079e-15,
+          "max_abs": 7.66053886991358e-15,
+          "weighted_rms_IQU": [
+            4.022332573939e-15,
+            9.015232147979216e-16,
+            9.451105826467896e-16
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 5.263444923467612e-15,
+          "max_abs": 8.770761894538737e-15,
+          "weighted_rms_IQU": [
+            5.083174548199209e-15,
+            1.0106802733196257e-15,
+            9.178634348354202e-16
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "60477376af4e53af15de21955c4b7dde8f4ddcecaf464d40466dd490524aa482",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "FLRW",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 2048,
+        "harmonic_lmax": 12,
+        "spectral_lmax": 12,
+        "spectral_route": "harmonic",
+        "group": "main",
+        "id": "FLRW_actual_he30_s2048_l12_spec12_harmonic",
+        "ntheta": 15,
+        "nphi": 30,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 15,
+        "spectral_nphi": 30,
+        "table_key": "FLRW_actual_he30_t256",
+        "prior_id": "FLRW_z0_actual_he30_s2048_l12_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "1e17fddb04d00a792d2f87027166a17fa2a6af885444c6d5d5c739513431f9ed",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "4cfce96ecc34ab844af1bf4e1382c2533461e07cdff9d7580d801b425d56309b",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "00932069bee933b4770607427d1b142bf541c872ed015810b15b72de06925237",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "cd9b8164bac341bcbd87200744cf55349c59cd0fbfa6cf2717b51f861a1427c0",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 450,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "hankel_min": {
+        "raw": -1.1102241648690953e-16,
+        "centered": -1.3877811593038142e-16,
+        "centered_scaled": 0.00040910316589017905
+      },
+      "hankel_negative_counts": {
+        "raw": 450,
+        "centered": 450,
+        "centered_scaled": 0
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 4.980528325511257e-32,
+          "min": 2.6807167309782744e-32,
+          "max": 1.2791946808177908e-31,
+          "rms": 5.491701900206059e-32,
+          "std": 2.313682640187905e-32
+        },
+        "4": {
+          "mean": 1.0755367321912737e-61,
+          "min": 2.4975326232943903e-62,
+          "max": 4.440541467380203e-61,
+          "rms": 1.4053542415759918e-61,
+          "std": 9.045669030110199e-62
+        },
+        "6": {
+          "mean": 3.5138630332005364e-91,
+          "min": 3.0512796267234887e-92,
+          "max": 1.9738125549247512e-90,
+          "rms": 5.306378188010869e-91,
+          "std": 3.9762313889038506e-91
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 5.018852991750116e-16,
+          "max_abs": 8.881784197001252e-16,
+          "weighted_rms_IQU": [
+            4.879088513753762e-16,
+            1.0537368003764399e-16,
+            5.225125675873829e-17
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 2.553052560212367e-16,
+          "max_abs": 6.661338147750939e-16,
+          "weighted_rms_IQU": [
+            2.3478645849728497e-16,
+            9.001181985922559e-17,
+            4.4203675684267317e-17
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "302895948bb2e2001df9d96adfa9f9aab246abebe0488f74cf8e7161c8f7e16f",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 4096,
+        "harmonic_lmax": 12,
+        "spectral_lmax": 12,
+        "spectral_route": "harmonic",
+        "group": "refine",
+        "id": "VIh_actual_he30_s4096_l12_spec12_harmonic",
+        "ntheta": 15,
+        "nphi": 30,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 15,
+        "spectral_nphi": 30,
+        "table_key": "VIh_actual_he30_t256",
+        "prior_id": "VIh_z0_actual_he30_s4096_l12_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "9a43465fd6d6329e287573caac54d33fa9684e3a686d86abe96ad2f5752c5554",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "63cae516d51c50a186405d3d4b6461825f17fe9c962ab0386517c468931cf474",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "934c3da32bdc0cd71c52e729bb783d826ad0a57b9f74716443cd5f7cafc47301",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "a64572ce4a90487c4dca401d62eba995783b5c63a4181543352e97352b4e4d9e",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 450,
+      "negative_counts": {
+        "2": 0,
+        "4": 18,
+        "6": 184
+      },
+      "hankel_min": {
+        "raw": -4.4763572687242986e-8,
+        "centered": -5.302728425434209e-8,
+        "centered_scaled": -11.301726498531727
+      },
+      "hankel_negative_counts": {
+        "raw": 380,
+        "centered": 380,
+        "centered_scaled": 380
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 0.00002899166103417907,
+          "min": 0.00001425617948215489,
+          "max": 0.00007638327454311238,
+          "rms": 0.0000322104504379541,
+          "std": 0.000014035551570749198
+        },
+        "4": {
+          "mean": 1.1888885552862221e-7,
+          "min": -3.96297245901696e-8,
+          "max": 5.104360077742042e-7,
+          "rms": 1.6093162873072447e-7,
+          "std": 1.0846395326106339e-7
+        },
+        "6": {
+          "mean": 1.19808436824613e-9,
+          "min": -4.506002170407887e-8,
+          "max": 3.3318560755075657e-8,
+          "rms": 1.1338327114824104e-8,
+          "std": 1.127485058035448e-8
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 1.5578661155028227e-9,
+          "max_abs": 7.138203361733986e-9,
+          "weighted_rms_IQU": [
+            1.576470380563979e-9,
+            4.183684001336675e-11,
+            4.0201548078762305e-11
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 1.1238352565237478e-8,
+          "max_abs": 5.1078808294136024e-8,
+          "weighted_rms_IQU": [
+            1.1548741873467307e-8,
+            3.383488595639981e-10,
+            2.9248364659995845e-10
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "c68f261fa6ed2bfbb38c0165ac2feef7bd89817f07ddc4c9223de3ba2854f9a3",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 4096,
+        "harmonic_lmax": 16,
+        "spectral_lmax": 16,
+        "spectral_route": "harmonic",
+        "group": "refine",
+        "id": "VIh_actual_he30_s4096_l16_spec16_harmonic",
+        "ntheta": 19,
+        "nphi": 38,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 19,
+        "spectral_nphi": 38,
+        "table_key": "VIh_actual_he30_t256",
+        "prior_id": "VIh_z0_actual_he30_s4096_l16_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "01b0d0346c0621838a6664ce2bbb8105ef54d81d75950ccb48cf4bbd4af183f9",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "1d18df8fdf2bf5eb9936a45ddafc7bb4b3c2fb6909a8707230875fbc5db46bbc",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "5d1a0e953e54394ef789d6fbee1f43555dc7f0b787f2808c5af61c6a216aba2e",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "346487f13df420ba4e49cb90df031101f6687be71ed6dce07a66f704e4dc9052",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 722,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 43
+      },
+      "hankel_min": {
+        "raw": -3.698186788036402e-10,
+        "centered": -3.726043193401691e-10,
+        "centered_scaled": -14.572607864044484
+      },
+      "hankel_negative_counts": {
+        "raw": 284,
+        "centered": 284,
+        "centered_scaled": 284
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 0.00002899166114077324,
+          "min": 0.00001492051397514597,
+          "max": 0.00007580174965630596,
+          "rms": 0.00003220312802828329,
+          "std": 0.000014018738855709706
+        },
+        "4": {
+          "mean": 1.1889024287732989e-7,
+          "min": 2.523282901761503e-8,
+          "max": 5.223965335561527e-7,
+          "rms": 1.5812943568481369e-7,
+          "std": 1.0425942920698889e-7
+        },
+        "6": {
+          "mean": 1.1979825979059526e-9,
+          "min": -3.497713475445578e-10,
+          "max": 7.178055459860681e-9,
+          "rms": 1.8850466912409187e-9,
+          "std": 1.4554170272718536e-9
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 1.3382832055111547e-10,
+          "max_abs": 6.357987469840509e-10,
+          "weighted_rms_IQU": [
+            1.225268736726739e-10,
+            4.1804473175377364e-11,
+            4.005916246802087e-11
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 1.0323059530862e-9,
+          "max_abs": 5.198607988532444e-9,
+          "weighted_rms_IQU": [
+            9.631834130321797e-10,
+            3.3810321984176823e-10,
+            2.91520601455983e-10
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "00bf2717a36dbdd5d38dbcbb3a7635e2f13e98cb96771d763c488e63a51be257",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 8192,
+        "harmonic_lmax": 16,
+        "spectral_lmax": 16,
+        "spectral_route": "harmonic",
+        "group": "refine",
+        "id": "VIh_actual_he30_s8192_l16_spec16_harmonic",
+        "ntheta": 19,
+        "nphi": 38,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 19,
+        "spectral_nphi": 38,
+        "table_key": "VIh_actual_he30_t256",
+        "prior_id": "VIh_z0_actual_he30_s8192_l16_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "27c5aaff95b17710669a431a6318cdac4370980a96e495eb2a2deb4c3715bd4b",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "63f3e697f0917ed6f76165484d625f23f4772f27b9ce5a5696ea94808fa8ba13",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "0cbb7d89330eb7f02502a4c88785f5cea9044b8f210120533cbdebc421687df3",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "199a90c1e2421aeba9b91b410c856a23281f84d5e6c4d2eb363826993020078c",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 722,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 43
+      },
+      "hankel_min": {
+        "raw": -3.6974824335716257e-10,
+        "centered": -3.7253264285244107e-10,
+        "centered_scaled": -14.571293543874235
+      },
+      "hankel_negative_counts": {
+        "raw": 284,
+        "centered": 284,
+        "centered_scaled": 284
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 0.000028990507122570698,
+          "min": 0.00001491991663774937,
+          "max": 0.00007579871903886192,
+          "rms": 0.000032201847857317854,
+          "std": 0.000014018184697100572
+        },
+        "4": {
+          "mean": 1.1888003651712607e-7,
+          "min": 2.5230691085957195e-8,
+          "max": 5.223508542796057e-7,
+          "rms": 1.581158422975203e-7,
+          "std": 1.0425045085341872e-7
+        },
+        "6": {
+          "mean": 1.1978231500131957e-9,
+          "min": -3.4970161807401533e-10,
+          "max": 7.177103188583359e-9,
+          "rms": 1.8847931507614245e-9,
+          "std": 1.4552198880064976e-9
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 1.3380717812905655e-10,
+          "max_abs": 6.35709707097476e-10,
+          "weighted_rms_IQU": [
+            1.225075254017622e-10,
+            4.179744415314746e-11,
+            4.005299437820026e-11
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 1.032133508055892e-9,
+          "max_abs": 5.197728691896941e-9,
+          "weighted_rms_IQU": [
+            9.630192724327507e-10,
+            3.3804846608679567e-10,
+            2.9147580497124833e-10
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "bb6c8fd598dcdc2b2209568e33c2c36c8138b4cc2ba71a74fd3e53acdc06fce2",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 4096,
+        "harmonic_lmax": 16,
+        "spectral_lmax": 20,
+        "spectral_route": "harmonic",
+        "group": "spectral_angle",
+        "id": "VIh_actual_he30_s4096_l16_spec20_harmonic",
+        "ntheta": 19,
+        "nphi": 38,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 23,
+        "spectral_nphi": 46,
+        "table_key": "VIh_actual_he30_t256",
+        "prior_id": "VIh_z0_actual_he30_s4096_l16_t256_m0",
+        "parity_scope": "geometry_only"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "5f26599c4804b42a4911c30c32c97b99ce158432166d0ba341390b44bd4a99c1",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "795637b90080d910513c7a1526acb33d1f214b2ee0744b1f40fc5b19ecaeb86b",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "1cecc224f65be9d0bddc9dc581433a321fab1065d66a627c9704b34ed4033694",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "3da596c60667aa6e2029a6898b7882c14686ed5f70070745510fe88598ddc85b",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 1058,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "hankel_min": {
+        "raw": -1.6046833921161958e-12,
+        "centered": -1.5872352284768627e-12,
+        "centered_scaled": -0.0003285997377486906
+      },
+      "hankel_negative_counts": {
+        "raw": 8,
+        "centered": 8,
+        "centered_scaled": 8
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 0.000028991661140970384,
+          "min": 0.000014916619213906516,
+          "max": 0.00007629785146166232,
+          "rms": 0.000032203102580301183,
+          "std": 0.000014018680397403619
+        },
+        "4": {
+          "mean": 1.1889024774067495e-7,
+          "min": 2.600835737733822e-8,
+          "max": 5.157008681533053e-7,
+          "rms": 1.5811958263907575e-7,
+          "std": 1.0424447901983319e-7
+        },
+        "6": {
+          "mean": 1.1979823655148477e-9,
+          "min": 9.274190718411127e-11,
+          "max": 7.333260464403103e-9,
+          "rms": 1.8638652222967082e-9,
+          "std": 1.427876681931114e-9
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 1.2750014262553188e-10,
+          "max_abs": 5.637377231693108e-10,
+          "weighted_rms_IQU": [
+            1.1539962871891816e-10,
+            4.180435896738142e-11,
+            4.005927444117934e-11
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 9.883244004717427e-10,
+          "max_abs": 4.62479543550387e-9,
+          "weighted_rms_IQU": [
+            9.130908390579705e-10,
+            3.381020798025586e-10,
+            2.9152093973631684e-10
+          ]
+        }
+      },
+      "parity": {
+        "scope": "geometry_only",
+        "columns_checked": 23,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "00bf2717a36dbdd5d38dbcbb3a7635e2f13e98cb96771d763c488e63a51be257",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 2048,
+        "harmonic_lmax": 12,
+        "spectral_lmax": 12,
+        "spectral_route": "rays",
+        "group": "ray_reference",
+        "id": "VIh_actual_he30_s2048_l12_spec12_rays",
+        "ntheta": 15,
+        "nphi": 30,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 4,
+        "spectral_nphi": 8,
+        "table_key": "VIh_actual_he30_t256",
+        "prior_id": "VIh_z0_actual_he30_s2048_l12_t256_m0",
+        "parity_scope": "geometry_only"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "43e82e1b5a6f3c1579818f20db347313738d64eefaab7d46cc231ff70edf51a3",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "fc8cf4f46a0c38090338cbde9b6379a48c7bd86dd1177346bc8dc77a906f6891",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "04b6dcec17a886d2f3dd7f56da240c9154a9483b6ca265166b6f862896e2e928",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "3609f7f5e0d0415fd599209fbf6eab5396c0d319e1c1c05b3409821859d1e7a8",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 32,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "hankel_min": {
+        "raw": 1.1109669916969639e-11,
+        "centered": 1.1088565851219112e-11,
+        "centered_scaled": 0.0003899678172495357
+      },
+      "hankel_negative_counts": {
+        "raw": 0,
+        "centered": 0,
+        "centered_scaled": 0
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 0.00002886460179495118,
+          "min": 0.000015178510414868536,
+          "max": 0.00006614985370143598,
+          "rms": 0.00003209663563463122,
+          "std": 0.000014036694136483114
+        },
+        "4": {
+          "mean": 1.1682895072410088e-7,
+          "min": 2.8096701479244602e-8,
+          "max": 3.890381683688568e-7,
+          "rms": 1.5181340891107045e-7,
+          "std": 9.69448678265409e-8
+        },
+        "6": {
+          "mean": 1.1176699423958011e-9,
+          "min": 9.584657089212247e-11,
+          "max": 4.558028443421168e-9,
+          "rms": 1.6168049220060586e-9,
+          "std": 1.1682773881608702e-9
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 9.866441829681086e-11,
+          "max_abs": 3.041906726508614e-10,
+          "weighted_rms_IQU": [
+            9.370609444623536e-11,
+            1.8207812505115215e-11,
+            2.9635393603169986e-11
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 7.635429050571503e-10,
+          "max_abs": 2.4656454655769267e-9,
+          "weighted_rms_IQU": [
+            7.402946946557228e-10,
+            1.4608157171758472e-10,
+            2.1871893836786155e-10
+          ]
+        }
+      },
+      "parity": {
+        "scope": "geometry_only",
+        "columns_checked": 23,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "f42e64ee3c7f9fc99e9f067514f6b64c52a7d479fb38d57f6b59b809ef145b27",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 4096,
+        "harmonic_lmax": 12,
+        "spectral_lmax": 12,
+        "spectral_route": "harmonic",
+        "group": "refine",
+        "id": "VIIh_actual_he30_s4096_l12_spec12_harmonic",
+        "ntheta": 15,
+        "nphi": 30,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 15,
+        "spectral_nphi": 30,
+        "table_key": "VIIh_actual_he30_t256",
+        "prior_id": "VIIh_z0_actual_he30_s4096_l12_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "7684c669ab29c56531cd363cadff1f710c5126b4fe7bdbb610c9a3edc87c062b",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "7064e2ab2cd698400ce5ed5531ad6beebd49d1698acc99dfbd92e0fd158046c2",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "403adbebabbd24a9fba8484b0e4d1b677686988f0b97b200604a6c0f466834ed",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "9a39a38a029cbe544c6d18d3dcd8559040617967ea96529b8c3b695ff83541d6",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 450,
+      "negative_counts": {
+        "2": 0,
+        "4": 7,
+        "6": 66
+      },
+      "hankel_min": {
+        "raw": -4.876930641189225e-18,
+        "centered": -4.876918910855236e-18,
+        "centered_scaled": -11.254623162092745
+      },
+      "hankel_negative_counts": {
+        "raw": 220,
+        "centered": 220,
+        "centered_scaled": 220
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 1.4050325436378719e-9,
+          "min": 1.0179654417230858e-9,
+          "max": 2.6519169024390172e-9,
+          "rms": 1.4590584014953935e-9,
+          "std": 3.9336366163231913e-10
+        },
+        "4": {
+          "mean": 1.7239144328607556e-17,
+          "min": -4.406276384619131e-18,
+          "max": 5.840292229966028e-17,
+          "rms": 2.13507919507862e-17,
+          "std": 1.2596357399788021e-17
+        },
+        "6": {
+          "mean": 5.604614097222462e-25,
+          "min": -1.7302849265090828e-24,
+          "max": 5.782306948286686e-24,
+          "rms": 9.925664151539614e-25,
+          "std": 8.191892923517364e-25
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 2.5031073295574264e-15,
+          "max_abs": 6.328271240363392e-15,
+          "weighted_rms_IQU": [
+            1.8165464425858243e-15,
+            1.228921662909744e-15,
+            1.206335868755041e-15
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 6.746418953687948e-15,
+          "max_abs": 1.1546319456101628e-14,
+          "weighted_rms_IQU": [
+            6.5364177642936116e-15,
+            1.2888396442540116e-15,
+            1.0612563851868564e-15
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "450d8ff32687b67c20c9d07105df666b068d107cf72df54be26715d2b872a438",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 4096,
+        "harmonic_lmax": 16,
+        "spectral_lmax": 16,
+        "spectral_route": "harmonic",
+        "group": "refine",
+        "id": "VIIh_actual_he30_s4096_l16_spec16_harmonic",
+        "ntheta": 19,
+        "nphi": 38,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 19,
+        "spectral_nphi": 38,
+        "table_key": "VIIh_actual_he30_t256",
+        "prior_id": "VIIh_z0_actual_he30_s4096_l16_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "f582a6e854bebbe5e30d5f30ba0e8a00ca691638614810eba0bedcf174c95b9b",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "c73940803c7cafb415f63415ecc9e9a435f4bff06f9801042b4b6e85c8ea5c77",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "42aecab6de65232e2404d53a9203d385b57164d83ab36abe2ba68d10730f9e1a",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "ec60889f97fdb1f29dee784fc4f3dfd901b36c0e2c1c2cf27af85e85fc5399b6",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 722,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "hankel_min": {
+        "raw": -1.5456850945267223e-25,
+        "centered": -1.5456854182668093e-25,
+        "centered_scaled": -1.248054241861092
+      },
+      "hankel_negative_counts": {
+        "raw": 81,
+        "centered": 81,
+        "centered_scaled": 81
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 1.4050325436372048e-9,
+          "min": 1.0130084733423457e-9,
+          "max": 2.6561704249341826e-9,
+          "rms": 1.4590561233469783e-9,
+          "std": 3.9335521147771545e-10
+        },
+        "4": {
+          "mean": 1.723916263004413e-17,
+          "min": 6.00300405741505e-18,
+          "max": 5.649909173953397e-17,
+          "rms": 2.0836712628860685e-17,
+          "std": 1.1703839754226485e-17
+        },
+        "6": {
+          "mean": 5.599847390601134e-25,
+          "min": 7.237869505027993e-27,
+          "max": 2.5649544983235794e-24,
+          "rms": 7.9231783620100005e-25,
+          "std": 5.6052176191653015e-25
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 2.9829004682364888e-15,
+          "max_abs": 8.326672684688674e-15,
+          "weighted_rms_IQU": [
+            2.470513508054575e-15,
+            1.2310008026819876e-15,
+            1.1307502373510325e-15
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 5.84196010559653e-15,
+          "max_abs": 1.0658141036401503e-14,
+          "weighted_rms_IQU": [
+            5.6036279971020235e-15,
+            1.1991350763711924e-15,
+            1.135075970677122e-15
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "7858ad5998e35cfd21c158153a479f972af0adae7d064d5da94b2899fbbe3112",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 8192,
+        "harmonic_lmax": 16,
+        "spectral_lmax": 16,
+        "spectral_route": "harmonic",
+        "group": "refine",
+        "id": "VIIh_actual_he30_s8192_l16_spec16_harmonic",
+        "ntheta": 19,
+        "nphi": 38,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 19,
+        "spectral_nphi": 38,
+        "table_key": "VIIh_actual_he30_t256",
+        "prior_id": "VIIh_z0_actual_he30_s8192_l16_t256_m0",
+        "parity_scope": "full"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "99b37a1b9cf35e90a69bce4d85671fe4a47d89d1a43501bc923ec09906a120f3",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "dacb2e25efdd4d2eda78662bfaef3217823db779814935243d811e596f48bd5f",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "fd40484f0451cdcc38bc2e5f3886f8a983ae4cbce0d9d0abdedefddddeec3e15",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "e04a69d733a284d5fba587ae3ef32d81796fe3f64761391257a4f0aa71280ce3",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 722,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "hankel_min": {
+        "raw": -1.5458584400866424e-25,
+        "centered": -1.5458585775169995e-25,
+        "centered_scaled": -1.2493502895072428
+      },
+      "hankel_negative_counts": {
+        "raw": 81,
+        "centered": 81,
+        "centered_scaled": 81
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 1.404490504670524e-9,
+          "min": 1.0124786404381705e-9,
+          "max": 2.6556028970661458e-9,
+          "rms": 1.4585320030772514e-9,
+          "std": 3.9334720831712335e-10
+        },
+        "4": {
+          "mean": 1.7234457804806015e-17,
+          "min": 5.999656508898908e-18,
+          "max": 5.648969008635114e-17,
+          "rms": 2.083200669237197e-17,
+          "std": 1.1702391507952205e-17
+        },
+        "6": {
+          "mean": 5.598350598357036e-25,
+          "min": 7.187882718417484e-27,
+          "max": 2.564458922402873e-24,
+          "rms": 7.921380116961963e-25,
+          "std": 5.604171083690765e-25
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 5.01003212760388e-15,
+          "max_abs": 1.2101430968414206e-14,
+          "weighted_rms_IQU": [
+            4.521954599366184e-15,
+            1.5649337393688794e-15,
+            1.4840778521693626e-15
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 7.451347660173025e-15,
+          "max_abs": 1.3211653993039363e-14,
+          "weighted_rms_IQU": [
+            7.174520006961036e-15,
+            1.4702141026345254e-15,
+            1.3728904125396876e-15
+          ]
+        }
+      },
+      "parity": {
+        "scope": "full",
+        "columns_checked": 121,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "cf99abc085bd2a9638793f8a924a3764559d32efcb5cdf5e4fa5526f9668cd9a",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 4096,
+        "harmonic_lmax": 16,
+        "spectral_lmax": 20,
+        "spectral_route": "harmonic",
+        "group": "spectral_angle",
+        "id": "VIIh_actual_he30_s4096_l16_spec20_harmonic",
+        "ntheta": 19,
+        "nphi": 38,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 23,
+        "spectral_nphi": 46,
+        "table_key": "VIIh_actual_he30_t256",
+        "prior_id": "VIIh_z0_actual_he30_s4096_l16_t256_m0",
+        "parity_scope": "geometry_only"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "343d12959ea4b21272642e645afada5ca56c3d8a5cf153f8f71e04693c4e451f",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "79634164186edf3d995e9f0f9dd03d4c200babb8e95f14945858112ee366ddfc",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "183deb4cbcba30abb1f244eb5f14b8bc2a0ad413b26bb794662a3b42808c71f2",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "b5c51e3077389aea86af5e2e8b02cda0ec2d8f4e9de36a13ae6005ca2ef17c44",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 1058,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "hankel_min": {
+        "raw": 5.387876939921679e-27,
+        "centered": -8.905726943886297e-25,
+        "centered_scaled": 0.003304724559348956
+      },
+      "hankel_negative_counts": {
+        "raw": 0,
+        "centered": 1,
+        "centered_scaled": 0
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 1.4050325436372134e-9,
+          "min": 1.0118578567054364e-9,
+          "max": 2.6645463733046126e-9,
+          "rms": 1.459056123235141e-9,
+          "std": 3.9335521106284984e-10
+        },
+        "4": {
+          "mean": 1.7239162630960072e-17,
+          "min": 6.450512686475198e-18,
+          "max": 5.692097727770868e-17,
+          "rms": 2.0834281331885932e-17,
+          "std": 1.1699510690600702e-17
+        },
+        "6": {
+          "mean": 5.599845252660206e-25,
+          "min": 8.790264446381355e-26,
+          "max": 2.531686656199866e-24,
+          "rms": 7.874161748690273e-25,
+          "std": 5.535716429767333e-25
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 3.68229934716577e-15,
+          "max_abs": 7.993605777301127e-15,
+          "weighted_rms_IQU": [
+            3.264056867863199e-15,
+            1.2267201223975192e-15,
+            1.1832003766943785e-15
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 7.466293425649688e-15,
+          "max_abs": 1.4654943925052066e-14,
+          "weighted_rms_IQU": [
+            7.221441688573743e-15,
+            1.4004764584645275e-15,
+            1.2776877847464604e-15
+          ]
+        }
+      },
+      "parity": {
+        "scope": "geometry_only",
+        "columns_checked": 23,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "7858ad5998e35cfd21c158153a479f972af0adae7d064d5da94b2899fbbe3112",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    },
+    {
+      "job": {
+        "geometry": "VIIh",
+        "arm": "actual",
+        "tail": "he30",
+        "steps": 2048,
+        "harmonic_lmax": 12,
+        "spectral_lmax": 12,
+        "spectral_route": "rays",
+        "group": "ray_reference",
+        "id": "VIIh_actual_he30_s2048_l12_spec12_rays",
+        "ntheta": 15,
+        "nphi": 30,
+        "eta_end": 7.3783837129967145,
+        "z_observer": 0,
+        "T_emit_K": 4363.49348,
+        "T_reference_K": 2.72548,
+        "spectral_ntheta": 4,
+        "spectral_nphi": 8,
+        "table_key": "VIIh_actual_he30_t256",
+        "prior_id": "VIIh_z0_actual_he30_s2048_l12_t256_m0",
+        "parity_scope": "geometry_only"
+      },
+      "attempt": "attempt_0000",
+      "status": "completed",
+      "exit_code": 0,
+      "run_sha256": "2d91ba0784a324b10c06ed943921582bf8ba283577015628277b331d2c8b34e7",
+      "artifact_identity": {
+        "ANALYSIS.json": {
+          "sha256": "fd31dc7db584c818bc0cbd04babae0577d05668eee0e97cf79721d739aab0f2d",
+          "matches_run": true
+        },
+        "PARITY.json": {
+          "sha256": "7df512d336666b2f1600444c2fd80a3095708a09c947b9bd57f00b7ab8300dec",
+          "matches_run": true
+        },
+        "OBSERVABLES.npz": {
+          "sha256": "fbec561b7b77de672b4a9022eb5ba2ebd437819a860cd4f25a2459672d7058e7",
+          "matches_run": true
+        }
+      },
+      "inputs_unchanged": true,
+      "rays": 32,
+      "negative_counts": {
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "hankel_min": {
+        "raw": 1.2636266396738426e-26,
+        "centered": 1.2636264259845404e-26,
+        "centered_scaled": 0.007945887411104462
+      },
+      "hankel_negative_counts": {
+        "raw": 0,
+        "centered": 0,
+        "centered_scaled": 0
+      },
+      "central_even_stats": {
+        "2": {
+          "mean": 1.4049621801138906e-9,
+          "min": 1.0146777357894306e-9,
+          "max": 2.0732926543328796e-9,
+          "rms": 1.4472703376342386e-9,
+          "std": 3.4737976717930155e-10
+        },
+        "4": {
+          "mean": 1.6629354369663884e-17,
+          "min": 6.117263941999021e-18,
+          "max": 3.6374525453728614e-17,
+          "rms": 1.9148002743032763e-17,
+          "std": 9.492659390040858e-18
+        },
+        "6": {
+          "mean": 4.888554879792157e-25,
+          "min": 8.421049284233384e-26,
+          "max": 1.4609295513480791e-24,
+          "rms": 6.315503367829879e-25,
+          "std": 3.998451447289415e-25
+        }
+      },
+      "center6_mellin": {
+        "B3": {
+          "relative_joint_rms": 6.920835883187304e-15,
+          "max_abs": 1.199040866595169e-14,
+          "weighted_rms_IQU": [
+            5.778171810224936e-15,
+            2.7069235066788415e-15,
+            2.679866096429911e-15
+          ]
+        },
+        "B4": {
+          "relative_joint_rms": 7.52704684327598e-15,
+          "max_abs": 1.6653345369377348e-14,
+          "weighted_rms_IQU": [
+            6.27882058256756e-15,
+            2.7726887779987e-15,
+            3.0891016240619964e-15
+          ]
+        }
+      },
+      "parity": {
+        "scope": "geometry_only",
+        "columns_checked": 23,
+        "all_within_tolerance": true,
+        "all_exact_array_equal": true,
+        "input_sha256": "60477376af4e53af15de21955c4b7dde8f4ddcecaf464d40466dd490524aa482",
+        "rtol": 2e-12,
+        "atol": 3e-15
+      }
+    }
+  ],
+  "findings": [
+    {
+      "status": "numerically_checked",
+      "claim": "Temporal refinement leaves the observed negative-count structure essentially unchanged: VIh l12 retains 18 C4 and 184 C6 negatives; VIh l16 retains 43 C6 negatives. VIIh l12 retains 7 C4 and 66 C6 negatives; VIIh l16 retains 81 negative full block-Hankel minima despite nonnegative even intensity moments."
+    },
+    {
+      "status": "numerically_checked",
+      "claim": "At fixed VIh background l16 and 4096 steps, spectral l16 to l20 removes 43 negative C6 samples and reduces the magnitude of the most negative centered block-Hankel eigenvalue by about 234.75. Eight sampled full block-Hankel minima remain negative. The weighted C2,C4,C6 means change by approximately 6.80e-12,4.09e-8,-1.94e-7 relatively."
+    },
+    {
+      "status": "numerically_checked",
+      "claim": "At fixed VIIh background l16 and 4096 steps, spectral l20 has nonnegative even moments and positive raw/scaled block-Hankel minima. Its unscaled centered eigensolve reports one negative eigenvalue while the positively scaled calculation reports none. This sign disagreement requires the separate exact input-polynomial witness before classifying the unscaled negative as an input defect."
+    },
+    {
+      "status": "numerically_checked",
+      "claim": "Both 4x8 ray references have nonnegative scalar even moments and positive reported raw/centered/scaled block-Hankel minima at all 32 sample directions. Their weighted C6 means differ from the same-step main harmonic summaries by -6.76% (VIh) and -12.87% (VIIh), so these routes do not demonstrate angular convergence."
+    },
+    {
+      "status": "implementation_verified",
+      "claim": "For all nine matched harmonic control/refinement cases, 121 existing lower/geometry columns are exactly equal to their R150 comparator. For the four isolated-angle/ray cases, all 23 geometry columns are exactly equal. This checks preserved lower/native geometry semantics at matched inputs, not high-moment accuracy."
+    },
+    {
+      "status": "unresolved",
+      "claim": "Finite sampled block-Hankel positivity and small centered sixth-order Mellin residuals do not certify the physical continuum spectrum or a globally positive spectral measure. No exact input-polynomial witness is consumed by this report; see the independent witness artifacts for robust sign attribution."
+    }
+  ],
+  "roundoff_interpretation": {
+    "unit_scale_eigenvalue_warning": "Do not classify a tiny negative eigenvalue by its absolute magnitude alone. FLRW has centered minimum -1.3877811593038142e-16 with positive scaled minimum 4.0910316589017905e-4; VIIh spec20 has one negative unscaled-centered result but positive raw and scaled results.",
+    "direct_negative_even_moments": "The low-order harmonic VIIh C4/C6 negatives are tiny compared with M0, but large compared with their own recentering arithmetic scales. A float64 gamma32 sum-of-absolute-binomial-terms scale was checked on main controls; it is a conservative postprocessing diagnostic, not a native-transport error bound or an exact sign theorem.",
+    "gamma32_recenter_check": {
+      "formula": "gamma32=32*eps64/(1-32*eps64); scale_k=gamma32*sum_i binom(k,i)*abs(center)^(k-i)*abs(raw_Mi)",
+      "VIIh_main": {
+        "C4_min": -4.39402434059638e-18,
+        "C4_max_scale": 2.2586443731862632e-29,
+        "C4_min_negative_to_local_scale": 370923261455.6008,
+        "C6_min": -1.7291395067327932e-24,
+        "C6_max_scale": 1.4099953290558332e-36,
+        "C6_min_negative_to_local_scale": 102655221654.51053
+      },
+      "VIh_main": {
+        "C4_min": -3.965531347323036e-8,
+        "C4_max_scale": 1.47675417307615e-17,
+        "C6_min": -4.5089328879581855e-8,
+        "C6_max_scale": 6.762765358941683e-19
+      },
+      "qualification": "This scale tests only postprocessing of supplied floating moment inputs. It does not bound accumulated native evolution/discretization error, screen-projection error, or certify a positive matrix measure."
+    },
+    "scaled_comparison_warning": "Positive congruence preserves inertia in exact arithmetic. Eigenvalue magnitudes across different per-ray congruence scales are not directly comparable.",
+    "exact_witness_status": "Independent parent-produced exact witness results are outside this read-only monitor's consumed evidence."
+  }
+}
