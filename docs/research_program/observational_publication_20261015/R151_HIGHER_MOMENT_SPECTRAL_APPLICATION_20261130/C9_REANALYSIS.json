@@ -1,0 +1,52 @@
+{
+  "schema": "htt.r151.portable_reanalysis.1",
+  "status": "completed",
+  "job": "VIh_actual_he30_s2048_l12_spec12_harmonic",
+  "source_run_receipt": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/RESULTS/VIh_actual_he30_s2048_l12_spec12_harmonic/attempt_0000/RUN.json",
+  "source_run_sha256": "ff75ccb89a71f74d936540700a97c7762026f63d912a0fab941b27132589faef",
+  "code_sha256": {
+    "scripts/r151/reanalyse.py": "d34ff7c9ed9bd0275a7dbb355d3a890403f03851c5c505562e44520274d3bfea",
+    "scripts/r151/analyze.py": "00e967129d5ff776c0b2e38d7849755c7313b30825afab49f72bb63a8bd5ede5",
+    "scripts/r151/bandpasses.py": "e20f271afb3c7ed24cfb88c421eee0cdf1fa9b854cc200fd2f5ef3c794478a41",
+    "scripts/r151/firas.py": "4018f67678408ffbf6bf0874b9f889f15809024bdab60b60cd684fefc13fd5e0",
+    "htt/obsstat/spectral_moments.py": "66c4febecd1b4a2c74f8695f29074eaf8a40da770792fdd9614b2fb4126f6bb5",
+    "htt/obsstat/spectral_observables.py": "0ecb21c65a65d17f1ebb37cf5dab3caf14a87caf28240fa4a35a3cc592b065ad",
+    "scripts/r150/projection.py": "437d3879a0e71759d0fd682efd80ade7f6f947249aa7a4f9693da67c4e8ff594",
+    "scripts/r150/bandpass.py": "aa8d860d48a714ee893926d73197a286bba7393de5f2ddbcc1952e7c5db53397"
+  },
+  "source_fields_sha256": "dbbb5a011ef5a6e285616021afe30d70a18386db02497aca26d766aae1f1cfc1",
+  "hfi_sha256": "deb55a5c6f76a8578e86c122f56c3f61998b803818b09c4f3e709897881fe222",
+  "firas_sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+  "native_runs_started": 0,
+  "native_build_required": false,
+  "comparison_to_published_analysis": {
+    "OBSERVABLES.npz": {
+      "keys_equal": true,
+      "all_arrays_exactly_equal": true
+    },
+    "FIRAS.npz": {
+      "keys_equal": true,
+      "all_arrays_exactly_equal": true
+    }
+  },
+  "artifacts": {
+    "ANALYSIS.json": {
+      "sha256": "842b3205719a168d334fc6d9f9b7eb8367364233e5893d665b1ca314ccab7030",
+      "bytes": 179265
+    },
+    "FIRAS.json": {
+      "sha256": "f1cd91294cc9382fd290bace3ffbddf5f897b78839cf6f70b6fbbcdba116f8a6",
+      "bytes": 3347
+    },
+    "FIRAS.npz": {
+      "sha256": "efb1a7f43a9d9495cad669a3977bc1af013f4292dc6bd3f9c881f140bbfc134b",
+      "bytes": 3936
+    },
+    "OBSERVABLES.npz": {
+      "sha256": "5312ca9f2505f4cd16139793c8125842b7fc3c7bdf54cce40cd0193e29695f63",
+      "bytes": 2735734
+    }
+  },
+  "wall_s": 23.727323375991546,
+  "finished_utc": "2026-11-30T03:49:42.829059+00:00"
+}
