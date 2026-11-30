@@ -1,0 +1,175 @@
+{
+  "schema": "htt.r152.download_preparation.1",
+  "status": "executed_inventory_plan",
+  "command": [
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+    "-m",
+    "scripts.r149.acquire",
+    "--sources",
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_SOURCES.json",
+    "--inventory",
+    "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_INVENTORY.json",
+    "--plan"
+  ],
+  "elapsed_seconds": 20.2276903699385,
+  "source_manifest_sha256": "914817aeccfbcc5472d5b19e86e3abf4ab6a3dd98c5ccf8ef877be6110da6c4c",
+  "inventory_sha256": "7873a34522ab80742552dd152409435d5cea24f11f6bd40f55ae4480bbac9599",
+  "result": {
+    "mode": "plan",
+    "network_calls": 0,
+    "download_executed": false,
+    "sources": [
+      {
+        "id": "pantheon_catalog",
+        "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES.dat",
+        "relative_path": "pantheon_plus/Pantheon+SH0ES.dat",
+        "expected_bytes": 579283,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+        },
+        "existing_verified": {
+          "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES.dat",
+          "bytes": 579283,
+          "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+          "published_checksum": {
+            "algorithm": "git_blob_sha1",
+            "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+          },
+          "published_checksum_verified": true,
+          "content_kind": "text",
+          "type_check": "utf8_no_nul"
+        }
+      },
+      {
+        "id": "pantheon_full_cov",
+        "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov",
+        "relative_path": "pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov",
+        "expected_bytes": 33284960,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+        },
+        "existing_verified": {
+          "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES_STAT+SYS.cov",
+          "bytes": 33284960,
+          "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+          "published_checksum": {
+            "algorithm": "git_blob_sha1",
+            "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+          },
+          "published_checksum_verified": true,
+          "content_kind": "text",
+          "type_check": "utf8_no_nul"
+        }
+      },
+      {
+        "id": "pantheon_stat",
+        "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STATONLY.cov",
+        "relative_path": "pantheon_plus/Pantheon+SH0ES_STATONLY.cov",
+        "expected_bytes": 31827416,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+        },
+        "existing_verified": {
+          "path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STATONLY.cov",
+          "bytes": 31827416,
+          "sha256": "9f177129a332735d3637affd20054080d5260815f3ca0809120c05b2c902297f",
+          "published_checksum": {
+            "algorithm": "git_blob_sha1",
+            "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+          },
+          "published_checksum_verified": true,
+          "content_kind": "text",
+          "type_check": "utf8_no_nul"
+        }
+      },
+      {
+        "id": "sdss_pv_catalog",
+        "url": "https://zenodo.org/records/6640513/files/SDSS_PV_public.dat?download=1",
+        "relative_path": "sdss_pv_v1_1_0/SDSS_PV_public.dat",
+        "expected_bytes": null,
+        "checksum": {
+          "algorithm": "md5",
+          "value": "5bec1b6fe331ac225d396633d31b91a9"
+        },
+        "existing_verified": null
+      },
+      {
+        "id": "sdss_pv_randoms",
+        "url": "https://zenodo.org/records/6640513/files/SDSS_randoms_public.dat?download=1",
+        "relative_path": "sdss_pv_v1_1_0/SDSS_randoms_public.dat",
+        "expected_bytes": null,
+        "checksum": {
+          "algorithm": "md5",
+          "value": "8627b4063e8a71572e333e0ac65d6657"
+        },
+        "existing_verified": {
+          "path": "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_randoms_public.dat",
+          "bytes": 284000071,
+          "sha256": "2ec2853acd263b91bf679764fed22fd2b1edc34d4d08dd5d1c4f4e311e44f848",
+          "published_checksum": {
+            "algorithm": "md5",
+            "value": "8627b4063e8a71572e333e0ac65d6657"
+          },
+          "published_checksum_verified": true,
+          "content_kind": "text",
+          "type_check": "utf8_no_nul"
+        }
+      },
+      {
+        "id": "sdss_pv_mocks",
+        "url": "https://zenodo.org/records/6640513/files/mocks.tar.gz?download=1",
+        "relative_path": "sdss_pv_v1_1_0/mocks.tar.gz",
+        "expected_bytes": null,
+        "checksum": {
+          "algorithm": "md5",
+          "value": "9ba3e8876f6f08a2af00d30cbf1c6cd9"
+        },
+        "existing_verified": null
+      },
+      {
+        "id": "planck_pr3_smica_full",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/maps/component-maps/cmb/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+        "relative_path": "planck_pr3_smica/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+        "expected_bytes": 2013312960,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+        },
+        "existing_verified": {
+          "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+          "bytes": 2013312960,
+          "sha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+          "published_checksum": {
+            "algorithm": "sha256",
+            "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+          },
+          "published_checksum_verified": true,
+          "content_kind": "fits",
+          "type_check": "signature_and_block_length"
+        }
+      }
+    ],
+    "queries_not_submitted": [
+      {
+        "id": "gaia_dr3_crf3_query",
+        "url": "https://gea.esac.esa.int/tap-server/tap/async",
+        "method": "POST",
+        "request_fields": {
+          "REQUEST": "doQuery",
+          "LANG": "ADQL",
+          "FORMAT": "csv",
+          "QUERY": "SELECT g.source_id,g.ra,g.dec,g.parallax,g.parallax_error,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.pmra_pmdec_corr,g.phot_g_mean_mag,g.bp_rp,g.astrometric_params_solved,g.ruwe,a.catalogue_name FROM gaiadr3.gaia_source AS g JOIN gaiadr3.agn_cross_id AS a ON g.source_id=a.source_id ORDER BY g.source_id"
+        },
+        "state": "prepared_not_submitted",
+        "reason": "Generic direct-file downloader cannot submit TAP queries."
+      }
+    ],
+    "note": "Input acquisition is separate from source covariance/null qualification."
+  },
+  "new_transfer_executed": false,
+  "new_input_already_recovered": "FIRAS_FREQUENCY_CORRELATION.json",
+  "bulk_data_policy": "Use identified existing source files before any new transfer; unknown metadata requires a named input, not fabricated data."
+}

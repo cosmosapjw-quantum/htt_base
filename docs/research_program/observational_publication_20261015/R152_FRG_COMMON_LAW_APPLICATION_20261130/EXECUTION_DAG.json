@@ -1,0 +1,103 @@
+{
+  "schema": "htt.r152.execution_dag.1",
+  "generated_utc": "2026-11-30T08:14:24.556511+00:00",
+  "tasks": [
+    {
+      "id": "source",
+      "depends_on": [],
+      "work": "verify APPLICATION_SOURCE_LOCK plus canonical science DAG",
+      "resource": "one process; read-only source hashing"
+    },
+    {
+      "id": "tests",
+      "depends_on": [
+        "source"
+      ],
+      "work": "discriminating tests of five new numerical modules and focused inherited consumers",
+      "resource": "one Python process; BLAS/OpenMP threads1"
+    },
+    {
+      "id": "p1",
+      "depends_on": [
+        "tests"
+      ],
+      "work": "2048 common draws; ten historical thresholds; joint bins; LP witnesses; strict boundary audit",
+      "resource": "max100000 Cartesian states; actual support inspected before allocation"
+    },
+    {
+      "id": "firas",
+      "depends_on": [
+        "tests"
+      ],
+      "work": "33 actual native/reference templates, diagonal and original43-bin correlation; cache whitening per exact source group",
+      "resource": "43x43 covariance; one Python process; two contexts per source group"
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "tests"
+      ],
+      "work": "33 source identities;29 prior exact negative polynomials;14 selected reduced rational matrix realizations",
+      "resource": "exact p<=3, Hankel dimension<=12, input bit budget4096, cooperative timeout"
+    },
+    {
+      "id": "replay",
+      "depends_on": [
+        "p1",
+        "firas",
+        "native"
+      ],
+      "work": "fresh output repeat; semantic output parity; tested performance kernels",
+      "resource": "one pass per concrete unresolved risk"
+    },
+    {
+      "id": "program60",
+      "depends_on": [
+        "replay"
+      ],
+      "work": "map source-bound results to all60 unchanged canonical science nodes and129 edges",
+      "resource": "metadata only"
+    },
+    {
+      "id": "review",
+      "depends_on": [
+        "program60"
+      ],
+      "work": "one independent final review of mathematical/numerical/application boundaries",
+      "resource": "fresh context; actionable findings only"
+    },
+    {
+      "id": "handoff",
+      "depends_on": [
+        "review"
+      ],
+      "work": "verified owned-run archive, safe cleanup, final scoped commit and remote receipt",
+      "resource": "archive readback before owned transient deletion"
+    }
+  ],
+  "native_jobs_to_launch": 0,
+  "threads_per_numeric_process": 1,
+  "max_concurrent_numeric_processes": 1,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "pytest": "9.1.1"
+  },
+  "logical_cpus": 24,
+  "memory": {
+    "MemTotal": "32763440 kB",
+    "MemAvailable": "11043780 kB"
+  },
+  "disk_free_bytes": 141192896512,
+  "source_lock": "APPLICATION_SOURCE_LOCK.json",
+  "original60node_dag_unchanged": true,
+  "stop_conditions": [
+    "source SHA mismatch",
+    "unqualified zero-noise covariance nullspace",
+    "solver or exact resource limit: explicit unresolved result",
+    "unmatched source/frame/selection or unknown cross covariance",
+    "physical input absent: preserve missing mass and record acquisition/derivation task"
+  ]
+}
