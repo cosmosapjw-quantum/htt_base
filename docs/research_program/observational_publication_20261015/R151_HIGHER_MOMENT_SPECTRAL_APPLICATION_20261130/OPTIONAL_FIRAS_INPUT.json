@@ -1,0 +1,50 @@
+{
+  "schema": "htt.r151.optional_firas_input.1",
+  "status": "primary_url_and_columns_verified; not_downloaded_by_literature_agent",
+  "source": "FIRAS_LAMBDA",
+  "url": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt",
+  "landing": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html",
+  "description": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+  "sha256": null,
+  "bytes": null,
+  "numeric_rows": 43,
+  "metadata": {
+    "landing_delivery_date": "2003-03-01",
+    "file_header_revision": "v1 initial release May 2005",
+    "reference_T_K": 2.725
+  },
+  "columns": [
+    {
+      "name": "wavenumber",
+      "unit": "cm^-1"
+    },
+    {
+      "name": "monopole",
+      "unit": "MJy/sr"
+    },
+    {
+      "name": "residual",
+      "unit": "kJy/sr"
+    },
+    {
+      "name": "sigma",
+      "unit": "kJy/sr"
+    },
+    {
+      "name": "galactic_template",
+      "unit": "kJy/sr"
+    }
+  ],
+  "conversion": {
+    "frequency_Hz": "100*c_SI*wavenumber_cm_inverse",
+    "monopole_SI": "MJy_per_sr*1e-20 W m^-2 Hz^-1 sr^-1",
+    "residual_SI": "kJy_per_sr*1e-23 W m^-2 Hz^-1 sr^-1"
+  },
+  "next_action": "Bounded HTTPS GET, record raw bytes SHA256, parse exactly five finite columns and43rows; compare native moment monopole after explicit reference-temperature fitting. Treat diagonal residual comparison as conditional diagnostic only.",
+  "missing_for_inference": [
+    "full calibrated frequency covariance",
+    "complete foreground/calibration nuisance treatment",
+    "matching measurement operator"
+  ],
+  "protected": "No invented full covariance or polarization null"
+}
