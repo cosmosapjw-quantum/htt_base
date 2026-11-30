@@ -1,0 +1,252 @@
+{
+  "schema": "htt.r152.identifiability_theory_probe.1",
+  "exact_cases": [
+    {
+      "id": "shared_nuisance_blue",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "estimator": [
+          1,
+          -1
+        ],
+        "variance": 3,
+        "diagonal_replacement_variance": 5
+      }
+    },
+    {
+      "id": "singular_common_noise_exact_contrast",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "target": "z=y1-y2",
+        "variance": 0,
+        "naive_Cplus_profile_information": 0
+      }
+    },
+    {
+      "id": "singular_exact_second_coordinate",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "C": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "y": [
+          3,
+          4
+        ],
+        "target_estimate": 4,
+        "target_variance": 0
+      }
+    },
+    {
+      "id": "singular_incompatible_noise_free_data",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "A": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "C": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "y": [
+          2,
+          1
+        ],
+        "status": "incompatible_exact_constraint"
+      }
+    },
+    {
+      "id": "rank_deficient_anchor_fiber",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "center": [
+          "3/5",
+          0,
+          0
+        ],
+        "hidden_interval": [
+          "-4/5",
+          "4/5"
+        ]
+      }
+    },
+    {
+      "id": "anchor_range_incompatibility",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "constraint": "zero row equals one",
+        "status": "empty_fiber"
+      }
+    },
+    {
+      "id": "anchor_exact_boundary",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "hidden_interval": [
+          0,
+          0
+        ],
+        "numeric_near_boundary_requires_separate_budget": true
+      }
+    },
+    {
+      "id": "incompatible_residual_budget",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "minimum_residual_norm": "4/5",
+        "rho_below_4_over_5": "empty",
+        "rho_equal_4_over_5": "target1_singleton_3/5"
+      }
+    },
+    {
+      "id": "boundary_dual_nonattainment",
+      "result": "pass_scoped",
+      "domain": "exact_rational_or_algebraic",
+      "values": {
+        "unit_disk_constraint": "z1=1",
+        "target": "z2",
+        "support": 0,
+        "dual_sequence": "sqrt(1+v^2)-v -> 0 as v -> infinity"
+      }
+    }
+  ],
+  "source_application": {
+    "status": "numerically_checked_bounded_theory_prototype",
+    "source_commit": "88dfd9ef47841a07b2e8b74e1353cb140c7a9d0d",
+    "observation_count": 43,
+    "T_reference_K": 2.72548,
+    "release_T_K": 2.725,
+    "response": "one stored native-reference intensity monopole template per separate fit; dimensionless template amplitude",
+    "nuisance_columns": [
+      "dBnu/dT at T_reference [kJy sr^-1 K^-1]",
+      "Bnu at T_reference [kJy sr^-1]",
+      "released Galaxy template [kJy sr^-1]"
+    ],
+    "nuisance_column_scales": [
+      132017.380528253,
+      92100.47755117802,
+      42.43898270175295
+    ],
+    "nuisance_scaled_singular_values": [
+      1.4551154883873487,
+      0.924694278299662,
+      0.16607048845328698
+    ],
+    "nuisance_rank_at_tolerance": 3,
+    "rank_rtol": 6.110667527536862e-13,
+    "roundoff_guard_status": "explicit_heuristic_not_interval_certificate_not_physical_threshold",
+    "covariance_semantics": "C_work=diag(tabulated_sigma^2) is the inherited descriptive metric; full covariance is absent",
+    "working_covariance_semantics": "curvature/variance scale conditional on C_work, not calibrated parameter uncertainty",
+    "native_runs_started": 0,
+    "historical_artifacts_modified": false,
+    "records": [
+      {
+        "job_id": "FLRW_actual_he30_s2048_l12_spec12_harmonic",
+        "source_npz_sha256": "926bf9b0af6a88d655a8a11f4963da972b719094d6388543455fee2c04b32d18",
+        "source_json_sha256": "51fdca1d4f7947710d83d366ba3b5e2842db69d5116db5d95bf33732da1376f2",
+        "raw_weighted_norm": 1.6133104102602697e-09,
+        "profiled_weighted_norm": 7.7965177913126565e-25,
+        "retained_norm_fraction": 4.832621014361937e-16,
+        "floating_point_guard_absolute": 9.858403535814603e-22,
+        "rank_at_declared_tolerance": 0,
+        "exact_physical_rank": "not_certified_by_source_artifact",
+        "target_assessment": "numerical_nuisance_alias_no_amplitude_returned",
+        "working_alpha": null,
+        "working_covariance_scale": null,
+        "descriptive_residual_sum_squares_fixed_alpha1": 44.99443041766448,
+        "descriptive_residual_sum_squares_fitted": null,
+        "source_optional_nuisance_projection_agreement_abs": 0.0,
+        "source_optional_nuisance_rank": 3,
+        "column_maxabs_kJy_sr": 6.720751882191585e-09,
+        "claim_tier": "working_nominal_frequency_template_diagnostic",
+        "physical_parameter_interpretation": "not_supplied",
+        "physical_Pi": null
+      },
+      {
+        "job_id": "VIh_actual_he30_s2048_l12_spec12_harmonic",
+        "source_npz_sha256": "efb1a7f43a9d9495cad669a3977bc1af013f4292dc6bd3f9c881f140bbfc134b",
+        "source_json_sha256": "f1cd91294cc9382fd290bace3ffbddf5f897b78839cf6f70b6fbbcdba116f8a6",
+        "raw_weighted_norm": 530.6844744046642,
+        "profiled_weighted_norm": 162.82578947390368,
+        "retained_norm_fraction": 0.3068222217289585,
+        "floating_point_guard_absolute": 3.2428363851125483e-10,
+        "rank_at_declared_tolerance": 1,
+        "exact_physical_rank": "not_certified_by_source_artifact",
+        "target_assessment": "numerically_resolved_working_template",
+        "working_alpha": 0.002481393948892702,
+        "working_covariance_scale": 3.7718430659989583e-05,
+        "descriptive_residual_sum_squares_fixed_alpha1": 26425.657535728566,
+        "descriptive_residual_sum_squares_fitted": 44.83118619403529,
+        "source_optional_nuisance_projection_agreement_abs": 1.7053025658242404e-13,
+        "source_optional_nuisance_rank": 3,
+        "column_maxabs_kJy_sr": 2539.8153445776356,
+        "claim_tier": "working_nominal_frequency_template_diagnostic",
+        "physical_parameter_interpretation": "not_supplied",
+        "physical_Pi": null
+      },
+      {
+        "job_id": "VIIh_actual_he30_s2048_l12_spec12_harmonic",
+        "source_npz_sha256": "d88a04a1d2579833b27e3f9c1cd304a7992d725e5feefc5c6d8e391b5d21da17",
+        "source_json_sha256": "560e21df5ca010d2a7a1caba4ae4747896daf3eea42d149eec40fa2889d30119",
+        "raw_weighted_norm": 2.017721612208527,
+        "profiled_weighted_norm": 0.0002731206869842223,
+        "retained_norm_fraction": 0.0001353609364798715,
+        "floating_point_guard_absolute": 1.232962593533197e-12,
+        "rank_at_declared_tolerance": 1,
+        "exact_physical_rank": "not_certified_by_source_artifact",
+        "target_assessment": "numerically_resolved_working_template",
+        "working_alpha": 1482.8931217640634,
+        "working_covariance_scale": 13405740.479811955,
+        "descriptive_residual_sum_squares_fixed_alpha1": 44.99420925970249,
+        "descriptive_residual_sum_squares_fitted": 44.830398299193526,
+        "source_optional_nuisance_projection_agreement_abs": 1.7763568394002505e-15,
+        "source_optional_nuisance_rank": 3,
+        "column_maxabs_kJy_sr": 7.393019813601954,
+        "claim_tier": "working_nominal_frequency_template_diagnostic",
+        "physical_parameter_interpretation": "not_supplied",
+        "physical_Pi": null
+      }
+    ],
+    "joint_shape_singular_values_in_original_amplitude_units": [
+      162.8257894741328,
+      3.863117355283343e-06,
+      7.7071852540828285e-25
+    ],
+    "VIh_VIIh_profiled_template_cosine": 0.9998999635346283,
+    "joint_shape_interpretation": "geometry diagnostic only; a linear combination of two family templates is not asserted to be an admissible cosmology",
+    "matrices_artifact": "FIRAS_WORKING_MATRICES.npz"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "sympy": "1.14.0"
+  },
+  "implementation_status": "theory_prototype_only; no production-module implementation or native run",
+  "general_theory_evidence": "THEORY.md derivations; finite examples do not prove the universal statements"
+}

@@ -1,0 +1,344 @@
+{
+  "scope": "R152 R2--R5 constructive finite prototype",
+  "status": "exact_finite_assertions_verified",
+  "all_passed": true,
+  "record_count": 26,
+  "software": {
+    "python": "3.12.3",
+    "sympy": "1.14.0"
+  },
+  "arithmetic": "exact rationals and symbolic natural logarithms",
+  "production_implementation": "not_run_in_this_stage_packet",
+  "physical_source_application": "no physical law/covariance/anchor supplied",
+  "checks": [
+    {
+      "name": "joint_completion_extrema",
+      "assertion": "Each tail ranges over [0,3/4].",
+      "passed": true,
+      "actual": [
+        [
+          "0",
+          "3/4"
+        ],
+        [
+          "3/4",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "one_law_exclusive_union",
+      "assertion": "All completions have E_ref+E_cmp=3/4, G-tail=cmp-tail and empty intersection.",
+      "passed": true,
+      "actual": [
+        [
+          "3/4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "3/4",
+          "3/4"
+        ]
+      ]
+    },
+    {
+      "name": "calibrated_primal_dual",
+      "assertion": "The supplied mean fixes weights and all strict tails to 3/8.",
+      "passed": true,
+      "actual": {
+        "vertices": [
+          [
+            "3/8",
+            "3/8"
+          ]
+        ],
+        "dual": [
+          "3/2",
+          "-2"
+        ],
+        "value": "3/8"
+      }
+    },
+    {
+      "name": "residual_corrected_weak_dual",
+      "assertion": "Mass times the positive dual residual restores a valid weak-dual upper bound.",
+      "passed": true,
+      "actual": {
+        "raw_dual_value": "147/400",
+        "positive_residual": "1/100",
+        "corrected_value": "3/8"
+      }
+    },
+    {
+      "name": "strict_tie_preservation",
+      "assertion": "Known tie mass1/4 is excluded by > and included by >=.",
+      "passed": true,
+      "actual": {
+        "strict_tail": "3/8",
+        "nonstrict_tail": "5/8",
+        "tie_mass": "1/4"
+      }
+    },
+    {
+      "name": "fixed_nuisance_nonconvex_region",
+      "assertion": "One fixed nuisance admits two event vectors; the mixture midpoint is not among them.",
+      "passed": true,
+      "actual": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "nuisance_scalar_support_preserved",
+      "assertion": "The sampled mixture segment and fixed endpoints have the same directional extrema.",
+      "passed": true,
+      "actual": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          -2,
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "nuisance_compatibility_not_preserved",
+      "assertion": "Calibration E1=E2=1/4 is incompatible with the fixed model and compatible with a random nuisance.",
+      "passed": true,
+      "actual": [
+        "1/4",
+        "1/4"
+      ]
+    },
+    {
+      "name": "cellwise_nuisance_invents_corner",
+      "assertion": "Independent cell choices can exceed even the global-mixture attainable sum.",
+      "passed": true,
+      "actual": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "name": "tree_zero_separator_join",
+      "assertion": "The conditional product preserves supplied edges without division by zero.",
+      "passed": true,
+      "actual": {
+        "(0, 0, 0)": "1/12",
+        "(0, 0, 1)": "1/4",
+        "(1, 0, 0)": "1/6",
+        "(1, 0, 1)": "1/2"
+      }
+    },
+    {
+      "name": "running_intersection_required",
+      "assertion": "A tree of pair cliques can violate running intersection and must be rejected.",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "conditional_null_support_guard",
+      "assertion": "An a.s. conditional may be reused on its supported source, not on newly occupied null rows.",
+      "passed": true,
+      "actual": {
+        "source": {
+          "0": "1",
+          "1": 0
+        },
+        "null_source_rows": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "cycle_exact_farkas",
+      "assertion": "All three pair anticorrelations have an exact common-law infeasibility certificate.",
+      "passed": true,
+      "actual": {
+        "dual": [
+          "2",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        "column_values": [
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        "rhs_value": -1
+      }
+    },
+    {
+      "name": "odd_cycle_sharp_repair_3",
+      "assertion": "Uniform single-defect alternating states attain max edge TV=1/n and sum TV=1.",
+      "passed": true,
+      "actual": {
+        "states": 6,
+        "edge_tv": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "max": "1/3"
+      }
+    },
+    {
+      "name": "odd_cycle_sharp_repair_5",
+      "assertion": "Uniform single-defect alternating states attain max edge TV=1/n and sum TV=1.",
+      "passed": true,
+      "actual": {
+        "states": 10,
+        "edge_tv": [
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        "max": "1/5"
+      }
+    },
+    {
+      "name": "odd_cycle_sharp_repair_7",
+      "assertion": "Uniform single-defect alternating states attain max edge TV=1/n and sum TV=1.",
+      "passed": true,
+      "actual": {
+        "states": 14,
+        "edge_tv": [
+          "1/7",
+          "1/7",
+          "1/7",
+          "1/7",
+          "1/7",
+          "1/7",
+          "1/7"
+        ],
+        "max": "1/7"
+      }
+    },
+    {
+      "name": "even_cycle_anticorrelations_feasible",
+      "assertion": "The four-cycle has a common alternating law, discriminating parity from generic cycle rejection.",
+      "passed": true,
+      "actual": {
+        "(0, 1, 0, 1)": "1/2",
+        "(1, 0, 1, 0)": "1/2"
+      }
+    },
+    {
+      "name": "hidden_depth_memory",
+      "assertion": "Adjacent laws agree while endpoint G_F tails are0 and1/4; KL=CMI=log2.",
+      "passed": true,
+      "actual": {
+        "true_tail": 0,
+        "markov_tail": "1/4",
+        "CMI_nats": "-log(2) + log(4)",
+        "path_TV": "1/2"
+      }
+    },
+    {
+      "name": "depth_joint_family",
+      "assertion": "Fixed-floor same-marginal family has strict tail1/2-t and log variance(1-2t)log(3)^2.",
+      "passed": true,
+      "actual": {
+        "tail": "1/2 - t",
+        "mean_log": "0",
+        "variance_log": "(1 - 2*t)*log(3)**2",
+        "tie_mass": "2*t"
+      }
+    },
+    {
+      "name": "strict_halfopen_boundary_band",
+      "assertion": "The closed-band bound can be tightened to(t-tau,t+tau], retaining the sharp tie-movement example.",
+      "passed": true,
+      "actual": {
+        "tail_before": "1/2",
+        "tail_after": "3/4",
+        "band_mass": "1/4"
+      }
+    },
+    {
+      "name": "strict_zero_radius_band",
+      "assertion": "Zero view perturbation has zero boundary band even at a threshold atom.",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "gaussian_same_covariance",
+      "assertion": "Correlated-covariance likelihood shift is181/500 and forward KL is9/500.",
+      "passed": true,
+      "actual": {
+        "delta_log_likelihood": "181/500",
+        "forward_KL": "9/500"
+      }
+    },
+    {
+      "name": "gaussian_kl_direction",
+      "assertion": "Forward and reverse Gaussian KL differ for shifted unequal covariances.",
+      "passed": true,
+      "actual": {
+        "D_original_to_approximate": "189/4000",
+        "D_approximate_to_original": "1/20"
+      }
+    },
+    {
+      "name": "sharp_spectral_envelope_derivative",
+      "assertion": "Negative covariance deformation controls the spectral-norm KL maximum.",
+      "passed": true,
+      "actual": {
+        "f_minus_minus_f_plus_derivative": "4*rho**2/((rho - 1)**2*(rho + 1)**2)"
+      }
+    },
+    {
+      "name": "sharp_gaussian_envelope_attained",
+      "assertion": "A=(1-rho)I attains the stronger envelope while the original C9 remains a valid weaker bound.",
+      "passed": true,
+      "actual": {
+        "sharp_KL_envelope": "log(3/4) + 11/30",
+        "attaining_KL": "log(3/4) + 11/30",
+        "original_C9_envelope": "4/45"
+      }
+    },
+    {
+      "name": "posterior_uniform_envelope_attained",
+      "assertion": "Uniform log-likelihood range[0,log9] attains posterior TV=tanh(log9/4)=1/2.",
+      "passed": true,
+      "actual": {
+        "posterior": [
+          "1/4",
+          "3/4"
+        ],
+        "TV": "1/2",
+        "evidence_ratio": "3"
+      }
+    }
+  ]
+}

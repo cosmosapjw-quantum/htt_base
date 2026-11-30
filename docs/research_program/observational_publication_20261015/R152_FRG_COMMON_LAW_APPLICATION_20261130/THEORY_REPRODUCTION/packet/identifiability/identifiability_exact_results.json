@@ -1,0 +1,372 @@
+{
+  "claim_id": "HTT-I1-I21-finite-discriminators",
+  "status": "implementation and finite assertion verified in the stated exact cases",
+  "coefficient_domain": "Q and exact real algebraic extensions in SymPy",
+  "randomness_used": false,
+  "number_of_checks": 27,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "six_unit_directions",
+      "assertion_tested": "All six specified exact radial directions have norm one",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "tensor_decomposition",
+      "assertion_tested": "S is STF and Omega is antisymmetric",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "radial_rotation_identity",
+      "assertion_tested": "n^T Omega n vanishes as an unrestricted polynomial",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "radial_rank_six",
+      "assertion_tested": "Six radial measurements identify H plus five STF coordinates",
+      "passed": true,
+      "values": {
+        "rank": 6,
+        "visible_determinant": "41472/15625",
+        "design": [
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-1",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "9/25",
+            "16/25",
+            "24/25",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-7/25",
+            "-16/25",
+            "0",
+            "24/25",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-16/25",
+            "-7/25",
+            "0",
+            "0",
+            "24/25",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "radial_rotation_rank_zero",
+      "assertion_tested": "The three rotation columns are zero",
+      "passed": true,
+      "values": {
+        "rank": 0
+      }
+    },
+    {
+      "name": "radial_nullspace",
+      "assertion_tested": "Radial nullspace is precisely the three rotation coordinate axes",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "transverse_rotation_rows",
+      "assertion_tested": "After shear removal the three rows return Omega3,-Omega2,Omega1",
+      "passed": true,
+      "values": {
+        "design": [
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "joint_tensor_rank_nine",
+      "assertion_tested": "Six radial and three transverse components identify all nine coordinates in this calibrated local model",
+      "passed": true,
+      "values": {
+        "determinant": "41472/15625",
+        "rank": 9
+      }
+    },
+    {
+      "name": "free_frame_spin_restores_degeneracy",
+      "assertion_tested": "An unconstrained spin nuisance sharing the rotation columns removes all three rotation targets",
+      "passed": true,
+      "values": {
+        "rank": 6
+      }
+    },
+    {
+      "name": "positive_joint_covariance",
+      "assertion_tested": "The specified covariance is positive definite by its leading minors",
+      "passed": true,
+      "values": {
+        "determinant": "3"
+      }
+    },
+    {
+      "name": "nuisance_precision_identities",
+      "assertion_tested": "R is symmetric, RB=0 and RCR=R",
+      "passed": true,
+      "values": {
+        "R": [
+          [
+            "1/3",
+            "-1/3"
+          ],
+          [
+            "-1/3",
+            "1/3"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "shared_nuisance_identification",
+      "assertion_tested": "The BLUE is exactly y1-y2 with variance three",
+      "passed": true,
+      "values": {
+        "estimator": [
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        "variance": "3",
+        "information": "1/3"
+      }
+    },
+    {
+      "name": "independent_nuisance_loss",
+      "assertion_tested": "Two independent free offsets make the target unidentifiable",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "cross_covariance_retained",
+      "assertion_tested": "The exact contrast variance is C11+C22-2*C12",
+      "passed": true,
+      "values": {
+        "actual_variance": "3",
+        "incorrect_diagonal_only_variance": "5"
+      }
+    },
+    {
+      "name": "disk_exact_support_duality",
+      "assertion_tested": "Primal upper endpoint and dual bound both equal 4/5",
+      "passed": true,
+      "values": {
+        "primal": "4/5",
+        "dual": "4/5",
+        "dual_witness": "-3/4"
+      }
+    },
+    {
+      "name": "same_observation_same_gauge_hidden_sign",
+      "assertion_tested": "Two endpoint states have equal measured first coordinate and unit gauge but opposite hidden sign",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "minimum_compatible_gauge",
+      "assertion_tested": "The minimum unit-disk gauge on x=3/5 is 3/5, certified by first-coordinate polar witness",
+      "passed": true,
+      "values": {
+        "minimum_gauge": "3/5",
+        "maximum_compatible_gauge": "1"
+      }
+    },
+    {
+      "name": "disk_noisy_support_duality",
+      "assertion_tested": "At residual budget 1/5 the primal and dual hidden-coordinate bounds equal sqrt(21)/5",
+      "passed": true,
+      "values": {
+        "primal": "sqrt(21)/5",
+        "dual": "sqrt(21)/5",
+        "dual_witness": "-2*sqrt(21)/21"
+      }
+    },
+    {
+      "name": "noisy_minimum_gauge",
+      "assertion_tested": "Primal norm and polar dual for the residual-budget gauge equal 2/5",
+      "passed": true,
+      "values": {
+        "value": "2/5"
+      }
+    },
+    {
+      "name": "sharp_ellipsoid_endpoint",
+      "assertion_tested": "The stated target endpoint is attained at exactly the residual radius",
+      "passed": true,
+      "values": {
+        "center": "3/2",
+        "squared_target_radius_per_rho_squared": "5/4",
+        "target_radius": "3*sqrt(5)/10"
+      }
+    },
+    {
+      "name": "hidden_target_kernel",
+      "assertion_tested": "The third target is invisible while L annihilates the kernel",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "nonorthogonal_chart_invariance",
+      "assertion_tested": "An invertible nonorthogonal chart change preserves descended estimator and covariance",
+      "passed": true,
+      "values": {
+        "T": [
+          [
+            "2",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "3"
+          ]
+        ],
+        "estimator": [
+          [
+            "1/2",
+            "1"
+          ]
+        ],
+        "covariance": [
+          [
+            "5/4"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "representative_not_chart_invariant",
+      "assertion_tested": "The Euclidean pseudoinverse representative itself need not transform as a physical state",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "signed_anchor_H_derivative",
+      "assertion_tested": "The signed scalar's H derivative keeps the minus sign and H^-3 factor",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "signed_anchor_denominator_derivative",
+      "assertion_tested": "The signed ratio derivative includes its moving-anchor term",
+      "passed": true,
+      "values": {}
+    },
+    {
+      "name": "hidden_vorticity_quadratic_shift",
+      "assertion_tested": "At zero vorticity the first derivative vanishes but the finite signed-Q shift is negative quadratic",
+      "passed": true,
+      "values": {
+        "finite_shift": "-dw**2/(9*Bs**2*Hs**2)"
+      }
+    },
+    {
+      "name": "negative_ratio_interval",
+      "assertion_tested": "For x_C in [-4,-1] and U in [2,5] the rectangular ratio extrema are -2 and -1/5",
+      "passed": true,
+      "values": {
+        "lower": "-2",
+        "upper": "-1/5"
+      }
+    }
+  ],
+  "software": {
+    "python": "3.12.3",
+    "sympy": "1.14.0"
+  },
+  "non_claims": [
+    "No current htt_base implementation test was run.",
+    "No empirical data, simulation, posterior, p-value or cosmic vorticity inference is provided.",
+    "The unit disk is a declared mathematical example, not an asserted MES physical body.",
+    "General results rest on the accompanying proofs, not the number of finite checks."
+  ]
+}

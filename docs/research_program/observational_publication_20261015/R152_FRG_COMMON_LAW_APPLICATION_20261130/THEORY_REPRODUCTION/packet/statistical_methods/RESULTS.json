@@ -1,0 +1,63 @@
+{
+  "status": "exact_finite_assertions_verified",
+  "record_count": 8,
+  "all_passed": true,
+  "software": {
+    "python": "3.12.3",
+    "sympy": "1.14.0"
+  },
+  "non_claims": [
+    "No empiricalHTTdataset or calibratedphysicalconfidenceinterval",
+    "Finite checks do not establish universal statistical coverage"
+  ],
+  "records": [
+    {
+      "name": "exact_binary_tv_tail",
+      "passed": true,
+      "observed": "697/32768",
+      "assertion_tested": "For16 iid fair binary outcomes, Pr(TV(empirical,true)>1/4)=697/32768."
+    },
+    {
+      "name": "hoeffding_bound_discriminator",
+      "passed": true,
+      "observed": "697/32768",
+      "assertion_tested": "Exact tail is below4/9<4 exp(-2); e<3 supplies the latter inequality analytically."
+    },
+    {
+      "name": "stochastic_response",
+      "passed": true,
+      "observed": "Matrix([[1/2, 1/2]])",
+      "assertion_tested": "Normalized measurement kernel sends one jointlatentlaw to its categorical observationlaw."
+    },
+    {
+      "name": "law_in_confidence_region",
+      "passed": true,
+      "observed": "1/8",
+      "assertion_tested": "True law belongs to the chosen illustrativeTV1/4 region around empirical(5/8,3/8)."
+    },
+    {
+      "name": "observable_region_extrema",
+      "passed": true,
+      "observed": "(1/4, 5/4)",
+      "assertion_tested": "Mean latent z=2(1-q_outcome0) has attainable confidence endpoints1/4,5/4."
+    },
+    {
+      "name": "affine_projection_pythagoras",
+      "passed": true,
+      "observed": "0",
+      "assertion_tested": "Pythagorean equality for first-group-mass3/4 affine law region holds exactly."
+    },
+    {
+      "name": "nested_projection_stationarity",
+      "passed": true,
+      "observed": "Matrix([[1/2, 1/4, 1/8, 1/8]])",
+      "assertion_tested": "On nested constraints p0=1/2,p1=1/4, both reference and previous projection give the same free-pair ratios."
+    },
+    {
+      "name": "strict_tail_atom_sequence",
+      "passed": true,
+      "observed": "[1, 1, 1, 1, 1, 1, 1, 1]",
+      "assertion_tested": "Eight exact positive pointmasses illustrate the written weak-limit strict-tail counterexample; universal limit is proved in text."
+    }
+  ]
+}
