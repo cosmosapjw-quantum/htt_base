@@ -1,0 +1,2196 @@
+{
+  "schema": "htt.r152.input_gaps.1",
+  "scope": "Current inputs and scientific/model obligations after four actual R152 applications; no science acceptance changes.",
+  "canonical_acceptances_changed": 0,
+  "available_small_sources": [
+    {
+      "product": "HFI_RIMO_R3.00.fits",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/HFI_RIMO_R3.00.fits",
+      "bytes": 1005120,
+      "sha256": "deb55a5c6f76a8578e86c122f56c3f61998b803818b09c4f3e709897881fe222",
+      "receipt": "docs/research_program/observational_publication_20261015/R150_LATE_OBSERVER_SPECTRAL_BRIDGE_20261130/OBSERVATIONAL_INPUTS/HFI_RIMO_RECEIPT.json",
+      "status": "downloaded_structure_verified_and_applied",
+      "availability_in_r151": "R150 official-source receipt and file reused; no new transfer claimed"
+    },
+    {
+      "schema": "htt.r151.firas_source.1",
+      "url": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt",
+      "resolved_url": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt",
+      "retrieved_utc": "2026-11-30T03:25:36.738804+00:00",
+      "bytes": 2388,
+      "sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+      "rows": 43,
+      "columns": [
+        "wavenumber_cm-1",
+        "monopole_MJy_sr",
+        "residual_kJy_sr",
+        "sigma_kJy_sr",
+        "galaxy_model_kJy_sr"
+      ],
+      "reference_blackbody_K": 2.725,
+      "header": [
+        "# COBE/FIRAS CMB monopole spectrum",
+        "# Reference1 = Table 4 of Fixsen et al. 1996 ApJ 473, 576.",
+        "# Reference2 = Fixsen & Mather 2002 ApJ 581, 817.",
+        "# Column 1 = frequency from Table 4 of Fixsen et al., units = cm^-1",
+        "# Column 2 = FIRAS monopole spectrum computed as the sum",
+        "#             of a 2.725 K BB spectrum and the",
+        "#             residual in column 3, units = MJy/sr",
+        "# Column 3 = residual monopole spectrum from Table 4 of Fixsen et al.,",
+        "#             units = kJy/sr",
+        "# Column 4 = spectrum uncertainty (1-sigma) from Table 4 of Fixsen et al.,",
+        "#             units = kJy/sr",
+        "# Column 5 = modeled Galaxy spectrum at the Galactic poles from Table 4 of",
+        "#             Fixsen et al., units = kJy/sr",
+        "#",
+        "# ",
+        "# Revision History: ",
+        "#  v1  : initial release, May 2005",
+        "# "
+      ],
+      "response_headers": {
+        "Last-Modified": "Fri, 18 Apr 2008 22:38:06 GMT",
+        "ETag": "\"954-44b2d6753cf80\"",
+        "Content-Length": "2388",
+        "Content-Type": "text/plain"
+      },
+      "scope": "released monopole table and diagonal errors; full covariance, spectral response and polarization not supplied",
+      "receipt": {
+        "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/FIRAS_RECEIPT.json",
+        "sha256": "c49adca44261847cd9f284352b7f7967783742ac43f70a8a1ce1dac0ccacf6b8",
+        "bytes": 1787
+      },
+      "availability_in_r151": "actual acquired source receipt; supersedes earlier optional not-downloaded note"
+    }
+  ],
+  "historical_large_inputs": [
+    {
+      "id": "pantheon_catalog",
+      "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES.dat",
+      "bytes": 579283,
+      "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "published_checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul",
+      "r151_presence_check": {
+        "present": true,
+        "bytes": 579283,
+        "size_matches_historical_receipt": true,
+        "full_hash_recomputed": false,
+        "identity_evidence": "R149 full-checksum receipt reused; current check is existence/size only"
+      }
+    },
+    {
+      "id": "pantheon_full_cov",
+      "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES_STAT+SYS.cov",
+      "bytes": 33284960,
+      "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "published_checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul",
+      "r151_presence_check": {
+        "present": true,
+        "bytes": 33284960,
+        "size_matches_historical_receipt": true,
+        "full_hash_recomputed": false,
+        "identity_evidence": "R149 full-checksum receipt reused; current check is existence/size only"
+      }
+    },
+    {
+      "id": "pantheon_stat",
+      "path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STATONLY.cov",
+      "bytes": 31827416,
+      "sha256": "9f177129a332735d3637affd20054080d5260815f3ca0809120c05b2c902297f",
+      "published_checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul",
+      "r151_presence_check": {
+        "present": true,
+        "bytes": 31827416,
+        "size_matches_historical_receipt": true,
+        "full_hash_recomputed": false,
+        "identity_evidence": "R149 full-checksum receipt reused; current check is existence/size only"
+      }
+    },
+    {
+      "id": "sdss_pv_randoms",
+      "path": "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_randoms_public.dat",
+      "bytes": 284000071,
+      "sha256": "2ec2853acd263b91bf679764fed22fd2b1edc34d4d08dd5d1c4f4e311e44f848",
+      "published_checksum": {
+        "algorithm": "md5",
+        "value": "8627b4063e8a71572e333e0ac65d6657"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "text",
+      "type_check": "utf8_no_nul",
+      "r151_presence_check": {
+        "present": true,
+        "bytes": 284000071,
+        "size_matches_historical_receipt": true,
+        "full_hash_recomputed": false,
+        "identity_evidence": "R149 full-checksum receipt reused; current check is existence/size only"
+      }
+    },
+    {
+      "id": "planck_pr3_smica_full",
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "bytes": 2013312960,
+      "sha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+      "published_checksum": {
+        "algorithm": "sha256",
+        "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+      },
+      "published_checksum_verified": true,
+      "content_kind": "fits",
+      "type_check": "signature_and_block_length",
+      "r151_presence_check": {
+        "present": true,
+        "bytes": 2013312960,
+        "size_matches_historical_receipt": true,
+        "full_hash_recomputed": false,
+        "identity_evidence": "R149 full-checksum receipt reused; current check is existence/size only"
+      }
+    }
+  ],
+  "prepared_downloads": [
+    {
+      "id": "pantheon_catalog",
+      "group": "pantheon_plus",
+      "file_name": "Pantheon+SH0ES.dat",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES.dat",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES.dat",
+      "version": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "expected_bytes": 579283,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+      },
+      "purpose": "Source metadata and redshift/sky geometry for independent product analysis",
+      "requirements": [
+        "Deduplicate against existing local file inventory.",
+        "Preserve all1701 light-curve rows and repeated-SN identity; do not deduplicate light curves without covariance transformation.",
+        "zHD already includes VPEC corrections; model consistent chosen redshift. Shared calibrators/PV corrections mean independence from CF4 is conditional.",
+        "Validate Git blob as sha1(b'blob '+str(len(data))+b'\\0'+data), additionally record SHA256 after acquisition."
+      ],
+      "source_refs": [
+        "pantheon"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "existing_verified_reuse",
+      "r151_preparation_cli": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --plan",
+      "r151_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download pantheon_catalog --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\"",
+      "command_state": "prepared_not_executed_by_handoff; output root and measured byte budget must be selected",
+      "r151_acquisition_status": "prepared_not_downloaded",
+      "r152_inventory_plan_source": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "r152_existing_verified": {
+        "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES.dat",
+        "bytes": 579283,
+        "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+        "published_checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "cce857db0c15e9ce7a0e0ce77452b6ff62af969a"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      "next_action": "Reuse the C4 checksum-verified location; no new transfer is needed.",
+      "r152_download_required": false
+    },
+    {
+      "id": "pantheon_full_cov",
+      "group": "pantheon_plus",
+      "file_name": "Pantheon+SH0ES_STAT+SYS.cov",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov",
+      "version": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "expected_bytes": 33284960,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+      },
+      "purpose": "Full light-curve-order covariance, subset by row index",
+      "requirements": [
+        "Deduplicate against existing local file inventory.",
+        "Preserve all1701 light-curve rows and repeated-SN identity; do not deduplicate light curves without covariance transformation.",
+        "zHD already includes VPEC corrections; model consistent chosen redshift. Shared calibrators/PV corrections mean independence from CF4 is conditional.",
+        "Validate Git blob as sha1(b'blob '+str(len(data))+b'\\0'+data), additionally record SHA256 after acquisition."
+      ],
+      "source_refs": [
+        "pantheon"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "existing_verified_reuse",
+      "r151_preparation_cli": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --plan",
+      "r151_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download pantheon_full_cov --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\"",
+      "command_state": "prepared_not_executed_by_handoff; output root and measured byte budget must be selected",
+      "r151_acquisition_status": "prepared_not_downloaded",
+      "r152_inventory_plan_source": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "r152_existing_verified": {
+        "path": "/mnt/extdrive/workdir/raw/observational_bundles/PantheonPlus_SH0ES/Pantheon+SH0ES_STAT+SYS.cov",
+        "bytes": 33284960,
+        "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+        "published_checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d1a1498154e7ba826df14bdbef35ebcb7f5efba1"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      "next_action": "Reuse the C4 checksum-verified location; no new transfer is needed.",
+      "r152_download_required": false
+    },
+    {
+      "id": "pantheon_stat",
+      "group": "pantheon_plus",
+      "file_name": "Pantheon+SH0ES_STATONLY.cov",
+      "relative_path": "pantheon_plus/Pantheon+SH0ES_STATONLY.cov",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STATONLY.cov",
+      "version": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "expected_bytes": 31827416,
+      "checksum": {
+        "algorithm": "git_blob_sha1",
+        "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+      },
+      "purpose": "Full light-curve-order covariance, subset by row index",
+      "requirements": [
+        "Deduplicate against existing local file inventory.",
+        "Preserve all1701 light-curve rows and repeated-SN identity; do not deduplicate light curves without covariance transformation.",
+        "zHD already includes VPEC corrections; model consistent chosen redshift. Shared calibrators/PV corrections mean independence from CF4 is conditional.",
+        "Validate Git blob as sha1(b'blob '+str(len(data))+b'\\0'+data), additionally record SHA256 after acquisition."
+      ],
+      "source_refs": [
+        "pantheon"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "existing_verified_reuse",
+      "r151_preparation_cli": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --plan",
+      "r151_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download pantheon_stat --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\"",
+      "command_state": "prepared_not_executed_by_handoff; output root and measured byte budget must be selected",
+      "r151_acquisition_status": "prepared_not_downloaded",
+      "r152_inventory_plan_source": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "r152_existing_verified": {
+        "path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STATONLY.cov",
+        "bytes": 31827416,
+        "sha256": "9f177129a332735d3637affd20054080d5260815f3ca0809120c05b2c902297f",
+        "published_checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "bd0fef3f25150a3aee5100b3f35c895cbdf63235"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      "next_action": "Reuse the C4 checksum-verified location; no new transfer is needed.",
+      "r152_download_required": false
+    },
+    {
+      "id": "sdss_pv_catalog",
+      "group": "sdss_pv_v1_1_0",
+      "file_name": "SDSS_PV_public.dat",
+      "relative_path": "sdss_pv_v1_1_0/SDSS_PV_public.dat",
+      "url": "https://zenodo.org/records/6640513/files/SDSS_PV_public.dat?download=1",
+      "version": "Zenodo6640513/v1.1.0",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "5bec1b6fe331ac225d396633d31b91a9"
+      },
+      "purpose": "External release-matched PV source and identifier crossmatch",
+      "requirements": [
+        "Check local inventory before download.",
+        "SDSS FP objects are included in CF4; shared objects/calibrators must be excluded or joint covariance modeled for holdout.",
+        "Use catalogue and mock description PDFs before ingestion; objid is recommended crossmatch identifier.",
+        "Preflight disk/network budget; do not execute bulk download under existing R108 STOP."
+      ],
+      "source_refs": [
+        "sdss_pv",
+        "sdss_paper"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "no_verified_match_in_c4_plan",
+      "r151_preparation_cli": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --plan",
+      "r151_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download sdss_pv_catalog --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\"",
+      "command_state": "prepared_not_executed_by_handoff; output root and measured byte budget must be selected",
+      "r151_acquisition_status": "prepared_not_downloaded",
+      "r152_inventory_plan_source": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "next_action": "Select the named published version, determine its byte budget, and run the existing acquisition command. A null plan match does not distinguish absence from a release/checksum mismatch.",
+      "r152_download_required": "conditional_on_selected_analysis_and_version",
+      "r152_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download sdss_pv_catalog --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\""
+    },
+    {
+      "id": "sdss_pv_randoms",
+      "group": "sdss_pv_v1_1_0",
+      "file_name": "SDSS_randoms_public.dat",
+      "relative_path": "sdss_pv_v1_1_0/SDSS_randoms_public.dat",
+      "url": "https://zenodo.org/records/6640513/files/SDSS_randoms_public.dat?download=1",
+      "version": "Zenodo6640513/v1.1.0",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "8627b4063e8a71572e333e0ac65d6657"
+      },
+      "purpose": "Match SDSS selection geometry",
+      "requirements": [
+        "Check local inventory before download.",
+        "SDSS FP objects are included in CF4; shared objects/calibrators must be excluded or joint covariance modeled for holdout.",
+        "Use catalogue and mock description PDFs before ingestion; objid is recommended crossmatch identifier.",
+        "Preflight disk/network budget; do not execute bulk download under existing R108 STOP."
+      ],
+      "source_refs": [
+        "sdss_pv",
+        "sdss_paper"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "text",
+      "acquisition_status": "existing_verified_reuse",
+      "r151_preparation_cli": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --plan",
+      "r151_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download sdss_pv_randoms --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\"",
+      "command_state": "prepared_not_executed_by_handoff; output root and measured byte budget must be selected",
+      "r151_acquisition_status": "prepared_not_downloaded",
+      "r152_inventory_plan_source": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "r152_existing_verified": {
+        "path": "/mnt/extdrive/workdir/raw/sdss_pv_zenodo_6824749/SDSS_randoms_public.dat",
+        "bytes": 284000071,
+        "sha256": "2ec2853acd263b91bf679764fed22fd2b1edc34d4d08dd5d1c4f4e311e44f848",
+        "published_checksum": {
+          "algorithm": "md5",
+          "value": "8627b4063e8a71572e333e0ac65d6657"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "text",
+        "type_check": "utf8_no_nul"
+      },
+      "next_action": "Reuse the C4 checksum-verified location; no new transfer is needed.",
+      "r152_download_required": false
+    },
+    {
+      "id": "sdss_pv_mocks",
+      "group": "sdss_pv_v1_1_0",
+      "file_name": "mocks.tar.gz",
+      "relative_path": "sdss_pv_v1_1_0/mocks.tar.gz",
+      "url": "https://zenodo.org/records/6640513/files/mocks.tar.gz?download=1",
+      "version": "Zenodo6640513/v1.1.0",
+      "expected_bytes": null,
+      "checksum": {
+        "algorithm": "md5",
+        "value": "9ba3e8876f6f08a2af00d30cbf1c6cd9"
+      },
+      "purpose": "Selection/PV conditional null and pipeline validation",
+      "requirements": [
+        "Check local inventory before download.",
+        "SDSS FP objects are included in CF4; shared objects/calibrators must be excluded or joint covariance modeled for holdout.",
+        "Use catalogue and mock description PDFs before ingestion; objid is recommended crossmatch identifier.",
+        "Preflight disk/network budget; do not execute bulk download under existing R108 STOP."
+      ],
+      "source_refs": [
+        "sdss_pv",
+        "sdss_paper"
+      ],
+      "relevant_nodes": [
+        "SQ-CF4",
+        "SQ-CROSS-COV",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "content_kind": "gzip",
+      "acquisition_status": "no_verified_match_in_c4_plan",
+      "r151_preparation_cli": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --plan",
+      "r151_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download sdss_pv_mocks --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\"",
+      "command_state": "prepared_not_executed_by_handoff; output root and measured byte budget must be selected",
+      "r151_acquisition_status": "prepared_not_downloaded",
+      "r152_inventory_plan_source": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "next_action": "Select the named published version, determine its byte budget, and run the existing acquisition command. A null plan match does not distinguish absence from a release/checksum mismatch.",
+      "r152_download_required": "conditional_on_selected_analysis_and_version",
+      "r152_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download sdss_pv_mocks --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\""
+    },
+    {
+      "id": "planck_pr3_smica_full",
+      "group": "planck_pr3_smica",
+      "file_name": "COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "relative_path": "planck_pr3_smica/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/maps/component-maps/cmb/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "version": "R3.00",
+      "expected_bytes": 2013312960,
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+      },
+      "purpose": "Matched signed lowell data map with embedded masks/beam; acquire only if absent.",
+      "requirements": [
+        "IRSA HTML168MB conflicts with FITS main payload2013265920bytes; measure actual Content-Length and bytes, do not use advertised size as hard integrity target.",
+        "Preserve NESTED Galactic COSMO K_CMB convention; finite native dimensionless bolometric T/E/B needs explicit calibrated unit/beam/mask mapping.",
+        "Need pipeline-matched CMB+noise/systematic MC; map acquisition alone leaves calibrated Pi unresolved."
+      ],
+      "source_refs": [
+        "planck_maps",
+        "planck_header"
+      ],
+      "relevant_nodes": [
+        "SQ-CMB-NULL",
+        "SQ-NATIVE",
+        "B02"
+      ],
+      "content_kind": "fits",
+      "acquisition_status": "existing_verified_reuse",
+      "checksum_provenance": "Existing R95 full map receipt, inherited by COMPONENT_PROVENANCE.json; C10 inventory rehash checks the complete local file. A local source pin, not a newly published IRSA checksum.",
+      "r151_preparation_cli": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --plan",
+      "r151_selected_download_cli_template": ".venv/bin/python -m scripts.r149.acquire --sources \"$HTT_R149_DOC/DOWNLOAD_SOURCES.json\" --inventory \"$HTT_R149_DOC/DOWNLOAD_INVENTORY.json\" --download planck_pr3_smica_full --output-root \"$HTT_DATA_ROOT\" --max-bytes \"$HTT_DOWNLOAD_MAX_BYTES\"",
+      "command_state": "prepared_not_executed_by_handoff; output root and measured byte budget must be selected",
+      "r151_acquisition_status": "existing_local_map_full_rehash_in_C10",
+      "r152_inventory_plan_source": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "r152_existing_verified": {
+        "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+        "bytes": 2013312960,
+        "sha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+        "published_checksum": {
+          "algorithm": "sha256",
+          "value": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+        },
+        "published_checksum_verified": true,
+        "content_kind": "fits",
+        "type_check": "signature_and_block_length"
+      },
+      "next_action": "Reuse the C4 checksum-verified location; no new transfer is needed.",
+      "r152_download_required": false
+    }
+  ],
+  "gaia_queries_not_submitted": [
+    {
+      "id": "gaia_dr3_crf3_query",
+      "url": "https://gea.esac.esa.int/tap-server/tap/async",
+      "method": "POST",
+      "request_fields": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "csv",
+        "QUERY": "SELECT g.source_id,g.ra,g.dec,g.parallax,g.parallax_error,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.pmra_pmdec_corr,g.phot_g_mean_mag,g.bp_rp,g.astrometric_params_solved,g.ruwe,a.catalogue_name FROM gaiadr3.gaia_source AS g JOIN gaiadr3.agn_cross_id AS a ON g.source_id=a.source_id ORDER BY g.source_id"
+      },
+      "state": "prepared_not_submitted",
+      "reason": "Generic direct-file downloader cannot submit TAP queries."
+    }
+  ],
+  "cf3_changed_or_missing": [
+    {
+      "key": "sixdfv_vizier",
+      "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D02/J_MNRAS_445_2677_table1.vot",
+      "expected_sha256": "3a9fa69ffba01dc32720dcc034b0bfbb8c600a9604ee7fa89ed8fbf8e7371ef4",
+      "original_bytes": 1811691,
+      "original_url": "https://vizier.idia.ac.za/viz-bin/votable",
+      "present": true,
+      "actual_bytes": 1811701,
+      "actual_sha256": "2d30d8e40373a616d457d69a3282f181c77ee287e39510994ee89391b4c02e16",
+      "state": "CHANGED_BYTES"
+    },
+    {
+      "key": "table2",
+      "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/J_AJ_152_50_table2.vot",
+      "expected_sha256": "17124d39f6a09ba86e5506969a22963c278db7d786ebdeec07d6eea6e20b7e90",
+      "original_bytes": 5182516,
+      "original_url": "https://vizier.cfa.harvard.edu/viz-bin/votable",
+      "present": true,
+      "actual_bytes": 5182516,
+      "actual_sha256": "0a521ad2367215e1b95b6289ebb1ec5aba10cbfd09876d61c4b204dd85596379",
+      "state": "CHANGED_BYTES"
+    },
+    {
+      "key": "table3",
+      "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/J_AJ_152_50_table3.vot",
+      "expected_sha256": "8ff91a41f05458892be2c5dd8a3855b99079c1362c17defba6ca8a2f58b9ffc4",
+      "original_bytes": 15946452,
+      "original_url": "https://vizier.cfa.harvard.edu/viz-bin/votable",
+      "present": true,
+      "actual_bytes": 15946443,
+      "actual_sha256": "c060a4290ee7c1bdae3de116c509c716ead1793e26b6625c57d8ceb8d5523a65",
+      "state": "CHANGED_BYTES"
+    },
+    {
+      "key": "vizier_meta_D01",
+      "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D01/vizier_J_AJ_152_50_meta.html",
+      "expected_sha256": "37e6e2230a5d95ac0331def97c4073f65506163d3afd5e3727c631ce60dc2ea1",
+      "original_bytes": 21325,
+      "original_url": "https://vizier.idia.ac.za/viz-bin/VizieR?-source=J/AJ/152/50&-meta.all",
+      "present": false,
+      "state": "MISSING"
+    },
+    {
+      "key": "vizier_meta_D02",
+      "path": "/home/cosmosapjw/Downloads/htt_r108/cf4/D02/vizier_J_MNRAS_445_2677_meta.html",
+      "expected_sha256": "3a1b1c43cd729dcf8ae0264004f73a77e15ba86a1d3ea3c2ddcdb7311d0c8826",
+      "original_bytes": 36109,
+      "original_url": "https://vizier.idia.ac.za/viz-bin/VizieR?-source=J/MNRAS/445/2677&-meta.all",
+      "present": false,
+      "state": "MISSING"
+    }
+  ],
+  "twompp": {
+    "state": "missing_verified_velocity_grid",
+    "bindings": [
+      "twompp_velocity",
+      "twompp_sha256"
+    ],
+    "required_conventions": [
+      "axis order",
+      "position and velocity units",
+      "box origin/extent",
+      "beta normalization",
+      "external bulk velocity",
+      "frame"
+    ]
+  },
+  "helium_metadata": [
+    {
+      "id": "helium_low_z_source_constraints",
+      "kind": "physical_input_and_forward_model",
+      "metadata_source": "https://esdcdoi.esac.esa.int/doi/html/data/astronomy/hst/13013.html",
+      "dataset_doi": "10.5270/esa-napmqkj",
+      "archive_selection": "HST proposal13013, Worseck, COS; select science exposures and calibration version before downloading",
+      "primary_study": "https://arxiv.org/abs/1808.05247",
+      "download_status": "official dataset and proposal selection identified; individual exposure manifests not fabricated or downloaded",
+      "required_model": "HeII Ly-alpha effective optical depth plus IGM density/temperature/UV background; not a direct replacement for mean xe or Thomson depth"
+    }
+  ],
+  "legacy_mixture_route": {
+    "state": "its64/128bin spread remains a historical numerical limitation",
+    "r151_action": "bypass its temperature resampling for the direct M0..M6 application; do not relabel old mixture as converged"
+  },
+  "gaps": {
+    "late_history": {
+      "kind": [
+        "physical_input",
+        "theory"
+      ],
+      "need": "독립적으로 지정한 z<4 electron/helium history, electron thermal/recoil redistribution 범위와 REC+REI의 공동 chemistry closure",
+      "available": "R150 hold/he25/he30/he35 conditional tails; geometry-matched REC와 명시적 additive REI intervention",
+      "next": "같은 물리 source에서 tail/thermal closure를 변경하고 endpoint·source 응답을 비교한다. 합성한 electron table의 값만으로 공동 화학해를 주장하지 않는다.",
+      "new_r151_support": "PLAN의 paired_tail 그룹이 동일 수치 설정에서 he25/he30/he35 조건부 이력 응답을 분리한다. 실제 완료·수치는 aggregate를 따른다.",
+      "primary_urls": [
+        "https://esdcdoi.esac.esa.int/doi/html/data/astronomy/hst/13013.html",
+        "https://arxiv.org/abs/1808.05247"
+      ],
+      "input_rule": "HeII Ly-alpha effective optical depth는 IGM density/temperature/UV-background forward model 없이 평균 xe 또는 Thomson optical depth로 대체할 수 없다.",
+      "r151_definition": {
+        "kind": [
+          "physical_input",
+          "theory"
+        ],
+        "need": "독립적으로 지정한 z<4 electron/helium history, electron thermal/recoil redistribution 범위와 REC+REI의 공동 chemistry closure",
+        "available": "R150 hold/he25/he30/he35 conditional tails; geometry-matched REC와 명시적 additive REI intervention",
+        "next": "같은 물리 source에서 tail/thermal closure를 변경하고 endpoint·source 응답을 비교한다. 합성한 electron table의 값만으로 공동 화학해를 주장하지 않는다.",
+        "new_r151_support": "PLAN의 paired_tail 그룹이 동일 수치 설정에서 he25/he30/he35 조건부 이력 응답을 분리한다. 실제 완료·수치는 aggregate를 따른다.",
+        "primary_urls": [
+          "https://esdcdoi.esac.esa.int/doi/html/data/astronomy/hst/13013.html",
+          "https://arxiv.org/abs/1808.05247"
+        ],
+        "input_rule": "HeII Ly-alpha effective optical depth는 IGM density/temperature/UV-background forward model 없이 평균 xe 또는 Thomson optical depth로 대체할 수 없다."
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "native_resolution": {
+      "kind": [
+        "numerical",
+        "theory"
+      ],
+      "need": "선택한 family/mode의 source/IC validation, angular/time/temperature support error와 독립 물리 benchmark",
+      "available": "VIh/VIIh/FLRW z4/z0, 고정된 source arm, time/angular/table 및 positive-mixture 해상도 비교",
+      "next": "실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다.",
+      "new_r151_support": "각 PLAN job은 native hierarchy와 독립 spectral replay angle을 구분하며 33개 중 실제 완료 수와 비교 결과는 aggregate에서 읽는다. 기존 temperature-grid mixture의 오차는 직접모멘트 경로를 대신하지 않는다.",
+      "r151_definition": {
+        "kind": [
+          "numerical",
+          "theory"
+        ],
+        "need": "선택한 family/mode의 source/IC validation, angular/time/temperature support error와 독립 물리 benchmark",
+        "available": "VIh/VIIh/FLRW z4/z0, 고정된 source arm, time/angular/table 및 positive-mixture 해상도 비교",
+        "next": "실측 차이의 원인을 구분하고, 남은 차이를 해결하는 해상도만 선택한다. 유한 차이를 연속체 오차상한으로 대체하지 않는다.",
+        "new_r151_support": "각 PLAN job은 native hierarchy와 독립 spectral replay angle을 구분하며 33개 중 실제 완료 수와 비교 결과는 aggregate에서 읽는다. 기존 temperature-grid mixture의 오차는 직접모멘트 경로를 대신하지 않는다."
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "existing_input_available",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "existing_input_available",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "planck_operator": {
+      "kind": [
+        "observational_input",
+        "implementation"
+      ],
+      "need": "detector별 polarization leakage, 실제 component-separation weights, source별 mask/beam/pixel, joint null/covariance, ell>8 및 higher-log-moment remainder를 포함한 native→관측 추정기",
+      "available": "R150 ell2..8 signed all-m T/E/B, matrix bolometric map, 6개 monochromatic K_CMB point; R149 same-estimator compact data; C8에서 공식 PR3 HFI RIMO를 확보하고 4개 common-channel bandpass를 실제 적분했다. Native M0/M1/M2에서 K 단위 all-m 근사장과 coarse mixture에서 microK ray 출력을 보존했다.",
+      "next": "관측·주입·null에 같은 연산자를 적용하고 high-ell leakage와 spectral closure를 전파한다. monochromatic calibration을 실제 bandpass로 취급하지 않는다.",
+      "new_r151_support": "같은 실제 PR3 HFI common-channel response에 raw·centered order2/4/6를 적용하는 코드는 준비되어 있고 actual execution은 aggregate로 확인한다.",
+      "primary_urls": [
+        "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/HFI_RIMO_R3.00.fits",
+        "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/matrix_cmb.html",
+        "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/CMB_maps"
+      ],
+      "r151_definition": {
+        "kind": [
+          "observational_input",
+          "implementation"
+        ],
+        "need": "detector별 polarization leakage, 실제 component-separation weights, source별 mask/beam/pixel, joint null/covariance, ell>8 및 higher-log-moment remainder를 포함한 native→관측 추정기",
+        "available": "R150 ell2..8 signed all-m T/E/B, matrix bolometric map, 6개 monochromatic K_CMB point; R149 same-estimator compact data; C8에서 공식 PR3 HFI RIMO를 확보하고 4개 common-channel bandpass를 실제 적분했다. Native M0/M1/M2에서 K 단위 all-m 근사장과 coarse mixture에서 microK ray 출력을 보존했다.",
+        "next": "관측·주입·null에 같은 연산자를 적용하고 high-ell leakage와 spectral closure를 전파한다. monochromatic calibration을 실제 bandpass로 취급하지 않는다.",
+        "new_r151_support": "같은 실제 PR3 HFI common-channel response에 raw·centered order2/4/6를 적용하는 코드는 준비되어 있고 actual execution은 aggregate로 확인한다.",
+        "primary_urls": [
+          "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/HFI_RIMO_R3.00.fits",
+          "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/matrix_cmb.html",
+          "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/CMB_maps"
+        ]
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "cmb_null": {
+      "kind": [
+        "observational_input",
+        "statistical_model"
+      ],
+      "need": "same-release foreground/noise/component-weight selection joint law, full-map과 split common-mode를 함께 예측하는 모델",
+      "available": "R149 Commander300 paired law, SMICA 비교, HM/OE 7개씩의 split noise",
+      "next": "새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다.",
+      "primary_urls": [
+        "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/CMB_maps",
+        "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/Simulation_data",
+        "https://portal.nersc.gov/project/cmb/planck2020/"
+      ],
+      "r151_definition": {
+        "kind": [
+          "observational_input",
+          "statistical_model"
+        ],
+        "need": "same-release foreground/noise/component-weight selection joint law, full-map과 split common-mode를 함께 예측하는 모델",
+        "available": "R149 Commander300 paired law, SMICA 비교, HM/OE 7개씩의 split noise",
+        "next": "새 독립 null을 보기 전에 statistic/selection family를 고정하고 component·split·full-map을 함께 검사한다.",
+        "primary_urls": [
+          "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/CMB_maps",
+          "https://wiki.cosmos.esa.int/planck-legacy-archive/index.php/Simulation_data",
+          "https://portal.nersc.gov/project/cmb/planck2020/"
+        ]
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "normal_multifluid": {
+      "kind": [
+        "physical_input",
+        "theory"
+      ],
+      "need": "같은 normal frame의 rho_gamma/rho_total, 다른 matter의 flux/stress, 독립 normal shear/flux 및 covariance",
+      "available": "R149 Codazzi image/derivative 및 R150 photon moment·normal/host 변환",
+      "next": "P-ff^T PSD와 전체 Codazzi balance를 함께 평가한다. photon-only total momentum 가정은 별도 모델로 둔다.",
+      "r151_definition": {
+        "kind": [
+          "physical_input",
+          "theory"
+        ],
+        "need": "같은 normal frame의 rho_gamma/rho_total, 다른 matter의 flux/stress, 독립 normal shear/flux 및 covariance",
+        "available": "R149 Codazzi image/derivative 및 R150 photon moment·normal/host 변환",
+        "next": "P-ff^T PSD와 전체 Codazzi balance를 함께 평가한다. photon-only total momentum 가정은 별도 모델로 둔다."
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "optical_drift": {
+      "kind": [
+        "theory",
+        "implementation",
+        "physical_input"
+      ],
+      "need": "Sachs/Jacobi, emitter velocity/clock, position-drift T_C(z),T_G(z)와 finite-z remainder",
+      "available": "R150 named observer의 photon transport와 R149 frame/kinematic source contracts",
+      "next": "같은 native geometry의 optical/Jacobi와 Gaia drift Jacobian을 구성하고 z→0 limit 및 held-out finite-z prediction을 검증한다.",
+      "r151_definition": {
+        "kind": [
+          "theory",
+          "implementation",
+          "physical_input"
+        ],
+        "need": "Sachs/Jacobi, emitter velocity/clock, position-drift T_C(z),T_G(z)와 finite-z remainder",
+        "available": "R150 named observer의 photon transport와 R149 frame/kinematic source contracts",
+        "next": "같은 native geometry의 optical/Jacobi와 Gaia drift Jacobian을 구성하고 z→0 limit 및 held-out finite-z prediction을 검증한다."
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "cf4_selection": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "method/group calibration, targeting/rejection/selection, peculiar-velocity field와 coherent covariance; changed/missing CF3 provenance",
+      "available": "R149 cf4_joint, cf4_kband actual results, 14-file overlap preflight, 2M++ adapter",
+      "next": "같은 object/window의 calibration·PV·selection covariance를 비교한다. metadata/source version과 velocity-grid convention부터 채운다.",
+      "primary_urls": [
+        "https://arxiv.org/abs/2209.11238",
+        "https://cdsarc.cds.unistra.fr/ftp/J/ApJ/944/94/ReadMe",
+        "https://edd.cosmicflows.net/catalog/kcf4allgroup",
+        "https://zenodo.org/records/6640513",
+        "https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/README"
+      ],
+      "r151_definition": {
+        "kind": [
+          "data_input",
+          "statistical_model"
+        ],
+        "need": "method/group calibration, targeting/rejection/selection, peculiar-velocity field와 coherent covariance; changed/missing CF3 provenance",
+        "available": "R149 cf4_joint, cf4_kband actual results, 14-file overlap preflight, 2M++ adapter",
+        "next": "같은 object/window의 calibration·PV·selection covariance를 비교한다. metadata/source version과 velocity-grid convention부터 채운다.",
+        "primary_urls": [
+          "https://arxiv.org/abs/2209.11238",
+          "https://cdsarc.cds.unistra.fr/ftp/J/ApJ/944/94/ReadMe",
+          "https://edd.cosmicflows.net/catalog/kcf4allgroup",
+          "https://zenodo.org/records/6640513",
+          "https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/README"
+        ]
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "gaia_source": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "AGN/redshift/scan-law/patch 별 source motion·frame null, optical position-drift response",
+      "available": "복구된 3,142-row ICRF3 S/X FITS의 현재 bytes/hash와 source-ID provenance를 검증하여 재사용한다.",
+      "next": "동일 source ID와 선택을 유지한 calibration 분할 및 held-out prediction을 진행한다. 정적 radio-optical offset/baseline을 proper-motion 상한으로 쓰지 않는다.",
+      "primary_urls": [
+        "https://www.aanda.org/articles/aa/full_html/2022/11/aa43483-22/aa43483-22.html",
+        "https://www.aanda.org/articles/aa/full_html/2021/05/aa39709-20/aa39709-20.html",
+        "https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access",
+        "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_reference_frame/ssec_dm_agn_cross_id.html"
+      ],
+      "r151_definition": {
+        "kind": [
+          "data_input",
+          "statistical_model"
+        ],
+        "need": "AGN/redshift/scan-law/patch 별 source motion·frame null, optical position-drift response",
+        "available": "복구된 ICRF3 S/X 3142-row FITS, frame·AGN·replay results",
+        "next": "동일 source ID와 선택을 유지한 calibration 분할 및 held-out prediction을 진행한다. 정적 radio-optical offset/baseline을 proper-motion 상한으로 쓰지 않는다.",
+        "primary_urls": [
+          "https://www.aanda.org/articles/aa/full_html/2022/11/aa43483-22/aa43483-22.html",
+          "https://www.aanda.org/articles/aa/full_html/2021/05/aa39709-20/aa39709-20.html",
+          "https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access",
+          "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_reference_frame/ssec_dm_agn_cross_id.html"
+        ]
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "existing_input_available",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "existing_input_available",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "radio_selection": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "source별 flux/spectral selection의 k,kappa, LSS/completeness/noise 및 공통 beta 가정",
+      "available": "R149 radio_c1, radio_racs 및 selection response",
+      "next": "Doppler/aberration 후 같은 source를 재선택하고 paired covariance와 독립 injection을 평가한다.",
+      "primary_urls": [
+        "https://www.cv.nrao.edu/nvss/",
+        "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/VIII/65?format=html&tex=true"
+      ],
+      "r151_definition": {
+        "kind": [
+          "data_input",
+          "statistical_model"
+        ],
+        "need": "source별 flux/spectral selection의 k,kappa, LSS/completeness/noise 및 공통 beta 가정",
+        "available": "R149 radio_c1, radio_racs 및 selection response",
+        "next": "Doppler/aberration 후 같은 source를 재선택하고 paired covariance와 독립 injection을 평가한다.",
+        "primary_urls": [
+          "https://www.cv.nrao.edu/nvss/",
+          "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/VIII/65?format=html&tex=true"
+        ]
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "cross_cov": {
+      "kind": [
+        "data_input",
+        "statistical_model"
+      ],
+      "need": "같은 source/sky/calibration/clock에 기초한 cross-probe covariance",
+      "available": "R149 source registry/overlap와 sector covariance",
+      "next": "공유 nuisance를 explicit하게 넣고 추정 또는 정당화한 bounds를 사용한다. 미측정 off-diagonal을 독립성으로 zero-fill하지 않는다.",
+      "r151_definition": {
+        "kind": [
+          "data_input",
+          "statistical_model"
+        ],
+        "need": "같은 source/sky/calibration/clock에 기초한 cross-probe covariance",
+        "available": "R149 source registry/overlap와 sector covariance",
+        "next": "공유 nuisance를 explicit하게 넣고 추정 또는 정당화한 bounds를 사용한다. 미측정 off-diagonal을 독립성으로 zero-fill하지 않는다."
+      },
+      "r152_theory_status": "theory_developed_with_explicit_assumptions",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "physical_anchor": {
+      "kind": [
+        "physical_input",
+        "statistical_model"
+      ],
+      "need": "P1 selected source의 physical x anchor와 joint law 또는 외부 보정된 identified interval",
+      "available": "P1 2,048 coupled draws, 10 thresholds, common-law pair/triple bounds와 history information을 실제 계산했다. Physical unknown mass는 1이다.",
+      "next": "같은 selected source의 optical/kinematic anchor와 calibration/selection law를 확보하고, 현재 apparent-law completion과 물리적 pushforward를 구별하여 비교한다.",
+      "r151_definition": {
+        "kind": [
+          "physical_input",
+          "statistical_model"
+        ],
+        "need": "P1 selected source의 physical x anchor와 joint law 또는 외부 보정된 identified interval",
+        "available": "P1 2048 coupled draws와 physical unknown mass 1",
+        "next": "실제로 식별된 functional부터 source-law·selection sensitivity를 계산한다. 새 native 데이터가 unknown mass를 자동으로 소거하지 않는다."
+      },
+      "r152_theory_status": "theory_developed_with_explicit_assumptions",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "spectral_remainder": {
+      "kind": [
+        "numerical",
+        "theory"
+      ],
+      "resolved_programming": "직접 M0…M6, exact binomial recentering/frame map, stable order2/4/6 reconstruction, conditional support-free order2 bound 구현",
+      "remaining": "각 actual job의 time/angular 오차, signed moment/Gram defects, positive-measure premise와 필요한 고차 remainder. C8_PAIRED_ORDER는 source 응답 자체의 차수 민감도를, C8_REALIZABILITY는 저장된 finite-float moments의 정확한 polynomial witness를 제공한다. 어느 쪽도 연속체 오차상한을 대신하지 않는다.",
+      "next_local_analysis": "같은 geometry/source/observer의 raw·centered order2/4/6 채널장을 비교하고 source-paired response의 해상도 차이를 별도로 계산한다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/R5_DERIVATION.md",
+        "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/R9_IMPLEMENTATION_PLAN.md",
+        "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/C8_AGGREGATE/AGGREGATE.json"
+      ],
+      "r151_definition": {
+        "kind": [
+          "numerical",
+          "theory"
+        ],
+        "resolved_programming": "직접 M0…M6, exact binomial recentering/frame map, stable order2/4/6 reconstruction, conditional support-free order2 bound 구현",
+        "remaining": "각 actual job의 time/angular 오차, signed moment/Gram defects, positive-measure premise와 필요한 고차 remainder. C8_PAIRED_ORDER는 source 응답 자체의 차수 민감도를, C8_REALIZABILITY는 저장된 finite-float moments의 정확한 polynomial witness를 제공한다. 어느 쪽도 연속체 오차상한을 대신하지 않는다.",
+        "next_local_analysis": "같은 geometry/source/observer의 raw·centered order2/4/6 채널장을 비교하고 source-paired response의 해상도 차이를 별도로 계산한다.",
+        "source_paths": [
+          "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/R5_DERIVATION.md",
+          "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/R9_IMPLEMENTATION_PLAN.md",
+          "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/C8_AGGREGATE/AGGREGATE.json"
+        ]
+      },
+      "r152_theory_status": "theory_developed_with_explicit_assumptions",
+      "r152_actual_input_status": "existing_input_available",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "theory_developed",
+        "existing_input_available",
+        "model_or_forward_error_validation"
+      ],
+      "r152_available": "Support-authorized conditional spectral envelope and same-atom B3/B4 checks; native physical support and uniform remainder remain unsupplied."
+    },
+    "native_realizability": {
+      "kind": [
+        "numerical",
+        "theory"
+      ],
+      "remaining": "Native time/angular/roundoff forward-error control, physical screen/source interpretation, and a single positive witness matching M0..M6 and B3/B4. Selected stored tuples do not decide all rays or continuum physical realizability.",
+      "next_local_analysis": "같은 source·ray에서 원래 3D negative certificate와 exact reduced-screen operator를 함께 읽고, 이미 보존한 time/angular/source 비교에서 결함의 변화를 계산한다. 근소한 음수를 clip하거나 roundoff 원인으로 단정하지 않는다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/R5_DERIVATION.md",
+        "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/C8_AGGREGATE/AGGREGATE.json"
+      ],
+      "r151_definition": {
+        "kind": [
+          "numerical",
+          "theory"
+        ],
+        "remaining": "SDIRK2 및 유한 angular projection의 고차 모멘트 realizability; finite Gram PSD 검사만으로 전체 양의 측도를 증명할 수 없다.",
+        "next_local_analysis": "음의 even moment와 block Gram 고유값을 보존하고 source·각도·시간 해상도에 따른 변화를 평가한다. 음의 C6를 clip해 양의 측도 경계에 넣지 않는다.",
+        "source_paths": [
+          "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/R5_DERIVATION.md",
+          "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/C8_AGGREGATE/AGGREGATE.json"
+        ]
+      },
+      "r152_theory_status": "theory_developed_with_explicit_assumptions",
+      "r152_actual_input_status": "existing_input_available",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "theory_developed",
+        "existing_input_available",
+        "model_or_forward_error_validation"
+      ],
+      "resolved_theory_and_computation": "Exact Hamburger shifted-kernel extension, interval range/Loewner criterion and rational operator witness are implemented. All 33 jobs have a selected stored-full3D exact negative witness (29 reused/recomputed, 4 additional); the 14 selected exact reduced-screen tuples have rank-8 polynomial witnesses."
+    },
+    "thermal_redistribution": {
+      "kind": [
+        "physical_input",
+        "theory",
+        "implementation"
+      ],
+      "resolved_scope": "현재 native application의 cold elastic Thomson finite-moment subsystem",
+      "remaining": "전자 온도와 분포·hot-electron history, microscopic recoil/thermal Compton frequency redistribution과 그 편광·에너지 보존 coupling",
+      "distinction": "기하·bulk momentum recoil이 포함된 native 배경과 스펙트럼의 microscopic Compton recoil은 같은 모형 항이 아니다.",
+      "next_local_analysis": "먼저 Te(z), 적절한 electron distribution과 validity regime를 지정하고 thermal contribution의 규모를 비교한 뒤 별도의 에너지-교환 연산자를 개발한다.",
+      "primary_sources": [
+        {
+          "id": "PitrouStebbins2014",
+          "title": "Parameterization of temperature and spectral distortions in future CMB experiments",
+          "authors": [
+            "Cyril Pitrou",
+            "Albert Stebbins"
+          ],
+          "primary_url": "https://arxiv.org/abs/1402.0968v2",
+          "doi": "10.1007/s10714-014-1806-z",
+          "version": "v2",
+          "version_date": "2015-01-05",
+          "locations": [
+            "equations (4)–(8), (10), (12)–(15)",
+            "Structure of the numerics"
+          ],
+          "established_use": "Matrix moment/central-moment transforms, spectral derivative expansion, cold collision hierarchy. Carefully translate paper's screen normalization into htt_base convention.",
+          "limits": "Finite retained hierarchy is exact in moment order within cold operator; reconstructed spectrum and discretized PDE are not thereby exact.",
+          "retrieval": [
+            "SciSpace search",
+            "Exa full primary text",
+            "web arXiv identity"
+          ],
+          "web_refs": [
+            "turn238164357view1"
+          ],
+          "scispace_url": "https://scispace.com/papers/parameterization-of-temperature-and-spectral-distortions-in-1rcnh5wfqy"
+        },
+        {
+          "id": "ChlubaEtAl2026",
+          "title": "Improved frequency hierarchy treatment for anisotropic spectral distortions",
+          "authors": [
+            "Jens Chluba",
+            "Sara Evangelista",
+            "Tom Daman",
+            "Geoff Vasil"
+          ],
+          "primary_url": "https://arxiv.org/abs/2602.14963v2",
+          "html_url": "https://arxiv.org/html/2602.14963v2",
+          "version": "v2",
+          "version_date": "2026-08-06",
+          "locations": [
+            "sections 3–4, 8–9",
+            "equations (6), (71), (73)–(74)",
+            "Appendix A"
+          ],
+          "established_use": "Contemporary thermalization/frequency hierarchy with equilibrium, stimulated scattering, kinematic and photon-source corrections.",
+          "limits": "Near-FLRW perturbations; polarized-distortion thermalization explicitly left for future work in section 8.",
+          "retrieval": [
+            "SciSpace search",
+            "Parallel primary excerpts",
+            "web arXiv metadata"
+          ],
+          "web_refs": [
+            "turn238164357view0"
+          ],
+          "scispace_url": "https://scispace.com/papers/improved-frequency-hierarchy-treatment-for-anisotropic-g7xln8vxvydc"
+        },
+        {
+          "id": "CosmoThermDocs",
+          "title": "CosmoTherm beta documentation",
+          "primary_url": "https://cosmotherm-docs.readthedocs.io/en/latest/material/CosmoTherm_documentation.html",
+          "locations": [
+            "sections 1.2–1.3, 2.3"
+          ],
+          "established_use": "Author documentation gives source repository and thermalization/frequency hierarchy module layout.",
+          "source_location_as_documented": "git@bitbucket.org:Jacetoto/cosmotherm.rel_corr.git",
+          "branch_as_documented": "CosmoTherm",
+          "limits": "Documentation read; repository access, installation and numerical suitability not verified.",
+          "web_refs": [
+            "turn850424044view0"
+          ]
+        }
+      ],
+      "r151_definition": {
+        "kind": [
+          "physical_input",
+          "theory",
+          "implementation"
+        ],
+        "resolved_scope": "현재 native application의 cold elastic Thomson finite-moment subsystem",
+        "remaining": "전자 온도와 분포·hot-electron history, microscopic recoil/thermal Compton frequency redistribution과 그 편광·에너지 보존 coupling",
+        "distinction": "기하·bulk momentum recoil이 포함된 native 배경과 스펙트럼의 microscopic Compton recoil은 같은 모형 항이 아니다.",
+        "next_local_analysis": "먼저 Te(z), 적절한 electron distribution과 validity regime를 지정하고 thermal contribution의 규모를 비교한 뒤 별도의 에너지-교환 연산자를 개발한다.",
+        "primary_sources": [
+          {
+            "id": "PitrouStebbins2014",
+            "title": "Parameterization of temperature and spectral distortions in future CMB experiments",
+            "authors": [
+              "Cyril Pitrou",
+              "Albert Stebbins"
+            ],
+            "primary_url": "https://arxiv.org/abs/1402.0968v2",
+            "doi": "10.1007/s10714-014-1806-z",
+            "version": "v2",
+            "version_date": "2015-01-05",
+            "locations": [
+              "equations (4)–(8), (10), (12)–(15)",
+              "Structure of the numerics"
+            ],
+            "established_use": "Matrix moment/central-moment transforms, spectral derivative expansion, cold collision hierarchy. Carefully translate paper's screen normalization into htt_base convention.",
+            "limits": "Finite retained hierarchy is exact in moment order within cold operator; reconstructed spectrum and discretized PDE are not thereby exact.",
+            "retrieval": [
+              "SciSpace search",
+              "Exa full primary text",
+              "web arXiv identity"
+            ],
+            "web_refs": [
+              "turn238164357view1"
+            ],
+            "scispace_url": "https://scispace.com/papers/parameterization-of-temperature-and-spectral-distortions-in-1rcnh5wfqy"
+          },
+          {
+            "id": "ChlubaEtAl2026",
+            "title": "Improved frequency hierarchy treatment for anisotropic spectral distortions",
+            "authors": [
+              "Jens Chluba",
+              "Sara Evangelista",
+              "Tom Daman",
+              "Geoff Vasil"
+            ],
+            "primary_url": "https://arxiv.org/abs/2602.14963v2",
+            "html_url": "https://arxiv.org/html/2602.14963v2",
+            "version": "v2",
+            "version_date": "2026-08-06",
+            "locations": [
+              "sections 3–4, 8–9",
+              "equations (6), (71), (73)–(74)",
+              "Appendix A"
+            ],
+            "established_use": "Contemporary thermalization/frequency hierarchy with equilibrium, stimulated scattering, kinematic and photon-source corrections.",
+            "limits": "Near-FLRW perturbations; polarized-distortion thermalization explicitly left for future work in section 8.",
+            "retrieval": [
+              "SciSpace search",
+              "Parallel primary excerpts",
+              "web arXiv metadata"
+            ],
+            "web_refs": [
+              "turn238164357view0"
+            ],
+            "scispace_url": "https://scispace.com/papers/improved-frequency-hierarchy-treatment-for-anisotropic-g7xln8vxvydc"
+          },
+          {
+            "id": "CosmoThermDocs",
+            "title": "CosmoTherm beta documentation",
+            "primary_url": "https://cosmotherm-docs.readthedocs.io/en/latest/material/CosmoTherm_documentation.html",
+            "locations": [
+              "sections 1.2–1.3, 2.3"
+            ],
+            "established_use": "Author documentation gives source repository and thermalization/frequency hierarchy module layout.",
+            "source_location_as_documented": "git@bitbucket.org:Jacetoto/cosmotherm.rel_corr.git",
+            "branch_as_documented": "CosmoTherm",
+            "limits": "Documentation read; repository access, installation and numerical suitability not verified.",
+            "web_refs": [
+              "turn850424044view0"
+            ]
+          }
+        ]
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "partially_available_named_inputs_remain",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "firas_covariance": {
+      "kind": [
+        "observational_input",
+        "statistical_model"
+      ],
+      "available": "공식 43-row spectrum/residual/sigma/Galaxy와 Fixsen et al. (1996)의 43 lag coefficients를 확보했다. 원래 bin 순서의 Cij=sigma_i sigma_j Q_|i-j| 및 diagonal working metric을 33 templates에 각각 적용했다.",
+      "remaining": "실제 spectral response, calibration/foreground/selection model, 물리 parameter response와 uniform forward-error budget의 검증. Published estimated covariance alone is not a calibrated cosmological likelihood.",
+      "next_local_analysis": "동일 native template와 nuisance에서 두 covariance의 target rank·retained norm·estimate·Gaussian law 차이를 비교하고, 필요한 response/calibration sensitivity를 별도 모형으로 평가한다.",
+      "primary_urls": [
+        "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+        "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html"
+      ],
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/FIRAS_RECEIPT.json",
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C2.md",
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_FREQUENCY_CORRELATION.json",
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY.json",
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/OBSERVATION/OBSERVATION_ERROR_APPLICATION.json"
+      ],
+      "r151_definition": {
+        "kind": [
+          "observational_input",
+          "statistical_model"
+        ],
+        "available": "공식 FIRAS 43-row monopole spectrum, residual, diagonal sigma와 Galactic template",
+        "remaining": "전체 calibrated frequency covariance, 실제 spectral response 및 calibration/foreground nuisance의 공동 법칙",
+        "next_local_analysis": "명시적인 reference-temperature·gray·Galaxy nuisance를 같은 frequency/단위로 비교하고 diagonal-only 점수의 조건부 범위를 유지한다. 반복된 channel을 독립 data로 합산하지 않는다.",
+        "primary_urls": [
+          "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+          "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html"
+        ],
+        "source_paths": [
+          "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/FIRAS_RECEIPT.json"
+        ]
+      },
+      "r152_theory_status": "theory_developed_with_explicit_assumptions",
+      "r152_actual_input_status": "partially_resolved",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "novelty_comparator": {
+      "kind": [
+        "scientific_interpretation",
+        "analysis"
+      ],
+      "remaining": "기존 temperature-transform/편광 hierarchy와 대비한 source-specific Bianchi 예측·수렴·관측 relevance",
+      "next_local_analysis": "동일 source와 관측 연산자에서 geometry별 REC/REI·late-tail 응답과 held-out 예측을 비교한다. 모멘트 hierarchy 자체를 새 발명으로 주장하지 않는다.",
+      "primary_sources": [
+        {
+          "id": "Stebbins2007",
+          "title": "CMB Spectral Distortions from the Scattering of Temperature Anisotropies",
+          "authors": [
+            "Albert Stebbins"
+          ],
+          "primary_url": "https://arxiv.org/abs/astro-ph/0703541",
+          "version": "v1",
+          "version_date": "2007-03-20",
+          "locations": [
+            "Sections II.2, III.3–III.4",
+            "equations (3)–(8), (29)–(35)",
+            "Appendix C.3–C.4"
+          ],
+          "established_use": "Cold-Thomson matrix log-temperature moments close downward at every retained order; spectrum reconstruction still has a separate truncation.",
+          "limits": "No thermal electron dispersion, recoil energy redistribution or general frequency-dependent collision operator.",
+          "retrieval": [
+            "Exa search full primary excerpts",
+            "Parallel fetch appendix",
+            "web arXiv identity"
+          ],
+          "web_refs": [
+            "turn238164357view2"
+          ]
+        },
+        {
+          "id": "PitrouStebbins2014",
+          "title": "Parameterization of temperature and spectral distortions in future CMB experiments",
+          "authors": [
+            "Cyril Pitrou",
+            "Albert Stebbins"
+          ],
+          "primary_url": "https://arxiv.org/abs/1402.0968v2",
+          "doi": "10.1007/s10714-014-1806-z",
+          "version": "v2",
+          "version_date": "2015-01-05",
+          "locations": [
+            "equations (4)–(8), (10), (12)–(15)",
+            "Structure of the numerics"
+          ],
+          "established_use": "Matrix moment/central-moment transforms, spectral derivative expansion, cold collision hierarchy. Carefully translate paper's screen normalization into htt_base convention.",
+          "limits": "Finite retained hierarchy is exact in moment order within cold operator; reconstructed spectrum and discretized PDE are not thereby exact.",
+          "retrieval": [
+            "SciSpace search",
+            "Exa full primary text",
+            "web arXiv identity"
+          ],
+          "web_refs": [
+            "turn238164357view1"
+          ],
+          "scispace_url": "https://scispace.com/papers/parameterization-of-temperature-and-spectral-distortions-in-1rcnh5wfqy"
+        },
+        {
+          "id": "RenauxPetel2014",
+          "title": "Spectral distortions in the cosmic microwave background polarization",
+          "authors": [
+            "Sebastien Renaux-Petel",
+            "Christian Fidler",
+            "Cyril Pitrou",
+            "Guido W. Pettinari"
+          ],
+          "primary_url": "https://arxiv.org/abs/1312.4448v2",
+          "doi": "10.1088/1475-7516/2014/03/033",
+          "version": "v2",
+          "version_date": "2014-03-21",
+          "locations": [
+            "equations (2.4)–(2.13)",
+            "section 2.2"
+          ],
+          "established_use": "Second-order polarized y source from cold baryon bulk flow; useful screen-tracefree velocity-quadratic limit and reionization connection.",
+          "limits": "Its stochastic FLRW angular power spectra are not the expected finite homogeneous Bianchi result.",
+          "retrieval": [
+            "Exa full primary text",
+            "web primary identity"
+          ],
+          "web_refs": [
+            "turn509808972view1"
+          ]
+        },
+        {
+          "id": "Fidler2014",
+          "title": "The intrinsic B-mode polarisation of the Cosmic Microwave Background",
+          "authors": [
+            "Christian Fidler",
+            "Guido W. Pettinari",
+            "Martin Beneke",
+            "Robert Crittenden",
+            "Kazuya Koyama",
+            "David Wands"
+          ],
+          "primary_url": "https://arxiv.org/abs/1401.3296v2",
+          "doi": "10.1088/1475-7516/2014/07/011",
+          "version": "v2",
+          "version_date": "2014-06-05",
+          "locations": [
+            "equation (2.10)",
+            "section 3.2 equations (3.29)–(3.30)",
+            "equations (4.3)–(4.4)"
+          ],
+          "established_use": "Polarized matrix bolometric temperature and brightness fourth-power relation; quadratic I/E/B mixing.",
+          "limits": "Bolometric definition does not specify an entire distorted spectrum; numerical predictions in the paper are second-order FLRW.",
+          "retrieval": [
+            "Exa full primary text",
+            "web primary identity"
+          ],
+          "web_refs": [
+            "turn509808972view0"
+          ]
+        },
+        {
+          "id": "ChlubaEtAl2026",
+          "title": "Improved frequency hierarchy treatment for anisotropic spectral distortions",
+          "authors": [
+            "Jens Chluba",
+            "Sara Evangelista",
+            "Tom Daman",
+            "Geoff Vasil"
+          ],
+          "primary_url": "https://arxiv.org/abs/2602.14963v2",
+          "html_url": "https://arxiv.org/html/2602.14963v2",
+          "version": "v2",
+          "version_date": "2026-08-06",
+          "locations": [
+            "sections 3–4, 8–9",
+            "equations (6), (71), (73)–(74)",
+            "Appendix A"
+          ],
+          "established_use": "Contemporary thermalization/frequency hierarchy with equilibrium, stimulated scattering, kinematic and photon-source corrections.",
+          "limits": "Near-FLRW perturbations; polarized-distortion thermalization explicitly left for future work in section 8.",
+          "retrieval": [
+            "SciSpace search",
+            "Parallel primary excerpts",
+            "web arXiv metadata"
+          ],
+          "web_refs": [
+            "turn238164357view0"
+          ],
+          "scispace_url": "https://scispace.com/papers/improved-frequency-hierarchy-treatment-for-anisotropic-g7xln8vxvydc"
+        },
+        {
+          "id": "BarenboimEtAl2026",
+          "title": "Fifty shades of grayness: parametrizations of spectral distortions and applications in cosmology",
+          "authors": [
+            "Gabriela Barenboim",
+            "Julien Froustey",
+            "Cyril Pitrou",
+            "Hector Sanchis"
+          ],
+          "primary_url": "https://arxiv.org/abs/2512.15893v2",
+          "html_url": "https://arxiv.org/html/2512.15893v2",
+          "doi": "10.1103/dq6j-fzz6",
+          "journal": "Phys. Rev. D 113, 063566 (2026)",
+          "version": "v2",
+          "version_date": "2026-03-25",
+          "locations": [
+            "sections II.2.1–II.2.3, III, IV.5, V.2",
+            "equations (13)–(22)",
+            "Appendix B"
+          ],
+          "established_use": "LTT/NLTT and orthogonal-polynomial comparison; central reconstruction is invariant under original reference-temperature changes when moments exact.",
+          "limits": "Does not solve the finite-tilt polarized Bianchi application; broad spectral bases have convergence limitations, especially bosonic chemical potential.",
+          "retrieval": [
+            "Parallel search and excerpts",
+            "web primary full HTML and metadata"
+          ],
+          "web_refs": [
+            "turn352410513view1",
+            "turn785865537view2"
+          ]
+        },
+        {
+          "id": "CosmoThermDocs",
+          "title": "CosmoTherm beta documentation",
+          "primary_url": "https://cosmotherm-docs.readthedocs.io/en/latest/material/CosmoTherm_documentation.html",
+          "locations": [
+            "sections 1.2–1.3, 2.3"
+          ],
+          "established_use": "Author documentation gives source repository and thermalization/frequency hierarchy module layout.",
+          "source_location_as_documented": "git@bitbucket.org:Jacetoto/cosmotherm.rel_corr.git",
+          "branch_as_documented": "CosmoTherm",
+          "limits": "Documentation read; repository access, installation and numerical suitability not verified.",
+          "web_refs": [
+            "turn850424044view0"
+          ]
+        },
+        {
+          "id": "FIRAS_LAMBDA",
+          "title": "COBE/FIRAS CMB monopole spectrum",
+          "primary_url": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+          "download_page": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html",
+          "data_url": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt",
+          "locations": [
+            "product description",
+            "data header and 43 numeric rows"
+          ],
+          "established_use": "Compact monopole spectral overlay with 2.725 K reference blackbody, residual, diagonal uncertainty and Galactic template.",
+          "limits": "Not polarization and not a complete covariance; reference temperature and unit conversion must be explicit.",
+          "web_refs": [
+            "turn591702868view0",
+            "turn591702868view1",
+            "turn367644338view0"
+          ]
+        }
+      ],
+      "r151_definition": {
+        "kind": [
+          "scientific_interpretation",
+          "analysis"
+        ],
+        "remaining": "기존 temperature-transform/편광 hierarchy와 대비한 source-specific Bianchi 예측·수렴·관측 relevance",
+        "next_local_analysis": "동일 source와 관측 연산자에서 geometry별 REC/REI·late-tail 응답과 held-out 예측을 비교한다. 모멘트 hierarchy 자체를 새 발명으로 주장하지 않는다.",
+        "primary_sources": [
+          {
+            "id": "Stebbins2007",
+            "title": "CMB Spectral Distortions from the Scattering of Temperature Anisotropies",
+            "authors": [
+              "Albert Stebbins"
+            ],
+            "primary_url": "https://arxiv.org/abs/astro-ph/0703541",
+            "version": "v1",
+            "version_date": "2007-03-20",
+            "locations": [
+              "Sections II.2, III.3–III.4",
+              "equations (3)–(8), (29)–(35)",
+              "Appendix C.3–C.4"
+            ],
+            "established_use": "Cold-Thomson matrix log-temperature moments close downward at every retained order; spectrum reconstruction still has a separate truncation.",
+            "limits": "No thermal electron dispersion, recoil energy redistribution or general frequency-dependent collision operator.",
+            "retrieval": [
+              "Exa search full primary excerpts",
+              "Parallel fetch appendix",
+              "web arXiv identity"
+            ],
+            "web_refs": [
+              "turn238164357view2"
+            ]
+          },
+          {
+            "id": "PitrouStebbins2014",
+            "title": "Parameterization of temperature and spectral distortions in future CMB experiments",
+            "authors": [
+              "Cyril Pitrou",
+              "Albert Stebbins"
+            ],
+            "primary_url": "https://arxiv.org/abs/1402.0968v2",
+            "doi": "10.1007/s10714-014-1806-z",
+            "version": "v2",
+            "version_date": "2015-01-05",
+            "locations": [
+              "equations (4)–(8), (10), (12)–(15)",
+              "Structure of the numerics"
+            ],
+            "established_use": "Matrix moment/central-moment transforms, spectral derivative expansion, cold collision hierarchy. Carefully translate paper's screen normalization into htt_base convention.",
+            "limits": "Finite retained hierarchy is exact in moment order within cold operator; reconstructed spectrum and discretized PDE are not thereby exact.",
+            "retrieval": [
+              "SciSpace search",
+              "Exa full primary text",
+              "web arXiv identity"
+            ],
+            "web_refs": [
+              "turn238164357view1"
+            ],
+            "scispace_url": "https://scispace.com/papers/parameterization-of-temperature-and-spectral-distortions-in-1rcnh5wfqy"
+          },
+          {
+            "id": "RenauxPetel2014",
+            "title": "Spectral distortions in the cosmic microwave background polarization",
+            "authors": [
+              "Sebastien Renaux-Petel",
+              "Christian Fidler",
+              "Cyril Pitrou",
+              "Guido W. Pettinari"
+            ],
+            "primary_url": "https://arxiv.org/abs/1312.4448v2",
+            "doi": "10.1088/1475-7516/2014/03/033",
+            "version": "v2",
+            "version_date": "2014-03-21",
+            "locations": [
+              "equations (2.4)–(2.13)",
+              "section 2.2"
+            ],
+            "established_use": "Second-order polarized y source from cold baryon bulk flow; useful screen-tracefree velocity-quadratic limit and reionization connection.",
+            "limits": "Its stochastic FLRW angular power spectra are not the expected finite homogeneous Bianchi result.",
+            "retrieval": [
+              "Exa full primary text",
+              "web primary identity"
+            ],
+            "web_refs": [
+              "turn509808972view1"
+            ]
+          },
+          {
+            "id": "Fidler2014",
+            "title": "The intrinsic B-mode polarisation of the Cosmic Microwave Background",
+            "authors": [
+              "Christian Fidler",
+              "Guido W. Pettinari",
+              "Martin Beneke",
+              "Robert Crittenden",
+              "Kazuya Koyama",
+              "David Wands"
+            ],
+            "primary_url": "https://arxiv.org/abs/1401.3296v2",
+            "doi": "10.1088/1475-7516/2014/07/011",
+            "version": "v2",
+            "version_date": "2014-06-05",
+            "locations": [
+              "equation (2.10)",
+              "section 3.2 equations (3.29)–(3.30)",
+              "equations (4.3)–(4.4)"
+            ],
+            "established_use": "Polarized matrix bolometric temperature and brightness fourth-power relation; quadratic I/E/B mixing.",
+            "limits": "Bolometric definition does not specify an entire distorted spectrum; numerical predictions in the paper are second-order FLRW.",
+            "retrieval": [
+              "Exa full primary text",
+              "web primary identity"
+            ],
+            "web_refs": [
+              "turn509808972view0"
+            ]
+          },
+          {
+            "id": "ChlubaEtAl2026",
+            "title": "Improved frequency hierarchy treatment for anisotropic spectral distortions",
+            "authors": [
+              "Jens Chluba",
+              "Sara Evangelista",
+              "Tom Daman",
+              "Geoff Vasil"
+            ],
+            "primary_url": "https://arxiv.org/abs/2602.14963v2",
+            "html_url": "https://arxiv.org/html/2602.14963v2",
+            "version": "v2",
+            "version_date": "2026-08-06",
+            "locations": [
+              "sections 3–4, 8–9",
+              "equations (6), (71), (73)–(74)",
+              "Appendix A"
+            ],
+            "established_use": "Contemporary thermalization/frequency hierarchy with equilibrium, stimulated scattering, kinematic and photon-source corrections.",
+            "limits": "Near-FLRW perturbations; polarized-distortion thermalization explicitly left for future work in section 8.",
+            "retrieval": [
+              "SciSpace search",
+              "Parallel primary excerpts",
+              "web arXiv metadata"
+            ],
+            "web_refs": [
+              "turn238164357view0"
+            ],
+            "scispace_url": "https://scispace.com/papers/improved-frequency-hierarchy-treatment-for-anisotropic-g7xln8vxvydc"
+          },
+          {
+            "id": "BarenboimEtAl2026",
+            "title": "Fifty shades of grayness: parametrizations of spectral distortions and applications in cosmology",
+            "authors": [
+              "Gabriela Barenboim",
+              "Julien Froustey",
+              "Cyril Pitrou",
+              "Hector Sanchis"
+            ],
+            "primary_url": "https://arxiv.org/abs/2512.15893v2",
+            "html_url": "https://arxiv.org/html/2512.15893v2",
+            "doi": "10.1103/dq6j-fzz6",
+            "journal": "Phys. Rev. D 113, 063566 (2026)",
+            "version": "v2",
+            "version_date": "2026-03-25",
+            "locations": [
+              "sections II.2.1–II.2.3, III, IV.5, V.2",
+              "equations (13)–(22)",
+              "Appendix B"
+            ],
+            "established_use": "LTT/NLTT and orthogonal-polynomial comparison; central reconstruction is invariant under original reference-temperature changes when moments exact.",
+            "limits": "Does not solve the finite-tilt polarized Bianchi application; broad spectral bases have convergence limitations, especially bosonic chemical potential.",
+            "retrieval": [
+              "Parallel search and excerpts",
+              "web primary full HTML and metadata"
+            ],
+            "web_refs": [
+              "turn352410513view1",
+              "turn785865537view2"
+            ]
+          },
+          {
+            "id": "CosmoThermDocs",
+            "title": "CosmoTherm beta documentation",
+            "primary_url": "https://cosmotherm-docs.readthedocs.io/en/latest/material/CosmoTherm_documentation.html",
+            "locations": [
+              "sections 1.2–1.3, 2.3"
+            ],
+            "established_use": "Author documentation gives source repository and thermalization/frequency hierarchy module layout.",
+            "source_location_as_documented": "git@bitbucket.org:Jacetoto/cosmotherm.rel_corr.git",
+            "branch_as_documented": "CosmoTherm",
+            "limits": "Documentation read; repository access, installation and numerical suitability not verified.",
+            "web_refs": [
+              "turn850424044view0"
+            ]
+          },
+          {
+            "id": "FIRAS_LAMBDA",
+            "title": "COBE/FIRAS CMB monopole spectrum",
+            "primary_url": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+            "download_page": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html",
+            "data_url": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt",
+            "locations": [
+              "product description",
+              "data header and 43 numeric rows"
+            ],
+            "established_use": "Compact monopole spectral overlay with 2.725 K reference blackbody, residual, diagonal uncertainty and Galactic template.",
+            "limits": "Not polarization and not a complete covariance; reference temperature and unit conversion must be explicit.",
+            "web_refs": [
+              "turn591702868view0",
+              "turn591702868view1",
+              "turn367644338view0"
+            ]
+          }
+        ]
+      },
+      "r152_theory_status": "inherited_theory_and_source_contract",
+      "r152_actual_input_status": "existing_input_available",
+      "r152_model_or_forward_error_status": "unresolved",
+      "r152_obligation_classes": [
+        "existing_input_available",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "common_law_completion": {
+      "theory_status": "theory_developed_and_finite_application_checked",
+      "actual_input_status": "P1_apparent_working_law_available",
+      "model_or_forward_error_status": "physical_selected_law_unresolved",
+      "remaining_input": "Physical anchor, source-selection/calibration law and admissible common candidates.",
+      "next_local_analysis": "보존된 같은 draw와 weights에서 pair/triple completion interval을 비교하고, 추가 source 제약이 허용될 때 같은 candidate law에 함께 부과한다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/P1/P1_LAW_APPLICATION.json"
+      ],
+      "kind": [
+        "theory",
+        "physical_input",
+        "model_validation"
+      ],
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "history_markovization": {
+      "theory_status": "theory_developed_and_information_identity_checked",
+      "actual_input_status": "joint_threshold_history_available",
+      "model_or_forward_error_status": "physical_history_interpretation_unresolved",
+      "remaining_input": "A justified history law and validation of any Markov-order approximation in the intended physical domain.",
+      "next_local_analysis": "10개 threshold별 정보 손실과 모든 threshold를 보존하는 joint-bin history의 order1/2/3 KL·CMI를 비교한다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/P1/P1_LAW_APPLICATION.json"
+      ],
+      "kind": [
+        "theory",
+        "physical_input",
+        "model_validation"
+      ],
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "nuisance_identifiability": {
+      "theory_status": "theory_developed_and_two_metric_application_checked",
+      "actual_input_status": "33_fixed_templates_and_two_working_metrics_available",
+      "model_or_forward_error_status": "physical_parameter_response_and_calibrated_likelihood_unresolved",
+      "remaining_input": "Actual physical response columns, qualified covariance/null and parameter-domain error control.",
+      "next_local_analysis": "같은 template의 두 covariance에서 nuisance quotient의 rank와 retained norm을 비교하고, physical family response가 확보되면 동일 관측 연산자로 검증한다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY.json"
+      ],
+      "kind": [
+        "theory",
+        "physical_input",
+        "model_validation"
+      ],
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "observation_forward_error": {
+      "theory_status": "conditional_Gaussian_TV_KL_and_event_band_theory_developed",
+      "actual_input_status": "pointwise_working_Gaussian_comparisons_available",
+      "model_or_forward_error_status": "uniform_forward_error_and_posterior_transfer_unresolved",
+      "remaining_input": "Source-authorized joint spectral/error box, response norm and uniform parameter/nuisance-domain budget.",
+      "next_local_analysis": "실제 A/y와 두 covariance의 pointwise KL/TV·log-ratio를 비교하고, 근거 있는 uniform error box가 생긴 경우에만 likelihood/posterior transfer bound를 평가한다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/OBSERVATION/OBSERVATION_ERROR_APPLICATION.json",
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/P1/P1_LAW_APPLICATION.json"
+      ],
+      "kind": [
+        "theory",
+        "physical_input",
+        "model_validation"
+      ],
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "joint_spectral_measure": {
+      "theory_status": "exact_polynomial_extension_and_same_atom_verifier_developed",
+      "actual_input_status": "14_reduced_polynomial_witnesses_available",
+      "model_or_forward_error_status": "native_same_witness_B3_B4_unresolved",
+      "remaining_input": "One positive matrix measure matching the same raw polynomial moments and B3/B4; polynomial feasibility alone is insufficient.",
+      "next_local_analysis": "선택한 raw tuple의 polynomial certificate와 B3/B4를 같은 source·frame·normalization에서 비교하고, 후보가 있으면 같은 nodes/weights를 검증한다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/NATIVE/NATIVE_MOMENT_APPLICATION.json",
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/MOMENT_API_CONTRACT.md"
+      ],
+      "kind": [
+        "theory",
+        "physical_input",
+        "model_validation"
+      ],
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    },
+    "moment_support": {
+      "theory_status": "singular_interval_range_and_Loewner_bounds_developed",
+      "actual_input_status": "native_physical_support_not_supplied",
+      "model_or_forward_error_status": "physical_support_and_spectral_envelope_application_unresolved",
+      "remaining_input": "A physically justified log-temperature interval; no interval is inferred from stored finite moments or fitted atoms.",
+      "next_local_analysis": "source physics로 support가 정당화된 분석에만 interval criterion과 조건부 spectral envelope를 적용한다. 현재 native tuple에는 임의 구간을 부여하지 않는다.",
+      "source_paths": [
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/NATIVE/NATIVE_MOMENT_APPLICATION.json",
+        "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/MOMENT_API_CONTRACT.md"
+      ],
+      "kind": [
+        "theory",
+        "physical_input",
+        "model_validation"
+      ],
+      "r152_obligation_classes": [
+        "theory_developed",
+        "actual_data_missing",
+        "model_or_forward_error_validation"
+      ]
+    }
+  },
+  "network_transfers_by_this_handoff": 0,
+  "authorization_note": "This builder reads verified existing files and prepares local analysis/download commands. It initiates no network transfer or TAP job.",
+  "r151_source": {
+    "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/INPUT_GAPS.json",
+    "bytes": 50529,
+    "sha256": "d5b78d065a0e7a84b6136fb0f1c1b636d8b097bbad135d1b0d76b6552fdd901a"
+  },
+  "classification": {
+    "theory_developed": "A stated mathematical/finite computational contract exists; this is not an observed physical law.",
+    "actual_data_missing": "A named source, parameter, covariance or physical anchor is not supplied.",
+    "model_or_forward_error_validation": "Inputs exist, but response, calibration, null adequacy or uniform numerical/physical error must be justified.",
+    "existing_input_available": "Verified existing input is reused; no repeated acquisition is implied."
+  },
+  "r152_download_preparation": {
+    "receipt": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "bytes": 7735,
+      "sha256": "f8bb62eeb1b29cf3505332e6766c1ea6ddbcb36c6de6ab3c5e27a48c6f34c9cd"
+    },
+    "prepared_products": 7,
+    "verified_existing_products": 5,
+    "verified_product_ids": [
+      "pantheon_catalog",
+      "pantheon_full_cov",
+      "pantheon_stat",
+      "sdss_pv_randoms",
+      "planck_pr3_smica_full"
+    ],
+    "no_verified_match_ids": [
+      "sdss_pv_catalog",
+      "sdss_pv_mocks"
+    ],
+    "network_calls": 0,
+    "download_executed": false,
+    "interpretation": "Manifest products and inventory keys are different counts. Null verification is not acquisition success."
+  },
+  "gaia_recovered_input": {
+    "state": "existing_input_available",
+    "rows": 3142,
+    "file": {
+      "path": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/GAIA_FRAME_INPUT/ICRF3SX_FRAME_INPUT.fits",
+      "bytes": 161280,
+      "sha256": "d8d37bf4810fb9021e770d8d4a3199e576eee19a8ea96e257b43a1d71b4c9db1"
+    },
+    "provenance": {
+      "path": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/GAIA_FRAME_INPUT/GAIA_FRAME_INPUT_PROVENANCE.json",
+      "bytes": 59445,
+      "sha256": "4c1422dab5322a70dc50c90454b5e6180d5d9a93bec0204222cb81c196b57b1b"
+    },
+    "selected_id_sha256_i64_little_endian": "7b33bec492d2128f83e9bf1d8485aa25436a4848afe1f19673004ca5dddb0772",
+    "historical_comparison": "Same Gaia DR3 table join, S/X selection predicate, row count and seven inputs consumed by the frame estimator. Historical 3142 source IDs and cell values are unavailable for direct comparison. Historical bytes and exact historical estimator replay are unverified.",
+    "new_download_needed_for_this_input": false,
+    "remaining": "Source-motion/AGN/scan-law/frame null, finite-z optical response and held-out calibration remain model obligations."
+  },
+  "firas_correlation_recovery": {
+    "state": "partially_resolved",
+    "lag_count": 43,
+    "covariance_formula": "C[i,j]=sigma[i]*sigma[j]*Q[abs(i-j)], original43 row order",
+    "units": "(kJy/sr)^2",
+    "numeric_input": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_FREQUENCY_CORRELATION.json",
+      "bytes": 3299,
+      "sha256": "b667e30f27bc380ee6112b85a2ce884f81713c04a8d9ff065fc83ad14c914580"
+    },
+    "primary_source_receipt": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_CORRELATION_SOURCE_RECEIPT.json",
+      "bytes": 549,
+      "sha256": "02b2f06518b0f3e64de10504dd1d06b1299588158812ad51fd13c0610204a347"
+    },
+    "table": {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/firas_monopole_spec_v1.txt",
+      "bytes": 2388,
+      "sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa"
+    },
+    "source_scope": "published estimated43-frequency correlation approximation; neither raw calibration-map covariance nor a complete HTT likelihood",
+    "calibrated_likelihood_promoted": false,
+    "remaining_inputs": [
+      "HTT forward-model error and physical parameter response",
+      "spectral response qualification",
+      "calibration/foreground/selection treatment beyond this published covariance approximation"
+    ]
+  },
+  "actual_application_facts": {
+    "P1": {
+      "result_path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/P1/P1_LAW_APPLICATION.json",
+      "sample_count": 2048,
+      "threshold_count": 10,
+      "physical_unknown_mass": 1.0,
+      "physical_Pi": null,
+      "joint_bin_cartesian_size": 560,
+      "maximum_binary_first_order_KL_nats": 0.0007966212591632798,
+      "joint_threshold_information": {
+        "1": {
+          "law_id": "P1:2048:paired-apparent-working-law",
+          "section_law_id": "P1:2048:paired-apparent-working-law/Markov1",
+          "order": 1,
+          "KL_nats": 0.04913022463855872,
+          "conditional_information_terms": [
+            {
+              "variable": "depth_2",
+              "discarded_history": [
+                "depth_0"
+              ],
+              "conditioned_on": [
+                "depth_1"
+              ],
+              "CMI_nats": 0.009099101345035825
+            },
+            {
+              "variable": "depth_3",
+              "discarded_history": [
+                "depth_0",
+                "depth_1"
+              ],
+              "conditioned_on": [
+                "depth_2"
+              ],
+              "CMI_nats": 0.040031123293522916
+            }
+          ],
+          "sum_CMI_nats": 0.04913022463855874,
+          "KL_identity_residual": -2.0816681711721685e-17,
+          "path_total_variation": 0.07681802043933862,
+          "pinsker_bound": 0.1567326140893444,
+          "law_kind": "working_source",
+          "source_id": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+          "original_support_size": 135,
+          "section_support_size": 284,
+          "evidence_status": "numerically_checked",
+          "physical_completion_admitted": false,
+          "information_roundoff_policy": "derived negative scalar within64eps error is rounded to zero; raw masses unchanged"
+        },
+        "2": {
+          "law_id": "P1:2048:paired-apparent-working-law",
+          "section_law_id": "P1:2048:paired-apparent-working-law/Markov2",
+          "order": 2,
+          "KL_nats": 0.02578445275691818,
+          "conditional_information_terms": [
+            {
+              "variable": "depth_3",
+              "discarded_history": [
+                "depth_0"
+              ],
+              "conditioned_on": [
+                "depth_1",
+                "depth_2"
+              ],
+              "CMI_nats": 0.02578445275691809
+            }
+          ],
+          "sum_CMI_nats": 0.02578445275691809,
+          "KL_identity_residual": 9.020562075079397e-17,
+          "path_total_variation": 0.04705247492855266,
+          "pinsker_bound": 0.11354394029827876,
+          "law_kind": "working_source",
+          "source_id": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+          "original_support_size": 135,
+          "section_support_size": 182,
+          "evidence_status": "numerically_checked",
+          "physical_completion_admitted": false,
+          "information_roundoff_policy": "derived negative scalar within64eps error is rounded to zero; raw masses unchanged"
+        },
+        "3": {
+          "law_id": "P1:2048:paired-apparent-working-law",
+          "section_law_id": "P1:2048:paired-apparent-working-law/Markov3",
+          "order": 3,
+          "KL_nats": 0.0,
+          "conditional_information_terms": [],
+          "sum_CMI_nats": 0.0,
+          "KL_identity_residual": 0.0,
+          "path_total_variation": 0.0,
+          "pinsker_bound": 0.0,
+          "law_kind": "working_source",
+          "source_id": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+          "original_support_size": 135,
+          "section_support_size": 135,
+          "evidence_status": "numerically_checked",
+          "physical_completion_admitted": false,
+          "information_roundoff_policy": "derived negative scalar within64eps error is rounded to zero; raw masses unchanged"
+        }
+      },
+      "scope": "One working finite apparent-history law and its common marginal completions; physical anchors remain absent."
+    },
+    "FIRAS": {
+      "result_path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY.json",
+      "matrix_path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY_MATRICES.npz",
+      "selected_case_count": 33,
+      "covariance_context_count": 2,
+      "result_count": 66,
+      "status_counts": {
+        "numerically_unresolved_target": 2,
+        "estimable_at_declared_rank": 64
+      },
+      "whitening_preparations": 2,
+      "whitening_reuse_count": 64,
+      "covariance_models": [
+        "diagonal_working_metric",
+        "fixsen1996_frequency_correlation"
+      ],
+      "scope": "nominal-frequency fixed-template geometry and conditional working covariance; no calibrated cosmological likelihood or detection"
+    },
+    "NATIVE": {
+      "result_path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/NATIVE/NATIVE_MOMENT_APPLICATION.json",
+      "verified_jobs": 33,
+      "source_lock": {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+        "sha256": "fe471ec8ccd3646bff1a91759bda7ed1d8668a8f9e7b118a2103459ea9c30b73"
+      },
+      "prior_selected_negative_jobs_recomputed": 29,
+      "new_selected_negative_jobs": 4,
+      "selected_negative_jobs": 33,
+      "selected_rays": 14,
+      "reduced_polynomial_feasible": 14,
+      "near_roundoff_scale_context": {
+        "quantity": "abs(c.T H c)/(c.T c), raw-u coefficient norm; coordinate dependent",
+        "unit_scale_binary64_epsilon": 2.220446049250313e-16,
+        "comparison_is_forward_error_bound": false,
+        "cause_attributed_to_roundoff": false,
+        "minimum": {
+          "numerator": "98314242034645470426816953851691868780282964763423744086661183443249155171616827567627084009808019287988545091941907343169767715623316855571722386609568436718830707117003147348203463148367916471",
+          "denominator": "9283601497935569635429144202796666410518345674110836907663859702168552618366926703990890375545975021782631359656727364628971230852430987485262616018264995374118726070474385316190879690004082839800276025726792025710810343155471337981860973264259151402302230040631320772608",
+          "sign": 1,
+          "decimal_50_digits": "1.0590097179042851915497361683480647656116984214474E-77"
+        },
+        "maximum": {
+          "numerator": "5282173057211919118012934677594041949417293899470944267576910116205",
+          "denominator": "3477133488251098195535665689119768966594026673737114438134054317654335909833736192",
+          "sign": 1,
+          "decimal_50_digits": "1.5191171334261043322367630620447920620572845708683E-15"
+        },
+        "count_at_or_below_unit_scale_epsilon": 11,
+        "maximum_divided_by_unit_scale_epsilon": 6.84149535602994
+      },
+      "scope": "source-verified selected stored tuples, not all-ray classification or continuum error inference"
+    },
+    "OBSERVATION": {
+      "result_path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/OBSERVATION/OBSERVATION_ERROR_APPLICATION.json",
+      "selected_case_count": 33,
+      "covariance_model_count": 2,
+      "covariance_comparison_count": 1,
+      "pointwise_covariance_record_count": 33,
+      "mean_shift_record_count": 66,
+      "uniform_spectral_error_budget": {
+        "status": "unresolved",
+        "budget": null,
+        "reason": "No source-authorized uniform spectral/parameter-domain error box was supplied; finite template differences are not substituted."
+      },
+      "scope": "Explicit finite working Gaussian observation models; KL/TV concern the stated laws, and data likelihood ratios are pointwise at stored residuals."
+    }
+  },
+  "source_documents": {
+    "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/PROGRAM_MAPPING.json": {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/PROGRAM_MAPPING.json",
+      "bytes": 430309,
+      "sha256": "2bf0aa234b17996d9d2837fbdbf2171ec0cc9a35a4303ab7269eb79875c08d12"
+    },
+    "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/INPUT_GAPS.json": {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/INPUT_GAPS.json",
+      "bytes": 50529,
+      "sha256": "d5b78d065a0e7a84b6136fb0f1c1b636d8b097bbad135d1b0d76b6552fdd901a"
+    },
+    "docs/research_program/observational_publication_20261015/R78_UNIFIED_SCIENCE_DAG_20261119/INTEGRATED_DAG.json": {
+      "path": "docs/research_program/observational_publication_20261015/R78_UNIFIED_SCIENCE_DAG_20261119/INTEGRATED_DAG.json",
+      "bytes": 115665,
+      "sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/SOURCE_LOCK.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/SOURCE_LOCK.json",
+      "bytes": 35343,
+      "sha256": "96bd5ffe0bdaaf872b0db7ce59c92695e0729c08629e1220bfc62e2a8207db2a"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+      "bytes": 36252,
+      "sha256": "fe471ec8ccd3646bff1a91759bda7ed1d8668a8f9e7b118a2103459ea9c30b73"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C2.md": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C2.md",
+      "bytes": 3034,
+      "sha256": "bb01b6bcf508af8a808cb7886c67ea1622c74d328af0d0b583c645c50553ac12"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C3.md": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C3.md",
+      "bytes": 3769,
+      "sha256": "34227042334ce887106b9d37b57e62b1192ac849b9ca3d074d4511ac01b14abb"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C4.md": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C4.md",
+      "bytes": 1412,
+      "sha256": "8e619a8f73c06dae701d1b38ad498dc8c919b9eb4796248ec5b1b5e5b4d88f4c"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/R5.md": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/R5.md",
+      "bytes": 3119,
+      "sha256": "67d0a355b30d92c943d6e1ec1b8c8eb70b3389c21faf27b98b4fd79212e3ab9b"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/MOMENT_API_CONTRACT.md": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/MOMENT_API_CONTRACT.md",
+      "bytes": 11794,
+      "sha256": "4b88049906751f4e842b2328393649bb948b7ad6806274761d6832fe3d00eabb"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/IDENTIFIABILITY_API_CONTRACT.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/IDENTIFIABILITY_API_CONTRACT.json",
+      "bytes": 17246,
+      "sha256": "88000c21171583ecb010df73a664b89c5472571bf733a3879bf359dd13ee5020"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/P1/P1_LAW_APPLICATION.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/P1/P1_LAW_APPLICATION.json",
+      "bytes": 588355,
+      "sha256": "3a0025f8085e356b2f5f77eb96d94a7fe4d55ed53ac426c1949ddea9ad1a3d74"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY.json",
+      "bytes": 855320,
+      "sha256": "bdd2e6dc6bc9d7656590ef0765ff215604d9e93024f408324cd16e34e8e97178"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/NATIVE/NATIVE_MOMENT_APPLICATION.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/NATIVE/NATIVE_MOMENT_APPLICATION.json",
+      "bytes": 475848,
+      "sha256": "389d400ef9adcef750a9f4461530a8a0ead55f869cd1ae78189205bff617b95e"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/OBSERVATION/OBSERVATION_ERROR_APPLICATION.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/OBSERVATION/OBSERVATION_ERROR_APPLICATION.json",
+      "bytes": 283437,
+      "sha256": "c2c3ecf638c207f3a0eab675c6fb8ed1bbb7a5d0fadad2e46afb7eccf9e7fc19"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY_MATRICES.npz": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS/FIRAS_IDENTIFIABILITY_MATRICES.npz",
+      "bytes": 78702,
+      "sha256": "612ede8f16dfb8559b97708e995f0f4ee65e11cdf0150d9a0388b4b38855bd97"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/THEORY/SELECTED_NATIVE_INPUTS.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/THEORY/SELECTED_NATIVE_INPUTS.json",
+      "bytes": 34516,
+      "sha256": "8b7b08d72fe0eec36e9f0d23be389d60a0e8ab9ba3542cb9614b97043e1b4053"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/P1/P1_LAW_APPLICATION.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/P1/P1_LAW_APPLICATION.json",
+      "bytes": 588355,
+      "sha256": "3a0025f8085e356b2f5f77eb96d94a7fe4d55ed53ac426c1949ddea9ad1a3d74"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/FIRAS/FIRAS_IDENTIFIABILITY.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/FIRAS/FIRAS_IDENTIFIABILITY.json",
+      "bytes": 855320,
+      "sha256": "fa97d72b27fd0562c6e07fd7d5263ac0d2d74086b96b96e267ae9b6ce183a865"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/NATIVE/NATIVE_MOMENT_APPLICATION.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/NATIVE/NATIVE_MOMENT_APPLICATION.json",
+      "bytes": 475849,
+      "sha256": "6d67c9113b98b0b86996538c0732d4c8eb78870981d5cc2c5a7543f65fddd1b4"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/OBSERVATION/OBSERVATION_ERROR_APPLICATION.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/OBSERVATION/OBSERVATION_ERROR_APPLICATION.json",
+      "bytes": 283438,
+      "sha256": "a3d6f432005a62abf4bebb9b3a5e7c22b4d37b447dd8882eb57b535aabc8dc88"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/FIRAS/FIRAS_IDENTIFIABILITY_MATRICES.npz": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C8_REPLAY/FIRAS/FIRAS_IDENTIFIABILITY_MATRICES.npz",
+      "bytes": 78702,
+      "sha256": "612ede8f16dfb8559b97708e995f0f4ee65e11cdf0150d9a0388b4b38855bd97"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/DOWNLOAD_PLAN.json",
+      "bytes": 7735,
+      "sha256": "f8bb62eeb1b29cf3505332e6766c1ea6ddbcb36c6de6ab3c5e27a48c6f34c9cd"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/GAIA_FRAME_INPUT/GAIA_FRAME_INPUT_PROVENANCE.json": {
+      "path": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/GAIA_FRAME_INPUT/GAIA_FRAME_INPUT_PROVENANCE.json",
+      "bytes": 59445,
+      "sha256": "4c1422dab5322a70dc50c90454b5e6180d5d9a93bec0204222cb81c196b57b1b"
+    },
+    "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/GAIA_FRAME_INPUT/ICRF3SX_FRAME_INPUT.fits": {
+      "path": "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/GAIA_FRAME_INPUT/ICRF3SX_FRAME_INPUT.fits",
+      "bytes": 161280,
+      "sha256": "d8d37bf4810fb9021e770d8d4a3199e576eee19a8ea96e257b43a1d71b4c9db1"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_FREQUENCY_CORRELATION.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_FREQUENCY_CORRELATION.json",
+      "bytes": 3299,
+      "sha256": "b667e30f27bc380ee6112b85a2ce884f81713c04a8d9ff065fc83ad14c914580"
+    },
+    "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_CORRELATION_SOURCE_RECEIPT.json": {
+      "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_CORRELATION_SOURCE_RECEIPT.json",
+      "bytes": 549,
+      "sha256": "02b2f06518b0f3e64de10504dd1d06b1299588158812ad51fd13c0610204a347"
+    },
+    "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/firas_monopole_spec_v1.txt": {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/firas_monopole_spec_v1.txt",
+      "bytes": 2388,
+      "sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa"
+    }
+  }
+}
