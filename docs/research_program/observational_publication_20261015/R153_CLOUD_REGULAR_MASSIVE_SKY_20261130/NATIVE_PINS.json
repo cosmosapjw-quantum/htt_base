@@ -1,0 +1,62 @@
+{
+ "schema": "htt.r153.native_pins/1",
+ "bass": {
+  "repo": "cosmosapjw-quantum/bass",
+  "branch": "research/r153-cloud-native-universal-sky-20261130",
+  "head": "bf6de531393f306a9dd94c9099ff79d94a74e536",
+  "commits": ["9300e5d6f9ef12940047efc1e72ce453cff84962 (code, tests, research directory)", "bf6de531393f306a9dd94c9099ff79d94a74e536 (README_KO wording only)"],
+  "base": "3382562b76e9dc0c205290085da5cab07d3aa5de",
+  "base_note": "R118-C4AS BASS C10"
+ },
+ "rec_bianchi": {
+  "repo": "cosmosapjw-quantum/rec_bianchi",
+  "branch": "research/r153-cloud-early-saha-history-20261130",
+  "head": "b4e5017f0700fab4682c903fec8dae453836f406",
+  "base": "237721a7053534cc0d6517ad7fb9632dea2d607c",
+  "base_note": "R118-C4AS REC C10"
+ },
+ "rei_bianchi": {
+  "repo": "cosmosapjw-quantum/rei_bianchi",
+  "branch": "research/r153-cloud-ionization-contract-20261130",
+  "head": "bf254cea4609571b22f29c6758090be6116d7d84",
+  "base": "974d430623cfdac14b7b536af5ee3ce10db3999b",
+  "base_note": "R118-C4AS REI C10"
+ },
+ "htt_base_base": "a92114c2c0e0dc438dbe476513cefc3d4f16ed35",
+ "htt_base_branch": "research/r153-cloud-regular-massive-sky-20261130",
+ "bass_cargo_pins": {
+  "rec_microphysics": "91df4b2a3ddcd86a9319823061ab3d580866c62d",
+  "rei_microphysics": "e93661d3b83beb4cb2c381339dde6e860c28e7c1",
+  "note": "unchanged from the BASS base. The BASS crate does not link the new REC and REI code; the R153 drivers call rec_early_history and bass_ionization as binaries built from the heads above."
+ },
+ "push_status": "LOCAL_COMMITS_ONLY at the time of this record. The cloud session pushes research branches only after the owner approves in the conversation; until then the four research branches are delivered as incremental git bundles (base..branch) (bass_r153.bundle, rec_r153.bundle, rei_r153.bundle, htt_base_r153.bundle).",
+ "tests": {
+  "bass_cargo_test_release_locked": "326 passed, 0 failed (baseline 302; 24 new: massive 6, initial 8, geom::group 1, tests/r153_regular_massive.rs 9)",
+  "rec_cargo_test_release_locked": "150 passed, 0 failed (4 new: tests/r153_saha.rs)",
+  "rei_cargo_test_release_locked_lib_tests": "358 passed, 0 failed (1 new unit test); the cloud checkout is sparse and needed research/axbi_goal_20261014/driver for the fixtures of one existing test",
+  "bass_legacy_cli_byte_identity": "14/14 pre-R153 command lines, every output file identical to the parent-commit binary (RESULTS/LEGACY_IDENTITY.json)"
+ },
+ "binaries_sha256": {
+  "bass_homogeneous_sky_parent": "d0c4d5e171b5f46d455b6b37be21b83f11f0a0f06264152ffa4f65e0a2883118",
+  "bass_homogeneous_sky_r153": "0c378333949ffc5f925894a3a15f71f09702d35ba5e967b9c688a3110f7408c2",
+  "rec_early_history": "59146f3c903a052450b66646c28b74783c9470ed3be941368b51c0cd04c678af",
+  "rei_bass_ionization": "c15bb173e823f09d2ff716ff701a5b939720da152ec9c7829f42e6cdb1467a35",
+  "note": "hashes depend on the build path and toolchain; they identify the cloud builds that wrote RESULTS/*.json"
+ },
+ "bass_artifacts_sha256": {
+  "research/r153_cloud_regular_massive_sky/RESULTS/LEGACY_IDENTITY.json": "2407fd78880465abf5c8327e0c66c8cec885251c6d3def778f550ffea36c1928",
+  "research/r153_cloud_regular_massive_sky/RESULTS/START_INDEPENDENCE.json": "6b7a2d546498b7e756876fa5aa798eb0e70498521754793a05dbd1432052251d",
+  "research/r153_cloud_regular_massive_sky/RESULTS/REGULAR_ATLAS.json": "351572d609a3c1f0c877028524a74cf5fb8cacdc49e056197ae2277e52442779",
+  "research/r153_cloud_regular_massive_sky/RESULTS/MASSIVE.json": "fead8766c827b60e20d9e73b2cb49d6cbbf22b88c17446dfca21f43cd92c1ab4",
+  "research/r153_cloud_regular_massive_sky/RESULTS/LONG_DEMO.json": "34e1e21a97f0b91dadfb1e1f09d98a4c095042d31234409996284461ba3d6151",
+  "research/r153_cloud_regular_massive_sky/RESULTS/CONTROLS.json": "219e617aefbf4b939d694296383321878265b02348674d18bed686aa74c71abc",
+  "research/r153_cloud_regular_massive_sky/THEORY.md": "c4ae22308122e3e3026cf0cde09ce573503a8a65bdfc742a87317038644f2ebe",
+  "research/r153_cloud_regular_massive_sky/README_KO.md": "4ec4b61bb7b5fb3e8fc027842e30647c0b19cbc569a7650766409e8d5f776bf9"
+ },
+ "inputs": {
+  "rec_history": "rec_bianchi research/rec_r3o_grid_frontiers_20261019/reused_h_trace_001/producer_inputs/independent_integer_z_history.csv",
+  "rei_history": "rei_bianchi research/rei_igm_sync_20261116/approximation_validity/incremental_fifth/results_five/five_case_abundances.csv.gz, case ZERO",
+  "bass_legacy_table": "bass research/r109_native_sky/hyrec_1100/hyrec_xe.tsv (legacy identity cases only)",
+  "note": "no observational data were used"
+ }
+}
