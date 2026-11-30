@@ -29,7 +29,7 @@
   "rei_microphysics": "e93661d3b83beb4cb2c381339dde6e860c28e7c1",
   "note": "unchanged from the BASS base. The BASS crate does not link the new REC and REI code; the R153 drivers call rec_early_history and bass_ionization as binaries built from the heads above."
  },
- "push_status": "LOCAL_COMMITS_ONLY at the time of this record. The cloud session pushes research branches only after the owner approves in the conversation; until then the four research branches are delivered as incremental git bundles (base..branch) (bass_r153.bundle, rec_r153.bundle, rei_r153.bundle, htt_base_r153.bundle).",
+ "push_status": "PUSHED 2026-11-30 after the owner's approval in the conversation, without force and without touching main. Verified with git ls-remote: bass research/r153-cloud-native-universal-sky-20261130 bf6de531393f306a9dd94c9099ff79d94a74e536; rec_bianchi research/r153-cloud-early-saha-history-20261130 b4e5017f0700fab4682c903fec8dae453836f406; rei_bianchi research/r153-cloud-ionization-contract-20261130 bf254cea4609571b22f29c6758090be6116d7d84. The htt_base branch research/r153-cloud-regular-massive-sky-20261130 is pushed together with the commit that records this status. The git bundles delivered before the push carry the same bass, rec_bianchi and rei_bianchi commits; the htt_base bundle ends one commit earlier (8b824167cbba99b2ef85b4e11b850227b10cfa07).",
  "tests": {
   "bass_cargo_test_release_locked": "326 passed, 0 failed (baseline 302; 24 new: massive 6, initial 8, geom::group 1, tests/r153_regular_massive.rs 9)",
   "rec_cargo_test_release_locked": "150 passed, 0 failed (4 new: tests/r153_saha.rs)",

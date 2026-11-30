@@ -33,7 +33,8 @@
   1.2e-5.
 - `BianchiGroup::classify`가 작은 구조 상수 (노름 2e-5)의 VII_h를 VI*_{-1/9}로
   표시하던 것을 고쳤다. 표시만 바뀌고 수치 경로는 그대로다.
-- push 상태: 이 기록 시점에는 로컬 커밋만 있다 (`NATIVE_PINS.json`).
+- push 상태: 기록 작성 시점에는 로컬 커밋만 있었고, owner 승인 뒤 2026-11-30에 네 브랜치를
+  push했다 (force 없음, main 변경 없음; `NATIVE_PINS.json`).
 
 ## 해석
 
