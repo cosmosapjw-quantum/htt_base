@@ -1,0 +1,61 @@
+{
+  "execution_kind": "observed pre-fix inline Python; script persisted afterwards",
+  "finding_1": {
+    "returned_bound": {
+      "averaged_kernel_TV": [
+        0.5,
+        0.0
+      ],
+      "comparison_Dobrushin": [
+        0.0,
+        0.0
+      ],
+      "terminal_probability_bound": 0.0,
+      "path_probability_bound": 0.5,
+      "observable_error_bound": 0.0,
+      "observable_scope": "terminal",
+      "oscillation": 1.0,
+      "source_id": "S",
+      "unassigned_suffix_rows": false,
+      "evidence_status": "numerically_checked"
+    },
+    "actual_comparison_chain": {
+      "status": "rejected",
+      "reason": "positive new source state lies outside conditional support"
+    },
+    "TV_after_permissible_missing_row_completion": 0.5
+  },
+  "finding_2": {
+    "base_p1_upper": 0.2,
+    "returned": {
+      "status": "optimal",
+      "minimum_relative_radius": -0.0,
+      "witness": [
+        0.0,
+        1.0
+      ],
+      "context_TV": {
+        "q": 0.0
+      },
+      "witness_max_relative_radius": 0.0,
+      "exact_context_max_TV": 0.0,
+      "primal_residual": 0.0,
+      "evidence_status": "numerically_checked",
+      "context": {
+        "law_id": "L",
+        "source_id": "S",
+        "law_kind": "working_source",
+        "frame_id": null,
+        "selection_id": null,
+        "calibration_id": null,
+        "carrier_id": null,
+        "domain_id": null,
+        "units": null,
+        "finite_support": "exact_finite"
+      },
+      "physical_completion_admitted": false
+    },
+    "true_minimum_relative_radius": 8.0,
+    "derivation": "TV((1-p1,p1),(0,1))=1-p1>=4/5; divide by 1/10."
+  }
+}

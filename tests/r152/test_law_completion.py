@@ -168,6 +168,43 @@ def test_nonidentity_measurement_response_and_zero_radius():
     assert compatibility_radius(fixed, [replace(obs, radius=0.)])["status"] == "infeasible"
 
 
+def auxiliary_bounded_base():
+    # p0+p1=1, p1=a, 0<=a<=1/5.  The auxiliary upper bound is
+    # part of the base model, not an inequality duplicated in A_ub.
+    return FiniteLawRegion(("p0", "p1"), CTX,
+        np.array([[1., 1., 0.], [0., 1., -1.]]), np.array([1., 0.]),
+        np.empty((0, 3)), np.empty(0), ("mass",), np.array([1.]), (0, 0),
+        auxiliary_upper_bounds=(.2,))
+
+
+def test_compatibility_radius_preserves_base_auxiliary_upper_bound():
+    base = auxiliary_bounded_base()
+    observation = ContextObservation("requires-p1", np.eye(2), [0., 1.], .1, CTX.source_id)
+    result = compatibility_radius(base, [observation])
+    assert result["status"] == "optimal"
+    assert result["minimum_relative_radius"] == pytest.approx(8.)
+    assert result["witness"] == pytest.approx([.8, .2])
+    assert result["base_auxiliary_witness"] == pytest.approx([.2])
+    assert result["context_TV"]["requires-p1"] == pytest.approx(.8)
+    assert result["base_primal_residual"]["auxiliary_upper_bound"] == 0
+
+
+def test_compatibility_radius_rejects_optimizer_witness_outside_base_bound(monkeypatch):
+    import htt.obsstat.law_completion as module
+    original = module.linprog
+    def invalid_witness(*args, **kwargs):
+        solved = original(*args, **kwargs)
+        # Satisfies all mass, context, and linking equations but violates a<=.2.
+        solved.x = np.array([0., 1., 1., 0., 0., 0.])
+        return solved
+    monkeypatch.setattr(module, "linprog", invalid_witness)
+    observation = ContextObservation("requires-p1", np.eye(2), [0., 1.], .1, CTX.source_id)
+    result = compatibility_radius(auxiliary_bounded_base(), [observation])
+    assert result["status"] == "numerical_failure"
+    assert result["base_primal_residual"]["auxiliary_upper_bound"] == pytest.approx(.8)
+    assert result["primal_residual"] == pytest.approx(.8)
+
+
 def test_iid_radius_requires_fixed_response_and_explicit_statement():
     statement = "The sixteen categorical trials are iid under this fixed response."
     obs = ContextObservation.from_iid_counts("iid", np.eye(2), [10, 6], source_id=CTX.source_id,

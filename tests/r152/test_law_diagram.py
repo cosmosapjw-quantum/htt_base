@@ -35,6 +35,16 @@ def depth_contracts():
     return reference, replace(reference, depth_bin_id="comparison")
 
 
+def test_connection_error_observable_needs_values_on_both_terminal_carriers():
+    initial=law(('x',),((0,),),[1.])
+    k=ConditionalKernel(('x',),('z',),((0,),),((0,),),np.array([[1.]]),np.array([True]),CTX)
+    l=ConditionalKernel(('x',),('z',),((0,),),((1,),),np.array([[1.]]),np.array([True]),CTX)
+    assert connection_error(initial,[k],[l])['terminal_probability_bound']==1.
+    # Values only on Z=0 cannot bound an observable at the comparison-only Z=1.
+    with pytest.raises(ValueError,match='common terminal state alphabet'):
+        connection_error(initial,[k],[l],observable=[0.])
+
+
 def read_depth(joint, **kwargs):
     ref, cmp = depth_contracts()
     options = dict(floor=1/8, floor_predeclared=True, f_namespace="F_a", thresholds=(1.,))
@@ -179,6 +189,58 @@ def test_connection_error_retains_noncommuting_order_and_history_scope():
     assert history["path_probability_bound"] == 1
     assert history["observable_error_bound"] == 1
     assert dobrushin_coefficient(refresh) == 0
+
+
+def finite_kernel(source, target, source_labels, target_labels, matrix, defined=None):
+    return ConditionalKernel((source,), (target,), tuple((s,) for s in source_labels),
+        tuple((s,) for s in target_labels), np.asarray(matrix, dtype=float),
+        np.ones(len(source_labels), dtype=bool) if defined is None else np.asarray(defined), CTX)
+
+
+@pytest.mark.parametrize("explicit_null_row", [False, True])
+def test_connection_error_marks_comparison_reachable_missing_suffix_unresolved(explicit_null_row):
+    initial = law(("x",), ((0,),), [1.])
+    k1 = finite_kernel("x", "y", [0], [0], [[1.]])
+    l1 = finite_kernel("x", "y", [0], [0, 1], [[.5, .5]])
+    k2 = finite_kernel("y", "z", [0], [0], [[1.]])
+    if explicit_null_row:
+        l2 = finite_kernel("y", "z", [0, 1], [0], [[1.], [0.]], [True, False])
+    else:
+        l2 = finite_kernel("y", "z", [0], [0], [[1.]])
+    with pytest.raises(ValueError):
+        l2.push(l1.push(initial))
+    result = connection_error(initial, [k1, k2], [l1, l2])
+    assert result["status"] == "unresolved"
+    assert result["unassigned_suffix_rows"] is True
+    assert result["unresolved_step"] == 1
+    assert result["unresolved_states"][0]["state"] == [1]
+    assert result["terminal_probability_bound"] is None
+    assert result["path_probability_bound"] is None
+    assert result["observable_error_bound"] is None
+    # A specified completion can produce TV=1/2; a zero bound was invalid.
+    completed = finite_kernel("y", "z", [0, 1], [0, 1], [[1., 0.], [0., 1.]])
+    full = connection_error(initial, [k1, k2], [l1, completed])
+    actual = total_variation(k2.push(k1.push(initial)), completed.push(l1.push(initial)))
+    assert actual == pytest.approx(.5)
+    assert full["status"] == "resolved"
+    assert full["terminal_probability_bound"] == pytest.approx(.5)
+
+
+def test_connection_error_checks_hybrid_states_absent_from_both_pure_prefixes():
+    initial = law(("x",), ((0,),), [1.])
+    k1 = finite_kernel("x", "y", [0], [0], [[1.]])
+    l1 = finite_kernel("x", "y", [0], [1], [[1.]])
+    k2 = finite_kernel("y", "z", [0], [0], [[1.]])
+    l2 = finite_kernel("y", "z", [0, 1], [1, 2], [[0., 1.], [1., 0.]])
+    k3 = finite_kernel("z", "w", [0], [0], [[1.]])
+    l3 = finite_kernel("z", "w", [0, 1], [0], [[1.], [1.]])
+    # The pure chains both exist; K1 then L2 reaches undeclared Z2 at L3.
+    assert total_variation(k3.push(k2.push(k1.push(initial))), l3.push(l2.push(l1.push(initial)))) == 0
+    result = connection_error(initial, [k1, k2, k3], [l1, l2, l3])
+    assert result["status"] == "unresolved"
+    assert result["unresolved_step"] == 2
+    assert result["unresolved_states"] == [{"state": [2], "reason": "undeclared_source_state"}]
+    assert result["terminal_probability_bound"] is None
 
 
 @pytest.mark.parametrize("t", [0., .125, .25, .5])

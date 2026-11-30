@@ -549,19 +549,48 @@ def dobrushin_coefficient(kernel: ConditionalKernel):
 
 def connection_error(initial: FiniteLaw, reference_kernels: Sequence[ConditionalKernel],
                      comparison_kernels: Sequence[ConditionalKernel], *, observable=None, history=False):
-    """Ordered telescoping error; history=True uses the uncontracted path bound."""
+    """Ordered telescoping bound on fully specified reachable hybrid paths.
+
+    Every K-prefix/L-suffix path must have assigned comparison rows.  If such a
+    row is absent or undefined, the returned status is unresolved and numerical
+    bounds are None.  No arbitrary stochastic completion is inferred.  With
+    history=True the resolved calculation uses the uncontracted path bound.
+    """
     ks, ls = tuple(reference_kernels), tuple(comparison_kernels)
     if not ks or len(ks) != len(ls):
         raise ValueError("two nonempty kernel chains of equal length are required")
     prefix, errors, taus = initial, [], []
-    for k, l in zip(ks, ls):
+    # Union of supports of all single-switch K-prefix/L-suffix hybrids.  This
+    # includes the pure comparison chain and can contain states in neither
+    # pure chain.  Track support directly so tiny positive paths are not lost
+    # through multiplication underflow.
+    hybrid_sources = {state for state, mass in zip(initial.states, initial.probabilities) if mass > 0}
+    for step, (k, l) in enumerate(zip(ks, ls)):
         _compatible_contexts(k.context, l.context)
         if k.source_variables != l.source_variables or k.target_variables != l.target_variables:
             raise ValueError("compared kernels have different schemas")
         k.source_vector(prefix)
+        index = {state: j for j, state in enumerate(l.source_states)}
+        unresolved = []
+        for state in hybrid_sources:
+            row = index.get(state)
+            if row is None or not l.defined_rows[row]:
+                unresolved.append({"state": list(state), "reason":
+                    "undeclared_source_state" if row is None else "undefined_conditional_row"})
+        if unresolved:
+            return {"status": "unresolved", "unresolved_reason": "reachable_comparison_suffix_row_unassigned",
+                    "unresolved_step": step, "unresolved_states": sorted(unresolved, key=lambda item: repr(item["state"])),
+                    "averaged_kernel_TV": errors, "comparison_Dobrushin": taus,
+                    "terminal_probability_bound": None, "path_probability_bound": None,
+                    "observable_error_bound": None, "observable_scope": "history" if history else "terminal",
+                    "oscillation": None, "source_id": initial.context.source_id,
+                    "unassigned_suffix_rows": True, "evidence_status": "unresolved"}
         error = math.fsum(float(m)*_kernel_row_tv(k, l, state)
                           for state, m in zip(prefix.states, prefix.probabilities) if m > 0)
         errors.append(error); taus.append(dobrushin_coefficient(l)); prefix = k.push(prefix)
+        propagated = {state for source in hybrid_sources
+                      for state, mass in zip(l.target_states, l.matrix[index[source]]) if mass > 0}
+        hybrid_sources = propagated | {state for state, mass in zip(prefix.states, prefix.probabilities) if mass > 0}
     if observable is None:
         oscillation = 1.0
     else:
@@ -572,9 +601,11 @@ def connection_error(initial: FiniteLaw, reference_kernels: Sequence[Conditional
                 raise ValueError("observable values must be nonempty")
         elif values.size != len(ks[-1].target_states):
             raise ValueError("terminal observable must match the terminal state alphabet")
+        elif set(ks[-1].target_states) != set(ls[-1].target_states):
+            raise ValueError("terminal observable requires a common terminal state alphabet; values on comparison-only states are absent")
         oscillation = float(np.max(values)-np.min(values))
     weighted = math.fsum(errors[j]*math.prod(taus[j+1:]) for j in range(len(errors)))
-    result = {"averaged_kernel_TV": errors, "comparison_Dobrushin": taus,
+    result = {"status": "resolved", "averaged_kernel_TV": errors, "comparison_Dobrushin": taus,
               "terminal_probability_bound": min(1.0, weighted),
               "path_probability_bound": min(1.0, math.fsum(errors)),
               "observable_error_bound": oscillation*(math.fsum(errors) if history else weighted),

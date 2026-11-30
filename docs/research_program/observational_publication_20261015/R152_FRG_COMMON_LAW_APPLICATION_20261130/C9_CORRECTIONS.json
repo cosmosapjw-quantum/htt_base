@@ -1,0 +1,54 @@
+{
+  "schema": "htt.r152.review_corrections.1",
+  "reviewed_commit": "f393fc2eb4896e687fc4236c5f3886c6fc87f83d",
+  "single_independent_review": "C9_REVIEW/REVIEW.json",
+  "correction_owner": "root and original implementation author; not a second independent review",
+  "findings": {
+    "F1": "all reachable single-switch reference-prefix/comparison-suffix supports validated; unresolved rows return no numeric bound; terminal observable additionally requires both terminal alphabets",
+    "F2": "base auxiliary upper bounds passed to optimizer and retained in primal residual validation"
+  },
+  "changed_files": [
+    {
+      "path": "htt/obsstat/law_completion.py",
+      "sha256": "d19b12b06cf575a9dda4f07dcd67a1f3df30992c1589d8292094ac095b3e15e9"
+    },
+    {
+      "path": "htt/obsstat/law_diagram.py",
+      "sha256": "d156037e9fef0533f26a25cf3821c4b90c2223785d7bb08278799bcfa19801a8"
+    },
+    {
+      "path": "tests/r152/test_law_completion.py",
+      "sha256": "7d5d5069306a258b16bc895950afb955e49a9d450b2aa897aecdb447458600b4"
+    },
+    {
+      "path": "tests/r152/test_law_diagram.py",
+      "sha256": "ec36e8456b94721b52fe778e2509a75c4bf017e5fd6ee9cbb8eb86744ee92d98"
+    }
+  ],
+  "canonical_tests": "C9_TESTS/EXECUTION.json",
+  "actual_P1_replay": {
+    "name": "p1_after_correction",
+    "argv": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.r152.p1_law_application",
+      "--repo-root",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "--source-lock",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+      "--output-dir",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C9_P1_REPLAY"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1.9656218599993736,
+    "stdout_sha256": "13d8e6d6f7ef5107b08dfde919fa02ef8e1002b5926bb08002ff8ff660c78a62",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "P1_byte_identity": {
+    "previous_sha256": "3a0025f8085e356b2f5f77eb96d94a7fe4d55ed53ac426c1949ddea9ad1a3d74",
+    "corrected_sha256": "3a0025f8085e356b2f5f77eb96d94a7fe4d55ed53ac426c1949ddea9ad1a3d74",
+    "equal": true
+  },
+  "other_actual_applications": "do not import the changed law modules; their C7/C8 evidence remains unchanged"
+}

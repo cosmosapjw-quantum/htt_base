@@ -772,7 +772,11 @@ def compatibility_radius(base: FiniteLawRegion, observations: Sequence[ContextOb
         rows.extend((pos, neg, total)); rhs.extend((o.observed, -o.observed, [0.0])); start += k
     objective = np.zeros(n); objective[rcol] = 1
     au, bu = _matrix(sp.vstack(rows, format="csr"), "compatibility constraints"), np.concatenate(rhs)
-    solved = linprog(objective, A_ub=au, b_ub=bu, A_eq=ae, b_eq=base.b_eq, bounds=(0, None), method="highs")
+    bounds = ([(0, None)]*base.n_candidates
+              +[(0, upper) for upper in base.auxiliary_upper_bounds]
+              +[(0, None)]*(slack_count+1))
+    solved = linprog(objective, A_ub=au, b_ub=bu, A_eq=ae, b_eq=base.b_eq,
+                     bounds=bounds, method="highs")
     if solved.status == 2:
         # Positive-radius contexts always admit some finite repair for normalized laws.
         exact = [o for o in observations if o.radius == 0]
@@ -783,12 +787,16 @@ def compatibility_radius(base: FiniteLawRegion, observations: Sequence[ContextOb
         return {"status": "solver_failure", "solver_status": int(solved.status), "minimum_relative_radius": None}
     p = solved.x[:base.n_candidates]
     tvs = [float(np.sum(np.abs(o.kernel.T@p-o.observed))/2) for o in observations]
+    base_residual = base._primal_residual(solved.x[:n0])
     residual = max(float(np.max(np.abs(ae@solved.x-base.b_eq), initial=0)),
-                   float(np.max(au@solved.x-bu, initial=0)), float(max(0, -np.min(solved.x, initial=0))))
+                   float(np.max(au@solved.x-bu, initial=0)),
+                   float(max(0, -np.min(solved.x, initial=0))), *base_residual.values())
     positive_ratios = [v/o.radius for o, v in zip(observations, tvs) if o.radius > 0]
     result_radius = float(solved.x[rcol])
     return {"status": "optimal" if residual <= base.tolerance else "numerical_failure",
             "minimum_relative_radius": result_radius, "witness": p.tolist(),
+            "base_auxiliary_witness": solved.x[base.n_candidates:n0].tolist(),
+            "base_primal_residual": base_residual,
             "context_TV": dict(zip((o.name for o in observations), tvs)),
             "witness_max_relative_radius": max(positive_ratios, default=0.0),
             "exact_context_max_TV": max([v for o, v in zip(observations, tvs) if o.radius == 0], default=0.0),
