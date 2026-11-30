@@ -1,0 +1,410 @@
+{
+  "schema": "htt.r152.science_application_summary.1",
+  "p1": {
+    "joint_bins": {
+      "thresholds": [
+        0.0,
+        0.01,
+        0.02,
+        0.025,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.075,
+        0.1
+      ],
+      "boundary_convention": "bin=count(threshold < q)",
+      "alphabet_sizes": [
+        5,
+        4,
+        4,
+        7
+      ],
+      "cartesian_size": 560,
+      "information": {
+        "1": {
+          "law_id": "P1:2048:paired-apparent-working-law",
+          "section_law_id": "P1:2048:paired-apparent-working-law/Markov1",
+          "order": 1,
+          "KL_nats": 0.04913022463855872,
+          "conditional_information_terms": [
+            {
+              "variable": "depth_2",
+              "discarded_history": [
+                "depth_0"
+              ],
+              "conditioned_on": [
+                "depth_1"
+              ],
+              "CMI_nats": 0.009099101345035825
+            },
+            {
+              "variable": "depth_3",
+              "discarded_history": [
+                "depth_0",
+                "depth_1"
+              ],
+              "conditioned_on": [
+                "depth_2"
+              ],
+              "CMI_nats": 0.040031123293522916
+            }
+          ],
+          "sum_CMI_nats": 0.04913022463855874,
+          "KL_identity_residual": -2.0816681711721685e-17,
+          "path_total_variation": 0.07681802043933862,
+          "pinsker_bound": 0.1567326140893444,
+          "law_kind": "working_source",
+          "source_id": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+          "original_support_size": 135,
+          "section_support_size": 284,
+          "evidence_status": "numerically_checked",
+          "physical_completion_admitted": false,
+          "information_roundoff_policy": "derived negative scalar within64eps error is rounded to zero; raw masses unchanged"
+        },
+        "2": {
+          "law_id": "P1:2048:paired-apparent-working-law",
+          "section_law_id": "P1:2048:paired-apparent-working-law/Markov2",
+          "order": 2,
+          "KL_nats": 0.02578445275691818,
+          "conditional_information_terms": [
+            {
+              "variable": "depth_3",
+              "discarded_history": [
+                "depth_0"
+              ],
+              "conditioned_on": [
+                "depth_1",
+                "depth_2"
+              ],
+              "CMI_nats": 0.02578445275691809
+            }
+          ],
+          "sum_CMI_nats": 0.02578445275691809,
+          "KL_identity_residual": 9.020562075079397e-17,
+          "path_total_variation": 0.04705247492855266,
+          "pinsker_bound": 0.11354394029827876,
+          "law_kind": "working_source",
+          "source_id": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+          "original_support_size": 135,
+          "section_support_size": 182,
+          "evidence_status": "numerically_checked",
+          "physical_completion_admitted": false,
+          "information_roundoff_policy": "derived negative scalar within64eps error is rounded to zero; raw masses unchanged"
+        },
+        "3": {
+          "law_id": "P1:2048:paired-apparent-working-law",
+          "section_law_id": "P1:2048:paired-apparent-working-law/Markov3",
+          "order": 3,
+          "KL_nats": 0.0,
+          "conditional_information_terms": [],
+          "sum_CMI_nats": 0.0,
+          "KL_identity_residual": 0.0,
+          "path_total_variation": 0.0,
+          "pinsker_bound": 0.0,
+          "law_kind": "working_source",
+          "source_id": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+          "original_support_size": 135,
+          "section_support_size": 135,
+          "evidence_status": "numerically_checked",
+          "physical_completion_admitted": false,
+          "information_roundoff_policy": "derived negative scalar within64eps error is rounded to zero; raw masses unchanged"
+        }
+      }
+    },
+    "max_single_binary_KL": 0.0007966212591632798,
+    "physical_unknown_mass": 1.0,
+    "physical_Pi": null
+  },
+  "firas": {
+    "selected_case_count": 33,
+    "result_count": 66,
+    "whitening_preparations": 2,
+    "whitening_reuse_count": 64,
+    "status_counts": {
+      "numerically_unresolved_target": 2,
+      "estimable_at_declared_rank": 64
+    }
+  },
+  "native": {
+    "planned_jobs": 33,
+    "jobs_with_selected_full3D_negative_witness": 33,
+    "selected_rays_examined": 14,
+    "selected_reduced_feasible_count": 14,
+    "selected_reduced_rank_counts": {
+      "8": 14
+    },
+    "native_continuum_positivity_inferred": false
+  },
+  "observation": {
+    "covariance_comparison": [
+      {
+        "comparison_id": "3899e7823a5d0feb302b2522f6fbceb85d256fd7528757677adabfda51484414:fixsen1996_frequency_correlation",
+        "source_context": {
+          "reference_temperature_K": 2.72548,
+          "released_reference_temperature_K": 2.725,
+          "order": 6,
+          "center": "intensity",
+          "angular_average": "positive native weights divided by their sum; intensity only",
+          "frame_id": "observer_frame_not_encoded_in_FIRAS_record",
+          "frequency_sha256": "d9105caade630bde486363ad16386087b5216652abdb2a0ca87a6e2098642290",
+          "table_sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+          "offset_sha256": "6fcc3c1ca270d9d26b15099256e301714dc3b43064103fbbed80259841536218",
+          "observation_unit": "kJy/sr"
+        },
+        "reference_covariance": "diagonal_working_metric",
+        "alternate_covariance": "fixsen1996_frequency_correlation",
+        "alternate_qualification": "literature_approximate_frequency_correlation",
+        "alternate_source": {
+          "path": "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/FIRAS_FREQUENCY_CORRELATION.json",
+          "sha256": "b667e30f27bc380ee6112b85a2ce884f81713c04a8d9ff065fc83ad14c914580",
+          "source_url": "https://arxiv.org/pdf/astro-ph/9605054",
+          "source_version": "astro-ph/9605054v1",
+          "formula": "C_ij=Q[abs(i-j)]*sigma_i*sigma_j",
+          "frequency_index_rule": "original ordered 43 spectral-bin indices; no printed-frequency interpolation",
+          "qualification": "literature_approximate_frequency_correlation",
+          "correlation_eigenvalues": [
+            0.07236002047136297,
+            0.09914705778058135,
+            0.1363412877498941,
+            0.19941824892292814,
+            0.26374219586051706,
+            0.33675519718516245,
+            0.40842226460533154,
+            0.4917858637593053,
+            0.6011155870243767,
+            0.6968969892159717,
+            0.7925910160950055,
+            0.8818856910864746,
+            0.9609553130882245,
+            0.9682839584905311,
+            0.9802007270057365,
+            0.9871805250165927,
+            0.9905657057407278,
+            0.9962257764740297,
+            0.9963230457085225,
+            1.0080320565479997,
+            1.0145122620492435,
+            1.030082511003949,
+            1.0319394930025496,
+            1.0416235485222711,
+            1.049654624219282,
+            1.0659763933693192,
+            1.0686016713010216,
+            1.083462924655044,
+            1.1322407087873043,
+            1.1517280853510319,
+            1.183406553159354,
+            1.2783825893130725,
+            1.285544679373639,
+            1.3835631580085033,
+            1.412332410356651,
+            1.4379682187767304,
+            1.5185248713953818,
+            1.5206971663605355,
+            1.625730445251512,
+            1.6334874401172397,
+            1.710022551708824,
+            1.735890356385265,
+            1.736398809702996
+          ],
+          "scope": "published estimated43-frequency correlation approximation; neither raw calibration-map covariance nor a complete HTT likelihood",
+          "remaining_inputs": [
+            "HTT forward-model error and physical parameter response",
+            "spectral response qualification",
+            "calibration/foreground/selection treatment beyond this published covariance approximation"
+          ]
+        },
+        "mean_condition": "the same mean in both laws; covariance-only KL is translation invariant",
+        "forward": {
+          "status": "numerically_checked",
+          "context": {
+            "source_id": "FIRAS_v1_df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+            "law_id": "3899e7823a5d0feb302b2522f6fbceb85d256fd7528757677adabfda51484414:fixsen1996_frequency_correlation:diagonal_to_alternate",
+            "covariance_id": "diagonal_working_metric->fixsen1996_frequency_correlation",
+            "response_id": "identical_mean_translation_invariance",
+            "data_unit": "kJy/sr",
+            "law_kind": "working_gaussian"
+          },
+          "KL_direction": "reference_to_alternate",
+          "KL_nats": 14.093728732542777,
+          "covariance_KL_nats": 14.093728732542777,
+          "mean_KL_nats": 0.0,
+          "relative_covariance_eigenvalues": [
+            1.7363988097029974,
+            1.735890356385266,
+            1.710022551708824,
+            1.6334874401172397,
+            1.6257304452515122,
+            1.5206971663605362,
+            1.5185248713953807,
+            1.4379682187767306,
+            1.4123324103566506,
+            1.3835631580085037,
+            1.2855446793736391,
+            1.278382589313072,
+            1.1834065531593527,
+            1.1517280853510323,
+            1.132240708787305,
+            1.0834629246550438,
+            1.0686016713010207,
+            1.0659763933693196,
+            1.049654624219282,
+            1.041623548522271,
+            1.0319394930025483,
+            1.030082511003949,
+            1.014512262049243,
+            1.0080320565479985,
+            0.9963230457085201,
+            0.9962257764740289,
+            0.9905657057407271,
+            0.9871805250165925,
+            0.9802007270057366,
+            0.9682839584905307,
+            0.9609553130882235,
+            0.8818856910864749,
+            0.7925910160950049,
+            0.6968969892159704,
+            0.6011155870243767,
+            0.49178586375930544,
+            0.4084222646053309,
+            0.33675519718516206,
+            0.2637421958605173,
+            0.19941824892292767,
+            0.13634128774989382,
+            0.09914705778058082,
+            0.07236002047136401
+          ],
+          "epsilon": 0.0,
+          "rho": 0.927639979528636,
+          "same_covariance": false,
+          "Pinsker_TV_upper": 1.0,
+          "norm_envelope": {
+            "status": "analytic_bound_evaluated_float",
+            "KL_upper": 219.1642209186954,
+            "conservative_KL_upper": 1766.729323786151,
+            "TV_upper": 1.0,
+            "rho": 0.927639979528636,
+            "epsilon": 0.0,
+            "dimension": 43,
+            "scope": "conditional_supplied_norms"
+          },
+          "physical_qualification": "inherited from supplied context, not established by this calculation"
+        },
+        "reverse": {
+          "status": "numerically_checked",
+          "context": {
+            "source_id": "FIRAS_v1_df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+            "law_id": "3899e7823a5d0feb302b2522f6fbceb85d256fd7528757677adabfda51484414:fixsen1996_frequency_correlation:alternate_to_diagonal",
+            "covariance_id": "fixsen1996_frequency_correlation->diagonal_working_metric",
+            "response_id": "identical_mean_translation_invariance",
+            "data_unit": "kJy/sr",
+            "law_kind": "working_gaussian"
+          },
+          "KL_direction": "reference_to_alternate",
+          "KL_nats": 4.0591719201957375,
+          "covariance_KL_nats": 4.0591719201957375,
+          "mean_KL_nats": 0.0,
+          "relative_covariance_eigenvalues": [
+            13.819786029437953,
+            10.086027990997648,
+            7.334535389121546,
+            5.014586204628075,
+            3.791581383999931,
+            2.969516159984192,
+            2.4484463425771548,
+            2.0334053369403677,
+            1.6635735648615726,
+            1.4349323005757695,
+            1.2616847525308474,
+            1.1339338080970658,
+            1.0406311161195396,
+            1.0327548971883322,
+            1.0201992025192073,
+            1.0129859480191745,
+            1.009524147872874,
+            1.0037885222557974,
+            1.0036905241802017,
+            0.9920319433337216,
+            0.9856953310550145,
+            0.9707960181028306,
+            0.9690490641950156,
+            0.9600397393268217,
+            0.9526943214714896,
+            0.9381070783746125,
+            0.9358023919076427,
+            0.9229665152763608,
+            0.8832044213204955,
+            0.868260497177346,
+            0.8450181362696436,
+            0.7822384381324691,
+            0.7778803926808935,
+            0.7227714862250287,
+            0.7080486099922282,
+            0.6954256616677473,
+            0.6585338303225118,
+            0.6575931238126042,
+            0.6151081213499036,
+            0.6121871374341439,
+            0.5847876093801807,
+            0.5760732504340648,
+            0.5759045643270426
+          ],
+          "epsilon": 0.0,
+          "rho": 12.819786029437953,
+          "same_covariance": false,
+          "Pinsker_TV_upper": 1.0,
+          "norm_envelope": {
+            "status": "outside_norm_envelope_domain",
+            "KL_upper": null,
+            "rho": 12.819786029437953,
+            "epsilon": 0.0,
+            "required": "rho < 1"
+          },
+          "physical_qualification": "inherited from supplied context, not established by this calculation"
+        },
+        "case_ids": [
+          "FLRW_actual_he30_s2048_l12_spec12_harmonic",
+          "VIIh_actual_he25_s4096_l16_spec16_harmonic",
+          "VIIh_actual_he25_s8192_l16_spec16_harmonic",
+          "VIIh_actual_he30_s2048_l12_spec12_harmonic",
+          "VIIh_actual_he30_s2048_l12_spec12_rays",
+          "VIIh_actual_he30_s4096_l12_spec12_harmonic",
+          "VIIh_actual_he30_s4096_l16_spec16_harmonic",
+          "VIIh_actual_he30_s4096_l16_spec20_harmonic",
+          "VIIh_actual_he30_s8192_l16_spec16_harmonic",
+          "VIIh_actual_he35_s4096_l16_spec16_harmonic",
+          "VIIh_actual_he35_s8192_l16_spec16_harmonic",
+          "VIIh_actual_rei_he30_s2048_l12_spec12_harmonic",
+          "VIIh_actual_rei_he30_s4096_l16_spec16_harmonic",
+          "VIIh_actual_rei_he30_s8192_l16_spec16_harmonic",
+          "VIIh_raw_he30_s2048_l12_spec12_harmonic",
+          "VIIh_raw_he30_s4096_l16_spec16_harmonic",
+          "VIIh_raw_he30_s8192_l16_spec16_harmonic",
+          "VIh_actual_he25_s4096_l16_spec16_harmonic",
+          "VIh_actual_he25_s8192_l16_spec16_harmonic",
+          "VIh_actual_he30_s2048_l12_spec12_harmonic",
+          "VIh_actual_he30_s2048_l12_spec12_rays",
+          "VIh_actual_he30_s4096_l12_spec12_harmonic",
+          "VIh_actual_he30_s4096_l16_spec16_harmonic",
+          "VIh_actual_he30_s4096_l16_spec20_harmonic",
+          "VIh_actual_he30_s8192_l16_spec16_harmonic",
+          "VIh_actual_he35_s4096_l16_spec16_harmonic",
+          "VIh_actual_he35_s8192_l16_spec16_harmonic",
+          "VIh_actual_rei_he30_s2048_l12_spec12_harmonic",
+          "VIh_actual_rei_he30_s4096_l16_spec16_harmonic",
+          "VIh_actual_rei_he30_s8192_l16_spec16_harmonic",
+          "VIh_raw_he30_s2048_l12_spec12_harmonic",
+          "VIh_raw_he30_s4096_l16_spec16_harmonic",
+          "VIh_raw_he30_s8192_l16_spec16_harmonic"
+        ]
+      }
+    ],
+    "pointwise_records": 33,
+    "mean_shift_records": 66,
+    "posterior_TV_upper": null
+  },
+  "total_application_subprocess_seconds": 7.056843776954338,
+  "native_jobs_started": 0
+}

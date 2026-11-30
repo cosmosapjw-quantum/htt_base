@@ -1,0 +1,166 @@
+{
+  "schema": "htt.r152.execution_receipt.1",
+  "phase": "applications",
+  "generated_utc": "2026-11-30T08:29:13.843586+00:00",
+  "python": "3.12.3",
+  "environment": {
+    "PYTHONPATH": "htt/src:.",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_verification": {
+    "source_lock_sha256": "fe471ec8ccd3646bff1a91759bda7ed1d8668a8f9e7b118a2103459ea9c30b73",
+    "verified_files": 117
+  },
+  "commands": [
+    {
+      "name": "p1",
+      "argv": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r152.p1_law_application",
+        "--repo-root",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+        "--source-lock",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+        "--output-dir",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/P1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.7721882070181891,
+      "stdout_sha256": "cfca5ac94e89e57a1524201e2e67e0252a217d5ea24f5917d208fddc352d932f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "firas",
+      "argv": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r152.firas_identifiability",
+        "--repo-root",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+        "--source-lock",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+        "--output-dir",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.5136517049977556,
+      "stdout_sha256": "d05ad4f02a6c98f87defd34b670134c4914c917b40ec33cdd0e6864916946688",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r152.native_moment_application",
+        "--repo-root",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+        "--source-lock",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+        "--selected-inputs",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/THEORY/SELECTED_NATIVE_INPUTS.json",
+        "--output-dir",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/NATIVE"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.8045506339985877,
+      "stdout_sha256": "9f3d653cd2ca2674853b5a2f8c303da41c5d7d7dde81b63467ed0054d0ddf950",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observation",
+      "argv": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r152.observation_error_application",
+        "--repo-root",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+        "--source-lock",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+        "--firas-output",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/FIRAS",
+        "--output-dir",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/C7_APPLICATIONS/OBSERVATION"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.9664532309398055,
+      "stdout_sha256": "1557c43e6779dfb1e6b5faa935a1d0d92d522de4a144c863ee043fc63ea576be",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "completed": true,
+  "outputs": [
+    {
+      "path": "FIRAS/FIRAS_IDENTIFIABILITY.json",
+      "bytes": 855320,
+      "sha256": "bdd2e6dc6bc9d7656590ef0765ff215604d9e93024f408324cd16e34e8e97178"
+    },
+    {
+      "path": "FIRAS/FIRAS_IDENTIFIABILITY_MATRICES.npz",
+      "bytes": 78702,
+      "sha256": "612ede8f16dfb8559b97708e995f0f4ee65e11cdf0150d9a0388b4b38855bd97"
+    },
+    {
+      "path": "NATIVE/NATIVE_MOMENT_APPLICATION.json",
+      "bytes": 475848,
+      "sha256": "389d400ef9adcef750a9f4461530a8a0ead55f869cd1ae78189205bff617b95e"
+    },
+    {
+      "path": "NATIVE/REPORT.md",
+      "bytes": 567,
+      "sha256": "ebed28c63505ed3ed97b455aac7701b9ca59c854881a97353451b31bd9046d1d"
+    },
+    {
+      "path": "OBSERVATION/OBSERVATION_ERROR_APPLICATION.json",
+      "bytes": 283437,
+      "sha256": "c2c3ecf638c207f3a0eab675c6fb8ed1bbb7a5d0fadad2e46afb7eccf9e7fc19"
+    },
+    {
+      "path": "P1/P1_LAW_APPLICATION.json",
+      "bytes": 588355,
+      "sha256": "3a0025f8085e356b2f5f77eb96d94a7fe4d55ed53ac426c1949ddea9ad1a3d74"
+    },
+    {
+      "path": "firas.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firas.stdout",
+      "bytes": 252,
+      "sha256": "d05ad4f02a6c98f87defd34b670134c4914c917b40ec33cdd0e6864916946688"
+    },
+    {
+      "path": "native.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native.stdout",
+      "bytes": 3889,
+      "sha256": "9f3d653cd2ca2674853b5a2f8c303da41c5d7d7dde81b63467ed0054d0ddf950"
+    },
+    {
+      "path": "observation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "observation.stdout",
+      "bytes": 175,
+      "sha256": "1557c43e6779dfb1e6b5faa935a1d0d92d522de4a144c863ee043fc63ea576be"
+    },
+    {
+      "path": "p1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "p1.stdout",
+      "bytes": 2632,
+      "sha256": "cfca5ac94e89e57a1524201e2e67e0252a217d5ea24f5917d208fddc352d932f"
+    }
+  ]
+}
