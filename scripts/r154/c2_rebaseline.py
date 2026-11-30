@@ -45,7 +45,8 @@ def inventory():
         rows.append({"round": rnd, "name": name or p["name"], "n": [float(x) for x in p["N6"]],
                      "a": [float(x) for x in p["A3"]], "shear": [float(x) + 0.0 for x in p["shear6"]],
                      "dust_beta": [float(x) for x in p.get("dust_beta", [0, 0, 0])],
-                     "expected_type": p.get("expected_type")})
+                     "expected_type": p.get("expected_type"), "window": p.get("window"),
+                     "observer_frame": p.get("observer_frame"), "recombination": p.get("recombination")})
     pts = {}
     for f in sorted(glob.glob(DOCS + "/R1[23][0-9]_*/SCAN_PLAN.json")):
         rnd = os.path.basename(os.path.dirname(f))[:4]
@@ -137,14 +138,19 @@ def main():
             rec["regular_shear_norm_z1600"] = frobenius(rec["regular_shear_z1600"])
             rec["regular_c_sigma"] = float(p["initial"]["regular_c_sigma"])
             rec["independent_stf_norm_gap"] = abs(ricci_stf(key[:6], key[6:9]) - float(p["initial"]["curvature_stf_norm"]))
+            # the rank of N is a type invariant: class B data of rank one (IV) must not
+            # acquire a second eigenvalue from the matching update
+            w = np.linalg.eigvalsh(n)
+            rank = int(np.sum(abs(w) > 1e-12 * max(abs(w).max(), 1e-300)))
+            rk = "r" if rank == 1 and np.linalg.norm(av) > 0 else ""
             g = 60.0
             ni, ai = n / g, av / g
             hist = []
             for it in range(12):
-                ic = lane.ic(f"{gid}_it{it}", six(ni), list(ai))
-                lane.run(f"{gid}_it{it}", bass_args(ic, NSEG * D, NSEG, comp0, table0, rep0["n_h_emit_m3"],
+                ic = lane.ic(f"{gid}{rk}_it{it}", six(ni), list(ai))
+                lane.run(f"{gid}{rk}_it{it}", bass_args(ic, NSEG * D, NSEG, comp0, table0, rep0["n_h_emit_m3"],
                                                     rep0["reference_h_emit_s"], grid=GRID, los=None))
-                f = lane.load(f"{gid}_it{it}")["final"]
+                f = lane.load(f"{gid}{rk}_it{it}")["final"]
                 nf, af = mat(vec(f["n"])), np.array(vec(f["a"]))
                 scale = math.sqrt(np.sum(n * n) + av @ av)
                 miss = math.sqrt(np.sum((nf - n) ** 2) + np.sum((af - av) ** 2)) / scale if scale else 0.0
@@ -158,14 +164,19 @@ def main():
                     u = ai / np.linalg.norm(ai)
                     pr = np.eye(3) - np.outer(u, u)
                     ni = pr @ ni @ pr
+                if rk:
+                    lam, vec_ = np.linalg.eigh(ni)
+                    k = int(np.argmax(abs(lam)))
+                    ni = lam[k] * np.outer(vec_[:, k], vec_[:, k])
+            rec["rank_tag"] = rk
             rec.update(match_history=hist, matched=hist[-1] < 1e-6, n_i=six(ni), a_i=list(ai), iteration=len(hist) - 1,
                        evolved_shear_z1600=vec(f["shear"]), evolved_shear_norm_z1600=frobenius(vec(f["shear"])))
             rec["composition_z1600"] = restart(f)
             rec["hubble_ratio_z1600"] = float(f["hubble_ratio"])
             if not rec["matched"]:
                 raise RuntimeError(f"no match: {hist}")
-            ic = lane.path(f"{gid}_it{len(hist) - 1}.ic")
-            lane.run(f"{gid}_regular", bass_args(ic, (NSEG + M) * D, NSEG + M, comp0, merged0, rep0["n_h_emit_m3"],
+            ic = lane.path(f"{gid}{rk}_it{len(hist) - 1}.ic")
+            lane.run(f"{gid}{rk}_regular", bass_args(ic, (NSEG + M) * D, NSEG + M, comp0, merged0, rep0["n_h_emit_m3"],
                                                  rep0["reference_h_emit_s"], grid=GRID, los=LOS,
                                                  extra=["--observer-frame", "host"]))
         except Exception as e:
@@ -201,11 +212,14 @@ def main():
         if not any(ks[:15]):                        # FLRW rows were run with --family FLRW
             i = base.index("--lie-ic")
             base[i:i + 2] = ["--family", "FLRW", "--shear", "0"]
-        jobs.append((f"{sid}_control", base))
+        jobs.append((f"{sid}{info[gid].get('rank_tag', '')}_control", base))
     errors = lane.pool(jobs)
 
     archived = {}
     for r in rows:
+        # archived skies with the unmodified opacity table and the host observer only
+        if r["window"] not in (None, "baseline") or r["observer_frame"] not in (None, "host"):
+            continue
         for mode in ("fine", "base"):
             d = glob.glob(f"{DOCS}/{r['round']}_*/raw/{mode}/{r['name']}/los_modes.tsv")
             if d and r["slice"] not in archived:
@@ -236,15 +250,19 @@ def main():
             e["label"] = "under_sheared_start"
         else:
             e["label"] = "within_factor_3"
-        if f"{sid}_control" in errors:
-            e["control_error"] = errors[f"{sid}_control"]
-        if "error" not in g and f"{sid}_control" not in errors and any(j[0] == f"{sid}_control" for j in jobs):
-            reg, ctl = lane.load(f"{gid}_regular"), lane.load(f"{sid}_control")
+        ctag = f"{sid}{g.get('rank_tag', '')}_control"
+        if ctag in errors:
+            e["control_error"] = errors[ctag]
+        if "error" not in g and ctag not in errors and any(j[0] == ctag for j in jobs):
+            reg, ctl = lane.load(f"{gid}{g.get('rank_tag', '')}_regular"), lane.load(ctag)
             e["los_gap_control_vs_regular"] = component_gaps(reg["los"], ctl["los"], 2, 8)
             e["cl_regular"] = {str(l): {k: reg["los_cl"][l][i] for k, i in (("TT", 0), ("TE", 1), ("EE", 3), ("BB", 5))} for l in (2, 3, 4)}
             e["cl_control"] = {str(l): {k: ctl["los_cl"][l][i] for k, i in (("TT", 0), ("TE", 1), ("EE", 3), ("BB", 5))} for l in (2, 3, 4)}
             e["dipole_regular_control"] = [mode_scale(reg["los"], 1, 1), mode_scale(ctl["los"], 1, 1)]
             e["regular_run"] = common_summary(reg)
+            t = reg["run"]["lie_type_initial"], reg["run"]["lie_type_final"], ctl["run"]["lie_type_initial"], ctl["run"]["lie_type_final"]
+            if set(t) != {e["expected_type"]}:
+                raise SystemExit(f"{sid}: type labels {t}, expected {e['expected_type']}")
             e["control_run"] = common_summary(ctl)
             templates[f"{gid}_regular"] = reg["los"]
             templates[f"{sid}_control"] = ctl["los"]
