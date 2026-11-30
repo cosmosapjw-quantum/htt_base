@@ -1,0 +1,41 @@
+{
+  "schema": "htt.r152.law_math.coding_validation.v1",
+  "date_utc": "2026-11-30",
+  "parent_reported_theory_gate": "df800eddd7aaa454cd974e629b660b261541244b",
+  "command": "python -m pytest -q tests/r152/test_law_completion.py tests/r152/test_law_diagram.py",
+  "working_directory": "/workspace/scratch/02aa08850d00/r152_code",
+  "exit_code": 0,
+  "result": "37 passed, 1 warning in 1.26s",
+  "warning_origin": "preinstalled anyio pytest plugin deprecated internal CallSpec2 import",
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pytest": "9.2.0"
+  },
+  "files": [
+    {
+      "path": "/workspace/scratch/02aa08850d00/r152_code/htt/obsstat/law_completion.py",
+      "sha256": "c92be2a15dca839d1d1fa4664c64639c00b5dcd15a3a2ba17e7b083535c20283"
+    },
+    {
+      "path": "/workspace/scratch/02aa08850d00/r152_code/htt/obsstat/law_diagram.py",
+      "sha256": "cbe2b5b6ad3dd85cb8ff97624bc3f8a0c3ff5a98d1bbe64d341fe17021134108"
+    },
+    {
+      "path": "/workspace/scratch/02aa08850d00/r152_code/tests/r152/test_law_completion.py",
+      "sha256": "bfa6b23e678a89e0e8f58a37eb07143d9c3a3277280d80bf92786a5d606c7559"
+    },
+    {
+      "path": "/workspace/scratch/02aa08850d00/r152_code/tests/r152/test_law_diagram.py",
+      "sha256": "3c0f0a27a363d45fe6ea53ab143f3b94aaff4f36b3a0560400e639defbf8e43e"
+    }
+  ],
+  "frozen_dependency": {
+    "path": "/workspace/scratch/02aa08850d00/r152_code/htt/obsstat/publication_functionals.py",
+    "sha256": "ce71e52e81de3de1bd1ca53499016b5c1757bd9a9abf9bda36237f893625fab8"
+  },
+  "native_solver_run": false,
+  "remote_mutation": false,
+  "physical_admission": false
+}

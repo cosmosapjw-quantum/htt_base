@@ -1,0 +1,74 @@
+{
+  "schema": "htt.r152.identifiability_coding_receipt.1",
+  "files": [
+    {
+      "path": "htt/obsstat/physical_identifiability.py",
+      "sha256": "631d88bc95683b249663434eb0b886501cbe68b59db0effbd63450567820206d",
+      "bytes": 24658
+    },
+    {
+      "path": "scripts/r152/firas_identifiability.py",
+      "sha256": "dc011313566029d60a79e99d759a7a884067817216166dfd39ca596e712773a1",
+      "bytes": 19020
+    },
+    {
+      "path": "tests/r152/test_identifiability.py",
+      "sha256": "b2376576f9a74ad28b65e3781121d3598ae24a5dec0a8cbb7af15a97fcac9714",
+      "bytes": 21345
+    }
+  ],
+  "tests": {
+    "command": "PYTHONPATH=/workspace/scratch/02aa08850d00/r152_code python3 -m pytest -q /workspace/scratch/02aa08850d00/r152_code/tests/r152/test_identifiability.py",
+    "exit_code": 0,
+    "passed": 34,
+    "failed": 0,
+    "warnings": [
+      "existing anyio pytest plugin deprecated CallSpec2 alias"
+    ]
+  },
+  "source_application": {
+    "result_path": "/workspace/scratch/02aa08850d00/r152_identifiability/production_replay_3_final/FIRAS_IDENTIFIABILITY.json",
+    "result_sha256": "3edd4535cb00bc8aa180f23c6eb387c2298504a4bd04e3d531f2fc61a80d24e9",
+    "source_lock": {
+      "path": "/workspace/scratch/02aa08850d00/r152_identifiability/sources/docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/APPLICATION_SOURCE_LOCK.json",
+      "sha256": "fe471ec8ccd3646bff1a91759bda7ed1d8668a8f9e7b118a2103459ea9c30b73",
+      "identity_kind": "source_file_bytes"
+    },
+    "selected_case_count": 3,
+    "covariance_context_count": 2,
+    "result_count": 6,
+    "whitening_preparations": 2,
+    "whitening_reuse_count": 4,
+    "status_counts": {
+      "numerically_unresolved_target": 2,
+      "estimable_at_declared_rank": 4
+    },
+    "max_projection_parity_abs": 1.4210854715202004e-13,
+    "historical_inputs_modified": false,
+    "native_runs_started": 0
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pytest": "9.2.0"
+  },
+  "implementation_findings": [
+    {
+      "class": "implementation",
+      "finding": "Initial test execution20passed6failed because NumPy Boolean boundary flags were not JSON serializable.",
+      "repair": "Central JSON conversion now handles numpy scalars/arrays and still rejects NaN/Infinity.",
+      "status": "closed_by34tests"
+    },
+    {
+      "class": "numerical",
+      "finding": "An exactly observed target may have small H=LZ due null-basis roundoff. Testing descent relative to norm(H) can spuriously reject it.",
+      "repair": "Kernel-defect tolerance is relative to original row norm(L), without a max(1,norm) floor. Added exact-linear-combination discriminator; tiny genuinely hidden target remains rejected.",
+      "status": "closed_by_tests"
+    }
+  ],
+  "remaining_execution": {
+    "all33_templates_two_covariance_contexts": "parent_canonical_runner_not_run_by_subagent"
+  },
+  "canonical_mutations": 0,
+  "fresh_reviews": 0
+}

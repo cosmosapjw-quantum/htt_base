@@ -1,0 +1,53 @@
+{
+  "schema": "htt.r152.moment_coding_handoff.1",
+  "frozen": true,
+  "files": [
+    {
+      "path": "/workspace/scratch/02aa08850d00/r152_code/htt/obsstat/moment_realization.py",
+      "repo_path": "htt/obsstat/moment_realization.py",
+      "sha256": "a87e6a3d69051a7c1281ae9a1978dc0055e0a3b5715ded639a671348bbb75b01",
+      "bytes": 38375
+    },
+    {
+      "path": "/workspace/scratch/02aa08850d00/r152_code/scripts/r152/native_moment_application.py",
+      "repo_path": "scripts/r152/native_moment_application.py",
+      "sha256": "91d9608b8048ea235aad98b2409cbbf485e7e92a70fe3a34f738cb925d14f93f",
+      "bytes": 19946
+    },
+    {
+      "path": "/workspace/scratch/02aa08850d00/r152_code/tests/r152/test_moment_realization.py",
+      "repo_path": "tests/r152/test_moment_realization.py",
+      "sha256": "f184bc20ff341958905dcc579fa66c851a24b2d2f8779096d724e97569a45cc0",
+      "bytes": 15969
+    }
+  ],
+  "tests": {
+    "command": "PYTHONPATH=/workspace/scratch/02aa08850d00/r152_code python3 -m pytest -q /workspace/scratch/02aa08850d00/r152_code/tests/r152/test_moment_realization.py --junitxml=/workspace/scratch/02aa08850d00/r152_moment_math/CODING_TEST_RESULTS.xml",
+    "exit_code": 0,
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "report": "CODING_TEST_RESULTS.xml"
+  },
+  "syntax_parse": "ast.parse succeeded for all three files",
+  "local_native_selected_evidence": "CODING_SELECTED_RESULTS.json",
+  "actual_device_readonly_evidence": "CODING_DEVICE_NATIVE_RECEIPT.json",
+  "device_scope": {
+    "verified_FIELDS_files": 33,
+    "prior_negative_polynomials_recomputed": 29,
+    "new_jobs_with_selected_full3D_negative_witness": 4,
+    "selected_reduced_exact_rank8_witnesses": 14
+  },
+  "post_device_changes": [
+    "matrix dimension precheck before exact conversion; all native dimensions satisfy it",
+    "zero mass identity before floating envelope evaluation; native adapter never calls envelope"
+  ],
+  "final_tests_include_post_device_changes": true,
+  "source_base_commit": "88dfd9ef47841a07b2e8b74e1353cb140c7a9d0d",
+  "theory_R10_commit": "df800eddd7aaa454cd974e629b660b261541244b",
+  "remote_mutations": 0,
+  "native_jobs_executed": 0,
+  "pushes": 0,
+  "scientific_state": "exact stored-tuple selected witnesses; no all-ray positivity, full B3/B4 witness, native support, continuum error bound, or acceptance change",
+  "pending_parent_action": "canonical integration and output report generation; source code is frozen"
+}
