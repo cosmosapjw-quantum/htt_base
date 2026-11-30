@@ -1,0 +1,369 @@
+{
+  "schema": "htt.r152.physical_identifiability_consumer_map.1",
+  "status": "theory_R2_R5_complete_production_implementation_not_started",
+  "date_utc": "2026-11-30",
+  "source_commit": "88dfd9ef47841a07b2e8b74e1353cb140c7a9d0d",
+  "source_branch": "research/r69-observable-physics-bridges-20261118",
+  "canonical_root": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+  "remote_access": {
+    "device_id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+    "mode": "read_only",
+    "native_runs": 0,
+    "remote_mutations": 0
+  },
+  "authority": {
+    "AGENTS_sha256": "a5867e1266166e5d7d2c9d19a0a1e01b09855a5beb1b30defa2a91a5290e7fea",
+    "canonical_writer": "parent_root",
+    "historical_acceptances_changed": false,
+    "unrelated_rows_modified": 0
+  },
+  "sources": [
+    {
+      "path": "htt/src/common/tensor_functionals.py",
+      "sha256": "0d34fb6c9c5bdd1f2bb828f545501de150089644a36b4ab233f7881d7bb21a70",
+      "git_blob": "42d6113e1912dace9c6f7c34ee7a83740cee70d5",
+      "bytes": 1954
+    },
+    {
+      "path": "htt/obsstat/publication_functionals.py",
+      "sha256": "ce71e52e81de3de1bd1ca53499016b5c1757bd9a9abf9bda36237f893625fab8",
+      "git_blob": "ba20b4d9707de94011fc9e3f8e3d18f93905e5d7",
+      "bytes": 11880
+    },
+    {
+      "path": "htt/htt/htt/departure/posterior_pushforward.py",
+      "sha256": "2b23dedbb13f8f8f535143332769dc8f3f231f1b532fa0a6f1545db7663cf1a3",
+      "git_blob": "d51422f5a5a02402ddde92138b0ce72aef84b34f",
+      "bytes": 30867
+    },
+    {
+      "path": "scripts/r151/firas.py",
+      "sha256": "4018f67678408ffbf6bf0874b9f889f15809024bdab60b60cd684fefc13fd5e0",
+      "git_blob": "0f7553021ef0a8d33248755aa723a03ad8b355f5",
+      "bytes": 9984
+    },
+    {
+      "path": "scripts/r149/analyze_gaia_agn.py",
+      "sha256": "49ceab91747d57701d33d26a673becf1d4d5d11ead4cd12ea2f6af6ece0f442c",
+      "git_blob": "ab83419dc3275813d31981487446b037e4d977af",
+      "bytes": 14028
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "a5867e1266166e5d7d2c9d19a0a1e01b09855a5beb1b30defa2a91a5290e7fea",
+      "git_blob": "8ae202accdaa6feb041c1ab6cdaf5a11f732bd88",
+      "bytes": 41311
+    },
+    {
+      "path": "htt/obsstat/spectral_moments.py",
+      "sha256": "66c4febecd1b4a2c74f8695f29074eaf8a40da770792fdd9614b2fb4126f6bb5",
+      "git_blob": "4f8a22e9ef6e8dafa538d96ec71257047914786e",
+      "bytes": 15222
+    },
+    {
+      "path": "scripts/r151/bandpasses.py",
+      "sha256": "e20f271afb3c7ed24cfb88c421eee0cdf1fa9b854cc200fd2f5ef3c794478a41",
+      "git_blob": "e7e198c3430d9a1d559c6fab6bd3d82678fac60f",
+      "bytes": 6039
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/firas_monopole_spec_v1.txt",
+      "sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+      "git_blob": "97aa6e4a030c26d765debaf83873664c5b7530ef",
+      "bytes": 2388
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/RESULTS/FLRW_actual_he30_s2048_l12_spec12_harmonic/attempt_0000/FIRAS.json",
+      "sha256": "51fdca1d4f7947710d83d366ba3b5e2842db69d5116db5d95bf33732da1376f2",
+      "git_blob": "18ffe68c80af193181f0fdeb6310f83e4d285ac6",
+      "bytes": 3364
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/RESULTS/FLRW_actual_he30_s2048_l12_spec12_harmonic/attempt_0000/FIRAS.npz",
+      "sha256": "926bf9b0af6a88d655a8a11f4963da972b719094d6388543455fee2c04b32d18",
+      "git_blob": "2010bf1447b156b2b0c601a8709f9319b77fa02c",
+      "bytes": 3934
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/RESULTS/VIh_actual_he30_s2048_l12_spec12_harmonic/attempt_0000/FIRAS.json",
+      "sha256": "f1cd91294cc9382fd290bace3ffbddf5f897b78839cf6f70b6fbbcdba116f8a6",
+      "git_blob": "b5421e0c478144326acc10b12bec13c8f0989e2b",
+      "bytes": 3347
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/RESULTS/VIh_actual_he30_s2048_l12_spec12_harmonic/attempt_0000/FIRAS.npz",
+      "sha256": "efb1a7f43a9d9495cad669a3977bc1af013f4292dc6bd3f9c881f140bbfc134b",
+      "git_blob": "87282add2663d99adf89235f4ce989ce867aa5de",
+      "bytes": 3936
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/RESULTS/VIIh_actual_he30_s2048_l12_spec12_harmonic/attempt_0000/FIRAS.json",
+      "sha256": "560e21df5ca010d2a7a1caba4ae4747896daf3eea42d149eec40fa2889d30119",
+      "git_blob": "2ee8c0c9fa9667b4b687b8d2a0c798463337f53b",
+      "bytes": 3352
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/RESULTS/VIIh_actual_he30_s2048_l12_spec12_harmonic/attempt_0000/FIRAS.npz",
+      "sha256": "d88a04a1d2579833b27e3f9c1cd304a7992d725e5feefc5c6d8e391b5d21da17",
+      "git_blob": "291e99c9d571f4f624bff50d812c8645d9d1586d",
+      "bytes": 3931
+    }
+  ],
+  "attachment_inputs": [
+    {
+      "path": "math_identifiability/identifiability_theory.md",
+      "sha256": "3a6ea22d6c72f6f759e8b27a33e614ce23d0b5198d6b0a9eab13123fe01ae639",
+      "reuse": "I1-I21 proofs and physical conventions"
+    },
+    {
+      "path": "math_identifiability/identifiability_exact.py",
+      "sha256": "8a4207099edf24901aefe4a8ca7358d90c03c2d79be3805547739286cdab8fd2",
+      "reuse": "read exact rational fixtures; historical 27-check receipt retained"
+    },
+    {
+      "path": "math_identifiability/identifiability_exact_results.json",
+      "sha256": "447224446f8da291521f6a174ac372722208994720c975699ca4b9da673f948a",
+      "reuse": "27 passed exact fixtures at recorded source; not reclassified as new production PASS"
+    },
+    {
+      "path": "HTT_BASE_THEORY_CONTRACTS.json",
+      "sha256": "2c54817e5437287c198f8e7c92888555044008d4908791040872da0831872abc",
+      "reuse": "PhysicalIdentifiability interface, signed Q and law invariants"
+    },
+    {
+      "path": "HTT_BASE_FRG_THEORY_HANDOFF_20261130.md",
+      "sha256": "a0d6c29dbd1072805e27cc162e71c2fe5b61c61afe9aad9c22d9b5145e619893",
+      "reuse": "physical identifiability and local implementation handoff sections"
+    },
+    {
+      "path": "REPORT_BODY_KO.md",
+      "sha256": "10214b41ba664efd63cb1fa640f463e368e786194d00e09139986cfa6b5ce2f9",
+      "reuse": "section4 physical tensor and anchor, actual consumers"
+    },
+    {
+      "path": "inputs/FRG_DAD_D10_integrated_formulation_20261130.md",
+      "sha256": "a5147fc7108b54140fabef61d8d0a3cc8d0e9f1187422395acbdc5610fc3653a",
+      "reuse": "sections2-3 shared witness and distinction between present/future observation quotients"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "htt/src/common/tensor_functionals.py",
+      "entrypoint": "fixed_contraction_support",
+      "source_meaning": "fixed supplied 3x7 STF contraction within supplied orthonormal unit ball",
+      "new_connection": "general exact ellipsoid support, THEORY equations152.19-20",
+      "preserve": [
+        "q_is_fixed=False => JOINT_Q_INVERSE_IMAGE_REQUIRED",
+        "rank-loss and near-boundary unresolved statuses",
+        "no confidence-certificate claim"
+      ],
+      "new_missing": [
+        "actual physical body authority for a new anchor",
+        "uncertain contraction joint inverse image"
+      ]
+    },
+    {
+      "path": "htt/obsstat/publication_functionals.py",
+      "entrypoints": [
+        "GaussProjection.x_c",
+        "shear_anchored_q",
+        "certified_sector_f",
+        "depth_contrast_g_f",
+        "PartialMeasure.exceedance"
+      ],
+      "new_connection": "same physical state/fiber target bounds; signed numerator-anchor ratio; dependent views on the original law",
+      "preserve": [
+        "signed Q_sigma",
+        "B_sigma=0 returns None",
+        "original shared-draw mass",
+        "typed missing/domain reasons",
+        "strict > tail",
+        "same source and covariance IDs"
+      ]
+    },
+    {
+      "path": "htt/htt/htt/departure/posterior_pushforward.py",
+      "entrypoints": [
+        "PosteriorPushforwardSample",
+        "PosteriorPushforwardPrerequisites",
+        "build_posterior_pushforward_report"
+      ],
+      "new_connection": "consume qualified external target/region results without replacing prerequisite or source-law statuses",
+      "preserve": [
+        "MIO/HTT firewall",
+        "source-hash provenance",
+        "matched-null and inference-adequacy prerequisites",
+        "five dependent views",
+        "physical covariance is not manufactured"
+      ]
+    },
+    {
+      "path": "scripts/r151/firas.py",
+      "entrypoint": "diagnose_monopole",
+      "new_connection": "exact existing B columns and C_work metric applied to stored native-reference monopole columns",
+      "classification": "actual_source_working_statistic"
+    },
+    {
+      "path": "scripts/r149/analyze_gaia_agn.py",
+      "entrypoints": [
+        "delete_one_refits",
+        "diff_q",
+        "run"
+      ],
+      "new_connection": "secondary source-bound mapping only; R108 load_context supplies X/L/y; actual full physical A/B/C not newly qualified",
+      "classification": "source_conditional_refit_and_permutation",
+      "physical_Pi": null,
+      "calibrated_p": null,
+      "physical_GF": null
+    }
+  ],
+  "api_contract": {
+    "proposed_module": "htt/obsstat/physical_identifiability.py",
+    "production_status": "not_implemented_in_theory_stage",
+    "required": {
+      "A": "finite real m x p response",
+      "B": "finite real m x q nuisance response; q=0 permitted",
+      "y": "finite real m vector",
+      "L": "finite real t x p target; zero targets permitted",
+      "C": "full supplied symmetric covariance/working metric, or explicit missing status; unknown entries never zero-filled",
+      "context": "source/frame/congruence/selection/units and nuisance-sharing identities",
+      "covariance_semantics": "qualified_covariance | working_metric | missing",
+      "rank_policy": "declared coordinate scaling, atol/rtol, observed spectrum, optional certified operator error"
+    },
+    "optional": {
+      "anchor": "supplied compact convex support oracle or c,S ellipsoid; authority and chart required",
+      "rho": "nonnegative whitened residual budget with deterministic/confidence meaning stated",
+      "exact_covariance_nullspace_authority": "required to interpret PSD nullspace as noiseless physical constraints",
+      "linearization": "point/domain and whitened noisy-channel remainder; separate exact-channel remainder"
+    },
+    "equations": {
+      "SPD_whitening": "C=Lc Lc^T; Bw=Lc^-1 B; Q=orthocomplement(im Bw); M=Q^T Lc^-1 A; b=Q^T Lc^-1 y",
+      "nuisance_kernel": "N=ker M={v:Av in imB}",
+      "target": "N subset kerL; SVD target residual L V_null",
+      "BLUE": "L M+ b; covariance L (M^T M)+ L^T (use SVD, not formed normal equations)",
+      "PSD_split": "C=Q+ Lambda+ Q+^T, Q0=null C; W+=Lambda+^-1/2 Q+^T",
+      "PSD_constraints": "A0=Q0^T A; B0=Q0^T B; y0=Q0^T y; E0=orthocomplement(imB0); F=E0^T A0; g=E0^T y0; require g in imF",
+      "PSD_nuisance": "Z0=ker B0; QN=orthocomplement(im(B+Z0)); M=QN^T(A+-B+B0+ A0); b=QN^T(y+-B+B0+ y0)",
+      "PSD_target": "z0=F+g; Z=kerF; G=MZ; H=LZ; estimate=Lz0+H G+ (b-Mz0); covariance=H (G^T G)+ H^T",
+      "PSD_kernel": "kerF intersect kerM={v:Av in imB}",
+      "support": "inf_(u,v) hK(l-F^T u-M^T v)+u^T g+v^T b+rho||v||",
+      "ellipsoid": "D=[F S; M S], t=[g-Fc;b-Mc], u0=D+ t; compatible iff D u0=t and ||u0||<=1; support=l^T(c+S u0)+sqrt(1-||u0||^2)||P_kerD S^T l||"
+    },
+    "validation": [
+      "shape, real, finite and unit compatibility",
+      "symmetry/PSD and rank authority; no silent negative-eigenvalue clipping",
+      "g outside imF => incompatible_exact_constraint",
+      "rho below unavoidable residual => empty_fiber",
+      "nonestimable target => estimate/covariance None",
+      "near rank or anchor boundary => numerical unresolved unless certified",
+      "unknown covariance block remains missing",
+      "working covariance output explicitly keeps working semantics"
+    ],
+    "outputs": [
+      "assumption/context record",
+      "exact_model_kernel and numerical rank distinction",
+      "target_descends or numerical_unresolved",
+      "target_kernel_residual",
+      "singular values and scaling/rank thresholds",
+      "estimate and covariance iff estimable",
+      "exact_constraint_residual",
+      "minimum_residual",
+      "compatible target interval with primal/dual witness/residual",
+      "missing inputs and physical qualification"
+    ],
+    "missing_covariance_behavior": "A/B mean-equivalence quotient can still be computed as algebraic geometry; BLUE/covariance/noisy confidence calibration unavailable",
+    "acceptance_cases": [
+      "shared nuisance covariance [[4,1],[1,1]] gives variance3",
+      "unknown crosscov not zero-filled",
+      "singular common-mode noise gives exact zero-variance y1-y2",
+      "singular incompatible zero-noise row",
+      "rank0/no-nuisance/full-nuisance edge cases",
+      "off-range anchor and exact boundary",
+      "signed negative ratio corners",
+      "nonorthogonal coordinate invariance",
+      "R151 actual-source projection matches existing optional nuisance LS"
+    ],
+    "covariance_rank_note": "Sample-covariance rank deficiency does not certify an exact noise-free physical relation."
+  },
+  "actual_application": {
+    "id": "R151_FIRAS_FIXED_NOMINAL_TEMPLATES",
+    "input_root": "docs/research_program/observational_publication_20261015/R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130",
+    "public_table": "OBSERVATIONAL_INPUTS/firas_monopole_spec_v1.txt",
+    "public_table_sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+    "rows": 43,
+    "A": "one stored model_native_reference_residual_kJy_sr column per case",
+    "y": "released residual minus stored fixed reference-temperature offset",
+    "B": [
+      "p_nu D n_P(x)/T_ref",
+      "p_nu n_P(x)",
+      "released Galaxy template"
+    ],
+    "C": "diag(sigma_kJy_sr^2), explicitly inherited descriptive working metric",
+    "L": [
+      [
+        1
+      ]
+    ],
+    "target": "dimensionless amplitude of one fixed stored spectral template; not a cosmological parameter",
+    "model_reference_K": 2.72548,
+    "release_reference_K": 2.725,
+    "source_order": 6,
+    "source_center": "intensity",
+    "completed_prototype_jobs": [
+      "FLRW_actual_he30_s2048_l12_spec12_harmonic",
+      "VIh_actual_he30_s2048_l12_spec12_harmonic",
+      "VIIh_actual_he30_s2048_l12_spec12_harmonic"
+    ],
+    "result": "THEORY_PROBE_RESULTS.json",
+    "matrices": "FIRAS_WORKING_MATRICES.npz",
+    "rank_policy": "64*max(shape)*eps declared heuristic; preserve raw A norm; FLRW numerical alias returns no amplitude",
+    "all33_handoff": "Group existing FIRAS source records by actual context and identical B/C arrays; cache whitened nuisance basis per group; compute each A in original amplitude units. Reuse only matching reference temperature, frequencies, units, center/order/frame and source identities; do not pool templates as a physical mixture.",
+    "statistical_semantics": "working_nominal_frequency_template_diagnostic",
+    "physical_Pi": null,
+    "physical_parameter_covariance": null,
+    "source_limits": [
+      "43-row source contains no full frequency covariance",
+      "nominal-frequency template is not full instrumental response",
+      "source template lacks certified physical parameter derivative and uniform model-error bound",
+      "no physical body anchor or calibrated joint law supplied"
+    ],
+    "external_data_preparation": [
+      "source-authorized frequency covariance with matching foreground/calibration/source IDs",
+      "FIRAS actual spectral response/channel window and calibration provenance",
+      "physical parameter-to-native-moment responses with frame/domain/remainder qualification",
+      "HTT anchor/domain and calibrated law if Q/F/Pi requested"
+    ]
+  },
+  "science_mapping": {
+    "classification_preserved": "6 paper themes, 7 R67 axes, 7 PHY routes, 60 nodes; no Cartesian product",
+    "direct_math_consumers": [
+      "S04",
+      "V04",
+      "K05",
+      "SQ-CROSS-COV"
+    ],
+    "radiative_working_consumer": "PHY-06",
+    "canonical_acceptance_changes": 0
+  },
+  "evidence": {
+    "derived": "THEORY.md",
+    "exact_cases": 9,
+    "source_cases": 3,
+    "executed_command": "python3 /workspace/scratch/02aa08850d00/r152_identifiability/theory_probe.py",
+    "exit_code": 0,
+    "result_sha256": "6f233c989c184c7a80b628c52d6f149bb25e1f5dfe263fc772933b4c388e80a6",
+    "native_runs": 0
+  },
+  "primary_sources": [
+    {
+      "url": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+      "retrieved": "2026-11-30",
+      "role": "official source meaning and reference temperature"
+    },
+    {
+      "url": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt",
+      "retrieved": "2026-11-30",
+      "role": "original43row header and data"
+    }
+  ]
+}
