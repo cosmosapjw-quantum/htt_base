@@ -1,0 +1,94 @@
+{
+  "schema": "htt.r151.native_build.1",
+  "status": "failed",
+  "attempt": 0,
+  "output": "/home/cosmosapjw/htt-r151-analysis/native_build",
+  "started_utc": "2026-11-30T03:26:23.994861+00:00",
+  "preparation_sha256": "28d51bc99ce5c9d2395d5e7d44d59d0ad175c4d7826861b6717f0353a40aa1e0",
+  "patch": {
+    "schema": "htt.r151.native_patch.1",
+    "moment_order": 6,
+    "original_bass_commit": "75655a24540323b3668d3c2998d3de440ea37118",
+    "original_bass_crate_tree": "ff9d52b6bd872780506cc3271b415e563e8bfa62",
+    "patch_sha256": "9a2b7e32ba042fefad5e70e541ef9ba95b3431950e64e99f7c74a73f386bae42",
+    "files": {
+      "src/homogeneous_sky/spectral.rs": {
+        "before_sha256": "c22191bd87842331cd8dd6c479b70d480d343d99a2f112c72fcbefec7f13c0d3",
+        "after_sha256": "b7cf1e76e8add728e24aee06f04cff9d75f035d674c1c4db74bec7f260405488"
+      },
+      "src/homogeneous_sky/field.rs": {
+        "before_sha256": "5fce8d5e70f28868b8e01c6e6c40f1c655ead482ccd566f7075e0ae6970d7a82",
+        "after_sha256": "1df5b1af892ddf5eaa181b52ca7f0b042d9b14b0a4c54469bc6a074b94050974"
+      },
+      "src/kinetic/lie_hierarchy.rs": {
+        "before_sha256": "2fb8fdd9023def93b62f6db4e66f2097a31765be1b57413903c00bfe82d9bd50",
+        "after_sha256": "f893849024918f59022ed604399cdb221fd97fed7fdcea5495acc2227b71e2b6"
+      },
+      "examples/homogeneous_sky.rs": {
+        "before_sha256": "8d19bd80af318f04da2d7c5073cb877864c7a1bd3cf3c287d1e2ea627b7b529f",
+        "after_sha256": "12b1919dec64fec0602507a286f2e34aee6476e1c1332abce5e665abadef0255"
+      }
+    },
+    "scope": "Private consumer extraction only; geometry/recoil/chemistry unchanged."
+  },
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "environment_overrides": {
+    "CARGO_BUILD_JOBS": "2",
+    "RAYON_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "/home/cosmosapjw/htt-r151-analysis/native_build/bass_repo/_rustcore/Cargo.toml",
+      "--target-dir",
+      "/home/cosmosapjw/htt-r151-analysis/native_build/target",
+      "--example",
+      "homogeneous_sky"
+    ],
+    "started_utc": "2026-11-30T03:26:24.327610+00:00",
+    "exit_code": 0,
+    "wall_s": 100.20127495203633,
+    "stdout": "/home/cosmosapjw/htt-r151-analysis/native_build/BUILD_0000.stdout",
+    "stderr": "/home/cosmosapjw/htt-r151-analysis/native_build/BUILD_0000.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "2109d593677751669f40ab0dbbaffa9e0d8b50e5dd7f38a318006baae1ba8fec"
+  },
+  "binary": {
+    "path": "/home/cosmosapjw/htt-r151-analysis/native_build/binaries/homogeneous_sky_m6",
+    "sha256": "dffa910a99a79ea0dd2d584b8fa95ea27b11969c00e3a9fdd658c084e9701751",
+    "bytes": 1680768
+  },
+  "tests": {
+    "argv": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "/home/cosmosapjw/htt-r151-analysis/native_build/bass_repo/_rustcore/Cargo.toml",
+      "--target-dir",
+      "/home/cosmosapjw/htt-r151-analysis/native_build/target",
+      "--lib",
+      "r151_tests",
+      "--",
+      "--test-threads=1"
+    ],
+    "started_utc": "2026-11-30T03:28:04.537452+00:00",
+    "exit_code": 101,
+    "wall_s": 81.09872680297121,
+    "stdout": "/home/cosmosapjw/htt-r151-analysis/native_build/TEST_0000.stdout",
+    "stderr": "/home/cosmosapjw/htt-r151-analysis/native_build/TEST_0000.stderr",
+    "stdout_sha256": "6e671564c0959fc2258d50b9172c1ec79ecfd7c671237dfe3b67cc9ab096c66b",
+    "stderr_sha256": "b52667649da2390e6fc65fc5473be5d4568c0f11c05d1e2347b5a7ce36f88e5e"
+  },
+  "error": "RuntimeError('native targeted tests failed; see preserved stdout/stderr')"
+}

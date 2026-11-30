@@ -1,0 +1,26 @@
+
+running 9 tests
+test homogeneous_sky::spectral::r151_tests::r151_exact_atom_shift_all_orders ... ok
+test homogeneous_sky::spectral::r151_tests::r151_finite_boost_inverse_all_carriers ... FAILED
+test homogeneous_sky::spectral::r151_tests::r151_flrw_zero_distortion_ray_and_harmonic ... ok
+test homogeneous_sky::spectral::r151_tests::r151_higher_collision_inputs_cannot_change_lower ... ok
+test homogeneous_sky::spectral::r151_tests::r151_rest_thomson_preserves_isotropic_atom ... ok
+test homogeneous_sky::spectral::r151_tests::r151_seven_and_triplet_streaming_lower_agree ... ok
+test homogeneous_sky::spectral::r151_tests::r151_shifted_discrete_mixture_matches_direct_nodes ... ok
+test homogeneous_sky::spectral::r151_tests::r151_signed_odd_moments_retained_in_sample ... ok
+test homogeneous_sky::spectral::r151_tests::r151_zero_collision_is_identity ... ok
+
+failures:
+
+---- homogeneous_sky::spectral::r151_tests::r151_finite_boost_inverse_all_carriers stdout ----
+
+thread 'homogeneous_sky::spectral::r151_tests::r151_finite_boost_inverse_all_carriers' (3649893) panicked at src/homogeneous_sky/spectral.rs:643:13:
+carrier=6
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    homogeneous_sky::spectral::r151_tests::r151_finite_boost_inverse_all_carriers
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.01s
+

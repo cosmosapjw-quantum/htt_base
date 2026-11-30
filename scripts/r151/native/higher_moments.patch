@@ -1,0 +1,584 @@
+--- a/src/homogeneous_sky/spectral.rs
++++ b/src/homogeneous_sky/spectral.rs
+@@ -1,24 +1,48 @@
+ //! Cold elastic Thomson spectral moment transport on a fixed accepted BASS
+-//! geometry and collision schedule. Centered Mellin B3/B4, log raw M0..M2.
++//! geometry and collision schedule. Centered Mellin B3/B4, log raw M0..M6 (HTT R151 consumer extension).
+ //! Independent angular gain normalization and independent spectral sources.
+ //! Spectral pass does not change material velocities, chemistry or geometry.
+ use super::{field::HarmonicSky, recoil::gain_map, replay::StepRecord, *};
+ use crate::kinetic::spin_sht::C64;
+ use nalgebra::SMatrix;
+ 
+-pub const CARRIERS: [&str; 5] = ["B3", "B4", "M0", "M1", "M2"];
++pub const LOG_MOMENT_ORDER: usize = 6;
++pub const CARRIER_COUNT: usize = LOG_MOMENT_ORDER + 3;
++pub const CARRIERS: [&str; CARRIER_COUNT] =
++    ["B3", "B4", "M0", "M1", "M2", "M3", "M4", "M5", "M6"];
++
++/// Exact finite raw-log-moment translation. The first three formulas retain
++/// the old operation ordering; higher moments are independently transported.
++/// This function does not change the two Mellin carriers.
++fn shifted_logs(m: [M; CARRIER_COUNT], shift: f64) -> [M; CARRIER_COUNT] {
++    let mut out = m;
++    out[3] = m[3] + shift * m[2];
++    out[4] = m[4] + 2. * shift * m[3] + shift * shift * m[2];
++    for k in 3..=LOG_MOMENT_ORDER {
++        let mut value = m[k + 2];
++        let mut coefficient = 1.;
++        let mut power = 1.;
++        for r in 1..=k {
++            coefficient *= (k + 1 - r) as f64 / r as f64;
++            power *= shift;
++            value += (coefficient * power) * m[k + 2 - r];
++        }
++        out[k + 2] = value;
++    }
++    out
++}
+ #[derive(Clone, Debug)]
+ struct Bundle {
+     e: V,
+     w: f64,
+-    m: [M; 5],
++    m: [M; CARRIER_COUNT],
+ }
+ impl Bundle {
+     fn initial(p: &Photon) -> Self {
+         Self {
+             e: p.direction,
+             w: p.weight,
+-            m: [p.screen, p.screen, p.screen, M::zeros(), M::zeros()],
++            m: std::array::from_fn(|k| if k < 3 { p.screen } else { M::zeros() }),
+         }
+     }
+     fn photon(&self, k: usize) -> Photon {
+@@ -31,31 +55,20 @@
+     fn boost(&self, b: V) -> Result<Self, String> {
+         let (e, j, d) = super::boost(self.e, b)?;
+         let l = d.ln();
+-        let v = |k: usize| j * self.m[k] * j.transpose();
+-        Ok(Self {
+-            e,
+-            w: self.w / (d * d),
+-            m: [
+-                v(0) * d.powi(3),
+-                v(1) * d.powi(4),
+-                v(2),
+-                v(3) + l * v(2),
+-                v(4) + 2. * l * v(3) + l * l * v(2),
+-            ],
+-        })
++        let v = self.m.map(|m| j * m * j.transpose());
++        let mut m = shifted_logs(v, l);
++        m[0] = v[0] * d.powi(3);
++        m[1] = v[1] * d.powi(4);
++        Ok(Self { e, w: self.w / (d * d), m })
+     }
+     fn geometric(&mut self, l: &RayNode, r: &RayNode) -> Result<(), String> {
+         let s = advance_ray(l, r, self.e.into())?;
+         let rot = M::from_fn(|i, j| s.rotation[i][j]);
+         let x = s.log_energy + (r.eta - l.eta);
+         let m = self.m.map(|v| rot * v * rot.transpose());
+-        self.m = [
+-            m[0] * (3. * x).exp(),
+-            m[1] * (4. * x).exp(),
+-            m[2],
+-            m[3] + x * m[2],
+-            m[4] + 2. * x * m[3] + x * x * m[2],
+-        ];
++        self.m = shifted_logs(m, x);
++        self.m[0] = m[0] * (3. * x).exp();
++        self.m[1] = m[1] * (4. * x).exp();
+         self.e = V::from(s.e);
+         self.w *= s.log_area.exp();
+         Ok(())
+@@ -67,13 +80,13 @@
+     lift_back: M,
+     projector: M,
+ }
+-/// Solve all five independent material-frame sources with the same 6x6
++/// Solve all nine independent material-frame sources with the same 6x6
+ /// matrix. Return increments, not overwritten O(1) fields, to avoid thin
+ /// collision drift. Raw signed log moments must NOT use positivity checks
+ /// intended for bolometric intensity.
+-fn implicit_increment(terms: &[Rest], input: &[[M; 5]], depth: f64) -> Result<Vec<[M; 5]>, String> {
++fn implicit_increment(terms: &[Rest], input: &[[M; CARRIER_COUNT]], depth: f64) -> Result<Vec<[M; CARRIER_COUNT]>, String> {
+     let mut lhs = SMatrix::<f64, 6, 6>::identity();
+-    let mut rhs = SMatrix::<f64, 6, 5>::zeros();
++    let mut rhs = SMatrix::<f64, 6, CARRIER_COUNT>::zeros();
+     let mut alpha = Vec::with_capacity(terms.len());
+     const PAIRS: [(usize, usize); 6] = [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)];
+     for (t, m) in terms.iter().zip(input) {
+@@ -84,7 +97,7 @@
+         let a = z / (1. + z);
+         let tr = 1. / (1. + z);
+         alpha.push(a);
+-        for k in 0..5 {
++        for k in 0..CARRIER_COUNT {
+             let v = pack(m[k]) * (t.area * tr);
+             for j in 0..6 {
+                 rhs[(j, k)] += v[j];
+@@ -102,7 +115,7 @@
+         .lu()
+         .solve(&rhs)
+         .ok_or("singular spectral Thomson source")?;
+-    let s: [M; 5] = std::array::from_fn(|k| unpack(source.column(k).into_owned()));
++    let s: [M; CARRIER_COUNT] = std::array::from_fn(|k| unpack(source.column(k).into_owned()));
+     Ok(terms
+         .iter()
+         .zip(input)
+@@ -137,13 +150,10 @@
+         });
+         let l = d.ln();
+         let v = r.m.map(|m| j * m * j.transpose());
+-        inputs.push([
+-            v[0] * d.powi(3),
+-            v[1] * d.powi(4),
+-            v[2],
+-            v[3] + l * v[2],
+-            v[4] + 2. * l * v[3] + l * l * v[2],
+-        ]);
++        let mut rest = shifted_logs(v, l);
++        rest[0] = v[0] * d.powi(3);
++        rest[1] = v[1] * d.powi(4);
++        inputs.push(rest);
+     }
+     let delta = match ev.scheme {
+         CollisionScheme::BackwardEuler => implicit_increment(&terms, &inputs, ev.depth)?,
+@@ -169,13 +179,12 @@
+     for ((r, t), dm) in rays.iter_mut().zip(terms).zip(delta) {
+         let l = t.d.ln();
+         let v = dm.map(|m| t.lift_back * m * t.lift_back.transpose());
+-        let out = [
+-            v[0] / t.d.powi(3),
+-            v[1] / t.d.powi(4),
+-            v[2],
+-            v[3] - l * v[2],
+-            v[4] - 2. * l * v[3] + l * l * v[2],
+-        ];
++        let mut out = shifted_logs(v, -l);
++        out[0] = v[0] / t.d.powi(3);
++        out[1] = v[1] / t.d.powi(4);
++        // Preserve the original inverse-boost operation ordering for M1/M2.
++        out[3] = v[3] - l * v[2];
++        out[4] = v[4] - 2. * l * v[3] + l * l * v[2];
+         n += r.w * r.m[0].trace();
+         en += r.w * t.d * r.m[1].trace();
+         dn += r.w * out[0].trace();
+@@ -216,12 +225,12 @@
+     /// A finite-band projection is not generally realizability-preserving.
+     pub min_primary_eigenvalue: f64,
+     pub min_log_gram_eigenvalue: f64,
+-    pub screens: [[[f64; 3]; 3]; 5],
++    pub screens: [[[f64; 3]; 3]; CARRIER_COUNT],
+ }
+ impl Sample {
+     fn from_bundle(r: &Bundle) -> Result<Self, String> {
+         check_bundle(r)?;
+-        let [b3, b4, m0, m1, m2] = r.m.map(|m| m.trace());
++        let [b3, b4, m0, m1, m2] = std::array::from_fn(|k| r.m[k].trace());
+         let mean = m1 / m0;
+         let variance = m2 / m0 - mean * mean;
+         let y_m = ((b4 / m0).ln() - (4. / 3.) * (b3 / m0).ln()) / 4.;
+@@ -353,7 +362,7 @@
+     pub fn samples(&self) -> Result<Vec<Sample>, String> {
+         self.rays.iter().map(Sample::from_bundle).collect()
+     }
+-    /// A true boost of the five carriers (direction remains propagation).
++    /// A true boost of the nine carriers (direction remains propagation).
+     /// The FLRW-centered reference is the same scalar on this event.
+     pub fn observer_samples(&self, beta: [f64; 3]) -> Result<Vec<Sample>, String> {
+         self.rays
+@@ -467,7 +476,7 @@
+ struct HarmonicMoments {
+     b3: HarmonicSky,
+     b4: HarmonicSky,
+-    logs: [HarmonicSky; 3],
++    logs: [HarmonicSky; LOG_MOMENT_ORDER + 1],
+ }
+ impl HarmonicMoments {
+     fn new(l: usize, nt: usize, np: usize) -> Result<Self, String> {
+@@ -482,17 +491,15 @@
+         Ok(Self {
+             b3,
+             b4,
+-            logs: [m0, m1.clone(), m1],
++            logs: std::array::from_fn(|k| if k == 0 { m0.clone() } else { m1.clone() }),
+         })
+     }
+-    fn fields(&self) -> [&HarmonicSky; 5] {
+-        [
+-            &self.b3,
+-            &self.b4,
+-            &self.logs[0],
+-            &self.logs[1],
+-            &self.logs[2],
+-        ]
++    fn fields(&self) -> [&HarmonicSky; CARRIER_COUNT] {
++        std::array::from_fn(|k| match k {
++            0 => &self.b3,
++            1 => &self.b4,
++            _ => &self.logs[k - 2],
++        })
+     }
+     fn rays(&self) -> Result<Vec<Bundle>, String> {
+         let grids = self
+@@ -513,7 +520,7 @@
+     fn stream(&mut self, l: &RayNode, r: &RayNode) -> Result<(), String> {
+         self.b3.stream_centered(l, r)?;
+         self.b4.stream_centered(l, r)?;
+-        HarmonicSky::stream_log_triplet(&mut self.logs, l, r)
++        HarmonicSky::stream_log_moments(&mut self.logs, l, r)
+     }
+     fn collision_segment(
+         &mut self,
+@@ -528,9 +535,9 @@
+         let before = self.rays()?;
+         let mut after = before.clone();
+         apply_events(&mut after, events, number, energy, count)?;
+-        let [m0, m1, m2] = &mut self.logs;
+-        for (k, h) in [&mut self.b3, &mut self.b4, m0, m1, m2]
++        for (k, h) in [&mut self.b3, &mut self.b4]
+             .into_iter()
++            .chain(self.logs.iter_mut())
+             .enumerate()
+         {
+             let b = before.iter().map(|r| r.photon(k)).collect::<Vec<_>>();
+@@ -541,7 +548,7 @@
+     }
+ }
+ /// Independent harmonic transport on the accepted geometry/bulk-velocity
+-/// schedule; all five collisions use a resolved normalized angular mesh.
++/// schedule; all nine collisions use a resolved normalized angular mesh.
+ /// Not the grid-free R116-A continuum collision, and not independent recoil.
+ pub fn replay_harmonic(
+     records: &[StepRecord],
+@@ -568,3 +575,214 @@
+         collision_events: count,
+     })
+ }
++
++#[cfg(test)]
++mod r151_tests {
++    use super::*;
++
++    fn atom(p: &Photon, u: f64) -> Bundle {
++        let mut b = Bundle::initial(p);
++        b.m[0] = (3. * u).exp() * p.screen;
++        b.m[1] = (4. * u).exp() * p.screen;
++        for k in 0..=LOG_MOMENT_ORDER {
++            b.m[k + 2] = u.powi(k as i32) * p.screen;
++        }
++        b
++    }
++
++    fn event(depth: f64, beta: [f64; 3]) -> CollisionEvent {
++        CollisionEvent {
++            depth, beta, gain_map: None, scheme: CollisionScheme::Sdirk2,
++            sources: Vec::new(),
++        }
++    }
++
++    #[test]
++    fn r151_exact_atom_shift_all_orders() {
++        let p = Photon::isotropic([0., 0., 1.], 0.6).unwrap();
++        for (u, shift) in [(0.23_f64, -0.17_f64), (-0.4, 0.11), (0., -0.3)] {
++            let a = atom(&p, u);
++            let b = shifted_logs(a.m, shift);
++            for k in 0..=LOG_MOMENT_ORDER {
++                let expected = (u + shift).powi(k as i32) * p.screen;
++                assert!((b[k + 2] - expected).norm() < 3e-16,
++                    "order={k}, u={u}, shift={shift}");
++            }
++            assert_eq!(b[0], a.m[0]);
++            assert_eq!(b[1], a.m[1]);
++        }
++    }
++
++    #[test]
++    fn r151_shifted_discrete_mixture_matches_direct_nodes() {
++        let p = Photon::isotropic([0., 0., 1.], 1.).unwrap();
++        let nodes = [(-0.19_f64, 0.25_f64), (0.03, 0.5), (0.27, 0.25)];
++        let mut m = [M::zeros(); CARRIER_COUNT];
++        for (u, w) in nodes {
++            let a = atom(&p, u);
++            for k in 0..CARRIER_COUNT { m[k] += w * a.m[k]; }
++        }
++        let shift = -0.08_f64;
++        let out = shifted_logs(m, shift);
++        for k in 0..=LOG_MOMENT_ORDER {
++            let value: f64 = nodes.iter().map(|(u, w)| w * (u + shift).powi(k as i32)).sum();
++            assert!((out[k + 2] - value * p.screen).norm() < 3e-16);
++        }
++    }
++
++    #[test]
++    fn r151_finite_boost_inverse_all_carriers() {
++        let direction = V::new(0.3, 0.4, 0.7).normalize();
++        let p = Photon::isotropic(direction.into(), 0.7).unwrap();
++        let u = -0.16_f64;
++        let a = atom(&p, u);
++        let beta = V::new(0.23, -0.11, 0.08);
++        let forward = a.boost(beta).unwrap();
++        let b = forward.boost(-beta).unwrap();
++        let (e1, j1, d1) = super::super::boost(direction, beta).unwrap();
++        let (_, j2, d2) = super::super::boost(e1, -beta).unwrap();
++        let l1 = d1.ln();
++        let l2 = d2.ln();
++        let screen1 = j1 * p.screen * j1.transpose();
++        let screen2 = j2 * screen1 * j2.transpose();
++        // Independent atomic-node references bypass the raw-moment binomial
++        // implementation. These checks isolate frame closure from cancellation.
++        assert!((screen2 - p.screen).norm() < 8e-15 * p.screen.norm());
++        assert!((d1 * d2 - 1.).abs() < 2e-15);
++        assert!((l1 + l2).abs() < 2e-15);
++        assert!((a.e - b.e).norm() < 2e-15);
++        assert!((a.w - b.w).abs() < 2e-15);
++        // Preserve the original low-carrier comparison; no C1 criterion moves.
++        for k in 0..5 {
++            assert!((a.m[k] - b.m[k]).norm() < 4e-15 * a.m[k].norm().max(1e-8));
++        }
++        for k in 0..=LOG_MOMENT_ORDER {
++            let expected1 = (u + l1).powi(k as i32) * screen1;
++            let expected2 = ((u + l1) + l2).powi(k as i32) * screen2;
++            let mut coefficient = 1.;
++            let mut sum_abs = 0.;
++            for r in 0..=k {
++                if r > 0 { coefficient *= (k + 1 - r) as f64 / r as f64; }
++                let term = j2 * forward.m[k + 2 - r] * j2.transpose();
++                sum_abs += coefficient * l2.abs().powi(r as i32) * term.norm();
++            }
++            // A conservative operation budget covers binomial coefficients,
++            // products/sums and two 3x3 congruences, for k<=6. Use gamma_n
++            // on the sum of magnitudes, not the cancellation-small result.
++            let n = (64 + 8 * k) as f64;
++            let gamma = n * f64::EPSILON / (1. - n * f64::EPSILON);
++            let forward_scale = (u.abs() + l1.abs()).powi(k as i32) * screen1.norm();
++            let propagated_scale = (u.abs() + l1.abs() + l2.abs()).powi(k as i32)
++                * screen1.norm() * j2.norm_squared();
++            let bound = gamma * (sum_abs + propagated_scale);
++            let error = (b.m[k + 2] - expected2).norm();
++            let inverse_error = (b.m[k + 2] - a.m[k + 2]).norm();
++            let inverse_relative = inverse_error / a.m[k + 2].norm();
++            println!("R151_BOOST order={k} forward_abs={:.17e} inverse_abs={inverse_error:.17e} inverse_relative={inverse_relative:.17e} node_reference_abs={error:.17e} sum_abs_terms={sum_abs:.17e} gamma_n={gamma:.17e} bound={bound:.17e}",
++                (forward.m[k + 2] - expected1).norm());
++            assert!((forward.m[k + 2] - expected1).norm() <= gamma * forward_scale,
++                "forward atomic reference order={k}");
++            assert!(error <= bound, "inverse operation-scaled bound order={k}");
++            assert!(inverse_error <= bound + (expected2 - a.m[k + 2]).norm(),
++                "inverse plus frame closure order={k}");
++        }
++    }
++
++    #[test]
++    fn r151_zero_collision_is_identity() {
++        let mut rays: Vec<_> = initial_sky(4, 8).unwrap().iter()
++            .map(|p| atom(p, 0.12)).collect();
++        let before = rays.clone();
++        assert_eq!(collide(&mut rays, &event(0., [0.2, 0.1, 0.])).unwrap(), (0., 0.));
++        for (a, b) in rays.iter().zip(before) {
++            assert_eq!(a.m, b.m);
++            assert_eq!(a.e, b.e);
++            assert_eq!(a.w, b.w);
++        }
++    }
++
++    #[test]
++    fn r151_rest_thomson_preserves_isotropic_atom() {
++        let mut rays: Vec<_> = initial_sky(5, 10).unwrap().iter()
++            .map(|p| atom(p, -0.17)).collect();
++        let before = rays.clone();
++        let defects = collide(&mut rays, &event(0.13, [0.; 3])).unwrap();
++        assert!(defects.0 < 2e-14 && defects.1 < 2e-14);
++        for (a, b) in rays.iter().zip(before) {
++            for k in 0..CARRIER_COUNT {
++                assert!((a.m[k] - b.m[k]).norm() < 2e-14 * b.m[k].norm().max(1e-10),
++                    "carrier={k}");
++            }
++        }
++    }
++
++    #[test]
++    fn r151_higher_collision_inputs_cannot_change_lower() {
++        let mut a: Vec<_> = initial_sky(5, 10).unwrap().iter()
++            .map(|p| atom(p, 0.03 + 0.01 * p.direction.x)).collect();
++        let mut b = a.clone();
++        for (i, r) in b.iter_mut().enumerate() {
++            for k in 5..CARRIER_COUNT { r.m[k] *= -1.3 - i as f64 / 17.; }
++        }
++        let ev = event(0.11, [0.16, -0.07, 0.04]);
++        collide(&mut a, &ev).unwrap();
++        collide(&mut b, &ev).unwrap();
++        for (a, b) in a.iter().zip(b) {
++            for k in 0..5 { assert_eq!(a.m[k], b.m[k], "carrier={k}"); }
++        }
++    }
++
++    #[test]
++    fn r151_seven_and_triplet_streaming_lower_agree() {
++        let mut h = HarmonicMoments::new(4, 6, 12).unwrap();
++        let mut low: [HarmonicSky; 3] = std::array::from_fn(|k| h.logs[k].clone());
++        let mut left = RayNode::default();
++        left.shear = [[0.01, 0.002, 0.003], [0.002, -0.003, 0.001], [0.003, 0.001, -0.007]];
++        for i in 0..10 {
++            left.eta = i as f64 * 0.02;
++            let mut right = left.clone();
++            right.eta = (i + 1) as f64 * 0.02;
++            HarmonicSky::stream_log_triplet(&mut low, &left, &right).unwrap();
++            HarmonicSky::stream_log_moments(&mut h.logs, &left, &right).unwrap();
++        }
++        for k in 0..3 { assert_eq!(low[k].coefficients, h.logs[k].coefficients); }
++        for k in 3..=LOG_MOMENT_ORDER {
++            assert!(h.logs[k].coefficients.iter().flatten().any(|z| z.norm() > 1e-30),
++                "higher moment {k} was not evolved");
++        }
++    }
++
++    #[test]
++    fn r151_flrw_zero_distortion_ray_and_harmonic() {
++        let records: Vec<_> = (0..5).map(|i| {
++            let mut left = RayNode::default();
++            left.eta = i as f64 * 0.1;
++            let mut right = left.clone();
++            right.eta = (i + 1) as f64 * 0.1;
++            StepRecord { left, right, first: vec![event(0.02, [0.; 3])],
++                second: vec![event(0.02, [0.; 3])] }
++        }).collect();
++        for sky in [replay_rays(&records, 5, 10).unwrap(),
++                    replay_harmonic(&records, 4, 6, 12).unwrap()] {
++            for ray in sky.samples().unwrap() {
++                assert!((ray.b3 - 1.).abs() < 3e-13);
++                assert!((ray.b4 - 1.).abs() < 3e-13);
++                for k in 1..=LOG_MOMENT_ORDER {
++                    assert!(ray.screens[k + 2].iter().flatten().all(|x| x.abs() < 3e-13));
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn r151_signed_odd_moments_retained_in_sample() {
++        let p = Photon::isotropic([0., 0., 1.], 1.).unwrap();
++        let b = atom(&p, -0.2);
++        let s = Sample::from_bundle(&b).unwrap();
++        for k in [1, 3, 5] {
++            let trace: f64 = (0..3).map(|i| s.screens[k + 2][i][i]).sum();
++            assert!(trace < 0.);
++            assert!((trace - (-0.2_f64).powi(k as i32)).abs() < 1e-17);
++        }
++    }
++}
+--- a/src/homogeneous_sky/field.rs
++++ b/src/homogeneous_sky/field.rs
+@@ -163,13 +163,19 @@
+         )
+     }
+     pub(super) fn stream_log_triplet(
+-        m: &mut [Self; 3],
++        m: &mut [Self; 3], left: &RayNode, right: &RayNode,
++    ) -> Result<(), String> {
++        Self::stream_log_moments(m, left, right)
++    }
++
++    pub(super) fn stream_log_moments<const N: usize>(
++        m: &mut [Self; N],
+         left: &RayNode,
+         right: &RayNode,
+     ) -> Result<(), String> {
+         let hierarchy = m[0].hierarchy.clone();
+-        let mut states = std::array::from_fn(|i| m[i].coefficients.clone());
+-        hierarchy.stream_log_triplet(
++        let mut states: [Vec<Vec<C64>>; N] = std::array::from_fn(|i| m[i].coefficients.clone());
++        hierarchy.stream_log_moments(
+             &mut states,
+             &lie_data(left),
+             &lie_data(right),
+--- a/src/kinetic/lie_hierarchy.rs
++++ b/src/kinetic/lie_hierarchy.rs
+@@ -161,13 +161,22 @@
+     /// Mellin generator at carrier zero: A0 M_k + k R~ M_(k-1).
+     /// No angular synthesis or finite differences in carrier weight.
+     pub fn stream_log_triplet(
++        &self, states: &mut [Vec<Vec<C64>>; 3],
++        left: &LieData, right: &LieData, dt: f64,
++    ) -> Result<(), String> {
++        self.stream_log_moments(states, left, right, dt)
++    }
++
++    /// HTT consumer extension: all log moments up to degree six. The source
++    /// is triangular, so increasing N introduces no higher-to-lower coupling.
++    pub fn stream_log_moments<const N: usize>(
+         &self,
+-        states: &mut [Vec<Vec<C64>>; 3],
++        states: &mut [Vec<Vec<C64>>; N],
+         left: &LieData,
+         right: &LieData,
+         dt: f64,
+     ) -> Result<(), String> {
+-        if self.carrier != 0.
++        if N == 0 || N > 7 || self.carrier != 0.
+             || !dt.is_finite()
+             || states
+                 .iter()
+@@ -186,7 +195,7 @@
+                 .sum::<f64>()
+                 .sqrt()
+         };
+-        let bound = dt.abs() * (self.lmax as f64 + 6.) * 2. * norm(left).max(norm(right));
++        let bound = dt.abs() * (self.lmax as f64 + (N as f64 + 3.).max(6.)) * 2. * norm(left).max(norm(right));
+         if !bound.is_finite() || bound > 1e7 {
+             return Err("unresolved log-moment streaming interval".into());
+         }
+@@ -194,25 +203,25 @@
+         let h = dt / count as f64;
+         let pl = photon_potentials(left);
+         let pr = photon_potentials(right);
+-        let zero = || std::array::from_fn::<_, 3, _>(|_| self.zero_state());
++        let zero = || std::array::from_fn::<_, N, _>(|_| self.zero_state());
+         let mut k1 = zero();
+         let mut k2 = zero();
+         let mut k3 = zero();
+         let mut k4 = zero();
+         let mut tmp = zero();
+-        let rhs = |p: &PhotonPotentials, x: &[Vec<Vec<C64>>; 3], out: &mut [Vec<Vec<C64>>; 3]| {
+-            for i in 0..3 {
++        let rhs = |p: &PhotonPotentials, x: &[Vec<Vec<C64>>; N], out: &mut [Vec<Vec<C64>>; N]| {
++            for i in 0..N {
+                 self.rhs(p, &x[i], &mut out[i]);
+                 if i > 0 {
+                     self.redshift_add(p, &x[i - 1], &mut out[i], i as f64);
+                 }
+             }
+         };
+-        let axpy = |out: &mut [Vec<Vec<C64>>; 3],
+-                    x: &[Vec<Vec<C64>>; 3],
+-                    k: &[Vec<Vec<C64>>; 3],
++        let axpy = |out: &mut [Vec<Vec<C64>>; N],
++                    x: &[Vec<Vec<C64>>; N],
++                    k: &[Vec<Vec<C64>>; N],
+                     a: f64| {
+-            for i in 0..3 {
++            for i in 0..N {
+                 for j in 0..self.slots() {
+                     for m in 0..modes(self.lmax) {
+                         out[i][j][m] = x[i][j][m] + a * k[i][j][m];
+@@ -231,7 +240,7 @@
+             rhs(&pm, &tmp, &mut k3);
+             axpy(&mut tmp, states, &k3, h);
+             rhs(&p1, &tmp, &mut k4);
+-            for j in 0..3 {
++            for j in 0..N {
+                 for s in 0..self.slots() {
+                     for m in 0..modes(self.lmax) {
+                         states[j][s][m] +=
+--- a/examples/homogeneous_sky.rs
++++ b/examples/homogeneous_sky.rs
+@@ -1502,6 +1502,7 @@
+         writeln!(f,"temperature_scope=positive_cold_Planck_mixture_accepted_history_no_frequency_reconstruction\ntemperature_grid={nt}x{np}\ntemperature_material_beta={beta:?}\ntemperature_escape_number={:.17e}\ntemperature_escape_energy={:.17e}\ntemperature_number_defect={:.17e}\ntemperature_material_energy_defect={:.17e}\ntemperature_projection_energy_defect={:.17e}\ntemperature_stage_residual={:.17e}\ntemperature_second_moment_spread={:.17e}\ntemperature_events={}\ntemperature_tail_number_bound={:.17e}\ntemperature_tail_energy_bound={:.17e}\ntemperature_tail_count={}\ntemperature_wall_s={elapsed:.9}",s.escape_number,s.escape_energy,s.max_number_defect,s.max_material_energy_defect,s.max_projection_energy_defect,s.max_stage_residual,s.numerical_second_temperature_moment,s.collision_events,s.discarded_tail_number_bound,s.discarded_tail_energy_bound,s.discarded_tail_count)?;
+     }
+     if let Some((route, l, nt, np, sp, elapsed)) = &spectral_result {
++        writeln!(f, "log_moment_order={}\nspectral_consumer=htt_r151_m6", spectral::LOG_MOMENT_ORDER)?;
+         let checks = sp.sampled_necessary_checks(1e-9)?;
+         writeln!(
+             f,
