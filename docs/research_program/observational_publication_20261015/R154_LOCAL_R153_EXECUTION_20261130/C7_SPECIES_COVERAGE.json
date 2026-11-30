@@ -1,0 +1,229 @@
+{
+ "schema": "htt.r154.c7_species_coverage/1",
+ "bass_binary_sha256": "e03e33a74996ddd50725da4b326fdcdc4b9b5f84a1234ade368a5a3e5277a389",
+ "rec_binary_sha256": "1d606016974818b0fea4666a63737aab57acd62d2b1d90d9956f8f511370056f",
+ "rei_binary_sha256": "ed9b0690ac5fb1d9d975f338992b4b411a47554b88ec99ec95e5dc964e1557e7",
+ "rei_ax08_sha256": "43aaff01ec6f73cca9c16b66ab1ae9839aecfb69a72bc05d9c13f0dc3524c0b6",
+ "rec_history_sha256": "c7c113af50fd49e7937a3bfef15ac2e295fe51cc161e83196bc921e0f02c98ce",
+ "references": [
+  {
+   "file": "h_window.tsv.gz",
+   "helium": "helium neutral",
+   "z_start": 1400.0,
+   "duration": 0.4414362887286691,
+   "z_end": 900.0,
+   "n_h_m3": 521700120.6305169,
+   "h_s": 7.631417511730938e-14
+  },
+  {
+   "file": "helium.tsv.gz",
+   "helium": "helium native_hei",
+   "z_start": 2800.0,
+   "duration": 0.5285953313399805,
+   "z_end": 1650.0,
+   "n_h_m3": 4169134036.09938,
+   "h_s": 2.4504146140245676e-13
+  },
+  {
+   "file": "helium_overlap.tsv.gz",
+   "helium": "helium native_hei",
+   "z_start": 1700.0,
+   "duration": 0.02681125745065677,
+   "z_end": 1655.0,
+   "n_h_m3": 933726043.0683537,
+   "h_s": 1.0522113617283973e-13
+  },
+  {
+   "file": "hydrogen.tsv.gz",
+   "helium": "helium neutral",
+   "z_start": 1600.0,
+   "duration": 4.333861275273292,
+   "z_end": 19.999999999999993,
+   "n_h_m3": 778539276.2839901,
+   "h_s": 9.51381141299855e-14
+  },
+  {
+   "file": "thermal.tsv.gz",
+   "helium": "helium neutral",
+   "z_start": 799.9999999999999,
+   "duration": 3.641338509344936,
+   "z_end": 20.0,
+   "n_h_m3": 97499879.6309041,
+   "h_s": 3.087172718109066e-14
+  },
+  {
+   "file": "thermal_window.tsv.gz",
+   "helium": "helium neutral",
+   "z_start": 249.99999999999997,
+   "duration": 0.9103324222905245,
+   "z_end": 99.99999999999999,
+   "n_h_m3": 3000044.4932410596,
+   "h_s": 5.050535279622747e-15
+  }
+ ],
+ "status": "BLOCKED_INPUT",
+ "missing_redshift_ranges": {
+  "z_i=1e4": [
+   [
+    2800.0,
+    10000.0
+   ]
+  ],
+  "z_i=1e5": [
+   [
+    2800.0,
+    100000.0
+   ]
+  ],
+  "both": "1650 to 1600 (no committed slice) and 20 to 0; one run accepts one helium owner phase, so even the covered phases cannot be chained"
+ },
+ "missing_physics": "a HeIII kinetic owner above the He I phase (REC HeliumModel rejects x_HeIII != 0 outside 'supplied' rates; R116-B)",
+ "refusal_probes": [
+  {
+   "tag": "refuse_10000_species-thermal",
+   "accepted": false,
+   "error": "refuse_10000_species-thermal: species reference coverage: Domain\nCommand exited with non-zero status 1\nRSS_KB=3752 CPU=0.00+0.00"
+  },
+  {
+   "tag": "refuse_10000_species-sdirk",
+   "accepted": false,
+   "error": "refuse_10000_species-sdirk: species reference coverage: Domain\nCommand exited with non-zero status 1\nRSS_KB=3588 CPU=0.00+0.00"
+  },
+  {
+   "tag": "refuse_100000_species-thermal",
+   "accepted": false,
+   "error": "refuse_100000_species-thermal: species reference coverage: Domain\nCommand exited with non-zero status 1\nRSS_KB=3584 CPU=0.00+0.00"
+  },
+  {
+   "tag": "refuse_100000_species-sdirk",
+   "accepted": false,
+   "error": "refuse_100000_species-sdirk: species reference coverage: Domain\nCommand exited with non-zero status 1\nRSS_KB=3576 CPU=0.00+0.00"
+  }
+ ],
+ "execution_checks": [
+  {
+   "tag": "he_species-thermal_256",
+   "seconds": 3.594381093978882,
+   "threads": 4,
+   "resources": "RSS_KB=5168 CPU=3.89+0.02",
+   "max_abs_gauss": 4.97548391376057e-09,
+   "max_codazzi": 3.7793170855168964e-16,
+   "max_jacobi": 0.0,
+   "proper_depth": 136.61601484365295,
+   "lie_type": [
+    "VII_0",
+    "VII_0"
+   ],
+   "lie_h": [
+    "None",
+    "None"
+   ],
+   "final_shear_norm": 3.717254132437443e-08,
+   "final_curvature_k": 2.497191668954764e-09,
+   "final_omega": {
+    "photon": 0.19250024463386733,
+    "neutrino": 0.1328255240994608,
+    "massive": 0.0,
+    "dust": 0.6746742234680284,
+    "lambda": 3.259677117345138e-10
+   }
+  },
+  {
+   "tag": "he_species-thermal_512",
+   "seconds": 7.144401550292969,
+   "threads": 4,
+   "resources": "RSS_KB=6096 CPU=7.76+0.03",
+   "max_abs_gauss": 1.2439383967333129e-09,
+   "max_codazzi": 4.130095874361924e-16,
+   "max_jacobi": 0.0,
+   "proper_depth": 136.6159541271098,
+   "lie_type": [
+    "VII_0",
+    "VII_0"
+   ],
+   "lie_h": [
+    "None",
+    "None"
+   ],
+   "final_shear_norm": 3.717242986474104e-08,
+   "final_curvature_k": 2.4971916782741015e-09,
+   "final_omega": {
+    "photon": 0.19250024535216076,
+    "neutrino": 0.13282552459511002,
+    "massive": 0.0,
+    "dust": 0.6746742259856312,
+    "lambda": 3.259677129508902e-10
+   }
+  },
+  {
+   "tag": "he_species-sdirk_256",
+   "seconds": 13.993303298950195,
+   "threads": 4,
+   "resources": "RSS_KB=5924 CPU=14.49+0.14",
+   "max_abs_gauss": 1.8849978244972476e-09,
+   "max_codazzi": 3.4803286696293244e-16,
+   "max_jacobi": 0.0,
+   "proper_depth": 136.6159666012625,
+   "lie_type": [
+    "VII_0",
+    "VII_0"
+   ],
+   "lie_h": [
+    "None",
+    "None"
+   ],
+   "final_shear_norm": 3.717245032777617e-08,
+   "final_curvature_k": 2.4971916766730475e-09,
+   "final_omega": {
+    "photon": 0.19250024522875478,
+    "neutrino": 0.13282552450996155,
+    "massive": 0.0,
+    "dust": 0.6746742255531263,
+    "lambda": 3.259677127419268e-10
+   }
+  },
+  {
+   "tag": "he_species-sdirk_512",
+   "seconds": 28.582693576812744,
+   "threads": 4,
+   "resources": "RSS_KB=7092 CPU=29.34+0.38",
+   "max_abs_gauss": 4.712841228382558e-10,
+   "max_codazzi": 4.2774494997414126e-16,
+   "max_jacobi": 0.0,
+   "proper_depth": 136.6159428066088,
+   "lie_type": [
+    "VII_0",
+    "VII_0"
+   ],
+   "lie_h": [
+    "None",
+    "None"
+   ],
+   "final_shear_norm": 3.717240467698515e-08,
+   "final_curvature_k": 2.4971916802039192e-09,
+   "final_omega": {
+    "photon": 0.1925002455008464,
+    "neutrino": 0.13282552469774794,
+    "massive": 0.0,
+    "dust": 0.674674226506962,
+    "lambda": 3.2596771320277824e-10
+   }
+  }
+ ],
+ "step_gap_species-thermal": {
+  "T": 0.0032619930349818624,
+  "T_scale": 2.2044162129687643e-10,
+  "E": 0.001536111673155292,
+  "E_scale": 1.3003913297871812e-10,
+  "B": null,
+  "B_scale": 4.316000862822318e-16
+ },
+ "step_gap_species-sdirk": {
+  "T": 0.0013208736765334757,
+  "T_scale": 2.2058755508025697e-10,
+  "E": 0.0006118142760297365,
+  "E_scale": 1.2999897942864207e-10,
+  "B": null,
+  "B_scale": 4.1840796024022797e-16
+ }
+}
