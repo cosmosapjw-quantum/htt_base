@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "claim_id": "HTT-L1-L19-law-diagram-discriminators",
+  "repository": {
+    "commit": "unavailable: isolated artifact directory; HTT source was read-only",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "law_diagrams_exact.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "x86_64"
+  },
+  "mathematics": {
+    "assertion_tested": "28 named exact finite law/connection discriminators; each assertion and concrete example is recorded in the result file",
+    "coefficient_domain": "Q, real polynomial identities, and exact natural logarithms in SymPy",
+    "conventions": "Finite binary states, natural logarithms, row-stochastic kernels, TV=one-half l1; current HTT strict tail and fixed inactive floor in the depth example",
+    "inputs": [
+      "law_diagrams_exact.py"
+    ],
+    "bounds": {
+      "tree_vertices": 3,
+      "junction_tree_vertices": 4,
+      "cycle_assignments_exhaustively_enumerated": 8,
+      "symbolic_depth_kernel_powers_checked": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "noncommuting_defect_steps": 3,
+      "named_checks": 28
+    },
+    "non_claims": [
+      "No empirical source law, physical posterior, fitted connection, or sampling confidence interval was computed.",
+      "The Markov extension is a conditional-independent section; its physical validity is an additional modeling input.",
+      "The binary cycle is a classical finite marginal incompatibility example, not a quantum-contextuality claim.",
+      "The general theorems use the accompanying proofs; finite cases alone do not establish them."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "none",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T06:50:26.926837+00:00",
+    "runtime_seconds": 1.0933347409991256,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "law_diagrams_exact_results.json",
+      "sha256": "dd4a3251eb72b70909ea93ea2991267f8599872a51e2b2292e0820ea3cdcedc5",
+      "kind": "result"
+    },
+    {
+      "path": "law_diagrams_run.log",
+      "sha256": "2fe64ba1d8248ab367078e5f7e228842e40f6b5b701a3338c05ff423a058d18a",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "name": "tree_gluing_probability",
+      "passed": true
+    },
+    {
+      "name": "tree_gluing_edges",
+      "passed": true
+    },
+    {
+      "name": "tree_conditional_independence",
+      "passed": true
+    },
+    {
+      "name": "nonmarkov_same_edges",
+      "passed": true
+    },
+    {
+      "name": "conditional_information_identity",
+      "passed": true
+    },
+    {
+      "name": "finite_entropy_section_identity",
+      "passed": true
+    },
+    {
+      "name": "zero_separator_supported_gluing",
+      "passed": true
+    },
+    {
+      "name": "junction_tree_gluing",
+      "passed": true
+    },
+    {
+      "name": "junction_tree_separator_independence",
+      "passed": true
+    },
+    {
+      "name": "cycle_pointwise_witness",
+      "passed": true
+    },
+    {
+      "name": "cycle_pair_separator_agreement",
+      "passed": true
+    },
+    {
+      "name": "sharp_cycle_repair",
+      "passed": true
+    },
+    {
+      "name": "depth_marginal_preservation",
+      "passed": true
+    },
+    {
+      "name": "depth_strict_tail",
+      "passed": true
+    },
+    {
+      "name": "depth_log_moments",
+      "passed": true
+    },
+    {
+      "name": "depth_cross_covariance",
+      "passed": true
+    },
+    {
+      "name": "kernel_eigenmodes",
+      "passed": true
+    },
+    {
+      "name": "kernel_composition",
+      "passed": true
+    },
+    {
+      "name": "kernel_four_exact_powers",
+      "passed": true
+    },
+    {
+      "name": "memory_same_adjacent_laws",
+      "passed": true
+    },
+    {
+      "name": "memory_changes_HTT_endpoint_tail",
+      "passed": true
+    },
+    {
+      "name": "memory_information_cost",
+      "passed": true
+    },
+    {
+      "name": "long_chain_information_decomposition",
+      "passed": true
+    },
+    {
+      "name": "stochastic_pullback_not_multiplicative",
+      "passed": true
+    },
+    {
+      "name": "ordered_telescoping_identity",
+      "passed": true
+    },
+    {
+      "name": "terminal_output_defect_bound",
+      "passed": true
+    },
+    {
+      "name": "path_defect_bound",
+      "passed": true
+    },
+    {
+      "name": "terminal_marginals_do_not_bound_path_event",
+      "passed": true
+    }
+  ],
+  "result": "implementation and finite assertion verified in the stated exact cases",
+  "residual_risks": [
+    "Finite computations verify the specified examples; general claims rely on accompanying proofs.",
+    "Conditional-independence and actual source-law admission are scientific input obligations."
+  ],
+  "input_artifacts": [
+    {
+      "path": "law_diagrams_exact.py",
+      "sha256": "8f57d9e969e2c2f16486c3bed79d6e0b36338475cdeae4e70b6e0f03327d40d4",
+      "sha256_after": "8f57d9e969e2c2f16486c3bed79d6e0b36338475cdeae4e70b6e0f03327d40d4"
+    }
+  ],
+  "declared_results": [
+    "law_diagrams_exact_results.json"
+  ],
+  "execution_artifacts": [
+    "law_diagrams_exact.py"
+  ]
+}

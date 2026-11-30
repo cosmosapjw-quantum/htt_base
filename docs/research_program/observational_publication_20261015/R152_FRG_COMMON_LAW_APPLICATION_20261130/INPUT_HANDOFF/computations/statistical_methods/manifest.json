@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "claim_id": "HTT_LAW_REGION_STATISTICAL_METHODS",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "checks/statistical_methods_exact.py",
+    "--output",
+    "computations/statistical_methods/RESULTS.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Exact finite sampling-tail, common-kernel confidence-image, and nestedaffineentropyprojection discriminators",
+    "coefficient_domain": "exact rational and symbolic logarithms",
+    "conventions": "TV=halfL1, strict tail, fixedmeasurementkernel, independentwithincontext sampling for coveragetheorem",
+    "inputs": [
+      "binomialn16p1/2, eta1/4",
+      "finite3state2outcomechannel",
+      "fourstatepositiveentropyreferences"
+    ],
+    "bounds": {
+      "iid_draw_count": 16,
+      "enumerated_count_states": 17
+    },
+    "non_claims": [
+      "No numerical native simulation",
+      "No physical posterior draws",
+      "No observation confidence values"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T06:51:34.640596+00:00",
+    "runtime_seconds": 0.772032,
+    "exit_status": 1,
+    "status": "failed",
+    "timeout_seconds": 40.0,
+    "max_output_bytes": 131072,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 30,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [
+      "computations/statistical_methods/RESULTS.json"
+    ],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/statistical_methods_exact.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/statistical_methods_exact.py",
+      "sha256": "7e4f4eb9bbce62df8b4e8a623513b723a2af46d64692fcd1ac50a0b7357bf27a",
+      "sha256_after": "7e4f4eb9bbce62df8b4e8a623513b723a2af46d64692fcd1ac50a0b7357bf27a"
+    }
+  ],
+  "output_directory": "computations/statistical_methods",
+  "declared_results": [
+    "computations/statistical_methods/RESULTS.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/statistical_methods/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/statistical_methods/stderr.txt",
+      "sha256": "3e81d02001a649909c2eb93b1319efecf66b67e5c2667d8240a13a14546e763e",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": false
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": false
+    }
+  ],
+  "result": "Run failed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget.",
+    "Declared results were not produced: computations/statistical_methods/RESULTS.json",
+    "A nonzero exit under an address-space cap does not by itself show whether the cap was reached."
+  ]
+}

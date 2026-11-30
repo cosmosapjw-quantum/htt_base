@@ -1,0 +1,42 @@
+{
+  "claim_id": "HTT_MATRIX_MOMENT_CERTIFICATE",
+  "mathematics": {
+    "assertion_tested": "Finite exact discriminators for a one-step matrix Hausdorff completion certificate, affine screen transport, singular failure, and shared M0..M6/B3/B4 nonidentifiability.",
+    "coefficient_domain": "Q and exact symbolic log(2)",
+    "conventions": "Hermitian matrices, block indices0..3, dimensionless log-temperature; physical matrix screen p=2",
+    "inputs": [
+      "three atoms -1,0,2 with noncommuting positive rank-one2x2 weights",
+      "uniform[0,1] moments throughdegree6",
+      "coefficient parts of(z-1)^7(z-8)(z-16)"
+    ],
+    "bounds": {
+      "max_moment_degree": 7,
+      "screen_dimension": 2,
+      "random_sampling": false
+    },
+    "non_claims": [
+      "No native R151 data checked",
+      "No numerical SDP solver validated",
+      "No scientific detection or source qualification",
+      "Finite checks do not prove universal theorems"
+    ]
+  },
+  "execution_artifacts": [
+    "moment_exact_checks.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

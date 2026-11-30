@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "claim_id": "HTT_COMMON_COMPLETION_AND_OBSERVATION_LIKELIHOOD",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "checks/htt_common_law_checks.py",
+    "--output",
+    "computations/common_law/RESULTS.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Finite rational joint-completion/dual certificates, likelihood/KL identities and exact posterior/event-boundary examples from COMMON_LAW_AND_LIKELIHOOD.md",
+    "coefficient_domain": "Q and exact symbolic SymPy expressions",
+    "conventions": "strict greater-than events; full original draw mass; fixed floor; SPD Gaussian covariance; TV is half L1",
+    "inputs": [
+      "constructed two-profile partial law with known mass1/4 and unknownmass3/4",
+      "correlated2D Gaussian witness",
+      "two-atom posterior and four-atom event boundary examples"
+    ],
+    "bounds": {
+      "dimensions": "2D observation witnesses; finite discrete laws",
+      "heavy_simulation": false
+    },
+    "non_claims": [
+      "No source-matched physical inference",
+      "No htt_base tests or implementation admission",
+      "Universal claims are supported by separate proofs"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T06:38:01.690980+00:00",
+    "runtime_seconds": 0.920079,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 40.0,
+    "max_output_bytes": 131072,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 30,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/htt_common_law_checks.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/htt_common_law_checks.py",
+      "sha256": "9cf8ada858aebe09698808a93551efffa48a86afa0555d6b7a147b5a6792aabd",
+      "sha256_after": "9cf8ada858aebe09698808a93551efffa48a86afa0555d6b7a147b5a6792aabd"
+    }
+  ],
+  "output_directory": "computations/common_law",
+  "declared_results": [
+    "computations/common_law/RESULTS.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/common_law/stdout.txt",
+      "sha256": "b421f3396a2f86239f3487c9f4525520ecc4e86f19e771bf6a306c7b34b33c5f",
+      "kind": "log"
+    },
+    {
+      "path": "computations/common_law/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/common_law/RESULTS.json",
+      "sha256": "b07acccd0b21bc32bea569811d885686734b0d890e79e47db55691e6ba49ebb4",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "claim_id": "HTT-I1-I21-finite-discriminators",
+  "repository": {
+    "commit": "unavailable: isolated artifact directory; source project was read-only, not checked out",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "identifiability_exact.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "x86_64"
+  },
+  "mathematics": {
+    "assertion_tested": "27 named exact algebraic and rational matrix discriminators of the accompanying conditional theory; see results for each exact assertion",
+    "coefficient_domain": "Q and exact real algebraic extensions in SymPy",
+    "conventions": "Real STF 3x3 tensors, affine local velocity model, declared unit disk example, exact Moore-Penrose inverses; no floating-point tolerance",
+    "inputs": [
+      "identifiability_exact.py"
+    ],
+    "bounds": {
+      "radial_directions": 6,
+      "transverse_components": 3,
+      "physical_linear_coordinates": 9,
+      "shared_nuisance_example_observations": 2,
+      "named_checks": 27
+    },
+    "non_claims": [
+      "No current htt_base implementation test was run.",
+      "No empirical data, simulation, posterior, p-value or cosmic vorticity inference is provided.",
+      "The unit disk is a declared mathematical example, not an asserted MES physical body.",
+      "General results rest on the accompanying proofs, not the number of finite checks."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "none",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T06:35:00.064725+00:00",
+    "runtime_seconds": 0.6996047219981847,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "identifiability_exact_results.json",
+      "sha256": "447224446f8da291521f6a174ac372722208994720c975699ca4b9da673f948a",
+      "kind": "result"
+    },
+    {
+      "path": "identifiability_run.log",
+      "sha256": "3b17cc0808b7632a147d92352bb644e0b01dde80ea8fc694ebd040cb72c387ff",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "name": "six_unit_directions",
+      "passed": true
+    },
+    {
+      "name": "tensor_decomposition",
+      "passed": true
+    },
+    {
+      "name": "radial_rotation_identity",
+      "passed": true
+    },
+    {
+      "name": "radial_rank_six",
+      "passed": true
+    },
+    {
+      "name": "radial_rotation_rank_zero",
+      "passed": true
+    },
+    {
+      "name": "radial_nullspace",
+      "passed": true
+    },
+    {
+      "name": "transverse_rotation_rows",
+      "passed": true
+    },
+    {
+      "name": "joint_tensor_rank_nine",
+      "passed": true
+    },
+    {
+      "name": "free_frame_spin_restores_degeneracy",
+      "passed": true
+    },
+    {
+      "name": "positive_joint_covariance",
+      "passed": true
+    },
+    {
+      "name": "nuisance_precision_identities",
+      "passed": true
+    },
+    {
+      "name": "shared_nuisance_identification",
+      "passed": true
+    },
+    {
+      "name": "independent_nuisance_loss",
+      "passed": true
+    },
+    {
+      "name": "cross_covariance_retained",
+      "passed": true
+    },
+    {
+      "name": "disk_exact_support_duality",
+      "passed": true
+    },
+    {
+      "name": "same_observation_same_gauge_hidden_sign",
+      "passed": true
+    },
+    {
+      "name": "minimum_compatible_gauge",
+      "passed": true
+    },
+    {
+      "name": "disk_noisy_support_duality",
+      "passed": true
+    },
+    {
+      "name": "noisy_minimum_gauge",
+      "passed": true
+    },
+    {
+      "name": "sharp_ellipsoid_endpoint",
+      "passed": true
+    },
+    {
+      "name": "hidden_target_kernel",
+      "passed": true
+    },
+    {
+      "name": "nonorthogonal_chart_invariance",
+      "passed": true
+    },
+    {
+      "name": "representative_not_chart_invariant",
+      "passed": true
+    },
+    {
+      "name": "signed_anchor_H_derivative",
+      "passed": true
+    },
+    {
+      "name": "signed_anchor_denominator_derivative",
+      "passed": true
+    },
+    {
+      "name": "hidden_vorticity_quadratic_shift",
+      "passed": true
+    },
+    {
+      "name": "negative_ratio_interval",
+      "passed": true
+    }
+  ],
+  "result": "implementation and finite assertion verified in the stated exact cases",
+  "residual_risks": [
+    "Finite computations verify the specified examples, not the general proofs.",
+    "No actual physical MES body, covariance, or observational tensor estimate is supplied."
+  ],
+  "input_artifacts": [
+    {
+      "path": "identifiability_exact.py",
+      "sha256": "8a4207099edf24901aefe4a8ca7358d90c03c2d79be3805547739286cdab8fd2",
+      "sha256_after": "8a4207099edf24901aefe4a8ca7358d90c03c2d79be3805547739286cdab8fd2"
+    }
+  ],
+  "declared_results": [
+    "identifiability_exact_results.json"
+  ],
+  "execution_artifacts": [
+    "identifiability_exact.py"
+  ]
+}

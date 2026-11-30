@@ -1,0 +1,41 @@
+{
+  "scope": "three finite reviewer calculations; no universal proof by testing",
+  "arithmetic": "SymPy exact rational/symbolic",
+  "sympy_version": "1.14.0",
+  "singular_matrix_realization": {
+    "status": "passed",
+    "H_shape": [
+      6,
+      6
+    ],
+    "rank_H": 3,
+    "rank_M0": 2,
+    "operator_eigenvalues": [
+      0,
+      1,
+      3
+    ],
+    "moments_reconstructed": "M0 through M3 exactly"
+  },
+  "boundary_support_dual": {
+    "status": "passed",
+    "primal_support": "0",
+    "dual_sequence": "sqrt(1+t^2)-t = 1/(sqrt(1+t^2)+t)",
+    "dual_infimum": "0",
+    "finite_attainment": false
+  },
+  "posterior_tv_saturation": {
+    "status": "passed",
+    "P": [
+      "3/4",
+      "1/4"
+    ],
+    "Q": [
+      "1/4",
+      "3/4"
+    ],
+    "TV": "1/2",
+    "log_likelihood_oscillation": "log(9)",
+    "sharp_envelope": "tanh(log(9)/4) = 1/2"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "claim_ids": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "status": "exact_finite_assertions_verified",
+  "software": {
+    "python": "3.12.14",
+    "sympy": "1.14.0"
+  },
+  "arithmetic": "exact rational and symbolic; no Monte Carlo or observation data",
+  "record_count": 24,
+  "all_passed": true,
+  "non_claims": [
+    "Not a physical posterior or HTT implementation validation",
+    "Finite examples do not prove universal theorems"
+  ],
+  "records": [
+    {
+      "name": "completion_weights",
+      "passed": true,
+      "observed": "Matrix([[3/8, 3/8]])",
+      "assertion_tested": "The two jointly admissible latent profiles have weights3/8 each."
+    },
+    {
+      "name": "three_joint_strict_tails",
+      "passed": true,
+      "observed": "Matrix([[3/8, 3/8, 3/8]])",
+      "assertion_tested": "F_ref>1/2, F_cmp>1/2 and G_F>1 are pushed forward jointly."
+    },
+    {
+      "name": "common_mass_constraint",
+      "passed": true,
+      "observed": "3/4",
+      "assertion_tested": "Sum of two exclusive tail probabilities is unknownmass3/4."
+    },
+    {
+      "name": "g_f_event_is_comparison_event",
+      "passed": true,
+      "observed": "0",
+      "assertion_tested": "The fixed-floor same-draw G_F event equals comparison-tail event."
+    },
+    {
+      "name": "intersection_zero",
+      "passed": true,
+      "observed": "Matrix([[0, 0]])",
+      "assertion_tested": "No admissible profile has both F values strictly above1/2."
+    },
+    {
+      "name": "cartesian_corner_infeasible",
+      "passed": true,
+      "observed": "3/4",
+      "assertion_tested": "Separately allowed upper endpoints violate the joint mass relation."
+    },
+    {
+      "name": "exact_dual_profile",
+      "passed": true,
+      "observed": "Matrix([[1], [0]])",
+      "assertion_tested": "Primal and dual coefficient vectors coincide for comparison event."
+    },
+    {
+      "name": "exact_dual_value",
+      "passed": true,
+      "observed": "3/8",
+      "assertion_tested": "Matching dual value certifies sharp3/8."
+    },
+    {
+      "name": "strict_tie_mass",
+      "passed": true,
+      "observed": "5/8",
+      "assertion_tested": "Changing > to >= adds known tie mass1/4 to F events."
+    },
+    {
+      "name": "floor_ratios",
+      "passed": true,
+      "observed": "[1, 3, 1/3]",
+      "assertion_tested": "Declared floor1/8 leaves all three admitted F pairs above floor."
+    },
+    {
+      "name": "both_below_floor",
+      "passed": true,
+      "observed": "1",
+      "assertion_tested": "Floor-stabilized ratio is1; raw ratio2 is a different statistic."
+    },
+    {
+      "name": "gaussian_likelihood_identity",
+      "passed": true,
+      "observed": "181/500",
+      "assertion_tested": "Direct quadratic likelihood difference equals residual·precision·shift minus half shift norm."
+    },
+    {
+      "name": "gaussian_likelihood_value",
+      "passed": true,
+      "observed": "181/500",
+      "assertion_tested": "The independently Wolfram-checked2D likelihood difference is181/500."
+    },
+    {
+      "name": "gaussian_mean_kl",
+      "passed": true,
+      "observed": "9/500",
+      "assertion_tested": "Same-covariance Gaussian KL equals9/500 for this exact shift."
+    },
+    {
+      "name": "mean_error_likelihood_envelope",
+      "passed": true,
+      "observed": "9/500 + 9*sqrt(6)/50",
+      "assertion_tested": "Sharp norm-based envelope dominates actual likelihood difference in selected2D case."
+    },
+    {
+      "name": "covariance_deformed_kl",
+      "passed": true,
+      "observed": "189/4000",
+      "assertion_tested": "Gaussian KL including covariance and mean perturbation equals189/4000."
+    },
+    {
+      "name": "covariance_kl_envelope",
+      "passed": true,
+      "observed": "4/45",
+      "assertion_tested": "C9 yields4/45 and contains actual KL in selected diagonal example."
+    },
+    {
+      "name": "covariance_scalar_derivative",
+      "passed": true,
+      "observed": "1/(lam + 1) - 1/(lam + 1)**2",
+      "assertion_tested": "Derivative used in general covariance KL bound is algebraically exact."
+    },
+    {
+      "name": "posterior_tv_derivative",
+      "passed": true,
+      "observed": "(kk - mean**2)/(mean**2*(kk - 1))",
+      "assertion_tested": "Envelope derivative changes sign at sqrt(K), K>1."
+    },
+    {
+      "name": "posterior_tv_maximum",
+      "passed": true,
+      "observed": "(-2*sqrt(kk) + kk + 1)/(kk - 1)",
+      "assertion_tested": "Algebraic optimum is tanh(log(K)/4)."
+    },
+    {
+      "name": "posterior_tv_attained",
+      "passed": true,
+      "observed": "(Matrix([[1/4, 3/4]]), 1/2)",
+      "assertion_tested": "Two-atom prior attains the sharp TV envelope at likelihood ratio range[1,9]."
+    },
+    {
+      "name": "event_band_sharp_with_tie",
+      "passed": true,
+      "observed": "(1/2, 3/4, 1/4)",
+      "assertion_tested": "A strict-tail tie moved by1/16 saturates the closed-boundary-band bound."
+    },
+    {
+      "name": "duplicate_likelihood_spurious_support",
+      "passed": true,
+      "observed": "4/9",
+      "assertion_tested": "Independent product of duplicate binary views assigns4/9 to impossible unequal-view states."
+    },
+    {
+      "name": "signed_anchor_difference_identity",
+      "passed": true,
+      "observed": "-(uu*yy - vv*xx)/(uu*vv)",
+      "assertion_tested": "Ratio-error decomposition under positive nonzero anchor; numerator may be signed."
+    }
+  ]
+}

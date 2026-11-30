@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "claim_id": "HTT_MATRIX_MOMENT_CERTIFICATE",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "moment_exact_checks.py",
+    "--output",
+    "run_exact/MOMENT_EXACT_RESULTS.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Finite exact discriminators for a one-step matrix Hausdorff completion certificate, affine screen transport, singular failure, and shared M0..M6/B3/B4 nonidentifiability.",
+    "coefficient_domain": "Q and exact symbolic log(2)",
+    "conventions": "Hermitian matrices, block indices0..3, dimensionless log-temperature; physical matrix screen p=2",
+    "inputs": [
+      "three atoms -1,0,2 with noncommuting positive rank-one2x2 weights",
+      "uniform[0,1] moments throughdegree6",
+      "coefficient parts of(z-1)^7(z-8)(z-16)"
+    ],
+    "bounds": {
+      "max_moment_degree": 7,
+      "screen_dimension": 2,
+      "random_sampling": false
+    },
+    "non_claims": [
+      "No native R151 data checked",
+      "No numerical SDP solver validated",
+      "No scientific detection or source qualification",
+      "Finite checks do not prove universal theorems"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T06:34:59.430862+00:00",
+    "runtime_seconds": 0.769769,
+    "exit_status": 1,
+    "status": "failed",
+    "timeout_seconds": 45.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 40,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [
+      "run_exact/MOMENT_EXACT_RESULTS.json"
+    ],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "moment_exact_checks.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "moment_exact_checks.py",
+      "sha256": "3438a804c7fa82a13603c949f2d6f5d4cefc84de0602020046e1bc4f41ebb7b7",
+      "sha256_after": "3438a804c7fa82a13603c949f2d6f5d4cefc84de0602020046e1bc4f41ebb7b7"
+    }
+  ],
+  "output_directory": "run_exact",
+  "declared_results": [
+    "run_exact/MOMENT_EXACT_RESULTS.json"
+  ],
+  "outputs": [
+    {
+      "path": "run_exact/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "run_exact/stderr.txt",
+      "sha256": "248b8185696a59f4de0e563e25d0f1ce94ecf80e207f5f259c0ef34f0f6f9dbc",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": false
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": false
+    }
+  ],
+  "result": "Run failed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget.",
+    "Declared results were not produced: run_exact/MOMENT_EXACT_RESULTS.json",
+    "A nonzero exit under an address-space cap does not by itself show whether the cap was reached."
+  ]
+}

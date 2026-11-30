@@ -1,0 +1,191 @@
+{
+  "scope": "exact finite mathematical checks; no native HTT execution or real-data inference",
+  "arithmetic": "SymPy exact rational/symbolic",
+  "python_version": "3.12.14",
+  "sympy_version": "1.14.0",
+  "records": [
+    {
+      "id": "MM01",
+      "passed": true,
+      "assertion_tested": "Noncommuting positive 2x2 atom weights realize exact H3/J3 Gram factors."
+    },
+    {
+      "id": "MM02",
+      "passed": true,
+      "assertion_tested": "The 8x8 block Hankel matrix has exact rank 3, including singular directions."
+    },
+    {
+      "id": "MM03",
+      "passed": true,
+      "assertion_tested": "The matrix witness is not a commuting scalar-weight example."
+    },
+    {
+      "id": "MM04",
+      "passed": true,
+      "assertion_tested": "Every exact kernel vector of H3 is annihilated by J3."
+    },
+    {
+      "id": "MM05",
+      "passed": true,
+      "assertion_tested": "The quotient construction recovers the self-adjoint multiplication operator diag(-1,0,2)."
+    },
+    {
+      "id": "MM06",
+      "passed": true,
+      "assertion_tested": "All three polynomial shift identities T V_j=V_(j+1) hold exactly."
+    },
+    {
+      "id": "MM07",
+      "passed": true,
+      "assertion_tested": "The reconstructed operator reproduces every supplied matrix moment through degree 7."
+    },
+    {
+      "id": "MM08",
+      "passed": true,
+      "assertion_tested": "Both interval localizers factor with nonnegative diagonal factors on [-1,2]."
+    },
+    {
+      "id": "MM09",
+      "passed": true,
+      "assertion_tested": "Singular Schur leading blocks satisfy exact range conditions and pin a unique seventh matrix moment for the three-atom witness."
+    },
+    {
+      "id": "MM10",
+      "passed": true,
+      "assertion_tested": "Uniform[0,1] moments through degree6 have sharp seventh-moment endpoints 153/1225 and613/4900."
+    },
+    {
+      "id": "MM11",
+      "passed": true,
+      "assertion_tested": "The seventh-moment interval is nondegenerate, width1/4900, with the uniform law strictly inside."
+    },
+    {
+      "id": "MM12_1",
+      "passed": true,
+      "assertion_tested": "Direct moment transformation agrees with the affine block-Hankel congruence for sign(alpha)=1"
+    },
+    {
+      "id": "MM13_1",
+      "passed": true,
+      "assertion_tested": "Both affine interval endpoint identities preserve or swap the correct localizer on sign change."
+    },
+    {
+      "id": "MM12_2",
+      "passed": true,
+      "assertion_tested": "Direct moment transformation agrees with the affine block-Hankel congruence for sign(alpha)=-1"
+    },
+    {
+      "id": "MM13_2",
+      "passed": true,
+      "assertion_tested": "Both affine interval endpoint identities preserve or swap the correct localizer on sign change."
+    },
+    {
+      "id": "MM14",
+      "passed": true,
+      "assertion_tested": "M0=1,M1=...=M5=0,M6=1 gives PSD H3 with all lower Hankel minors PSD."
+    },
+    {
+      "id": "MM15",
+      "passed": true,
+      "assertion_tested": "The missing kernel condition fails for every possible M7, so no interval extension exists."
+    },
+    {
+      "id": "MM16",
+      "passed": true,
+      "assertion_tested": "An arbitrarily small negative perturbation along a PSD kernel destroys positivity."
+    },
+    {
+      "id": "MM17",
+      "passed": true,
+      "assertion_tested": "Positive/negative coefficient parts define two normalized positive rational atomic laws."
+    },
+    {
+      "id": "MM18",
+      "passed": true,
+      "assertion_tested": "The laws match every monomial in v=u/ln2 through degree6."
+    },
+    {
+      "id": "MM19",
+      "passed": true,
+      "assertion_tested": "The same laws also match the independent physical exponential moments B3 and B4."
+    },
+    {
+      "id": "MM20",
+      "passed": true,
+      "assertion_tested": "Their seventh power moment and H(1) differ exactly, hence the Rayleigh–Jeans leading spectrum differs."
+    },
+    {
+      "id": "MM21",
+      "passed": true,
+      "assertion_tested": "A fixed nonzero polarized positive coherency matrix embeds both laws into the physical real 2x2 screen."
+    },
+    {
+      "id": "MM22_plus",
+      "passed": true,
+      "assertion_tested": "Both full-carrier completions admit exact positive interval-Hankel sum decompositions on v∈[0,9]."
+    },
+    {
+      "id": "MM22_minus",
+      "passed": true,
+      "assertion_tested": "Both full-carrier completions admit exact positive interval-Hankel sum decompositions on v∈[0,9]."
+    },
+    {
+      "id": "MM23",
+      "passed": true,
+      "assertion_tested": "Zero mass yields the zero moment certificate, requiring no mean-center division."
+    },
+    {
+      "id": "MM24",
+      "passed": true,
+      "assertion_tested": "The scalar majorant u²≤u on[0,1] yields the matrix upper bound M2≼M1 after positive-measure integration."
+    }
+  ],
+  "count": 27,
+  "all_passed": true,
+  "uniform_seventh_interval": [
+    "153/1225",
+    "613/4900"
+  ],
+  "carrier_counterexample": {
+    "coefficients": [
+      "-128",
+      "920",
+      "-2857",
+      "4991",
+      "-5341",
+      "3563",
+      "-1435",
+      "317",
+      "-31",
+      "1"
+    ],
+    "positive_mass": "9792",
+    "u_support": "j log(2), j=0,...,9",
+    "positive_weights": [
+      "0",
+      "115/1224",
+      "0",
+      "4991/9792",
+      "0",
+      "3563/9792",
+      "0",
+      "317/9792",
+      "0",
+      "1/9792"
+    ],
+    "negative_weights": [
+      "2/153",
+      "0",
+      "2857/9792",
+      "0",
+      "5341/9792",
+      "0",
+      "1435/9792",
+      "0",
+      "31/9792",
+      "0"
+    ],
+    "M7_difference": "(3675/68)*log(2)^7 * R",
+    "H1_difference": "(7/816)*R"
+  }
+}
