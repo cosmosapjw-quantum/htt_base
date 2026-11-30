@@ -1,0 +1,15 @@
+{
+  "code": "Clear[rho,lam]; ff[x_] := 1/(1+x)-1+Log[1+x]; deriv = FullSimplify[D[ff[-rho]-ff[rho],rho]-4 rho^2/(1-rho^2)^2,0<rho<1]; aa=DiagonalMatrix[{5/4,4/5}]; vv={1/5,-1/10}; fkl=(Tr[Inverse[aa]]-2+Log[Det[aa]]+vv.Inverse[aa].vv)/2; rkl=(Tr[aa]-2-Log[Det[aa]]+vv.vv)/2; bound=FullSimplify[ff[-1/4]+(1/20)/(2 (1-1/4))]; cc={{4,1},{1,1}}; row={1,-1}; noisefree=row.{{1,1},{1,1}}.row; <|\"derivative_residual\"->deriv,\"forward_KL\"->fkl,\"reverse_KL\"->rkl,\"sharp_bound_example\"->bound,\"shared_nuisance_variance\"->row.cc.row,\"exact_common_noise_variance\"->noisefree,\"all_checks\"->And[deriv===0,fkl===189/4000,rkl===1/20,FullSimplify[bound-(11/30+Log[3/4])]===0,row.cc.row===3,noisefree===0]|>",
+  "timeConstraint": 60,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Out[1]= <|\"derivative_residual\" -> 0, \"forward_KL\" -> 189/4000, \"reverse_KL\" -> 1/20, \"sharp_bound_example\" -> 11/30 - Log[4/3], \"shared_nuisance_variance\" -> 3, \"exact_common_noise_variance\" -> 0, \"all_checks\" -> True|>"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "scope": "six exact finite assertions; alternative CAS"
+}
