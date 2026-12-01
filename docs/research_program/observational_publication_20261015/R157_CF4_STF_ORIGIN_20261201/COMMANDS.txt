@@ -1,0 +1,8 @@
+All with PYTHONPATH=. taskset -c 0-7. Inputs are local; no download.
+python3 -m scripts.r157.input_audit --output $D/A0/INPUT_AUDIT.json
+python3 -m scripts.r157.stf_windows --output $D/A2/STF_WINDOWS.json
+python3 -m scripts.r157.sensitivity --output $D/A2/SENSITIVITY.json
+python3 -m scripts.r157.sdss_mocks reduce --archive <2M++>/mocks.tar.gz --output /mnt/extdrive/htt_downloads/htt_r157/SDSS_MOCK_WINDOWS.npz --workers 6
+python3 -m scripts.r157.sdss_mocks summarize --reduced /mnt/extdrive/htt_downloads/htt_r157/SDSS_MOCK_WINDOWS.npz --output $D/A1/SDSS_MOCKS.json
+python3 -m scripts.r157.external_checks --outdir $D
+python3 -m pytest -q tests/r157 tests/r156
