@@ -27,7 +27,7 @@ Rules for this round.
 | Repository | Branch | Head |
 |---|---|---|
 | bass | `research/r155-cloud-convergent-closure-20261201` | `c8034749` (base `4f429764`) |
-| htt_base | `research/r155-cloud-convergent-closure-20261201` | see `git log`; base `3a21b92c` |
+| htt_base | `research/r155-cloud-convergent-closure-20261201` | record commit `c1b01727`, then the push record (`PUSH_RECORD.json`); base `3a21b92c` |
 | rec_bianchi, rei_bianchi | unchanged | `bd301edd`, `38fa3f39` |
 
 ```sh
@@ -91,7 +91,8 @@ the Galactic plane: stop and record it.
 
 Runs to make: Commander and SMICA; mask threshold 0.8, 0.9, 0.95; beam 440 and 600
 arcmin; for n = 3 also `--nside 32 --fwhm-arcmin 220` (the 440 arcmin beam keeps only
-l <= 21 of that template); the fiducial C_l with l = 2..5 scaled by 0.8 and 1.2 (edit a
+l <= 21 of that template; at N_side 32 the covariance is a dense matrix of about 10^4
+rows, so check the memory first); the fiducial C_l with l = 2..5 scaled by 0.8 and 1.2 (edit a
 copy of the theory table) to show the dependence on the assumed spectrum.
 
 Record per case: `delta_95`, `shear_norm_95`, the expected band, the coverage, the null
