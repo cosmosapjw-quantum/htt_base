@@ -1,2 +1,3 @@
 cd /mnt/extdrive/workdir/r159_cf4_audit_sparse_20261201
 env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 HTT_ANALYSIS_BACKEND=numpy OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 taskset -c 0-7 /home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python -B scripts/r159/baseline.py
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 HTT_ANALYSIS_BACKEND=numpy OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 taskset -c 0-7 /home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python -B scripts/r159/covariance.py
