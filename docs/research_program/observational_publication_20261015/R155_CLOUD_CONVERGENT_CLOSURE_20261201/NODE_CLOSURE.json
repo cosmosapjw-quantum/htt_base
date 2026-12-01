@@ -1,0 +1,565 @@
+{
+ "schema": "htt.r155.node_closure/1",
+ "source_dag_sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+ "evidence_sha256": {
+  "COMMANDER_TENSOR.json": "d7b0d01d85366c838a54beb67bb374b5f755147dfd64bc9da9aeeb4eb4c9510a",
+  "NULL_TREATMENT.json": "85aba414688d4f7a217fc6424bed5af414c616538fc258ae88f659b38880dae3",
+  "REGULAR_OPTICS.json": "86c923cbcd9d54b812642c0ddaf2f2870a99317d0b2fe9a57dbaa60a9fa06b22",
+  "P1_ANCHOR.json": "83f3decbb4daa46b466d8fa1d5eeecfedf43f1008ea92d7c10794d1fe7d36883"
+ },
+ "node_count": 60,
+ "edge_count": 129,
+ "new_nodes": 0,
+ "canonical_states_changed": 0,
+ "disposition_counts": {
+  "unchanged_completed": 18,
+  "acceptance_review": 11,
+  "local_data_analysis": 13,
+  "ceiling_closed": 9,
+  "not_needed_for_result": 1,
+  "drafting": 8
+ },
+ "scope": "Dispositions are proposals for the regular homogeneous (Bianchi) class. They change no canonical state; acceptance is the owner's decision after local replication.",
+ "nodes": [
+  {
+   "id": "E0",
+   "paper": "COMMON",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "E1",
+   "paper": "COMMON",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "E2",
+   "paper": "COMMON",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "E3",
+   "paper": "COMMON",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "X01",
+   "paper": "COMMON",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "X02",
+   "paper": "COMMON",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "comparator rows for P5: Saadeh et al. 2016 (regular tensor 1.0e-6 with a free twist; closed case not fitted), Pontzen and Challinor 2011 (linear modes, near-isotropic epochs in all types)",
+   "remaining": "append the rows when P5 is drafted",
+   "next_owner": "local"
+  },
+  {
+   "id": "X03",
+   "paper": "COMMON",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "S01",
+   "paper": "P1",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "S02",
+   "paper": "P1",
+   "canonical_state": "blocked_input",
+   "disposition": "acceptance_review",
+   "r155_evidence": "P1_ANCHOR.json: the 2048 registered draws with weight 1/2048 evaluated at the physical anchor by the P1 functions; the other sectors keep unknown mass one",
+   "remaining": "local replication with the registered runner",
+   "next_owner": "owner"
+  },
+  {
+   "id": "S03",
+   "paper": "P1",
+   "canonical_state": "pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "anchor part done: four anchor variants give least scores 393 to 772; a declared floor binds only above 459, so the depth contrast equals the plain ratio for every declared floor",
+   "remaining": "depth and selection sensitivity need the CF4 source",
+   "next_owner": "local"
+  },
+  {
+   "id": "S04",
+   "paper": "P1",
+   "canonical_state": "pending",
+   "disposition": "acceptance_review",
+   "r155_evidence": "an outer interval from actual data exists for the regular sector",
+   "remaining": "owner decision on the scoped interval",
+   "next_owner": "owner"
+  },
+  {
+   "id": "S05",
+   "paper": "P1",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "none",
+   "remaining": "after S02 to S04",
+   "next_owner": "owner"
+  },
+  {
+   "id": "S06",
+   "paper": "P1",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "none",
+   "remaining": "after S05",
+   "next_owner": "owner"
+  },
+  {
+   "id": "L01",
+   "paper": "P2",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "L02",
+   "paper": "P2",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "L03",
+   "paper": "P2",
+   "canonical_state": "pending",
+   "disposition": "acceptance_review",
+   "r155_evidence": "NULL_TREATMENT.json: the temperature block of the bank is adequate in scope (mean chi2 7.8 on 5); the polarization blocks are not exchangeable with the observation (mean chi2 210 and 2277)",
+   "remaining": "the bank holds CMB and noise only: a foreground-residual law is not simulated",
+   "next_owner": "owner"
+  },
+  {
+   "id": "L04",
+   "paper": "P2",
+   "canonical_state": "pending",
+   "disposition": "acceptance_review",
+   "r155_evidence": "NULL_TREATMENT.json: seven-view scan rank 3/301 centred, 49/301 about zero, 38/301 with a free amplitude; temperature view upper count 287/301, lower count 15/301",
+   "remaining": "local replication; the reading is a robust negative",
+   "next_owner": "owner"
+  },
+  {
+   "id": "L05",
+   "paper": "P2",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "none",
+   "remaining": "robust negative or null reading after L04",
+   "next_owner": "owner"
+  },
+  {
+   "id": "L06",
+   "paper": "P2",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "none",
+   "remaining": "after L05",
+   "next_owner": "owner"
+  },
+  {
+   "id": "H01",
+   "paper": "P3",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "H02",
+   "paper": "P3",
+   "canonical_state": "pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "method, calibration and velocity covariance model",
+   "next_owner": "local"
+  },
+  {
+   "id": "H03",
+   "paper": "P3",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "H04",
+   "paper": "P3",
+   "canonical_state": "pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "REGULAR_OPTICS.json: a regular homogeneous shear gives an apparent STF norm below 1.83e-05 in the CF4 windows; the apparent amplitude is at least 459 times larger in every draw",
+   "remaining": "peculiar-velocity and survey alternatives",
+   "next_owner": "local"
+  },
+  {
+   "id": "H05",
+   "paper": "P3",
+   "canonical_state": "pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "comparison with the 2025-26 CF4 analyses",
+   "next_owner": "local"
+  },
+  {
+   "id": "H06",
+   "paper": "P3",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "none",
+   "remaining": "after H05",
+   "next_owner": "owner"
+  },
+  {
+   "id": "V01",
+   "paper": "P4",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "V02",
+   "paper": "P4",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "V03",
+   "paper": "P4",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "V04",
+   "paper": "P4",
+   "canonical_state": "pending",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "dipole law d = b - (4/5) Q b (BASS AUDIT.json A7): the global-tilt column differs from the local-boost column by |Q| < 3.4e-5",
+   "remaining": "state the non-identifiability",
+   "next_owner": "owner"
+  },
+  {
+   "id": "V05",
+   "paper": "P4",
+   "canonical_state": "pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "radio inference as a kinematic test",
+   "next_owner": "local"
+  },
+  {
+   "id": "V06",
+   "paper": "P4",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "non-identifiability statement above",
+   "remaining": "after V05",
+   "next_owner": "owner"
+  },
+  {
+   "id": "B01",
+   "paper": "P5",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "B02",
+   "paper": "P5",
+   "canonical_state": "pending",
+   "disposition": "acceptance_review",
+   "r155_evidence": "regular atlas (R154 C1), twisted VII_0 / VII_h templates to l = 48 (BASS TWIST_TEMPLATES.npz), corrections measured as powers of the structure scale",
+   "remaining": "local replication",
+   "next_owner": "owner"
+  },
+  {
+   "id": "B03",
+   "paper": "P5",
+   "canonical_state": "pending",
+   "disposition": "acceptance_review",
+   "r155_evidence": "quadrupole regime evaluated on the actual vector (exact on the cut sky); twisted regime: temperature likelihood with free orientation and handedness (htt/obsstat/lowl_template.py), validated on synthetic skies (TWISTED_SYNTHETIC.json)",
+   "remaining": "twisted regime on the actual map: scripts/r155/twisted_limit.py in data mode",
+   "next_owner": "local"
+  },
+  {
+   "id": "B04",
+   "paper": "P5",
+   "canonical_state": "pending",
+   "disposition": "acceptance_review",
+   "r155_evidence": "one tensor class in the quadrupole regime; shape sets per type; ln B <= 0 for every prior width; coverage of the 95 % limit at least 0.987",
+   "remaining": "local replication",
+   "next_owner": "owner"
+  },
+  {
+   "id": "B05",
+   "paper": "P5",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "limits for every type in COMMANDER_TENSOR.json",
+   "remaining": "draft after the local replication and the twisted run",
+   "next_owner": "owner"
+  },
+  {
+   "id": "K01",
+   "paper": "P6",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "K02",
+   "paper": "P6",
+   "canonical_state": "completed_scoped",
+   "disposition": "unchanged_completed",
+   "r155_evidence": "completed in scope before R155",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "K03",
+   "paper": "P6",
+   "canonical_state": "pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "nonradial observables and covariance",
+   "next_owner": "local"
+  },
+  {
+   "id": "K04",
+   "paper": "P6",
+   "canonical_state": "pending",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "REGULAR_OPTICS.json: for z <= 2.461 the drift is below 0.000185 micro-arcsec per year and the distance-modulus quadrupole below 3.2e-05 mag",
+   "remaining": "fit of the available modes as a null test",
+   "next_owner": "local"
+  },
+  {
+   "id": "K05",
+   "paper": "P6",
+   "canonical_state": "pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "combination of sectors as a null test",
+   "next_owner": "local"
+  },
+  {
+   "id": "K06",
+   "paper": "P6",
+   "canonical_state": "pending",
+   "disposition": "drafting",
+   "r155_evidence": "none",
+   "remaining": "after K05",
+   "next_owner": "owner"
+  },
+  {
+   "id": "SQ-CF4",
+   "paper": "P3",
+   "canonical_state": "ready_scoped",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "2M++ conventions from the release README recorded in DATA_PREPARATION.json",
+   "remaining": "existing jobs cf4_overlap, cf4_kband, cf4_twompp, cf4_joint",
+   "next_owner": "local"
+  },
+  {
+   "id": "SQ-GAIA",
+   "paper": "P6",
+   "canonical_state": "ready_scoped",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "gaia_replay, gaia_agn_split, gaia_frame",
+   "next_owner": "local"
+  },
+  {
+   "id": "SQ-RADIO",
+   "paper": "P4",
+   "canonical_state": "ready_scoped",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "existing jobs radio_c1, radio_racs",
+   "next_owner": "local"
+  },
+  {
+   "id": "SQ-FRAME",
+   "paper": "COMMON",
+   "canonical_state": "ready_scoped",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "frame registry jobs",
+   "next_owner": "local"
+  },
+  {
+   "id": "SQ-P1-ANCHOR",
+   "paper": "P1",
+   "canonical_state": "blocked_physical_anchor",
+   "disposition": "acceptance_review",
+   "r155_evidence": "COMMANDER_TENSOR.json: tensor posterior from the actual Commander temperature quadrupole with the FFP10 bank; shear norm 1.83e-05 (95 %), Sigma:Sigma/6 < 5.6e-11. P1_ANCHOR.json: the P1 functions at this anchor give strict mass one in all four windows, least score 459, regular share of the apparent amplitude at most 0.22%",
+   "remaining": "the anchor bounds the regular homogeneous sector and comes from an independent source, not from the selected 274-row source; tilt, vorticity and inhomogeneity keep their unknown mass",
+   "next_owner": "owner"
+  },
+  {
+   "id": "SQ-CMB-NULL",
+   "paper": "P2",
+   "canonical_state": "blocked_source",
+   "disposition": "acceptance_review",
+   "r155_evidence": "temperature block: bank mean within 1.7 standard errors of zero, chi2 1.10 on 5; E and B blocks: bank means at up to 11.6 and 38.6 standard errors; B chi2 40.8 centred, 17.9 uncentred. NULL_TREATMENT.json: B view rank 1/301 centred, 14/301 about zero, 10/301 with a free amplitude of the bank mean",
+   "remaining": "temperature null usable in scope; the l = 2 polarization null is not exchangeable with the observation and needs a nuisance model of the common systematics. Not needed for the regular quadrupole: a noise-free E quadrupole improves the tensor error by 2.7 %",
+   "next_owner": "local"
+  },
+  {
+   "id": "SQ-PHOTON-FLUX",
+   "paper": "P2",
+   "canonical_state": "blocked_source",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "regular class: photon flux zero (L(S) = 0), pi/E = (8/15) g_T Sigma0 with norm below 1.9e-5",
+   "remaining": "none for the regular class",
+   "next_owner": "none"
+  },
+  {
+   "id": "SQ-LIE-FLUX",
+   "paper": "P5",
+   "canonical_state": "blocked_source",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "L(S) = 0: no normal flux in the regular class",
+   "remaining": "none",
+   "next_owner": "none"
+  },
+  {
+   "id": "SQ-OPTICAL",
+   "paper": "COMMON",
+   "canonical_state": "pending_conditional",
+   "disposition": "acceptance_review",
+   "r155_evidence": "REGULAR_OPTICS.json: first-order kernels K_L(z), K_D(z) with K_L(0) = -1, K_D(0) = 1, one tensor for distance and drift, finite-z remainder tabulated; checked against exact null rays (tests/r155/test_r155_regular_optics.py)",
+   "remaining": "regular class only; one run of the R100 ray tracer on the regular history as a code check; the held-out comparison is the local null test",
+   "next_owner": "owner"
+  },
+  {
+   "id": "SQ-CROSS-COV",
+   "paper": "COMMON",
+   "canonical_state": "pending_dependency",
+   "disposition": "not_needed_for_result",
+   "r155_evidence": "the regular signal is below every probe but the CMB, so no cross-probe covariance enters its limit",
+   "remaining": "needed only for an empirical joint null",
+   "next_owner": "none"
+  },
+  {
+   "id": "SQ-NATIVE",
+   "paper": "P5",
+   "canonical_state": "blocked_external",
+   "disposition": "acceptance_review",
+   "r155_evidence": "independent scalar system against the solver: 1.3e-5 (g_T), 7.7e-7 (g_E); ten types share the transfer to 2e-4; convention checked through healpy and the R105 design; R154 F0 to F3",
+   "remaining": "the node text says 'external' (R149 allows internal qualification); decaying and vorticity modes are not qualified here",
+   "next_owner": "owner"
+  },
+  {
+   "id": "PHY-01",
+   "paper": "CROSS",
+   "canonical_state": "theory_verified_physical_data_pending",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "apparent Hubble quadrupole norm of the regular class below 1.83e-05",
+   "remaining": "none for the regular class",
+   "next_owner": "none"
+  },
+  {
+   "id": "PHY-02",
+   "paper": "CROSS",
+   "canonical_state": "theory_verified_physical_data_pending",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "photon stress and normal flux bounded as in SQ-PHOTON-FLUX",
+   "remaining": "none for the regular class",
+   "next_owner": "none"
+  },
+  {
+   "id": "PHY-03",
+   "paper": "CROSS",
+   "canonical_state": "theory_verified_physical_data_pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "dipole law of V04",
+   "remaining": "kinematic relation tested on the radio sample",
+   "next_owner": "local"
+  },
+  {
+   "id": "PHY-04",
+   "paper": "CROSS",
+   "canonical_state": "theory_verified_physical_data_pending",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "an isotropic twist is exact FLRW (S = 0); only the anisotropic part of N is physical and its curvature is below 3.5e-05",
+   "remaining": "none for the regular class",
+   "next_owner": "none"
+  },
+  {
+   "id": "PHY-05",
+   "paper": "CROSS",
+   "canonical_state": "theory_verified_physical_data_pending",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "the rank of L matters only for a net flux; the regular class has none",
+   "remaining": "none for the regular class",
+   "next_owner": "none"
+  },
+  {
+   "id": "PHY-06",
+   "paper": "CROSS",
+   "canonical_state": "theory_verified_physical_data_pending",
+   "disposition": "ceiling_closed",
+   "r155_evidence": "frame rotation and l = 4 terms measured: 0.55 s (l = 3), up to 1.3 s (B), 0.3 s^2 (l = 4), with s below 6e-3 at the limit",
+   "remaining": "none for the regular class",
+   "next_owner": "none"
+  },
+  {
+   "id": "PHY-07",
+   "paper": "CROSS",
+   "canonical_state": "theory_verified_physical_data_pending",
+   "disposition": "local_data_analysis",
+   "r155_evidence": "none",
+   "remaining": "design-rank property on the CF4 sample",
+   "next_owner": "local"
+  }
+ ]
+}

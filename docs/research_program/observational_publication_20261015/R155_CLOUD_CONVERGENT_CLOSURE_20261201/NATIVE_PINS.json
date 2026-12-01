@@ -1,0 +1,110 @@
+{
+ "schema": "htt.r155.native_pins/1",
+ "date": "2026-12-01",
+ "repositories": {
+  "bass": {
+   "branch": "research/r155-cloud-convergent-closure-20261201",
+   "head": "c80347491ee46a0042cf00726135fc058bccb455",
+   "base": "4f429764c05b4477508cc10dc520f0e23831bc06",
+   "base_note": "R154 F0-1 on research/r109-native-nonlinear-sky-20261124"
+  },
+  "rec_bianchi": {
+   "changed_in_r155": false,
+   "binary_built_from": "b4e5017f0700fab4682c903fec8dae453836f406",
+   "local_merge": "bd301edd03a97014801fe735644ee09213ac3f27",
+   "rust_tree_identical_to_local_merge": true
+  },
+  "rei_bianchi": {
+   "changed_in_r155": false,
+   "binary_built_from": "bf254cea4609571b22f29c6758090be6116d7d84",
+   "local_merge": "38fa3f3920b1b8f45a6b790b36b1143c4da4a285",
+   "rust_tree_identical_to_local_merge": true
+  },
+  "htt_base": {
+   "branch": "research/r155-cloud-convergent-closure-20261201",
+   "base": "3a21b92c174eb86bb9b22816f8faf2f361241d6b",
+   "base_note": "R154 external audit handoff; the head is the commit that adds this file"
+  }
+ },
+ "binaries": {
+  "bass_used_for_all_solver_runs": {
+   "sha256": "982c642db95515aca04d8f85443d9aee3259b0b5cba9cc76ce62bff913de4b87",
+   "built_from": "bass base (4f429764)"
+  },
+  "bass_rebuilt_after_r155_edits": {
+   "sha256": "48d5d358b627bc7ff796fad9974afbb1f64d3058a587b692755d2bd71c567edc",
+   "legacy_identity": "14 of 14 cases identical to the binary above",
+   "massive_replay": "eight data files byte-identical; run.txt gains the key massive_scope"
+  },
+  "rec_early_history": {
+   "sha256": "59146f3c903a052450b66646c28b74783c9470ed3be941368b51c0cd04c678af"
+  },
+  "rei_bass_ionization": {
+   "sha256": "c15bb173e823f09d2ff716ff701a5b939720da152ec9c7829f42e6cdb1467a35"
+  }
+ },
+ "inputs": {
+  "rec_history_sha256": "c7c113af50fd49e7937a3bfef15ac2e295fe51cc161e83196bc921e0f02c98ce",
+  "rei_ax08_sha256": "43aaff01ec6f73cca9c16b66ab1ae9839aecfb69a72bc05d9c13f0dc3524c0b6",
+  "commander_inputs_npz_sha256": "6eea6265f23b3e8df48ba37cd150e088edd699108fee0388b5739fffbfc0bcfb",
+  "p1_arrays_npz_sha256": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+  "integrated_dag_sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+  "network_transfers": 0,
+  "component_fits_npz_sha256": "ee91837fa9ddff9fc8b73716f9259d00d788b618491f43f7f4e3e1fe137abf43"
+ },
+ "tests": {
+  "bass_cargo_test_release_locked": {
+   "suites": 41,
+   "passed": 327,
+   "failed": 0
+  },
+  "htt_base_pytest_tests_r155": {
+   "passed": 51,
+   "failed": 0,
+   "command": "PYTHONPATH=.:htt:htt/src python3 -m pytest tests/r155 -q -p no:cacheprovider",
+   "files": {
+    "test_r155_bianchi_quadrupole.py": 28,
+    "test_r155_regular_optics.py": 11,
+    "test_r155_lowl_template.py": 12
+   }
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "healpy": "1.20.1",
+  "rustc": "1.97.0",
+  "cpu_cores": 2
+ },
+ "record_files_sha256": {
+  "COMMANDER_TENSOR.json": "d7b0d01d85366c838a54beb67bb374b5f755147dfd64bc9da9aeeb4eb4c9510a",
+  "COMPONENT_CHECK.json": "f5a6ba1676bef74eeb4db7cbac0fc4ae1ebc9a1758e3bc67885fb8ed7eeb8e6a",
+  "DATA_PREPARATION.json": "7a34891450fa588a4758f8a889c8db0dfbaef85828c67d96588677445b3d9a58",
+  "NODE_CLOSURE.json": "cd14979937e82f6379af2ff823f9653aea9ecf15c6606b180052e416dacb5480",
+  "NULL_TREATMENT.json": "85aba414688d4f7a217fc6424bed5af414c616538fc258ae88f659b38880dae3",
+  "P1_ANCHOR.json": "83f3decbb4daa46b466d8fa1d5eeecfedf43f1008ea92d7c10794d1fe7d36883",
+  "REGULAR_HISTORY.json": "55031c012569ae8ecc1e03f9bcc0f2ca6437e4cd983d7eb1ff178cae7e5b5910",
+  "REGULAR_OPTICS.json": "86c923cbcd9d54b812642c0ddaf2f2870a99317d0b2fe9a57dbaa60a9fa06b22",
+  "TRANSFER.json": "eae267df142222e79a5be561e8cabc6dc5c715902ffac7621f671d835bdc961a",
+  "TWIST.json": "b8b3a465a5e94d06a6641f80ae82d536dd80db7730e2ca8a1b4c3f5d0858c1a6",
+  "TWISTED_SYNTHETIC.json": "a1488a3b345dba0363fc79f4abcacbe665bc8a5c6a4d115b938f63850d87bd24",
+  "TWIST_TEMPLATES.npz": "24a5706cb32ce4b1cdefe56b55f57afd6ab581f1e6dd6d736e1d9e551f154045"
+ },
+ "source_files_sha256": {
+  "htt/obsstat/bianchi_quadrupole.py": "ec73592282e39969426474ca759dc8b3770acee2be18ad6ed70211f162f6fc8e",
+  "htt/obsstat/lowl_template.py": "695a1dfe645bd6071a34225f9adc6c819041382ba92798e3548f5c05432bd376",
+  "htt/obsstat/regular_optics.py": "4392c1287e97e43b1317a0e8e70d25826ec115b368ed12f3cc3be007d0a5127c",
+  "scripts/r155/commander_tensor.py": "446d6cda9cd2be209d157bf3273cb5d1a0043035bb4025ad15ae19cf84a6165b",
+  "scripts/r155/component_check.py": "44aa7775ff1888acd94bb833a5e1776740901baa387987344fcc4ff651505d54",
+  "scripts/r155/node_closure.py": "a9b4a0f36c1555931b184119eace47028227ccd1df174d139dae7e6d72fd3823",
+  "scripts/r155/null_treatment.py": "01013a10cf036ada46367e1faadaa14d6442040280ff6fcea2687b2d6289a24c",
+  "scripts/r155/p1_anchor.py": "3d61622d7b542393b23b139fbed77c3676969ca2f63c206c3f6c3484da9d2d84",
+  "scripts/r155/regular_optics.py": "b0a05c57ef546f70531ba339af21cf8dfe49411c5b648ed71093f656b5db402a",
+  "scripts/r155/twisted_limit.py": "d901f87373abb383fbc307627a22897669f5817143b8f8c11e9379370dd6d1ed",
+  "tests/r155/test_r155_bianchi_quadrupole.py": "03db6b5810c4a9d2286f529ec6011c1f6f38070bac4a2d94a2c23abe0f712d49",
+  "tests/r155/test_r155_lowl_template.py": "6394be0efbbc441eb3f89e434c8dc098b859fb3c9553a8d25172aeec0b5223ff",
+  "tests/r155/test_r155_regular_optics.py": "abf625abe382699c460e7b48901cd75c20a162194769a0a197dc3f1900911c98"
+ },
+ "review": "No independent session reviewed this round. Checks use independent routes: a separate ODE system, healpy synthesis, exact null rays, synthetic skies."
+}

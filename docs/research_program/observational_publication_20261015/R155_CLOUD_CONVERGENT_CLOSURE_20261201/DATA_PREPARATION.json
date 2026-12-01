@@ -1,0 +1,60 @@
+{
+ "schema": "htt.r155.data_preparation/1",
+ "checked_date": "2026-12-01",
+ "network_transfers_by_this_round": 0,
+ "rule": "Nothing was downloaded in the cloud. Sizes and checksums marked null are to be recorded at download; a file whose bytes differ from an earlier receipt is a new source version.",
+ "items": [
+  {
+   "id": "planck_pr3_bestfit_theory_spectra",
+   "nodes": ["B03", "L03"],
+   "purpose": "Fiducial LambdaCDM C_l for a temperature-only low-l null (Gaussian realizations through the same mask, beam and estimator) and for the pixel likelihood of twisted VII_0 / VII_h templates. Removes the need for the 600 full-resolution FFP10 maps in temperature.",
+   "file_name": "COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt",
+   "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt",
+   "index_page": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/",
+   "bytes": null,
+   "sha256": null,
+   "content": "text table of D_l^TT, TE, EE, BB, PP of the TT,TE,EE+lowE+lensing best fit (units stated in the file header; check them before use)",
+   "download_executed": false
+  },
+  {
+   "id": "twompp_velocity_field",
+   "nodes": ["SQ-CF4", "H02", "H04"],
+   "purpose": "Peculiar-velocity model for the CF4 covariance and the window analyses (binding twompp_velocity of R152 INPUT_GAPS.json).",
+   "file_names": ["twompp_velocity.npy", "twompp_density.npy", "twompp_README.txt"],
+   "index_page": "https://cosmicflows.iap.fr/download.html",
+   "mirror_of_page_and_readme": "https://git.aquila-consortium.org/guilhem_lavaux/cosmicflows-deployer/raw/branch/main/assets/data/twompp_README.txt",
+   "bytes": null,
+   "sha256": null,
+   "conventions_from_release_readme": {
+    "grid": "257^3 voxels for both fields, one common coordinate system in configuration (real) space",
+    "origin": "Local Group in the central voxel, index (128, 128, 128)",
+    "axes": "Galactic Cartesian; velocity array indexed [component, i, j, k]",
+    "velocity_frame_and_units": "predicted peculiar velocity in the CMB frame, km/s",
+    "beta_normalization": "generated with beta* = 0.43",
+    "external_bulk_velocity": "V_ext = [89, -131, 17] km/s (Carrick et al. 2015, Table 3) is already added"
+   },
+   "conventions_to_confirm_at_download": ["box side (400 Mpc/h in secondary descriptions)", "axis order against a known structure before any use"],
+   "cite": "Carrick, Turnbull, Lavaux and Hudson 2015, MNRAS",
+   "download_executed": false
+  }
+ ],
+ "already_prepared_elsewhere": {
+  "note": "Unchanged by R155.",
+  "sources": [
+   "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/DOWNLOAD_SOURCES.json",
+   "docs/research_program/observational_publication_20261015/R152_FRG_COMMON_LAW_APPLICATION_20261130/INPUT_GAPS.json (prepared_downloads, gaia_queries_not_submitted, cf3_changed_or_missing)"
+  ]
+ },
+ "not_needed": [
+  {
+   "id": "low_l_polarization_of_another_release",
+   "what": "NPIPE (PR4) or SRoll2 l = 2 polarization maps and simulations",
+   "reason": "For the regular quadrupole a noise-free E quadrupole changes the standard error of the tensor from 6.51e-6 to 6.33e-6 (2.7 %); the limit is set by the cosmic variance of the temperature quadrupole. Needed only if the l = 2 polarization null itself becomes a result (P2)."
+  },
+  {
+   "id": "ffp10_full_resolution_maps",
+   "what": "the 300 + 300 FFP10 CMB and noise maps behind the R149 reductions",
+   "reason": "The committed 15-coefficient reductions suffice for the quadrupole regime; the twisted regime in temperature can use Gaussian realizations from the best-fit spectrum."
+  }
+ ]
+}
