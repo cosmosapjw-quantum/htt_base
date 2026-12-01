@@ -1,0 +1,894 @@
+{
+  "schema": "htt.r100.cf4_upstream_kband/1",
+  "owner": "obsstat",
+  "status": "SOURCE_QUALIFIED_FP_PARTIAL_BLOCKED_FULL_UNION",
+  "physical_Pi": null,
+  "physical_GF": null,
+  "inputs": {
+    "sdss_pv_v1_1": {
+      "path": "/home/cosmosapjw/Downloads/htt_r100/source_intake/SDSS_PV_public.dat",
+      "sha256": "a48cfd9a9a3c27ff908f98972b2e26536e514b6635f9ed14c656dff3e5075485"
+    },
+    "sixdf_pv_table1": {
+      "path": "/home/cosmosapjw/Downloads/htt_r100/source_intake/table1.txt",
+      "sha256": "08f3d4b264e28efcb574bea4efa370d66e4f299f8254e21bd04979fb8301a14d"
+    },
+    "cf4_table2": {
+      "path": "/mnt/extdrive/htt_downloads/htt_r158/cf4_edd/table2.dat",
+      "sha256": "2dd691933f093cd81d9e4dac925d53683bdece3d5e3a701a589d510e446a2449"
+    },
+    "cf4_table3": {
+      "path": "/mnt/extdrive/htt_downloads/htt_r158/cf4_edd/table3.dat",
+      "sha256": "83d2e70dad67986278a0aae1d7efeb12f06c811c980df801e1171e313a21a34e"
+    },
+    "cf4_table4": {
+      "path": "/mnt/extdrive/htt_downloads/htt_r158/cf4_edd/table4.dat",
+      "sha256": "523a53ac96d0bdc3c65903108d448113afcad2d69e3bc3b8bafb8890adfa8c09"
+    },
+    "code": {
+      "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r100/cf4_upstream_and_kband.py",
+      "sha256": "108f4340a39583a88ae00881a61e17e270b20c5cceccc8f5e47d33b2029e1acb"
+    }
+  },
+  "A2_upstream_genealogy_and_sign_audit": {
+    "cf4_readme_header": [
+      "EDD kallcf4/kcf4allgroup/kcf4allvel (2026-12-01) in the byte layout of J/ApJ/944/94 table2-4",
+      "EDD kallcf4/kcf4allgroup/kcf4allvel (2026-12-01) in the byte layout of J/ApJ/944/94 table2-4",
+      "EDD kallcf4/kcf4allgroup/kcf4allvel (2026-12-01) in the byte layout of J/ApJ/944/94 table2-4",
+      "EDD kallcf4/kcf4allgroup/kcf4allvel (2026-12-01) in the byte layout of J/ApJ/944/94 table2-4",
+      "EDD kallcf4/kcf4allgroup/kcf4allvel (2026-12-01) in the byte layout of J/ApJ/944/94 table2-4",
+      "EDD kallcf4/kcf4allgroup/kcf4allvel (2026-12-01) in the byte layout of J/ApJ/944/94 table2-4"
+    ],
+    "sdss_pv_census": {
+      "total_rows": 34059,
+      "unique_pgc": 34059,
+      "in_mask_1_rows": 33121,
+      "in_mask_0_rows": 938,
+      "idgroupt17_nonzero_grouped": 23953,
+      "exact_pgc_matches_table2": 34044,
+      "unmapped_pgc_count": 15,
+      "unmapped_nearest_table2_arcsec": 115.62306160153744,
+      "matched_separation_arcsec_q50_q99_max": [
+        0.22798461409794774,
+        0.7280786389915537,
+        3.341375802895636
+      ],
+      "selected_35970_groups_with_sdss": 22613,
+      "specobjid_format_note": "E18 scientific notation string tokens retained verbatim; objid/PGC/IDgroupT17 parsed as exact int64."
+    },
+    "sixdf_pv_census": {
+      "total_rows": 8885,
+      "grouped_valid_rows": 2666,
+      "ungrouped_sentinel_minus1_rows": 6219,
+      "unique_match_15arcsec_500kms": 7190,
+      "with_finite_dmfp": 7107,
+      "ambiguous_multi_matches": 4,
+      "unmapped_excluded_rows": 1691,
+      "selected_35970_groups_with_6df": 4979,
+      "selection_bias_matched_vs_excluded_delta_d_mean": [
+        9.596662030598022e-05,
+        0.023911413364872854
+      ],
+      "selection_bias_matched_vs_excluded_cz_mean": [
+        11096.737969401947,
+        11493.314606741573
+      ]
+    },
+    "shared_sdss_sixdf_overlap": {
+      "n_shared_galaxies": 45,
+      "corr_sdss_ldc_vs_6df_delta_d": 0.7732951443374076,
+      "std_sdss_minus_6df": 0.05439013348808181,
+      "std_sdss_plus_6df": 0.14911188671635342
+    },
+    "native_fp_radius_sign_verification_sdss": {
+      "r_fit_s_i_const": [
+        0.9405444272222111,
+        -0.7441471521386126,
+        0.16582896754474685
+      ],
+      "corr_r_minus_rFP_with_logdist": 0.9310817729248848,
+      "corr_r_minus_rFP_with_logdist_corr": 0.9058703736192535,
+      "slope_logdist_on_r_resid": 1.0658695331789827,
+      "slope_logdist_corr_on_r_resid": 1.0200674217216834,
+      "proven_physical_definition": "eta = log10(D_z / D_H) > 0 when D_H < D_z, i.e., mu_H = mu_fid(z) - 5*eta (IDENTICAL for both SDSS logdist_corr and 6dFGSv delta_d)."
+    },
+    "cf4_intercalibration_and_sign_decomposition": {
+      "sdss_slope_DMfp_wrt_ldc": -4.9799580117640865,
+      "sdss_intercept_mag": 0.6143740159399442,
+      "sdss_diff_plus5_mean_std": [
+        0.6868747087191168,
+        0.9426422723106841
+      ],
+      "sdss_implied_H0_kms_Mpc": 72.88280156295048,
+      "sdss_e_DMfp_minus_5_err_mean_std": [
+        -2.0888702855118972e-05,
+        0.0032141778984886428
+      ],
+      "sixdf_slope_DMfp_wrt_delta_d": -5.0385388578112185,
+      "sixdf_intercept_mag": 0.5978611251074106,
+      "sixdf_diff_minus5_mean_std": [
+        0.5978907930326917,
+        0.07716133681494125
+      ],
+      "sixdf_implied_H0_kms_Mpc": 75.93147588912913,
+      "table3_vs_table2_invvar_DMfp_max_abs_mag": 0.5600000000000023,
+      "shared_calibrator_galaxies": {
+        "sdss_with_trgb_ceph_mas": 0,
+        "sdss_with_snia": 17,
+        "sixdf_with_trgb_ceph_mas": 1,
+        "sixdf_with_snia": 36,
+        "sixdf_with_tf": 133
+      }
+    },
+    "dec_positive_sky_dipole_consistency": {
+      "CF4_table3_TF_DecPos": {
+        "n": 5981,
+        "monopole_mufid_minus_dm": -0.5829320623810891,
+        "dipole_vec": [
+          -0.011883658403399042,
+          0.018731438620868977,
+          -0.1338501288459436
+        ]
+      },
+      "CF4_table3_SNIa_DecPos": {
+        "n": 544,
+        "monopole_mufid_minus_dm": -0.758707765735327,
+        "dipole_vec": [
+          -0.031895246426465726,
+          -0.009965757808517602,
+          -0.026701915226600724
+        ]
+      },
+      "CF4_table3_FP_DecPos": {
+        "n": 13406,
+        "monopole_mufid_minus_dm": -0.7001615127939137,
+        "dipole_vec": [
+          -0.07204537720189125,
+          -0.008649174571877572,
+          -0.03379876694548301
+        ]
+      },
+      "SDSS_native_sign_consistent_pos5ldc_dipole": [
+        -0.10158753170759276,
+        -0.012250997959290206,
+        0.017096013330356145
+      ],
+      "SixDF_native_pos5deltad_dipole": [
+        -0.04800710316901659,
+        -0.008051003212912095,
+        -0.09383746761983963
+      ]
+    },
+    "tomography_4x9_sign_reconciled_sensitivity": {
+      "note": "Published CF4 4x9 retains table4 DMzp as released; sensitivity flips SDSS DMfp contribution from +5*ldc back to -5*ldc+0.6361 to measure outer-window dipole impact.",
+      "published_4x9": [
+        [
+          0.014727994086186118,
+          -0.020860494075031343,
+          0.004546129195143156,
+          -0.04235614194316447,
+          -0.006444941906631952,
+          -0.004099071529885316,
+          0.014866882855588045,
+          0.02359976081339077,
+          -0.002066448376857987
+        ],
+        [
+          0.018720461898186255,
+          -0.013540248400466495,
+          0.002845197512726575,
+          -0.04215424823247323,
+          0.002973431203445928,
+          -0.018562550971003254,
+          0.0030005295365980386,
+          0.017344111984314275,
+          -0.008680569626535635
+        ],
+        [
+          0.01971274882845873,
+          -0.0067537574626569735,
+          -0.0012669222928336408,
+          -0.03738390185767069,
+          0.023292215671577896,
+          -0.022696027088663525,
+          -0.0013078128085450243,
+          0.009803036542664628,
+          -0.006452204910880339
+        ],
+        [
+          0.015920971152006996,
+          3.6120686902124265e-05,
+          -0.005417404746941804,
+          -0.02474333070226335,
+          0.020852036332764577,
+          -0.019167083841170954,
+          -0.0004991522861083492,
+          0.004589529828871838,
+          -0.0006868524916440196
+        ]
+      ],
+      "sdss_sign_reconciled_4x9": [
+        [
+          0.01438143023588043,
+          -0.020112658319521224,
+          0.0046074571465190535,
+          -0.04277432735732216,
+          -0.006539857827802636,
+          -0.00528576977119741,
+          0.014867291784958575,
+          0.02448304095620691,
+          -0.002124170149011004
+        ],
+        [
+          0.01849604663305546,
+          -0.013035860964085322,
+          0.0029974275520838075,
+          -0.042303989398633786,
+          0.0031432247033994602,
+          -0.01968504623163187,
+          0.002991887963082151,
+          0.01795091304789717,
+          -0.008700489544505627
+        ],
+        [
+          0.01964485802487311,
+          -0.006640952363232682,
+          -0.0011968534028694653,
+          -0.0374157742225282,
+          0.023526917038030948,
+          -0.02311526315816669,
+          -0.0013148943181005496,
+          0.00995143491170327,
+          -0.006468314434792149
+        ],
+        [
+          0.01593133663108153,
+          3.8757939430915324e-05,
+          -0.005413247860940978,
+          -0.02477769133100066,
+          0.020878267764429283,
+          -0.019246813405319446,
+          -0.0005063862322515635,
+          0.004620951264087656,
+          -0.0006608643453031282
+        ]
+      ],
+      "max_abs_diff_4x9": 0.0011866982413120935,
+      "dipole_norms_published": [
+        0.04743279734553769,
+        0.044366813269354086,
+        0.03801018876649296,
+        0.02532946886805521
+      ],
+      "dipole_norms_sign_reconciled": [
+        0.04749095457985841,
+        0.04436829681252904,
+        0.03801940119241612,
+        0.025362151767470285
+      ]
+    },
+    "remaining_blocked_upstream": [
+      "CF4 pre-intercalibration SNIa/TF/SBF/TRGB/Cepheid/maser unshifted tables & zero-point covariance",
+      "Authoritative CF4 pipeline sign provenance for SDSS (+4.98*ldc vs 6dF -5.03*delta_d)"
+    ]
+  },
+  "A3_full_kband_correlated_pv": {
+    "one_point_variance_decomposition": {
+      "5": {
+        "var_low_kms2": 1.4645772408787676,
+        "var_inherited_kms2": 30.719438742556655,
+        "var_high_kms2": 22.90513082476937,
+        "var_total_kms2": 55.08914680820479,
+        "frac_low": 0.02658558583195626,
+        "frac_inherited": 0.5576314123997543,
+        "frac_high": 0.4157830017682895
+      },
+      "10": {
+        "var_low_kms2": 1.4632599339251855,
+        "var_inherited_kms2": 28.967513090432668,
+        "var_high_kms2": 11.705775062447618,
+        "var_total_kms2": 42.136548086805476,
+        "frac_low": 0.034726620958857965,
+        "frac_inherited": 0.687467635715121,
+        "frac_high": 0.27780574332602087
+      },
+      "20": {
+        "var_low_kms2": 1.458006848762961,
+        "var_inherited_kms2": 23.448155177173376,
+        "var_high_kms2": 2.5771004622873224,
+        "var_total_kms2": 27.48326248822366,
+        "frac_low": 0.053050719483820535,
+        "frac_inherited": 0.8531794646731155,
+        "frac_high": 0.09376981584306404
+      }
+    },
+    "quadrature_and_nufft_verification": {
+      "low_k_probe_direct_rel_err": 4.443910780402998e-12,
+      "low_k_rad_CC16_vs_CC32_rel_fro": 3.829120255804829e-13,
+      "high1_probe_direct_rel_err": 2.360965027502607e-11,
+      "high1_ang_53_vs_65_rel_fro": 4.243543475998528e-05,
+      "high2_probe_direct_rel_err": 3.6015860244289515e-11,
+      "high2_ang_53_vs_65_rel_fro": 0.005357033577127829,
+      "high3_trace_R5_WF": 6.855022454515384e-08,
+      "high_k_vs_uncorrelated_diagonal_ref_rel_fro_R5": 0.973600929945143,
+      "bessel_20source_checks": {
+        "low_k": {
+          "rel_fro": 5.401254773429687e-07,
+          "diag_rel": 2.0070001294225648e-07,
+          "max_abs_kms2": 0.0017316548542112287
+        },
+        "inherited": {
+          "rel_fro": 1.5477113511240833e-06,
+          "diag_rel": 1.847279529343382e-08,
+          "max_abs_kms2": 0.07201791703118943
+        },
+        "high_k": {
+          "rel_fro": 0.0013634492265151355,
+          "diag_rel": 6.725910164373516e-07,
+          "max_abs_kms2": 56.77726677607539
+        }
+      }
+    },
+    "radial_depth_9D_vs_12D_by_window": [
+      {
+        "z_center": 0.025,
+        "beta12_radial_100Mpc_per_r": [
+          -0.024351495659955993,
+          -0.0020664118474027523,
+          -0.005757075060287013
+        ],
+        "shift_9D_vs_12D_norm": 0.025298996701222362
+      },
+      {
+        "z_center": 0.04,
+        "beta12_radial_100Mpc_per_r": [
+          -0.014823153019056722,
+          0.0006883691241935668,
+          -0.015630895309410118
+        ],
+        "shift_9D_vs_12D_norm": 0.015469143398340022
+      },
+      {
+        "z_center": 0.06,
+        "beta12_radial_100Mpc_per_r": [
+          -0.0207486924253793,
+          0.01771102446102438,
+          -0.03453498263771188
+        ],
+        "shift_9D_vs_12D_norm": 0.020193368531393936
+      },
+      {
+        "z_center": 0.08,
+        "beta12_radial_100Mpc_per_r": [
+          -0.1461126255609084,
+          -0.03728442578470268,
+          -0.24633775729315302
+        ],
+        "shift_9D_vs_12D_norm": 0.09618460866396225
+      }
+    ],
+    "octant_cv_log_fV_baseline": {
+      "rms_mag": 0.4578548318224166,
+      "mean_standardized_square": 0.8943704977366314,
+      "mean_gaussian_nll_mag": 0.5818304775830508,
+      "octants": [
+        {
+          "octant": 0,
+          "n": 2332,
+          "mean_standardized_square": 0.8950590546096706
+        },
+        {
+          "octant": 1,
+          "n": 1774,
+          "mean_standardized_square": 0.7626139775458712
+        },
+        {
+          "octant": 2,
+          "n": 1924,
+          "mean_standardized_square": 0.7925328311457048
+        },
+        {
+          "octant": 3,
+          "n": 2148,
+          "mean_standardized_square": 0.8025084794275729
+        },
+        {
+          "octant": 4,
+          "n": 13480,
+          "mean_standardized_square": 0.8930282757911157
+        },
+        {
+          "octant": 5,
+          "n": 1204,
+          "mean_standardized_square": 1.0201468192297594
+        },
+        {
+          "octant": 6,
+          "n": 11494,
+          "mean_standardized_square": 0.9066460293501315
+        },
+        {
+          "octant": 7,
+          "n": 1576,
+          "mean_standardized_square": 1.1170539612020738
+        }
+      ]
+    },
+    "models": {
+      "WF_log_R5": {
+        "S_PV_inherited_diag": {
+          "trace": 0.0030815028382623066,
+          "min_eig": 3.187398858860292e-07,
+          "max_eig": 0.00040819134639968327,
+          "condition": 1280.640937876344
+        },
+        "S_PV_full_k_diag": {
+          "trace": 0.003728104565390988,
+          "min_eig": 8.036351458473433e-07,
+          "max_eig": 0.0004871680016083436,
+          "condition": 606.2054455006189
+        },
+        "S_PV_band_traces": {
+          "low_k": 0.00020559320695976913,
+          "inherited": 0.0030815028382623066,
+          "high_k": 0.0004410085201689113,
+          "full_k": 0.003728104565390988
+        },
+        "C_tot_inherited": {
+          "trace": 0.011986977807298623,
+          "min_eig": 1.1291314068170487e-06,
+          "max_eig": 0.006918996149694434,
+          "condition": 6127.715612125832
+        },
+        "C_tot_full_k": {
+          "trace": 0.0126335795344273,
+          "min_eig": 1.5812266862067311e-06,
+          "max_eig": 0.0069276295332594134,
+          "condition": 4381.1741818488945
+        },
+        "total_cov_rel_fro_shift_full_vs_inh": 0.029398426789999772,
+        "cross_window_w0_w2_fro_inh_vs_full": [
+          6.98764400571262e-05,
+          7.8531019902974e-05
+        ],
+        "schur_18dof_inherited": {
+          "chi2": 13.339407480114707,
+          "loglik": 65.34751745932445
+        },
+        "schur_18dof_full_k": {
+          "chi2": 10.877398747170988,
+          "loglik": 65.1951044671549
+        },
+        "shared_9D_beta_H0_inh_vs_full": [
+          76.14752574667243,
+          76.13805424732845
+        ],
+        "shared_9D_stf5_norm_inh_vs_full": [
+          0.026084962592107384,
+          0.02689748738240763
+        ]
+      },
+      "WF_log_R10": {
+        "S_PV_inherited_diag": {
+          "trace": 0.002955211149919003,
+          "min_eig": 2.8286702877614207e-07,
+          "max_eig": 0.00038866742207270305,
+          "condition": 1374.02872209716
+        },
+        "S_PV_full_k_diag": {
+          "trace": 0.0034503973579868,
+          "min_eig": 6.742049103689089e-07,
+          "max_eig": 0.00044992818474361845,
+          "condition": 667.3463480078015
+        },
+        "S_PV_band_traces": {
+          "low_k": 0.00020540737003224227,
+          "inherited": 0.002955211149919003,
+          "high_k": 0.0002897788380355547,
+          "full_k": 0.0034503973579868
+        },
+        "C_tot_inherited": {
+          "trace": 0.011860686118955317,
+          "min_eig": 1.0640808205489712e-06,
+          "max_eig": 0.006909732934715846,
+          "condition": 6493.61665136586
+        },
+        "C_tot_full_k": {
+          "trace": 0.012355872327023114,
+          "min_eig": 1.408659221248892e-06,
+          "max_eig": 0.006916696228663222,
+          "condition": 4910.127392295067
+        },
+        "total_cov_rel_fro_shift_full_vs_inh": 0.024002942751053677,
+        "cross_window_w0_w2_fro_inh_vs_full": [
+          6.884916773652114e-05,
+          7.824263651663552e-05
+        ],
+        "schur_18dof_inherited": {
+          "chi2": 14.059077426370878,
+          "loglik": 65.38361155796863
+        },
+        "schur_18dof_full_k": {
+          "chi2": 11.841534438166718,
+          "loglik": 65.39558136244534
+        },
+        "shared_9D_beta_H0_inh_vs_full": [
+          76.15411682751669,
+          76.14710783692551
+        ],
+        "shared_9D_stf5_norm_inh_vs_full": [
+          0.026077578243962028,
+          0.026601428276850626
+        ]
+      },
+      "WF_log_R20": {
+        "S_PV_inherited_diag": {
+          "trace": 0.002538572678332237,
+          "min_eig": 1.7623607058815793e-07,
+          "max_eig": 0.0003268429890221043,
+          "condition": 1854.574877499943
+        },
+        "S_PV_full_k_diag": {
+          "trace": 0.002823988038280805,
+          "min_eig": 3.5163287623901415e-07,
+          "max_eig": 0.0003713104585251333,
+          "condition": 1055.9605873506086
+        },
+        "S_PV_band_traces": {
+          "low_k": 0.00020466630493349745,
+          "inherited": 0.002538572678332237,
+          "high_k": 8.074905501507033e-05,
+          "full_k": 0.002823988038280805
+        },
+        "C_tot_inherited": {
+          "trace": 0.011444047647368548,
+          "min_eig": 8.549228437365058e-07,
+          "max_eig": 0.006878225000172013,
+          "condition": 8045.433632478697
+        },
+        "C_tot_full_k": {
+          "trace": 0.011729463007317118,
+          "min_eig": 9.825636121367169e-07,
+          "max_eig": 0.006882477540151921,
+          "condition": 7004.612683737643
+        },
+        "total_cov_rel_fro_shift_full_vs_inh": 0.017460096796107327,
+        "cross_window_w0_w2_fro_inh_vs_full": [
+          6.649552172001274e-05,
+          7.842595285208044e-05
+        ],
+        "schur_18dof_inherited": {
+          "chi2": 16.98503571586678,
+          "loglik": 65.31111985837535
+        },
+        "schur_18dof_full_k": {
+          "chi2": 15.475627664209583,
+          "loglik": 65.56538872031807
+        },
+        "shared_9D_beta_H0_inh_vs_full": [
+          76.17692346364818,
+          76.17343634594873
+        ],
+        "shared_9D_stf5_norm_inh_vs_full": [
+          0.026077414895097992,
+          0.026182968126470196
+        ]
+      },
+      "background_proxy_R5": {
+        "S_PV_inherited_diag": {
+          "trace": 0.0034183462518248705,
+          "min_eig": 3.7041603918258265e-07,
+          "max_eig": 0.0004405490429887157,
+          "condition": 1189.3357640800311
+        },
+        "S_PV_full_k_diag": {
+          "trace": 0.004124469731271608,
+          "min_eig": 9.36205212175687e-07,
+          "max_eig": 0.000523180384478636,
+          "condition": 558.8308820272373
+        },
+        "S_PV_band_traces": {
+          "low_k": 0.0002272965693652675,
+          "inherited": 0.0034183462518248705,
+          "high_k": 0.0004788269100814708,
+          "full_k": 0.004124469731271608
+        },
+        "C_tot_inherited": {
+          "trace": 0.012326259763608105,
+          "min_eig": 1.2172434335388968e-06,
+          "max_eig": 0.006946146186831245,
+          "condition": 5706.456075623826
+        },
+        "C_tot_full_k": {
+          "trace": 0.01303238324305484,
+          "min_eig": 1.7299080015348901e-06,
+          "max_eig": 0.0069556126490840624,
+          "condition": 4020.7991655698324
+        },
+        "total_cov_rel_fro_shift_full_vs_inh": 0.031599850549715536,
+        "cross_window_w0_w2_fro_inh_vs_full": [
+          7.766382231417746e-05,
+          8.7189075771635e-05
+        ],
+        "schur_18dof_inherited": {
+          "chi2": 12.19615926699786,
+          "loglik": 65.22185315731754
+        },
+        "schur_18dof_full_k": {
+          "chi2": 9.847370208078138,
+          "loglik": 64.95774416126831
+        },
+        "shared_9D_beta_H0_inh_vs_full": [
+          76.13906243586364,
+          76.13119389890294
+        ],
+        "shared_9D_stf5_norm_inh_vs_full": [
+          0.02593680418695536,
+          0.026757198900534133
+        ]
+      },
+      "native_comoving_R5": {
+        "S_PV_inherited_diag": {
+          "trace": 0.0032004348285370092,
+          "min_eig": 3.3577137814424205e-07,
+          "max_eig": 0.00042071560091434796,
+          "condition": 1252.9823216010248
+        },
+        "S_PV_full_k_diag": {
+          "trace": 0.003868876779379419,
+          "min_eig": 8.472192154650323e-07,
+          "max_eig": 0.0005014580430524883,
+          "condition": 591.8870038579587
+        },
+        "S_PV_band_traces": {
+          "low_k": 0.00021332719777104333,
+          "inherited": 0.0032004348285370092,
+          "high_k": 0.00045511475307136705,
+          "full_k": 0.003868876779379419
+        },
+        "C_tot_inherited": {
+          "trace": 0.012106721048226438,
+          "min_eig": 1.1588655998403766e-06,
+          "max_eig": 0.006928632600802141,
+          "condition": 5978.805999381204
+        },
+        "C_tot_full_k": {
+          "trace": 0.012775162999068846,
+          "min_eig": 1.6316658892922963e-06,
+          "max_eig": 0.0069375847820526155,
+          "condition": 4251.841524407708
+        },
+        "total_cov_rel_fro_shift_full_vs_inh": 0.03024423887975956,
+        "cross_window_w0_w2_fro_inh_vs_full": [
+          7.259363698677682e-05,
+          8.15531830279634e-05
+        ],
+        "schur_18dof_inherited": {
+          "chi2": 12.934110375566819,
+          "loglik": 65.31464832942346
+        },
+        "schur_18dof_full_k": {
+          "chi2": 10.511744970086996,
+          "loglik": 65.12225591958979
+        },
+        "shared_9D_beta_H0_inh_vs_full": [
+          76.14558349404206,
+          76.13633330832252
+        ],
+        "shared_9D_stf5_norm_inh_vs_full": [
+          0.02605518762859239,
+          0.026868309534648534
+        ]
+      },
+      "bolometric_R5": {
+        "S_PV_inherited_diag": {
+          "trace": 0.0029916331963666695,
+          "min_eig": 3.0227825355824616e-07,
+          "max_eig": 0.00040145825360621463,
+          "condition": 1328.108287250169
+        },
+        "S_PV_full_k_diag": {
+          "trace": 0.003623716314710434,
+          "min_eig": 7.611073413812744e-07,
+          "max_eig": 0.0004802668994105888,
+          "condition": 631.0107304168027
+        },
+        "S_PV_band_traces": {
+          "low_k": 0.0001998765741698832,
+          "inherited": 0.0029916331963666695,
+          "high_k": 0.00043220654417388144,
+          "full_k": 0.003623716314710434
+        },
+        "C_tot_inherited": {
+          "trace": 0.011896377571637078,
+          "min_eig": 1.1019161617656511e-06,
+          "max_eig": 0.006911735397974853,
+          "condition": 6272.4693926803475
+        },
+        "C_tot_full_k": {
+          "trace": 0.012528460689980842,
+          "min_eig": 1.5367858537501045e-06,
+          "max_eig": 0.006920193766904807,
+          "condition": 4503.030627213266
+        },
+        "total_cov_rel_fro_shift_full_vs_inh": 0.0289191265647077,
+        "cross_window_w0_w2_fro_inh_vs_full": [
+          6.769613046066228e-05,
+          7.61092243149752e-05
+        ],
+        "schur_18dof_inherited": {
+          "chi2": 13.734650231857675,
+          "loglik": 65.38057790569235
+        },
+        "schur_18dof_full_k": {
+          "chi2": 11.238353722160648,
+          "loglik": 65.26179463380214
+        },
+        "shared_9D_beta_H0_inh_vs_full": [
+          76.15215512933845,
+          76.14159778434998
+        ],
+        "shared_9D_stf5_norm_inh_vs_full": [
+          0.026183346222136267,
+          0.026986937688726842
+        ]
+      }
+    },
+    "p1_directcal_slice_full_k_R5": {
+      "radius": 0.5,
+      "threshold": 0.05,
+      "events": [
+        "z025",
+        "z040",
+        "z060",
+        "z080",
+        "any",
+        "all"
+      ],
+      "nominal": [
+        0.30712890625,
+        0.07275390625,
+        0.16015625,
+        0.16845703125,
+        0.513671875,
+        0.00341796875
+      ],
+      "min_mass": [
+        0.29833984375,
+        0.0673828125,
+        0.15966796875,
+        0.16845703125,
+        0.5078125,
+        0.00341796875
+      ],
+      "max_mass": [
+        0.31298828125,
+        0.080078125,
+        0.16015625,
+        0.16845703125,
+        0.5185546875,
+        0.00390625
+      ],
+      "min_at": [
+        0.4839747737648894,
+        0.4857457794549983,
+        0.43320044208795994,
+        0.0,
+        0.4839747737648894,
+        0.0
+      ],
+      "max_at": [
+        -0.46574872962099223,
+        -0.5,
+        0.0,
+        0.0,
+        -0.4798492070579941,
+        -0.5
+      ],
+      "n_distinct_interior_roots": 71,
+      "n_intervals": 72,
+      "method": "guarded extended-precision roots and open intervals; rational fallback when ill-conditioned"
+    },
+    "covariances_npz": {
+      "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R158_CF4_EDD_RELEASE_20261201/KBAND/CF4_FULL_KBAND_COVARIANCES.npz",
+      "sha256": "d72527402f555d159408ced8c93217663570638f2fe016e7a31a1421b7e931f8"
+    }
+  },
+  "A4_selection_likelihood_and_4term_cov": {
+    "six_stage_population_ledger": {
+      "sdss_pv_6stage": {
+        "stage1_upstream_release": 34059,
+        "stage2_footprint_in_mask_1": 33121,
+        "stage3_valid_fp_measurement": 34059,
+        "stage4_z_0p01_to_0p10": 34032,
+        "stage5_in_table2_all": 34044,
+        "stage6_in_table2_and_z_0p01_to_0p10": 34017,
+        "in_t2_but_outside_z_0p01_to_0p10": 27,
+        "in_mask_0_yet_in_table2": 938,
+        "unmapped_14_in_mask_and_zcut": 15
+      },
+      "sixdf_6stage": {
+        "stage1_upstream_release": 8885,
+        "stage2_valid_measurement": 8885,
+        "stage3_grouped_not_minus1": 2666,
+        "stage4_matched_table2_unique": 7190,
+        "stage5_matched_and_z_0p01_to_0p10": 7109,
+        "excluded_from_table2": 1695
+      },
+      "missing_union_denominators": [
+        "SNIa pre-CF4 target/rejected census",
+        "TF/SBF/TRGB/Cepheid/maser upstream rejected parent catalogues",
+        "Full-union CF4 cross-survey de-duplication & rejection denominator"
+      ]
+    },
+    "empirical_probit_inclusion_6df": {
+      "features": [
+        "1",
+        "(cz/1e4 - 1.1)",
+        "delta_d",
+        "is_grouped"
+      ],
+      "beta_probit": [
+        0.838969622321192,
+        -0.1749131622690612,
+        -0.9851752444310532,
+        0.18096765014779684
+      ],
+      "loglik": -4277.530311551107,
+      "joint_selected_logpdf_5field_mix": {
+        "fields_kms": [
+          -300.0,
+          -100.0,
+          0.0,
+          100.0,
+          300.0
+        ],
+        "log_density": -7360.941197696482,
+        "log_joint_inclusion": -1356.9161136644468,
+        "included_field_weights": [
+          1.3981866372131351e-226,
+          1.4518081841815974e-144,
+          4.498617761927829e-106,
+          2.835795982383672e-69,
+          1.0
+        ],
+        "zero_field_log_density": -7136.277110923197
+      }
+    },
+    "empirical_probit_in_mask_sdss": {
+      "features": [
+        "1",
+        "(10*zcmb - 0.5)",
+        "Sn",
+        "is_grouped"
+      ],
+      "beta_probit": [
+        1.6326865948470761,
+        -0.1606338524789569,
+        -0.00788434082580077,
+        0.5529039222144043
+      ],
+      "loglik": -4102.23661786274
+    },
+    "four_term_covariance_trace_budget_WF_R5_full_k": {
+      "N_meas_trace": 0.0008723613843382505,
+      "N_nl150_trace": 1.6968406726299126e-05,
+      "S_PV_full_k_trace": 0.003728104565390988,
+      "J_cal_Sigma_cal_Plus_Cut_trace": 0.006604649047771108,
+      "C_sel_mag_tilt_corrected_trace": 0.001411496130200655,
+      "C_total_trace": 0.0126335795344273,
+      "residual_trace_identity_error": 1.734723475976807e-18
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "threads": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "runtime_seconds": 2947.8478044690564
+}

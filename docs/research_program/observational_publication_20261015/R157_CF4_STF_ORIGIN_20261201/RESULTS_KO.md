@@ -139,3 +139,9 @@ R156 J5의 문장 가운데 "겉보기 STF는 어떤 속도장으로도 사라�
 2. 교정 입력으로 CORAS 투영 공분산 다시 계산 (A2 미해결).
 3. Manticore-Local 3차원 격자가 있으면 A3의 본 계산, CF4++ZOA 격자가 있으면 A5.
 4. Pantheon+와 CF4의 배율 차이 (군집 적색편이, 겹침 제거).
+
+## 정정 (R158에서 추가)
+
+- SDSS FP 부호가 반대라는 것은 R100 (2026-11-23, `REPORT_KO.md`, `CF4_UPSTREAM_KBAND_RESULTS.json`)이 먼저 기록했다 (기울기 +4.978). 이 문서의 A0는 그것을 EDD와 독립 거리로 다시 확인한 것이다.
+- R100의 부호 교정 민감도는 FP 가중치로 방법 열 2 (TFR)를 썼다. 열 1 (FP)로 고치면 계수의 최대 변화가 0.0036이 아니라 0.0467이다 (`R158_CF4_EDD_RELEASE_20261201/VERIFY/R100_SIGN_SENSITIVITY_COLUMN.json`).
+- 정식 입력의 값은 R158을 따른다 (35,932군, 새 CORAS 공분산).

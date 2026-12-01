@@ -1,0 +1,9 @@
+export PYTHONPATH=.:htt:htt/src OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8; taskset -c 0-7
+.venv/bin/python -m scripts.r158.recompute core
+.venv/bin/python -m scripts.r158.recompute field
+.venv/bin/python -m scripts.r158.recompute joint
+.venv/bin/python -m scripts.r158.recompute routes
+.venv/bin/python -m scripts.r158.recompute windows   (OMP_NUM_THREADS=4; second attempt after the table2 count fix)
+.venv/bin/python -m scripts.r158.recompute kband
+.venv/bin/python -m pytest -q tests/r158 tests/r157 tests/r156 tests/obsstat/test_r98_cf4_p1.py
+CORAS donor checks used GIT_CONFIG core.fileMode=false (NTFS mount changes file modes only).
