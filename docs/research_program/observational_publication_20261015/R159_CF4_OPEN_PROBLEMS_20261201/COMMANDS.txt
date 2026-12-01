@@ -1,0 +1,12 @@
+# R159_CF4_OPEN_PROBLEMS_20261201 executed commands (branch: research/r155-cloud-convergent-closure-20261201, base: ee194df4e84e27a8fd6327dcc386cd3fb2fd93e2)
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.baseline_repro
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.audit_r157_r158
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.p1_map_scale
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.p2_tf_dipole
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.p3_sky_cut_stf
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.p4_covariance
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.p5_cf4pp_cube
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.p6_vizier_mechanism
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.p7_impact_inventory
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/pytest -q tests/r159/test_r159_open_problems.py
+env PYTHONPATH=.:htt:htt/src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 taskset -c 0-7 .venv/bin/python -m scripts.r159.write_hashes
