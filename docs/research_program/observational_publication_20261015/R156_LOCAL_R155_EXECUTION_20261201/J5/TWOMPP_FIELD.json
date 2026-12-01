@@ -1,0 +1,195 @@
+{
+ "calibrated_p": null,
+ "classification": "BLOCKED",
+ "command": "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python -B -m scripts.r108.cf4_2mpp_field --gate-only --output /home/cosmosapjw/htt-r156-run-20261201/j5/cf4_twompp_gate/TWOMPP_FIELD.json",
+ "git": {
+  "diff_head_sha256": "1c5250bdafb0c762e883148ef41b83b11d4cdd300f11cb4358f120e9d811a1ad",
+  "dirty_code_paths": [
+   " M scripts/r100/source_intake.py",
+   " M scripts/r102/acquire_commander_pair.py",
+   " M scripts/r105/commander_ensemble.py",
+   " M tests/obsstat/test_r102_acquire_commander.py",
+   "?? scripts/r108/gaia_bulk_fetch.py",
+   "?? scripts/r156/__init__.py",
+   "?? scripts/r156/component_reduction.py",
+   "?? scripts/r156/p1_variants.py"
+  ],
+  "dirty_code_sha256": {
+   "scripts/r100/source_intake.py": "c854f2c72ef31be163879756264f91e9256ad6725f9d908d9ca0fcd6c0235d75",
+   "scripts/r102/acquire_commander_pair.py": "db51fcc97dcd40afc6eaaf7985c106b5f6bddaa10871306d3d6d4b0a601ba64c",
+   "scripts/r105/commander_ensemble.py": "7b0c23fbc716efae7d84122a20b9eb0c16f50540de756924f4e9a5fca6cc0dce",
+   "scripts/r108/gaia_bulk_fetch.py": "114d7a9df370a6a5985ba5940ab17a5a4ffb7c7f7fba5729c31084ca86137cdd",
+   "scripts/r156/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scripts/r156/component_reduction.py": "632c8c8c678c6eb88e1c0b115a90f676ba3757e850a4b3ae043f025f1df8515a",
+   "scripts/r156/p1_variants.py": "d4d2fd12d3e2a2baced33d14ad4ff8e9d1e8b0e9357c7a6eda0ccad2937f9ab2",
+   "tests/obsstat/test_r102_acquire_commander.py": "a402da77db709c0fff96d921a489e521e635b4abc703dc7cd8deaf40451cf988"
+  },
+  "head": "d9118cce5154ce3eb0f3a7e2ff0196373fa44ecd"
+ },
+ "input_sha256": {
+  "r104_reference": "14a95a21ed81f4a9cab6a4f759190bd499594be763359b8e26de18fea1de712d"
+ },
+ "inter_group_posterior_covariance": null,
+ "missing_input": {
+  "files": [
+   "twompp_velocity.npy",
+   "twompp_density.npy",
+   "README (grid box, units, beta scaling, axis order)"
+  ],
+  "item": "D04",
+  "portal": "https://git.aquila-consortium.org/guilhem_lavaux/cosmicflows-deployer/raw/branch/main/download/index.html",
+  "receipts": [
+   {
+    "bytes": 0,
+    "error": "URLError(TimeoutError('timed out'))",
+    "fetched_at_utc": "2026-11-24T01:39:02.244420+00:00",
+    "final_url": null,
+    "name": "portal_index.html",
+    "route": "scripts.r107_cloud.acquisition.fetch_file",
+    "sha256": null,
+    "status": "FAILED_EXCEPTION",
+    "url": "https://git.aquila-consortium.org/guilhem_lavaux/cosmicflows-deployer/raw/branch/main/download/index.html"
+   },
+   {
+    "bytes": 0,
+    "error": "URLError(TimeoutError('timed out'))",
+    "fetched_at_utc": "2026-11-24T01:55:32.119652+00:00",
+    "final_url": null,
+    "name": "portal_index_attempt2.html",
+    "route": "scripts.r107_cloud.acquisition.fetch_file",
+    "sha256": null,
+    "status": "FAILED_EXCEPTION",
+    "url": "https://git.aquila-consortium.org/guilhem_lavaux/cosmicflows-deployer/raw/branch/main/download/index.html"
+   },
+   {
+    "bytes": 0,
+    "error": "TimeoutError('timed out')",
+    "fetched_at_utc": "2026-11-24T01:56:14.097192+00:00",
+    "final_url": null,
+    "name": "probe:git.aquila-consortium.org",
+    "route": "socket.getaddrinfo + socket.create_connection(443)",
+    "sha256": null,
+    "status": "FAILED_TCP_CONNECT",
+    "url": "https://git.aquila-consortium.org/"
+   },
+   {
+    "bytes": 0,
+    "error": "TimeoutError('timed out')",
+    "fetched_at_utc": "2026-11-24T01:56:54.751204+00:00",
+    "final_url": null,
+    "name": "probe:cosmicflows.iap.fr",
+    "route": "socket.getaddrinfo + socket.create_connection(443)",
+    "sha256": null,
+    "status": "FAILED_TCP_CONNECT",
+    "url": "https://cosmicflows.iap.fr/"
+   },
+   {
+    "bytes": 0,
+    "error": "TimeoutError('timed out')",
+    "fetched_at_utc": "2026-11-24T01:57:34.816257+00:00",
+    "final_url": null,
+    "name": "probe:cosmicflows.uwaterloo.ca",
+    "route": "socket.getaddrinfo + socket.create_connection(443)",
+    "sha256": null,
+    "status": "FAILED_TCP_CONNECT",
+    "url": "https://cosmicflows.uwaterloo.ca/"
+   },
+   {
+    "bytes": 0,
+    "error": "TimeoutError('timed out')",
+    "fetched_at_utc": "2026-11-24T01:58:14.882314+00:00",
+    "final_url": null,
+    "name": "probe:www.aquila-consortium.org",
+    "route": "socket.getaddrinfo + socket.create_connection(443)",
+    "sha256": null,
+    "status": "FAILED_TCP_CONNECT",
+    "url": "https://www.aquila-consortium.org/"
+   },
+   {
+    "bytes": 0,
+    "error": "TimeoutError('timed out')",
+    "fetched_at_utc": "2026-11-24T01:58:35.535462+00:00",
+    "final_url": null,
+    "name": "probe:manticore.web.data-2-osu.iap.fr",
+    "route": "socket.getaddrinfo + socket.create_connection(443)",
+    "sha256": null,
+    "status": "FAILED_TCP_CONNECT",
+    "url": "https://manticore.web.data-2-osu.iap.fr/"
+   },
+   {
+    "bytes": 0,
+    "error": "TimeoutError('timed out')",
+    "fetched_at_utc": "2026-11-24T01:58:56.473263+00:00",
+    "final_url": null,
+    "name": "probe:data-2-osu.iap.fr",
+    "route": "socket.getaddrinfo + socket.create_connection(443)",
+    "sha256": null,
+    "status": "FAILED_TCP_CONNECT",
+    "url": "https://data-2-osu.iap.fr/"
+   },
+   {
+    "bytes": 0,
+    "error": null,
+    "fetched_at_utc": "2026-11-24T01:58:56.721450+00:00",
+    "final_url": null,
+    "name": "probe:vizier.cfa.harvard.edu",
+    "route": "socket.getaddrinfo + socket.create_connection(443)",
+    "sha256": null,
+    "status": "TCP_CONNECTED",
+    "url": "https://vizier.cfa.harvard.edu/"
+   },
+   {
+    "bytes": 0,
+    "error": "URLError(TimeoutError('timed out'))",
+    "fetched_at_utc": "2026-11-24T14:13:46.321890+00:00",
+    "final_url": null,
+    "name": "portal_index_attempt3.html",
+    "route": "scripts.r107_cloud.acquisition.fetch_file",
+    "sha256": null,
+    "status": "FAILED_EXCEPTION",
+    "url": "https://git.aquila-consortium.org/guilhem_lavaux/cosmicflows-deployer/raw/branch/main/download/index.html"
+   },
+   {
+    "bytes": 0,
+    "error": "URLError(TimeoutError('timed out'))",
+    "fetched_at_utc": "2026-11-24T14:16:46.526989+00:00",
+    "final_url": null,
+    "name": "portal_index_attempt3.html",
+    "route": "scripts.r107_cloud.acquisition.fetch_file",
+    "sha256": null,
+    "status": "FAILED_EXCEPTION",
+    "url": "https://git.aquila-consortium.org/guilhem_lavaux/cosmicflows-deployer/raw/branch/main/download/index.html"
+   }
+  ]
+ },
+ "note": "projection code passed the R104 reproduction gate and is ready; no 2M++ grid was obtained",
+ "physical_Pi": null,
+ "r104_reproduction_gate": {
+  "max_abs_difference": {
+   "b_field_common_refit_36": 0.0,
+   "b_field_fullA_zero_filled_36": 0.0,
+   "missing_abs_influence_fraction_36": 0.0,
+   "n_common": 0,
+   "observed_coefficients_common_36": 0.0,
+   "pgc1:cv_after_fresh_minus_zero": 0.0,
+   "pgc1:cv_after_shared_minus_zero": 0.0,
+   "pgc1:cv_before_fresh_minus_zero": 0.0,
+   "pgc1:cv_before_shared_minus_zero": 0.0,
+   "pgc1:cv_field_only_fresh_minus_zero": 0.0,
+   "pgc:cv_after_fresh_minus_zero": 0.0,
+   "pgc:cv_after_shared_minus_zero": 0.0,
+   "pgc:cv_before_fresh_minus_zero": 0.0,
+   "pgc:cv_before_shared_minus_zero": 0.0,
+   "pgc:cv_field_only_fresh_minus_zero": 0.0
+  },
+  "passed": true,
+  "tolerance": 1e-08
+ },
+ "schema": "htt.r108.cf4.twompp_field/1",
+ "script": {
+  "path": "scripts/r108/cf4_2mpp_field.py",
+  "sha256": "6b24f23caf5f1f5bae3b7b48874947457d9c1da678ab0553e20a0e55feff6e67"
+ },
+ "status": "BLOCKED",
+ "wall_seconds": 11.003746271133423
+}

@@ -1,0 +1,291 @@
+{
+ "schema": "htt.r155.null_treatment/1",
+ "input_sha256": "10c762e77a15d57969f1f5529cf13d1340f14bf863cc6a79cdb564150ca1d84b",
+ "rows": "observation first, then the 300 paired FFP10 CMB + noise reductions",
+ "treatments": {
+  "centred": "(x - m)' C^-1 (x - m), the R149 score",
+  "about_zero": "x' M^-1 x with the second moment about zero",
+  "free_amplitude": "min over a of (x - a m)' C^-1 (x - a m)"
+ },
+ "views": {
+  "joint15": {
+   "dimension": 15,
+   "centred": {
+    "observed_score": 42.3965472983686,
+    "simulation_median_score": 14.927377689736726,
+    "upper_count": 1,
+    "lower_count": 301,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_score": 25.532998040339628,
+    "simulation_median_score": 14.988087673329574,
+    "upper_count": 21,
+    "lower_count": 281,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_score": 25.171022541348748,
+    "simulation_median_score": 13.581420982523168,
+    "upper_count": 20,
+    "lower_count": 282,
+    "denominator": 301
+   }
+  },
+  "T5": {
+   "dimension": 5,
+   "centred": {
+    "observed_score": 1.0566780432589975,
+    "simulation_median_score": 4.339504603334078,
+    "upper_count": 288,
+    "lower_count": 14,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_score": 0.8928416632888743,
+    "simulation_median_score": 4.24152612757854,
+    "upper_count": 293,
+    "lower_count": 9,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_score": 0.7216935331356302,
+    "simulation_median_score": 3.4289126010790927,
+    "upper_count": 290,
+    "lower_count": 12,
+    "denominator": 301
+   }
+  },
+  "E5": {
+   "dimension": 5,
+   "centred": {
+    "observed_score": 8.89772590395934,
+    "simulation_median_score": 4.31332362435333,
+    "upper_count": 41,
+    "lower_count": 261,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_score": 9.554588387174134,
+    "simulation_median_score": 4.5018440442804035,
+    "upper_count": 32,
+    "lower_count": 270,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_score": 8.897656053032016,
+    "simulation_median_score": 3.2881889478084014,
+    "upper_count": 22,
+    "lower_count": 280,
+    "denominator": 301
+   }
+  },
+  "B5": {
+   "dimension": 5,
+   "centred": {
+    "observed_score": 26.96613312492289,
+    "simulation_median_score": 4.3824943457419625,
+    "upper_count": 1,
+    "lower_count": 301,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_score": 8.49295278376233,
+    "simulation_median_score": 4.34539468402313,
+    "upper_count": 39,
+    "lower_count": 263,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_score": 7.379805699242922,
+    "simulation_median_score": 3.327824384558201,
+    "upper_count": 39,
+    "lower_count": 263,
+    "denominator": 301
+   }
+  },
+  "TE10": {
+   "dimension": 10,
+   "centred": {
+    "observed_score": 11.778906473757743,
+    "simulation_median_score": 9.844515459335128,
+    "upper_count": 105,
+    "lower_count": 197,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_score": 12.472740675955054,
+    "simulation_median_score": 9.57891770999837,
+    "upper_count": 84,
+    "lower_count": 218,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_score": 11.778671630552035,
+    "simulation_median_score": 8.374368815608019,
+    "upper_count": 74,
+    "lower_count": 228,
+    "denominator": 301
+   }
+  },
+  "TB10": {
+   "dimension": 10,
+   "centred": {
+    "observed_score": 28.08921685970152,
+    "simulation_median_score": 9.435444553313442,
+    "upper_count": 3,
+    "lower_count": 299,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_score": 9.138603164476462,
+    "simulation_median_score": 9.52857259711883,
+    "upper_count": 155,
+    "lower_count": 147,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_score": 7.995489348493762,
+    "simulation_median_score": 8.276323466556763,
+    "upper_count": 157,
+    "lower_count": 145,
+    "denominator": 301
+   }
+  },
+  "EB10": {
+   "dimension": 10,
+   "centred": {
+    "observed_score": 37.80978136012602,
+    "simulation_median_score": 9.54623330663097,
+    "upper_count": 1,
+    "lower_count": 301,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_score": 21.466579739645958,
+    "simulation_median_score": 9.689748688435579,
+    "upper_count": 6,
+    "lower_count": 296,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_score": 21.11118596157744,
+    "simulation_median_score": 8.576599664505789,
+    "upper_count": 4,
+    "lower_count": 298,
+    "denominator": 301
+   }
+  }
+ },
+ "global_scans": {
+  "seven_views": {
+   "centred": {
+    "observed_min_upper_count": 1,
+    "upper_count": 4,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_min_upper_count": 6,
+    "upper_count": 23,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_min_upper_count": 4,
+    "upper_count": 15,
+    "denominator": 301
+   }
+  },
+  "temperature_only": {
+   "centred": {
+    "observed_min_upper_count": 288,
+    "upper_count": 288,
+    "denominator": 301
+   },
+   "about_zero": {
+    "observed_min_upper_count": 293,
+    "upper_count": 293,
+    "denominator": 301
+   },
+   "free_amplitude": {
+    "observed_min_upper_count": 290,
+    "upper_count": 290,
+    "denominator": 301
+   }
+  }
+ },
+ "bank_mean_by_field": {
+  "T": {
+   "bank_mean_uK": [
+    -3.3721348793976116,
+    2.8497002319196203,
+    1.6325395914517356,
+    0.9951135892621958,
+    1.8071418757833555
+   ],
+   "bank_mean_over_standard_error": [
+    -1.8193483831632087,
+    1.608404676717015,
+    0.8704074220405777,
+    0.5199511165727472,
+    0.8875755259456253
+   ],
+   "mean_chi2_5": 7.994621086352699,
+   "observed_uK": [
+    11.848146168091302,
+    -5.951696008599232,
+    -13.825448951899265,
+    -11.312417840226772,
+    20.280486134239865
+   ]
+  },
+  "E": {
+   "bank_mean_uK": [
+    0.07392329889685267,
+    -0.229077421866503,
+    0.08965102590944386,
+    0.059102932037763845,
+    0.10501141265640915
+   ],
+   "bank_mean_over_standard_error": [
+    5.431442094623401,
+    -17.415598069848677,
+    7.289531825956132,
+    5.0683240229574205,
+    8.158382920839589
+   ],
+   "mean_chi2_5": 520.6462281516215,
+   "observed_uK": [
+    0.6749015326231373,
+    0.08152778000500642,
+    0.07748288540009039,
+    0.3366130279594753,
+    -0.008728196986385125
+   ]
+  },
+  "B": {
+   "bank_mean_uK": [
+    0.205009433595401,
+    -0.10551470044718393,
+    -0.10836893537070355,
+    0.0014363639656008436,
+    0.14553209712860823
+   ],
+   "bank_mean_over_standard_error": [
+    28.10191858738602,
+    -13.66041015167269,
+    -17.124690012871337,
+    0.28686305110688476,
+    19.277485551485118
+   ],
+   "mean_chi2_5": 1258.691348662312,
+   "observed_uK": [
+    -0.4205386008465213,
+    -0.1265903267148341,
+    0.05353467733449552,
+    0.0455505987331309,
+    -0.02368432754712999
+   ]
+  }
+ },
+ "scope": "Finite ranks with denominator 301, conditional on exchangeability of the pooled rows under the stated score. The scan covers the seven fixed R149 views; no other look is corrected for. A rank that depends on the treatment is not evidence about the sky."
+}

@@ -1,0 +1,423 @@
+{
+  "schema": "htt.r108.gaia_agn_split/1",
+  "units": "curvature microarcsec/yr per z^2; Q dimensionless",
+  "calibrated_p": null,
+  "physical_Pi": null,
+  "physical_GF": null,
+  "input_sha256": {
+    "r98_receipt": "0a56bc358b6048f4b018d93d2b55be2f2ac5526e22191a44ca6a9f1148a9d800",
+    "r98_patch_cache": "70d1bc9c959ccfa0197923fc7d7e950ac790eaa1345ca0aca507ade446464c92",
+    "quaia_crf3_join": "2fbaa40a8afe58066064efa8a7784ac508c5b2c67b41c779676eab7df8cf9ef4",
+    "gaia_crf3_fits": "e69cfff82f762c00d1d6a259c6d003fd20f805f3b1fcd4acc81d847c485120c0",
+    "crf3_flags_fits": "0f3615fe2c9d42d83401ad23e0ca4f28a98f57c2beb9161e2cc5fca8f6133289"
+  },
+  "estimator_replay": {
+    "F_max_rel": 1.5694575697426271e-15,
+    "s_max_rel": 2.6001891934845985e-15,
+    "fast_rhs_vs_group_normal_max_rel": 3.900283790226896e-15
+  },
+  "membership": {
+    "quaia_qualified": 634233,
+    "in_gaia_crf3_xm": 634233,
+    "in_agn_cross_id": "D10 not acquired (BLOCKED)",
+    "non_agn_in_r106_sample": 0,
+    "gaia_crf3_xm_rows": 1614173,
+    "flag_counts": {
+      "dr14q": 145823,
+      "lamost5": 32435,
+      "cat2qz": 11931,
+      "lqrf": 66363,
+      "icrf3sx": 1892,
+      "icrf3k": 374,
+      "icrf3xka": 341,
+      "ocars": 2772,
+      "alma19": 1319,
+      "bzcat5": 1838,
+      "cat2whspj": 151,
+      "aw15": 341938,
+      "r90": 473282,
+      "c75": 503266,
+      "guw": 627794,
+      "b19": 487493,
+      "m65": 480227,
+      "lqac5": 163275
+    }
+  },
+  "draws": 200,
+  "seed": 108400,
+  "agn_vs_non_agn": "BLOCKED: every qualified R106 row is in gaiadr3.gaia_crf3_xm by construction of the R106 sample (CRF3 BP-RP join required), so no non-CRF3 subset exists inside it; agn_cross_id membership not checked (D10 blocked). An empty non-AGN subset is a property of the sample construction, not a measured property of Quaia.",
+  "splits": {
+    "ruwe": {
+      "name": "ruwe",
+      "n_A": 317116,
+      "n_B": 317117,
+      "A": {
+        "n": 317116,
+        "min_sources_per_shell_patch": 17,
+        "empty_shell_patch_cells": 0,
+        "all48": {
+          "jk1": {
+            "spin6": 54.24981025313262,
+            "magnetic16": 80.1577173495588,
+            "joint32": 756.7761830029688
+          },
+          "jk2": {
+            "spin6": 53.96675799196802,
+            "magnetic16": 79.5166652881341,
+            "joint32": 683.1601421216453
+          }
+        },
+        "excl_selected__EB": {
+          "jk1": {
+            "spin6": 48.05365792047347,
+            "magnetic16": 72.8503749552903,
+            "joint32": 592.445194646383
+          },
+          "jk2": {
+            "spin6": 47.775920688859195,
+            "magnetic16": 72.23829650340149,
+            "joint32": 525.196522395225
+          }
+        },
+        "selected_pair": [
+          1,
+          47
+        ],
+        "spin6_curvature_all48": [
+          -18.86909512745706,
+          28.29391415575639,
+          -1.6831796349949908,
+          -18.889507879733014,
+          2.093139196346353,
+          1.996111066175015
+        ],
+        "patch_permutation_null_jk1": {
+          "all48": {
+            "spin6": {
+              "observed": 54.24981025313262,
+              "null_q50": 5.209099705572413,
+              "null_q99": 21.669162549276674,
+              "null_max": 25.718801957403254,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "magnetic16": {
+              "observed": 80.1577173495588,
+              "null_q50": 21.937647852547126,
+              "null_q99": 56.81199970516832,
+              "null_max": 61.02232457601582,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "joint32": {
+              "observed": 756.7761830029688,
+              "null_q50": 125.75740717225891,
+              "null_q99": 418.10073100095053,
+              "null_max": 560.1636770515213,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            }
+          },
+          "excl": {
+            "spin6": {
+              "observed": 48.05365792047347,
+              "null_q50": 6.161390614654702,
+              "null_q99": 22.730193100111094,
+              "null_max": 31.16481952907217,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "magnetic16": {
+              "observed": 72.8503749552903,
+              "null_q50": 25.795719554836626,
+              "null_q99": 57.86065845490424,
+              "null_max": 60.673869424389046,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "joint32": {
+              "observed": 592.445194646383,
+              "null_q50": 167.20401557229414,
+              "null_q99": 491.66031566808994,
+              "null_max": 675.0820082674865,
+              "draws_ge_observed": 2,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.014925373134328358
+            }
+          }
+        }
+      },
+      "B": {
+        "n": 317117,
+        "min_sources_per_shell_patch": 16,
+        "empty_shell_patch_cells": 0,
+        "all48": {
+          "jk1": {
+            "spin6": 72.93222873202942,
+            "magnetic16": 132.4558205520427,
+            "joint32": 422.17188293781965
+          },
+          "jk2": {
+            "spin6": 72.44610513116766,
+            "magnetic16": 130.60763355347063,
+            "joint32": 378.0425618304207
+          }
+        },
+        "excl_selected__EB": {
+          "jk1": {
+            "spin6": 60.849462209421525,
+            "magnetic16": 125.3503822536498,
+            "joint32": 380.0921854055982
+          },
+          "jk2": {
+            "spin6": 60.40548705354841,
+            "magnetic16": 123.37434146245724,
+            "joint32": 354.4550908653231
+          }
+        },
+        "selected_pair": [
+          9,
+          36
+        ],
+        "spin6_curvature_all48": [
+          -5.679188534660085,
+          27.77963661894275,
+          -6.825013302203298,
+          -32.82432050326564,
+          -1.4903093260179956,
+          15.496951936069927
+        ],
+        "patch_permutation_null_jk1": {
+          "all48": {
+            "spin6": {
+              "observed": 72.93222873202942,
+              "null_q50": 5.396245835161518,
+              "null_q99": 19.136507383351418,
+              "null_max": 25.603913664283294,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "magnetic16": {
+              "observed": 132.4558205520427,
+              "null_q50": 22.870906619949395,
+              "null_q99": 58.38153609176937,
+              "null_max": 74.60964319177819,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "joint32": {
+              "observed": 422.17188293781965,
+              "null_q50": 130.6724310781055,
+              "null_q99": 479.84018611419503,
+              "null_max": 1446.0702985470957,
+              "draws_ge_observed": 4,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.024875621890547265
+            }
+          },
+          "excl": {
+            "spin6": {
+              "observed": 60.849462209421525,
+              "null_q50": 6.817896469481985,
+              "null_q99": 23.22558952446681,
+              "null_max": 35.04327111518748,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "magnetic16": {
+              "observed": 125.3503822536498,
+              "null_q50": 25.226899497652308,
+              "null_q99": 69.5890305161489,
+              "null_max": 97.51401654254346,
+              "draws_ge_observed": 0,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.004975124378109453
+            },
+            "joint32": {
+              "observed": 380.0921854055982,
+              "null_q50": 172.67414113324742,
+              "null_q99": 655.751848512109,
+              "null_max": 1924.7613720260374,
+              "draws_ge_observed": 24,
+              "draws": 200,
+              "exact_conditional_permutation_p": 0.12437810945273632
+            }
+          }
+        }
+      },
+      "difference_test": {
+        "all48": {
+          "spin6": {
+            "observed": 5.7269350453464565,
+            "null_q50": 5.239724798864307,
+            "null_q95": 13.870585335766249,
+            "null_q99": 16.913855781410447,
+            "draws_ge_observed": 86,
+            "draws": 200,
+            "exact_conditional_permutation_p": 0.43283582089552236
+          },
+          "magnetic16": {
+            "observed": 34.26208104296366,
+            "null_q50": 22.7853338911754,
+            "null_q95": 44.09436551666056,
+            "null_q99": 65.1318629251802,
+            "draws_ge_observed": 29,
+            "draws": 200,
+            "exact_conditional_permutation_p": 0.14925373134328357
+          },
+          "joint32": {
+            "observed": 167.11512875325263,
+            "null_q50": 125.74417955453107,
+            "null_q95": 256.42287609834386,
+            "null_q99": 413.291868469235,
+            "draws_ge_observed": 53,
+            "draws": 200,
+            "exact_conditional_permutation_p": 0.26865671641791045
+          },
+          "spin6_difference": [
+            -13.18990659279698,
+            0.5142775368136395,
+            5.1418336672083065,
+            13.934812623532629,
+            3.5834485223643493,
+            -13.50084086989491
+          ]
+        },
+        "excl_8_47": {
+          "spin6": {
+            "observed": 5.26240345818765,
+            "null_q50": 4.879047646466303,
+            "null_q95": 13.207815751872252,
+            "null_q99": 15.429301353245181,
+            "draws_ge_observed": 90,
+            "draws": 200,
+            "exact_conditional_permutation_p": 0.4527363184079602
+          },
+          "magnetic16": {
+            "observed": 26.813107573497646,
+            "null_q50": 22.132906365925383,
+            "null_q95": 48.81962089067933,
+            "null_q99": 66.436235817037,
+            "draws_ge_observed": 70,
+            "draws": 200,
+            "exact_conditional_permutation_p": 0.35323383084577115
+          },
+          "joint32": {
+            "observed": 215.2443244567849,
+            "null_q50": 142.24948698974993,
+            "null_q95": 337.9341163273291,
+            "null_q99": 404.59863497162996,
+            "draws_ge_observed": 43,
+            "draws": 200,
+            "exact_conditional_permutation_p": 0.21890547263681592
+          },
+          "spin6_difference": [
+            -12.487947308833922,
+            0.9932944653652406,
+            6.813590738932449,
+            14.641263837831197,
+            3.28981444521432,
+            -14.328488471136291
+          ]
+        }
+      },
+      "status": "RUN",
+      "definition": "A: RUWE < 1.012038 (Quaia median), B: RUWE >= median"
+    },
+    "ident": {
+      "name": "ident",
+      "n_A": 173021,
+      "n_B": 461212,
+      "A": {
+        "n": 173021,
+        "min_sources_per_shell_patch": 0,
+        "empty_shell_patch_cells": 2,
+        "status": "BLOCKED"
+      },
+      "status": "BLOCKED",
+      "reason": "half A leaves 2 shell x patch cells empty",
+      "definition": "A: in an optical-spectroscopic or radio/VLBI/blazar catalogue; B: photometric/mid-IR only"
+    }
+  },
+  "scope": "Half-sample permutation p-values are exact conditional permutation p-values for within-patch redshift exchangeability of that half; the difference-test p is exact for random A/B relabelling inside shell x patch cells. Neither is a calibrated significance of a physical signal.",
+  "runtime_s": 472.079935482936,
+  "maxrss_mb": 1027.9453125,
+  "provenance": {
+    "git": {
+      "head": "d9118cce5154ce3eb0f3a7e2ff0196373fa44ecd",
+      "dirty_code_paths": [
+        " M scripts/r100/source_intake.py",
+        " M scripts/r102/acquire_commander_pair.py",
+        " M scripts/r105/commander_ensemble.py",
+        " M tests/obsstat/test_r102_acquire_commander.py",
+        "?? scripts/r108/gaia_bulk_fetch.py",
+        "?? scripts/r156/__init__.py",
+        "?? scripts/r156/component_reduction.py",
+        "?? scripts/r156/gaia_shell_e2.py",
+        "?? scripts/r156/optical_code_check.py",
+        "?? scripts/r156/p1_variants.py",
+        "?? scripts/r156/tensor_compare.py"
+      ],
+      "dirty_code_sha256": {
+        "scripts/r100/source_intake.py": "c854f2c72ef31be163879756264f91e9256ad6725f9d908d9ca0fcd6c0235d75",
+        "scripts/r102/acquire_commander_pair.py": "db51fcc97dcd40afc6eaaf7985c106b5f6bddaa10871306d3d6d4b0a601ba64c",
+        "scripts/r105/commander_ensemble.py": "7b0c23fbc716efae7d84122a20b9eb0c16f50540de756924f4e9a5fca6cc0dce",
+        "tests/obsstat/test_r102_acquire_commander.py": "a402da77db709c0fff96d921a489e521e635b4abc703dc7cd8deaf40451cf988",
+        "scripts/r108/gaia_bulk_fetch.py": "114d7a9df370a6a5985ba5940ab17a5a4ffb7c7f7fba5729c31084ca86137cdd",
+        "scripts/r156/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/r156/component_reduction.py": "632c8c8c678c6eb88e1c0b115a90f676ba3757e850a4b3ae043f025f1df8515a",
+        "scripts/r156/gaia_shell_e2.py": "526ba6227b5542da2afac09355f7170238c44ec74ed52b85fbe62aa1c5067429",
+        "scripts/r156/optical_code_check.py": "fc2eced94085c896babefa2e8806ff2a371d246bd97692be7c3ba335af2ccee2",
+        "scripts/r156/p1_variants.py": "d4d2fd12d3e2a2baced33d14ad4ff8e9d1e8b0e9357c7a6eda0ccad2937f9ab2",
+        "scripts/r156/tensor_compare.py": "a730d7e9443ec5f1568b0aa19360e5d3fa2269831960dc05f0ec2ff08c235730"
+      },
+      "diff_head_sha256": "1c5250bdafb0c762e883148ef41b83b11d4cdd300f11cb4358f120e9d811a1ad"
+    },
+    "module_sha256": {
+      "scripts/r103/__init__.py": "2301c8001a3b6a41b931c9bf2fcc80982397576f56ba34b38306567a723d8c90",
+      "scripts/r103/gaia_frame_curvature.py": "175203c431e9d3354f7dc7c558aa311d2cb338c01b2e9d4419f877f05e906273",
+      "scripts/r105/gaia_frame_parity.py": "4e2bce871cc35e4337825afe21cc61891621dbc799dbed42c3bf1a12a35e303f",
+      "scripts/r106/__init__.py": "7c828d52fe4f58253704c5cb4e362dcf6ec24f901de7acb04a47b5c3ee89dc0d",
+      "scripts/r106/gaia_null_refit.py": "a2c9c68893addeba9f356359aa7e74193e46116d3d0f9501b22c9228342a6e03",
+      "scripts/r108/__init__.py": "8d579afbf258026e1054383aed56826844a30771b57e9cb3eea11f72464079bc",
+      "scripts/r108/common.py": "dded5b978a15680df0975cb2921e0931824c27cee7d508ea81721a1ceaaff41e",
+      "scripts/r108/gaia_agn_split.py": "cf7f5d1f133e1c49330b053123dfafcada4c93233289a083e94bcc0743444dff",
+      "scripts/r108/gaia_estimator.py": "84cdf08db5c8ba4c84d1f5c0be97677b0f51de91610703da79d15f404ebd7402",
+      "scripts/r67/gaia_frame.py": "79d0dc0db2af66c85594c58846e7920f30eccc6acc744874e1aa5cedb756124f",
+      "scripts/r68/fiveview_geometry.py": "2c76a29f9b920dc8b50ac52347774cdd049c8abf6b6a0b9261be34ddc2d0a44d",
+      "scripts/r69/gaia_e2_b2.py": "4396f6e32f773e0162c053856595a89ebbd4bf9ad0a877e96299a65e133d23a5",
+      "scripts/r149/analyze_gaia_agn.py": "49ceab91747d57701d33d26a673becf1d4d5d11ead4cd12ea2f6af6ece0f442c"
+    },
+    "main_script": {
+      "path": "scripts/r149/analyze_gaia_agn.py",
+      "sha256": "49ceab91747d57701d33d26a673becf1d4d5d11ead4cd12ea2f6af6ece0f442c"
+    },
+    "argv": [
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r149/analyze_gaia_agn.py",
+      "--flags",
+      "/home/cosmosapjw/Downloads/htt_r108/gaia/D10F_gaia_crf3_xm_flags_only/gaia_crf3_xm_flags.fits",
+      "--out",
+      "/home/cosmosapjw/htt-r156-run-20261201/j7/gaia_agn_split/AGN_SPLIT.json",
+      "--reference",
+      "docs/research_program/observational_publication_20261015/R149_SCIENCE_COMPLETION_BRIDGE_20261130/RESULTS/gaia_agn_reference/AGN_SPLIT.json"
+    ],
+    "extra_inputs": {}
+  },
+  "r149_execution_mode": "fixed_reference_jk1_permutations",
+  "r149_refit_path_counts": {
+    "half_permutations": 400,
+    "difference_configurations": 402
+  },
+  "r149_source_sha256": "49ceab91747d57701d33d26a673becf1d4d5d11ead4cd12ea2f6af6ece0f442c",
+  "r149_scope": "Observed summaries retain both jackknife orders. With a matching original result the permutation and difference paths compute the full and delete-one fits used by their outputs. The fixed-reference path omits unused delete-two validity checks and requires full science-field parity before publication. Without a reference all original checks run.",
+  "r149_reference_sha256": "5052b562325eb02b0f95ccc937dfd08b4e22239b854256218bc435de0fd5ce80"
+}

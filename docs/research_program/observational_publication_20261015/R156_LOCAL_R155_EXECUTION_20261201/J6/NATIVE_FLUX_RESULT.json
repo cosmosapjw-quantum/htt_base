@@ -1,0 +1,2451 @@
+{
+  "schema": "htt.r149.native_flux/1",
+  "input_sha256": "358375101c5edd3e81f2bb720b965e8e32703390645090e7678ae616d8ad0db0",
+  "convention": "(-,+,+,+); div S + 3 Omega_E f = 0; F=3 S A+ax(N S); f=energy_flux/(c E)",
+  "normalization": "N=c n/H, A=c a/H, S=sigma/H; Omega_E=8 pi G E/(3 c^2 H^2)",
+  "stf_basis": [
+    [
+      [
+        0.7071067811865475,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.7071067811865475,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.4082482904638631,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.4082482904638631,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.8164965809277261
+      ]
+    ],
+    [
+      [
+        0.0,
+        0.7071067811865475,
+        0.0
+      ],
+      [
+        0.7071067811865475,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.7071067811865475,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      [
+        0.0,
+        0.7071067811865475,
+        0.0
+      ]
+    ]
+  ],
+  "rows": {
+    "FLRW": {
+      "expected_type": "I",
+      "kind": "representative",
+      "rank": 0,
+      "singular_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "right_null_dimension": 5,
+      "K": 0.0,
+      "omega_E": 0.9999999996389712,
+      "required_flux_over_E": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0,
+      "unidentified_shear_component_norm": 0.0,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "I": {
+      "expected_type": "I",
+      "kind": "representative",
+      "rank": 0,
+      "singular_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "right_null_dimension": 5,
+      "K": 0.0,
+      "omega_E": 0.9999999206723046,
+      "required_flux_over_E": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0,
+      "unidentified_shear_component_norm": 0.000688331315574121,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "II": {
+      "expected_type": "II",
+      "kind": "representative",
+      "rank": 2,
+      "singular_values": [
+        0.0070710678118654745,
+        0.0070710678118654745,
+        0.0
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "right_null_dimension": 3,
+      "K": 8.333333333333334e-06,
+      "omega_E": 0.9999915873389712,
+      "required_flux_over_E": [
+        0.0,
+        -3.3333613757726747e-07,
+        5.000042063659011e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00025495097567963923,
+      "unidentified_shear_component_norm": 0.0006393746945258313,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    },
+    "III": {
+      "expected_type": "III",
+      "kind": "representative",
+      "rank": 3,
+      "singular_values": [
+        0.0282842712474619,
+        0.028284271247461898,
+        0.014142135623730952
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 0.00013333333333333334,
+      "omega_E": 0.9998665873389713,
+      "required_flux_over_E": [
+        3.800507035756899e-06,
+        1.1668223355393986e-06,
+        5.000667152311711e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.979446545870322e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004769171835864168,
+      "unidentified_shear_component_norm": 0.0004963365793491349,
+      "blind_component_of_constructed_flux_norm": 3.090509720553869e-21
+    },
+    "IV": {
+      "expected_type": "IV",
+      "kind": "representative",
+      "rank": 3,
+      "singular_values": [
+        0.02549509756796392,
+        0.0250413470735393,
+        0.01797027926167383
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 0.00010833333333333334,
+      "omega_E": 0.9998915873389712,
+      "required_flux_over_E": [
+        2.600281903480581e-06,
+        1.833532111428615e-06,
+        1.0001084244156084e-06
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00039824615503479755,
+      "unidentified_shear_component_norm": 0.000561426753904728,
+      "blind_component_of_constructed_flux_norm": 2.395770963567772e-21
+    },
+    "V": {
+      "expected_type": "V",
+      "kind": "representative",
+      "rank": 3,
+      "singular_values": [
+        0.024494897427831782,
+        0.021213203435596423,
+        0.021213203435596423
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 0.0001,
+      "omega_E": 0.9998999206723046,
+      "required_flux_over_E": [
+        3.0003002680337094e-06,
+        1.5001501340168547e-06,
+        1.00010008934457e-06
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.104641166904635e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 1.197885481783886e-21
+    },
+    "VI0": {
+      "expected_type": "VI_0",
+      "kind": "representative",
+      "rank": 3,
+      "singular_values": [
+        0.014142135623730949,
+        0.0070710678118654745,
+        0.0070710678118654745
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 3.3333333333333335e-05,
+      "omega_E": 0.9999665873389713,
+      "required_flux_over_E": [
+        8.000267310219777e-07,
+        -3.3334447125915737e-07,
+        -5.00016706888736e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0003062678566222711,
+      "unidentified_shear_component_norm": 0.0006164414002968977,
+      "blind_component_of_constructed_flux_norm": 4.735058123106524e-22
+    },
+    "VIh": {
+      "expected_type": "VI_h",
+      "kind": "representative",
+      "rank": 3,
+      "singular_values": [
+        0.0187082869338697,
+        0.017677669529663688,
+        0.0035355339059327364
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.833333333333333e-05,
+      "omega_E": 0.9999415873389712,
+      "required_flux_over_E": [
+        2.3001343569685143e-06,
+        4.1669100669719457e-07,
+        1.4118040459883446e-22
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 2.3682137223015443e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004483620985638412,
+      "unidentified_shear_component_norm": 0.0005222752421582214,
+      "blind_component_of_constructed_flux_norm": 4.282545306366671e-21
+    },
+    "VIstar": {
+      "expected_type": "VI*_-1/9",
+      "kind": "representative",
+      "rank": 2,
+      "singular_values": [
+        0.019595917942265423,
+        0.01697056274847714,
+        1.734723475976807e-18
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475
+        ]
+      ],
+      "right_null_dimension": 3,
+      "K": 6.4e-05,
+      "omega_E": 0.9999359206723046,
+      "required_flux_over_E": [
+        2.1601384202176963e-06,
+        2.0001281668682365e-07,
+        -2.0001281668682365e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.893083287570176e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00033443983016381287,
+      "unidentified_shear_component_norm": 0.0006016228054188106,
+      "blind_component_of_constructed_flux_norm": 2.994713704459715e-22
+    },
+    "VII0": {
+      "expected_type": "VII_0",
+      "kind": "representative",
+      "rank": 2,
+      "singular_values": [
+        0.0070710678118654745,
+        0.0070710678118654745,
+        0.0
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "right_null_dimension": 3,
+      "K": 0.0,
+      "omega_E": 0.9999999206723046,
+      "required_flux_over_E": [
+        0.0,
+        3.333333597759006e-07,
+        -5.000000396638508e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00025495097567963923,
+      "unidentified_shear_component_norm": 0.0006393746945258313,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    },
+    "VIIh": {
+      "expected_type": "VII_h",
+      "kind": "representative",
+      "rank": 3,
+      "singular_values": [
+        0.01274754878398196,
+        0.01274754878398196,
+        0.012247448713915891
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.500037619935026e-06,
+        1.0833605032864077e-06,
+        1.4117569846732122e-22
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.646196266540923e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000447213595499958,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    },
+    "VIII": {
+      "expected_type": "VIII",
+      "kind": "representative",
+      "rank": 2,
+      "singular_values": [
+        0.014142135623730949,
+        0.014142135623730949,
+        0.0
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "right_null_dimension": 3,
+      "K": 4.1666666666666665e-05,
+      "omega_E": 0.9999582540056379,
+      "required_flux_over_E": [
+        0.0,
+        6.66694498491442e-07,
+        -1.0000417477371627e-06
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00025495097567963923,
+      "unidentified_shear_component_norm": 0.0006393746945258313,
+      "blind_component_of_constructed_flux_norm": 4.235164736271502e-22
+    },
+    "IX": {
+      "expected_type": "IX",
+      "kind": "representative",
+      "rank": 0,
+      "singular_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "right_null_dimension": 5,
+      "K": -2.4999999999999994e-05,
+      "omega_E": 1.0000249206723046,
+      "required_flux_over_E": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0,
+      "unidentified_shear_component_norm": 0.000688331315574121,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "VIh_log_k_04_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018292710823640312,
+        0.01740040899496849,
+        0.0038127944406279378
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.577054487955457e-05,
+      "omega_E": 0.999944150127425,
+      "required_flux_over_E": [
+        2.26875826118165e-06,
+        4.2976085570492124e-07,
+        1.9606375437408268e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.3470870893869461e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00045102652721446874,
+      "unidentified_shear_component_norm": 0.0005199760299752829,
+      "blind_component_of_constructed_flux_norm": 9.703981492285921e-22
+    },
+    "VIh_log_k_04_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01914830053908158,
+        0.017966245281432796,
+        0.003246958154163631
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 6.110956892249867e-05,
+      "omega_E": 0.9999388111033821,
+      "required_flux_over_E": [
+        2.332791360283287e-06,
+        4.0308773976324037e-07,
+        -2.040663575571965e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.7942704603616613e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044560219343999446,
+      "unidentified_shear_component_norm": 0.0005246319521354622,
+      "blind_component_of_constructed_flux_norm": 1.7072494855162848e-21
+    },
+    "VIh_log_A_04_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01839748493566432,
+        0.01726177872762089,
+        0.0031196431038899375
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.641124199299926e-05,
+      "omega_E": 0.9999435094303116,
+      "required_flux_over_E": [
+        2.241310771650825e-06,
+        3.8728062373397315e-07,
+        -1.9606387999866005e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 2.7061686033682298e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044560219343999435,
+      "unidentified_shear_component_norm": 0.0005246319521354621,
+      "blind_component_of_constructed_flux_norm": 8.470329472543003e-22
+    },
+    "VIh_log_A_04_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01903925051443055,
+        0.01811053315731735,
+        0.0039683975335864
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 6.041551002520734e-05,
+      "omega_E": 0.9999395051622794,
+      "required_flux_over_E": [
+        2.3613590113187733e-06,
+        4.4730180676117025e-07,
+        2.040662159145582e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.773021039519925e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00045102652721446874,
+      "unidentified_shear_component_norm": 0.0005199760299752828,
+      "blind_component_of_constructed_flux_norm": 1.9175523905198315e-21
+    },
+    "VIh_u_04_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01871684189982594,
+        0.017687099715203252,
+        0.003533648874398388
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8386695117179996e-05,
+      "omega_E": 0.9999415339771874,
+      "required_flux_over_E": [
+        2.3007746024782806e-06,
+        4.03086642142019e-07,
+        1.9606426733631254e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.9156340894413687e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004483078229420612,
+      "unidentified_shear_component_norm": 0.0005223218317177157,
+      "blind_component_of_constructed_flux_norm": 1.2705494208814505e-21
+    },
+    "VIh_u_04_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01871684189982594,
+        0.01768709971520325,
+        0.003533648874398389
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8386695117179996e-05,
+      "omega_E": 0.9999415339771874,
+      "required_flux_over_E": [
+        2.3007746024782806e-06,
+        4.297619800896244e-07,
+        -2.0406580187776862e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.879883548870292e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044830782294206107,
+      "unidentified_shear_component_norm": 0.0005223218317177157,
+      "blind_component_of_constructed_flux_norm": 1.1403530045093186e-21
+    },
+    "VIh_log_shear_04_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018708286933869712,
+        0.017677669529663695,
+        0.0035355339059327372
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8333333333333373e-05,
+      "omega_E": 0.999941593410217,
+      "required_flux_over_E": [
+        2.2099447853888673e-06,
+        4.003523161936354e-07,
+        7.059020187082173e-23
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.081443926830253e-17,
+      "actual_shear_Frobenius_norm": 0.0006613414586414404,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00043078156921631144,
+      "unidentified_shear_component_norm": 0.0005017965369963412,
+      "blind_component_of_constructed_flux_norm": 1.0797593816764213e-21
+    },
+    "VIh_log_shear_04_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018708286933869712,
+        0.017677669529663695,
+        0.0035355339059327372
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8333333333333373e-05,
+      "omega_E": 0.9999415807620691,
+      "required_flux_over_E": [
+        2.3940046365689653e-06,
+        4.3369649213205885e-07,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.6089187620466738e-17,
+      "actual_shear_Frobenius_norm": 0.0007164226494635658,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004666601029247552,
+      "unidentified_shear_component_norm": 0.0005435896991322153,
+      "blind_component_of_constructed_flux_norm": 9.703981492285921e-22
+    },
+    "VIh_log_k_02_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.0184975103143765,
+        0.01753765300585086,
+        0.00367555042974557
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.702631463841085e-05,
+      "omega_E": 0.9999428943576661,
+      "required_flux_over_E": [
+        2.2842893844579813e-06,
+        4.232912812182565e-07,
+        9.90122876265058e-09
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.6893648892284612e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044970676147957267,
+      "unidentified_shear_component_norm": 0.0005211178644793853,
+      "blind_component_of_constructed_flux_norm": 1.7072494855162848e-21
+    },
+    "VIh_log_k_02_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01892517251806381,
+        0.017820514574883435,
+        0.0033926888607129974
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.969369247307962e-05,
+      "omega_E": 0.9999402269798315,
+      "required_flux_over_E": [
+        2.316299524239584e-06,
+        4.0995739104915175e-07,
+        -1.0101273797020024e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.8385140759494445e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004469935572701263,
+      "unidentified_shear_component_norm": 0.0005234469980418252,
+      "blind_component_of_constructed_flux_norm": 6.696383416322138e-22
+    },
+    "VIh_log_A_02_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01855042899430762,
+        0.017467644743944445,
+        0.0033255091202134906
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.735306931214147e-05,
+      "omega_E": 0.9999425676029925,
+      "required_flux_over_E": [
+        2.2704284061057307e-06,
+        4.018387502093685e-07,
+        -9.901231998109103e-09
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.788874205261202e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044699355727012606,
+      "unidentified_shear_component_norm": 0.0005234469980418254,
+      "blind_component_of_constructed_flux_norm": 9.470116246213047e-22
+    },
+    "VIh_log_A_02_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018871184809885633,
+        0.017891937097493302,
+        0.003749801473762349
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.935360268814306e-05,
+      "omega_E": 0.9999405670696164,
+      "required_flux_over_E": [
+        2.330440514949022e-06,
+        4.318433374017418e-07,
+        1.010127036147595e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.827775173120964e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004497067614795726,
+      "unidentified_shear_component_norm": 0.0005211178644793854,
+      "blind_component_of_constructed_flux_norm": 1.7589960230850996e-21
+    },
+    "VIh_u_02_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018710425186703687,
+        0.01768002668321323,
+        0.0035350625380753693
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8346668444539304e-05,
+      "omega_E": 0.9999415740038601,
+      "required_flux_over_E": [
+        2.3002944023252764e-06,
+        4.0995683879442915e-07,
+        9.901241836539729e-09
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.1839665287978182e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044834853052353146,
+      "unidentified_shear_component_norm": 0.0005222868897238282,
+      "blind_component_of_constructed_flux_norm": 1.7462031549538564e-21
+    },
+    "VIh_u_02_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018710425186703687,
+        0.017680026683213234,
+        0.00353506253807537
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8346668444539304e-05,
+      "omega_E": 0.9999415740038601,
+      "required_flux_over_E": [
+        2.3002944023252764e-06,
+        4.232918401451668e-07,
+        -1.0101260189566684e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.6743815224216702e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004483485305235314,
+      "unidentified_shear_component_norm": 0.0005222868897238281,
+      "blind_component_of_constructed_flux_norm": 2.6952423340137435e-21
+    },
+    "VIh_log_shear_02_minus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018708286933869712,
+        0.017677669529663695,
+        0.0035355339059327372
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8333333333333373e-05,
+      "omega_E": 0.9999415904352985,
+      "required_flux_over_E": [
+        2.254588638146473e-06,
+        4.0843997067870883e-07,
+        7.059020208083409e-23
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006747014423212468,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00043948393417330957,
+      "unidentified_shear_component_norm": 0.0005119334994644528,
+      "blind_component_of_constructed_flux_norm": 8.984141113379144e-22
+    },
+    "VIh_log_shear_02_plus": {
+      "expected_type": "VI_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.018708286933869712,
+        0.017677669529663695,
+        0.0035355339059327372
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.8333333333333373e-05,
+      "omega_E": 0.9999415841162804,
+      "required_flux_over_E": [
+        2.346600160783668e-06,
+        4.2510872477965e-07,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.9242632311026164e-17,
+      "actual_shear_Frobenius_norm": 0.0007022365305310977,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000457419613772039,
+      "unidentified_shear_component_norm": 0.0005328259019126157,
+      "blind_component_of_constructed_flux_norm": 9.470116246213047e-22
+    },
+    "VIh_k_down_20": {
+      "expected_type": "VI_h",
+      "kind": "contraction_V",
+      "rank": 3,
+      "singular_values": [
+        0.012569805089976533,
+        0.012020815280171309,
+        0.009192388155425116
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.6333333333333334e-05,
+      "omega_E": 0.9999735873389712,
+      "required_flux_over_E": [
+        1.6600438461754017e-06,
+        6.833513824617617e-07,
+        4.000105653434704e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004711311462448916,
+      "unidentified_shear_component_norm": 0.0005018320864970422,
+      "blind_component_of_constructed_flux_norm": 2.0747985160988132e-21
+    },
+    "VIh_A_down_20": {
+      "expected_type": "VI_h",
+      "kind": "contraction_class_A",
+      "rank": 3,
+      "singular_values": [
+        0.01435270009440732,
+        0.009192388155425118,
+        0.0049497474683058325
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 3.433333333333333e-05,
+      "omega_E": 0.9999655873389712,
+      "required_flux_over_E": [
+        1.1000378552298308e-06,
+        -1.833396425383052e-07,
+        -4.0001376553812024e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.7333549582638462e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0003433133811401807,
+      "unidentified_shear_component_norm": 0.0005966036559811693,
+      "blind_component_of_constructed_flux_norm": 6.352747104407253e-22
+    },
+    "VIh_both_down_20": {
+      "expected_type": "VI_h",
+      "kind": "contraction_I",
+      "rank": 3,
+      "singular_values": [
+        0.0037416573867739412,
+        0.0035355339059327377,
+        0.0007071067811865473
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.333333333333333e-06,
+      "omega_E": 0.9999975873389713,
+      "required_flux_over_E": [
+        4.6000110982675084e-07,
+        8.333353438890411e-08,
+        1.7646562309637767e-23
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.400667882192327e-18,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004483620985638409,
+      "unidentified_shear_component_norm": 0.0005222752421582212,
+      "blind_component_of_constructed_flux_norm": 2.367529061553262e-22
+    },
+    "VIh_k_down_05": {
+      "expected_type": "VI_h",
+      "kind": "contraction_V",
+      "rank": 3,
+      "singular_values": [
+        0.012267844146385296,
+        0.010960155108391486,
+        0.010253048327204937
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5083333333333334e-05,
+      "omega_E": 0.9999748373389713,
+      "required_flux_over_E": [
+        1.5400387514730744e-06,
+        7.333517864157498e-07,
+        4.750119525647471e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 3.174119586876276e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00045477824905546394,
+      "unidentified_shear_component_norm": 0.0005166979235356444,
+      "blind_component_of_constructed_flux_norm": 1.197885481783886e-21
+    },
+    "VIh_A_down_05": {
+      "expected_type": "VI_h",
+      "kind": "contraction_class_A",
+      "rank": 3,
+      "singular_values": [
+        0.014155387666892066,
+        0.007601397897755384,
+        0.006540737725975565
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 3.3395833333333336e-05,
+      "omega_E": 0.9999665248389713,
+      "required_flux_over_E": [
+        8.75029291746446e-07,
+        -2.958432367333223e-07,
+        -4.7501590123378494e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0003152596490009618,
+      "unidentified_shear_component_norm": 0.0006118916192527813,
+      "blind_component_of_constructed_flux_norm": 7.335520501646285e-22
+    },
+    "VIh_both_down_05": {
+      "expected_type": "VI_h",
+      "kind": "contraction_I",
+      "rank": 3,
+      "singular_values": [
+        0.0009354143466934853,
+        0.0008838834764831844,
+        0.00017677669529663682
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 1.4583333333333332e-07,
+      "omega_E": 0.9999997748389713,
+      "required_flux_over_E": [
+        1.1500002589352413e-07,
+        2.083333802418915e-08,
+        4.411630926943506e-24
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.400667882192327e-18,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004483620985638409,
+      "unidentified_shear_component_norm": 0.0005222752421582212,
+      "blind_component_of_constructed_flux_norm": 5.918822653883155e-23
+    },
+    "VIh_zero_shear": {
+      "expected_type": "VI_h",
+      "kind": "curvature_only_IC",
+      "rank": 3,
+      "singular_values": [
+        0.0187082869338697,
+        0.017677669529663688,
+        0.0035355339059327364
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.833333333333333e-05,
+      "omega_E": 0.9999416663056379,
+      "required_flux_over_E": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0,
+      "unidentified_shear_component_norm": 0.0,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "VIh_negative_shear": {
+      "expected_type": "VI_h",
+      "kind": "signed_shear",
+      "rank": 3,
+      "singular_values": [
+        0.0187082869338697,
+        0.017677669529663688,
+        0.0035355339059327364
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 5.833333333333333e-05,
+      "omega_E": 0.9999415873389712,
+      "required_flux_over_E": [
+        -2.3001343569685143e-06,
+        -4.1669100669719457e-07,
+        -1.4118040459883446e-22
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 2.3682137223015443e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004483620985638412,
+      "unidentified_shear_component_norm": 0.0005222752421582214,
+      "blind_component_of_constructed_flux_norm": 4.282545306366671e-21
+    },
+    "VIIh_log_k_04_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012595865088168096,
+        0.012595865088168096,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.5000376199350266e-06,
+        1.0702899885374598e-06,
+        1.9605772123422237e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.736753242342729e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000447213595499958,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "VIIh_log_k_04_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012909854893984983,
+        0.012909854893984982,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.5000376199350266e-06,
+        1.0969644358613536e-06,
+        -2.0405898862418568e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.597337319742257e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    },
+    "VIIh_log_A_04_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012403652243129707,
+        0.012403652243129705,
+        0.011767219380890094
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.3077908659665905e-05,
+      "omega_E": 0.999976842763645,
+      "required_flux_over_E": [
+        1.4412175333435439e-06,
+        1.053949819262647e-06,
+        -1.9605734438464664e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 3.25670387025244e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995785,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 2.1281439417242924e-21
+    },
+    "VIIh_log_A_04_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.013109912094039113,
+        0.013109912094039111,
+        0.012747276577812374
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.7082176691873988e-05,
+      "omega_E": 0.9999728384956127,
+      "required_flux_over_E": [
+        1.5612585674200116e-06,
+        1.1139716711240574e-06,
+        2.0405941352259783e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.469249039009153e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995785,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 1.7589960230850996e-21
+    },
+    "VIIh_u_04_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01303360607274286,
+        0.01246776978627855,
+        0.01226051266069571
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.505336178384664e-05,
+      "omega_E": 0.9999748673105208,
+      "required_flux_over_E": [
+        1.4680283614849304e-06,
+        1.0969644943988039e-06,
+        1.9605773169647644e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.052992909678145e-18,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044048216476144083,
+      "unidentified_shear_component_norm": 0.000528938051691382,
+      "blind_component_of_constructed_flux_norm": 1.2705494208814505e-21
+    },
+    "VIIh_u_04_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.01303360607274286,
+        0.01246776978627855,
+        0.01226051266069571
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.505336178384664e-05,
+      "omega_E": 0.9999748673105208,
+      "required_flux_over_E": [
+        1.5320470384785123e-06,
+        1.0702900456514782e-06,
+        -2.04058999513411e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.979550582550489e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00045334651916388086,
+      "unidentified_shear_component_norm": 0.0005179545670828603,
+      "blind_component_of_constructed_flux_norm": 1.2705494208814505e-21
+    },
+    "VIIh_log_shear_04_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012747548783981965,
+        0.012747548783981965,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749267435504,
+      "required_flux_over_E": [
+        1.4412202948145376e-06,
+        1.0408813240327214e-06,
+        7.058784880509368e-23
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0006613414586414404,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00042967809960169854,
+      "unidentified_shear_component_norm": 0.0005027417385106003,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "VIIh_log_shear_04_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012747548783981965,
+        0.012747548783981965,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749140954024,
+      "required_flux_over_E": [
+        1.5612553267907632e-06,
+        1.1275732915711069e-06,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.3562014360684484e-17,
+      "actual_shear_Frobenius_norm": 0.0007164226494635658,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004654647285616728,
+      "unidentified_shear_component_norm": 0.000544613623708959,
+      "blind_component_of_constructed_flux_norm": 4.235164736271502e-22
+    },
+    "VIIh_log_k_02_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012670417197457087,
+        0.012670417197457085,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.5000376199350266e-06,
+        1.0767598955165212e-06,
+        9.900911654830071e-09
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.844137135444139e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000447213595499958,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "VIIh_log_k_02_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012827335604466715,
+        0.012827335604466713,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.5000376199350266e-06,
+        1.0900944521782375e-06,
+        -1.0100923337744042e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.622096121875709e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000447213595499958,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 8.731015774769282e-22
+    },
+    "VIIh_log_A_02_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012573337341558785,
+        0.012573337341558785,
+        0.012004932980772893
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.4019735978808115e-05,
+      "omega_E": 0.9999759009363258,
+      "required_flux_over_E": [
+        1.4703334436194138e-06,
+        1.068508088357858e-06,
+        -9.900901949088627e-09
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 2.867834998648411e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004472135954999578,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 1.7072494855162848e-21
+    },
+    "VIIh_log_A_02_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012926376603543767,
+        0.012926376603543765,
+        0.012494863589845959
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.6020269354809705e-05,
+      "omega_E": 0.9999739004029498,
+      "required_flux_over_E": [
+        1.530341951348413e-06,
+        1.0985130091002921e-06,
+        1.01009336436757e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.557379302818074e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 8.470329472543003e-22
+    },
+    "VIIh_u_02_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012889764113497336,
+        0.012606902544464758,
+        0.012250714700262823
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5013335111205945e-05,
+      "omega_E": 0.9999749073371934,
+      "required_flux_over_E": [
+        1.4840361717312502e-06,
+        1.090094466715133e-06,
+        9.900911786863352e-09
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 2.822622720828742e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004439197293789671,
+      "unidentified_shear_component_norm": 0.0005260563409636888,
+      "blind_component_of_constructed_flux_norm": 1.796828222675829e-21
+    },
+    "VIIh_u_02_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012889764113497335,
+        0.012606902544464758,
+        0.012250714700262823
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5013335111205945e-05,
+      "omega_E": 0.9999749073371934,
+      "required_flux_over_E": [
+        1.5160391081461432e-06,
+        1.0767599098755942e-06,
+        -1.0100923472444568e-08
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 3.15578813930424e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004503576791431391,
+      "unidentified_shear_component_norm": 0.0005205554349315793,
+      "blind_component_of_constructed_flux_norm": 1.7462031549538564e-21
+    },
+    "VIIh_log_shear_02_minus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012747548783981965,
+        0.012747548783981965,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749237686318,
+      "required_flux_over_E": [
+        1.4703348804177834e-06,
+        1.061908524746177e-06,
+        7.058784901509205e-23
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 2.8801284985895565e-17,
+      "actual_shear_Frobenius_norm": 0.0006747014423212468,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004383581729938027,
+      "unidentified_shear_component_norm": 0.0005128977953158954,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "VIIh_log_shear_02_plus": {
+      "expected_type": "VII_h",
+      "kind": "tangent",
+      "rank": 3,
+      "singular_values": [
+        0.012747548783981965,
+        0.012747548783981965,
+        0.012247448713915894
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5000000000000018e-05,
+      "omega_E": 0.9999749174496138,
+      "required_flux_over_E": [
+        1.530340394880197e-06,
+        1.105245840746809e-06,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 1.3835985224232417e-17,
+      "actual_shear_Frobenius_norm": 0.0007022365305310977,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0004562479094072407,
+      "unidentified_shear_component_norm": 0.000533829551424306,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    },
+    "VIIh_k_down_20": {
+      "expected_type": "VII_h",
+      "kind": "contraction_V",
+      "rank": 3,
+      "singular_values": [
+        0.012247448713915891,
+        0.01070046727951635,
+        0.010700467279516348
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.500037619935026e-06,
+        8.16687148631292e-07,
+        4.000100319826737e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.067050209112904e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 6.352747104407253e-22
+    },
+    "VIIh_A_down_20": {
+      "expected_type": "VII_h",
+      "kind": "contraction_class_A",
+      "rank": 3,
+      "singular_values": [
+        0.0073824115301167,
+        0.0073824115301167,
+        0.0024494897427831783
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 1e-06,
+      "omega_E": 0.9999989206723046,
+      "required_flux_over_E": [
+        3.000003237986581e-07,
+        4.833338550089492e-07,
+        -4.0000043173154404e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 4.0570360021795865e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    },
+    "VIIh_both_down_20": {
+      "expected_type": "VII_h",
+      "kind": "contraction_I",
+      "rank": 3,
+      "singular_values": [
+        0.002549509756796392,
+        0.002549509756796392,
+        0.0024494897427831783
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 1e-06,
+      "omega_E": 0.9999989206723046,
+      "required_flux_over_E": [
+        3.000003237986581e-07,
+        2.166669005212531e-07,
+        1.7646538780862625e-23
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 3.637478685924424e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 1.183764530776631e-22
+    },
+    "VIIh_k_down_05": {
+      "expected_type": "VII_h",
+      "kind": "contraction_V",
+      "rank": 3,
+      "singular_values": [
+        0.012247448713915891,
+        0.010612492638395562,
+        0.01061249263839556
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.500037619935026e-06,
+        7.666858946334577e-07,
+        4.7501191297942496e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 6.35246710573888e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000447213595499958,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 9.470116246213047e-22
+    },
+    "VIIh_A_down_05": {
+      "expected_type": "VII_h",
+      "kind": "contraction_class_A",
+      "rank": 3,
+      "singular_values": [
+        0.007090927301841417,
+        0.007090927301841416,
+        0.0006123724356957946
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 6.25e-08,
+      "omega_E": 0.9999998581723046,
+      "required_flux_over_E": [
+        7.500001063707866e-08,
+        3.708333859277779e-07,
+        -4.750000673681648e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 3.0620798525867746e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 4.735058123106524e-22
+    },
+    "VIIh_both_down_05": {
+      "expected_type": "VII_h",
+      "kind": "contraction_I",
+      "rank": 3,
+      "singular_values": [
+        0.000637377439199098,
+        0.000637377439199098,
+        0.0006123724356957946
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 6.25e-08,
+      "omega_E": 0.9999998581723046,
+      "required_flux_over_E": [
+        7.500001063707866e-08,
+        5.416667434900126e-08,
+        4.411630559307543e-24
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 3.637478685924424e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 2.9594113269415773e-23
+    },
+    "VIIh_zero_shear": {
+      "expected_type": "VII_h",
+      "kind": "curvature_only_IC",
+      "rank": 3,
+      "singular_values": [
+        0.01274754878398196,
+        0.01274754878398196,
+        0.012247448713915891
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5e-05,
+      "omega_E": 0.9999749996389712,
+      "required_flux_over_E": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 0.0,
+      "actual_shear_Frobenius_norm": 0.0,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.0,
+      "unidentified_shear_component_norm": 0.0,
+      "blind_component_of_constructed_flux_norm": 0.0
+    },
+    "VIIh_negative_shear": {
+      "expected_type": "VII_h",
+      "kind": "signed_shear",
+      "rank": 3,
+      "singular_values": [
+        0.01274754878398196,
+        0.01274754878398196,
+        0.012247448713915891
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        -1.500037619935026e-06,
+        -1.0833605032864077e-06,
+        -1.4117569846732122e-22
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 5.646196266540923e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000447213595499958,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    },
+    "V_A005": {
+      "expected_type": "V",
+      "kind": "contraction_endpoint",
+      "rank": 3,
+      "singular_values": [
+        0.012247448713915891,
+        0.010606601717798212,
+        0.010606601717798212
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [],
+      "right_null_dimension": 2,
+      "K": 2.5e-05,
+      "omega_E": 0.9999749206723045,
+      "required_flux_over_E": [
+        1.500037619935026e-06,
+        7.50018809967513e-07,
+        5.00012539978342e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.104641166904635e-17,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.00044721359549995795,
+      "unidentified_shear_component_norm": 0.0005232590180780452,
+      "blind_component_of_constructed_flux_norm": 5.98942740891943e-22
+    },
+    "VIstar_k001": {
+      "expected_type": "VI*_-1/9",
+      "kind": "exceptional_stratum",
+      "rank": 2,
+      "singular_values": [
+        0.01632993161855452,
+        0.014142135623730949,
+        1.2266347333466993e-18
+      ],
+      "rank_relative_tolerance": 1e-12,
+      "left_null_basis": [
+        [
+          0.0,
+          0.7071067811865475,
+          0.7071067811865476
+        ]
+      ],
+      "right_null_dimension": 3,
+      "K": 4.4444444444444447e-05,
+      "omega_E": 0.9999554762278602,
+      "required_flux_over_E": [
+        1.80008014635827e-06,
+        1.6667408762576568e-07,
+        -1.6667408762576563e-07
+      ],
+      "jacobi_norm": 0.0,
+      "connection_Codazzi_relative_residual": 7.120482081034007e-18,
+      "actual_shear_Frobenius_norm": 0.0006883313155741209,
+      "minimum_shear_for_this_flux_Frobenius_norm": 0.000334439830163813,
+      "unidentified_shear_component_norm": 0.0006016228054188106,
+      "blind_component_of_constructed_flux_norm": 2.117582368135751e-22
+    }
+  },
+  "initial_data_replay": [
+    {
+      "tag": "VIh_1600_high_raw",
+      "geo": "VIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.261334152843722e-11,
+      "recorded_diagnostics_sha256": "f0959250f9de4bd66ffc1e8d420e14c43feddd9437c35c055f2a8ea63fe55693"
+    },
+    {
+      "tag": "VIh_1600_high_REC_full",
+      "geo": "VIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.2613358062203e-11,
+      "recorded_diagnostics_sha256": "f78f2ffef51ee2651a39c840121a7afb0b667fffaa5d0cbe841402a65e3214c6"
+    },
+    {
+      "tag": "VIh_1600_high_REI_full",
+      "geo": "VIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.261334152843722e-11,
+      "recorded_diagnostics_sha256": "f57e6f1a83c1af57ee3af0e971a6c7bc53388fb048c25ecf58033c659d79c8d2"
+    },
+    {
+      "tag": "VIIh_1600_high_raw",
+      "geo": "VIIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 5.7481325000269674e-11,
+      "recorded_diagnostics_sha256": "dbbd41a63db843a76d111357c5c690b225d5853905966cd9919d5809211c90cd"
+    },
+    {
+      "tag": "VIIh_1600_high_REC_full",
+      "geo": "VIIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 5.7481338082687606e-11,
+      "recorded_diagnostics_sha256": "daecbb49d1f761275cd1a737b58ea4d110ea709866e52737aa6b1582fcf00c35"
+    },
+    {
+      "tag": "VIIh_1600_high_REI_full",
+      "geo": "VIIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 5.7481325000269674e-11,
+      "recorded_diagnostics_sha256": "76be6883b91fd49ff75f8cdf90b3e0e7e6f72ebd249b9385b67be2c21f73ee8e"
+    },
+    {
+      "tag": "VIh_log_k_04_minus_1600_high_raw",
+      "geo": "VIh_log_k_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.173181733859625e-11,
+      "recorded_diagnostics_sha256": "1c4f7a0314e1afa2727c8cbc96f6e4625b5ffb0efa77a0656f4ea75d4375a49b"
+    },
+    {
+      "tag": "VIh_log_k_04_minus_1600_high_REC_full",
+      "geo": "VIh_log_k_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.173183361232541e-11,
+      "recorded_diagnostics_sha256": "a7f8b85f3512e323af478ed093693797bf202a27193cc208ed06168201eb03d8"
+    },
+    {
+      "tag": "VIh_log_k_04_minus_1600_high_REI_full",
+      "geo": "VIh_log_k_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.173181733859625e-11,
+      "recorded_diagnostics_sha256": "6453e1bff8e423be1d1ba15c6d8f401c3ad8c23a5ffba6bd8947aea313664642"
+    },
+    {
+      "tag": "VIh_log_k_04_plus_1600_high_raw",
+      "geo": "VIh_log_k_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.354106047964294e-11,
+      "recorded_diagnostics_sha256": "11a7863f5f748366851e91cc6e1473eb240f59d2d2a1b156e3755c2767ae6463"
+    },
+    {
+      "tag": "VIh_log_k_04_plus_1600_high_REC_full",
+      "geo": "VIh_log_k_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.354107718472289e-11,
+      "recorded_diagnostics_sha256": "5256510ac4623c7396a89afdd03bcafe6495a852c76baceec1fe6d242c78e9e2"
+    },
+    {
+      "tag": "VIh_log_k_04_plus_1600_high_REI_full",
+      "geo": "VIh_log_k_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.354106047964294e-11,
+      "recorded_diagnostics_sha256": "558722146681b5b551baaef510d253c189a3676da8ee1deb67d501a5641ce421"
+    },
+    {
+      "tag": "VIh_log_A_04_minus_1600_high_raw",
+      "geo": "VIh_log_A_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.065780257649687e-11,
+      "recorded_diagnostics_sha256": "3d68092a26270c8ac8c5ad7d940d28e414b68a9d6259dac9ce820e599fe3f5bf"
+    },
+    {
+      "tag": "VIh_log_A_04_minus_1600_high_REC_full",
+      "geo": "VIh_log_A_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.065781864136962e-11,
+      "recorded_diagnostics_sha256": "b502b7c7374736164bb7f8aef83cea09e3fbef96c4de2dbac2b2289e5a52abc9"
+    },
+    {
+      "tag": "VIh_log_A_04_minus_1600_high_REI_full",
+      "geo": "VIh_log_A_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.065780257649687e-11,
+      "recorded_diagnostics_sha256": "1d2257be32251c24ab7a8b47d680ad1785acadab1e45c8933bf846fd704eb90e"
+    },
+    {
+      "tag": "VIh_log_A_04_plus_1600_high_raw",
+      "geo": "VIh_log_A_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.465889723688789e-11,
+      "recorded_diagnostics_sha256": "4e930baebde92d69af7d8379e5be5a701f9d769c3e7763d50d078e9c30b7f0bb"
+    },
+    {
+      "tag": "VIh_log_A_04_plus_1600_high_REC_full",
+      "geo": "VIh_log_A_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.465891420270596e-11,
+      "recorded_diagnostics_sha256": "809e524536a9600881109b86799ba4497479853c21b039addc38a0d6b6559bf9"
+    },
+    {
+      "tag": "VIh_log_A_04_plus_1600_high_REI_full",
+      "geo": "VIh_log_A_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.465889723688789e-11,
+      "recorded_diagnostics_sha256": "41d075a5d59a92579a71c07d7c82a80317b2f0e894640e1dfe9bca37ec75c6a0"
+    },
+    {
+      "tag": "VIh_u_04_minus_1600_high_raw",
+      "geo": "VIh_u_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.256125207913687e-11,
+      "recorded_diagnostics_sha256": "bd9e115956b3ffa30fe7e1866063dce9b18b913dbcea77d9eef73429a84af7ad"
+    },
+    {
+      "tag": "VIh_u_04_minus_1600_high_REC_full",
+      "geo": "VIh_u_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.25612685534279e-11,
+      "recorded_diagnostics_sha256": "d009b79b53ab7a94eb82ddb88a85aef6f0101fb101a2b73a7c79422e490b346f"
+    },
+    {
+      "tag": "VIh_u_04_minus_1600_high_REI_full",
+      "geo": "VIh_u_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.256125207913687e-11,
+      "recorded_diagnostics_sha256": "84361158acf66c263c7d91808171f9b64b41a09448ccdf3496f94e43b4558524"
+    },
+    {
+      "tag": "VIh_u_04_plus_1600_high_raw",
+      "geo": "VIh_u_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.270921003374337e-11,
+      "recorded_diagnostics_sha256": "9ebdce3e2495b7abce081dae6e2f819b56e5cf3cca12b7616e844c7557de12bc"
+    },
+    {
+      "tag": "VIh_u_04_plus_1600_high_REC_full",
+      "geo": "VIh_u_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.270922655063847e-11,
+      "recorded_diagnostics_sha256": "546a3aefafa3e58b05ab3e918f4782b3a36c33b08126399b40f3e34b93de6fec"
+    },
+    {
+      "tag": "VIh_u_04_plus_1600_high_REI_full",
+      "geo": "VIh_u_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.270921003374337e-11,
+      "recorded_diagnostics_sha256": "025fe147385617f6a151764e098546edaafd78e4fee21ad1e55563e2b25236a0"
+    },
+    {
+      "tag": "VIh_log_shear_04_minus_1600_high_raw",
+      "geo": "VIh_log_shear_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 6.976629420933996e-11,
+      "recorded_diagnostics_sha256": "1392bcaadc07a751cd18e58b9437060d6b8e161992c97d018c10b283d4947e68"
+    },
+    {
+      "tag": "VIh_log_shear_04_minus_1600_high_REC_full",
+      "geo": "VIh_log_shear_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 6.976631009482884e-11,
+      "recorded_diagnostics_sha256": "977a26c91f51d47f0aa78d990041455f46891d1b61ac569ab89a7ae83144020d"
+    },
+    {
+      "tag": "VIh_log_shear_04_minus_1600_high_REI_full",
+      "geo": "VIh_log_shear_04_minus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 6.976629420933996e-11,
+      "recorded_diagnostics_sha256": "d348d1a541e3332cb5b9efe94de66771bb77d288beae389e338743d3547f590d"
+    },
+    {
+      "tag": "VIh_log_shear_04_plus_1600_high_raw",
+      "geo": "VIh_log_shear_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.557656500726329e-11,
+      "recorded_diagnostics_sha256": "0d01eaf27685f9419b02c7a2bc569c0f201927defb449897216e32fa1eccfbb6"
+    },
+    {
+      "tag": "VIh_log_shear_04_plus_1600_high_REC_full",
+      "geo": "VIh_log_shear_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.557658219363341e-11,
+      "recorded_diagnostics_sha256": "ea95a0bc7435bb95a45aeb7122b46bc7b95b09858dca733e7042f9d65f5db27b"
+    },
+    {
+      "tag": "VIh_log_shear_04_plus_1600_high_REI_full",
+      "geo": "VIh_log_shear_04_plus",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.557656500726329e-11,
+      "recorded_diagnostics_sha256": "6f1e81b514604c85d46f6a9aab380f3a0aa5a9d10c4337e195e0db48f5d3388e"
+    },
+    {
+      "tag": "VIh_zero_shear_1600_high_raw",
+      "geo": "VIh_zero_shear",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 2.195380996499881e-13,
+      "recorded_diagnostics_sha256": "6b7f6c5e4ee2211b1dc8435d4101d9a436df50b85e3a3e81e2a187e2a91a639a"
+    },
+    {
+      "tag": "VIh_zero_shear_1600_high_REC_full",
+      "geo": "VIh_zero_shear",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 2.1954045879556488e-13,
+      "recorded_diagnostics_sha256": "b255a0fb1625384215242a57c42139f25ac09e947fd61d495a33e5b6515e13a2"
+    },
+    {
+      "tag": "VIh_zero_shear_1600_high_REI_full",
+      "geo": "VIh_zero_shear",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 2.1954639062023406e-13,
+      "recorded_diagnostics_sha256": "2de55693f1c507a66e794902347254771cc82979816cafc7cc2f3ceb60332a53"
+    },
+    {
+      "tag": "VIh_negative_shear_1600_high_raw",
+      "geo": "VIh_negative_shear",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.26219666961328e-11,
+      "recorded_diagnostics_sha256": "81449fd34bbede7db9169a00c3c4d910eb298d9cdc4d41fc52bc0ed028bb9813"
+    },
+    {
+      "tag": "VIh_negative_shear_1600_high_REC_full",
+      "geo": "VIh_negative_shear",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.262198317169411e-11,
+      "recorded_diagnostics_sha256": "8d144f5da1a0ea41574e0ef9a9a5589c658dd53fe8dad12070bdb3492807a7c5"
+    },
+    {
+      "tag": "VIh_negative_shear_1600_high_REI_full",
+      "geo": "VIh_negative_shear",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.26219666961328e-11,
+      "recorded_diagnostics_sha256": "d926b016c6e366471d480e605bd62853a9f8441a04ffbf2423c42d0d62066c0d"
+    },
+    {
+      "tag": "VIh_1600_high_REC_shape",
+      "geo": "VIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.261334743937382e-11,
+      "recorded_diagnostics_sha256": "6368dcb6127a90dc4fb8135c89c62fb34c3c8132f4e0c096e27b25fce6b5e1e5"
+    },
+    {
+      "tag": "VIh_1600_high_REI_shape",
+      "geo": "VIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 7.261334152843722e-11,
+      "recorded_diagnostics_sha256": "ea54d5684fd28c25ee6008ed1108a4b4a43c524ca1e5bda2d45dcd177e96d7a7"
+    },
+    {
+      "tag": "VIIh_1600_high_REC_shape",
+      "geo": "VIIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 5.748132965033624e-11,
+      "recorded_diagnostics_sha256": "d90dee113a37723b507b917a286a2f6cdd30f3dd561c7be4594a525095673a59"
+    },
+    {
+      "tag": "VIIh_1600_high_REI_shape",
+      "geo": "VIIh",
+      "reference_max_abs_gaps": {
+        "K": 0.0,
+        "omega_E": 0.0,
+        "required_flux_over_E": 0.0,
+        "jacobi_norm": 0.0
+      },
+      "recorded_native_max_codazzi": 5.7481325000269674e-11,
+      "recorded_diagnostics_sha256": "5e46be8b501878ca2da58c0b843fc6eab5dda67aae28796ecf19791f2bf10a3e"
+    }
+  ],
+  "n_chart_points": 63,
+  "n_actual_R148_receipts": 40,
+  "n_actual_R148_geometries": 12,
+  "max_initial_geometry_replay_abs": 0.0,
+  "max_connection_Codazzi_relative_residual": 7.979550582550489e-17,
+  "native_receipt_max_codazzi": 7.557658219363341e-11,
+  "finite_chart_derivatives": {
+    "VIh": {
+      "axes": [
+        "log_k",
+        "log_A",
+        "u",
+        "log_shear"
+      ],
+      "analytic_jacobian": [
+        [
+          8.002000841067327e-07,
+          1.5002026375459898e-06,
+          0.0,
+          2.3001347202576212e-06
+        ],
+        [
+          -3.3332502433454576e-07,
+          7.500646478223577e-07,
+          3.333528053577557e-07,
+          4.1669107251043855e-07
+        ],
+        [
+          -5.000292080366335e-07,
+          5.000292080366336e-07,
+          -5.000292080366335e-07,
+          1.4118042689722886e-22
+        ]
+      ],
+      "singular_values": [
+        2.9387108137557428e-06,
+        9.632041546687725e-07,
+        5.712355786909327e-07
+      ],
+      "finite_comparisons": {
+        "0.04": {
+          "column_absolute_errors": [
+            2.671329735992348e-10,
+            4.670562286774137e-10,
+            1.6030098405770653e-10,
+            6.234040607820099e-10
+          ],
+          "column_relative_errors": [
+            0.00026693885212866964,
+            0.00026685729010596227,
+            0.0002667413799517268,
+            0.0002666885066347139
+          ]
+        },
+        "0.02": {
+          "column_absolute_errors": [
+            6.677920542568419e-11,
+            1.1675701273652032e-10,
+            4.00728372484204e-11,
+            1.558416642859677e-10
+          ],
+          "column_relative_errors": [
+            6.673067799237732e-05,
+            6.671029761869415e-05,
+            6.668133679314575e-05,
+            6.666812639583711e-05
+          ]
+        }
+      },
+      "finite_error_ratio_04_over_02": [
+        4.000241870150971,
+        4.000241336521652,
+        4.000240438778148,
+        4.000240010515227
+      ]
+    },
+    "VIIh": {
+      "axes": [
+        "log_k",
+        "log_A",
+        "u",
+        "log_shear"
+      ],
+      "analytic_jacobian": [
+        [
+          0.0,
+          1.5001126236970666e-06,
+          8.000200639653473e-07,
+          1.500037856846909e-06
+        ],
+        [
+          3.333416933188947e-07,
+          7.50072979351209e-07,
+          -3.333416933188947e-07,
+          1.0833606743894343e-06
+        ],
+        [
+          -5.000125399783419e-07,
+          5.00012539978342e-07,
+          -5.000125399783419e-07,
+          1.4117572076422906e-22
+        ]
+      ],
+      "singular_values": [
+        2.557341549666242e-06,
+        9.077537724657669e-07,
+        6.964349646619127e-07
+      ],
+      "finite_comparisons": {
+        "0.04": {
+          "column_absolute_errors": [
+            1.6026356288213304e-10,
+            4.670193030099585e-10,
+            2.6689622026171006e-10,
+            4.934662711203059e-10
+          ],
+          "column_relative_errors": [
+            0.0002666880008119121,
+            0.00026684813749334877,
+            0.00026674137817034234,
+            0.00026668850661813905
+          ]
+        },
+        "0.02": {
+          "column_absolute_errors": [
+            4.0063486834661264e-11,
+            1.1674778283900132e-10,
+            6.6720044550146e-11,
+            1.233591659044806e-10
+          ],
+          "column_relative_errors": [
+            6.666799999540837e-05,
+            6.670801015349282e-05,
+            6.668133635403831e-05,
+            6.666812639096182e-05
+          ]
+        }
+      },
+      "finite_error_ratio_04_over_02": [
+        4.000240007654043,
+        4.000241303545713,
+        4.000240438405493,
+        4.000240010559138
+      ]
+    }
+  },
+  "scope": "Independent finite initial-data flux calculation for 63 frozen points and replay against 40 actual R148 native receipts. 12 chart geometries carry R148 solver receipts; other rows are derived initial-data algebra, not new native evolution.",
+  "rank_scope": "Each rank belongs to the exact (N,A) point. The isotropic-N IX representative has rank0; this is not a claim for the full type-IX family or the distinct triaxial R108 IX representative.",
+  "remaining": [
+    "Observed normal flux requires matter/observer-frame modeling, source covariance and group-to-sky orientation.",
+    "The deterministic flux map and native constraint residual do not close observed SQ-LIE-FLUX or qualify a homogeneous-tilt detection.",
+    "R148 finite source transport remains conditional on supplied histories; no complete physical radiation/atomic source closure is asserted."
+  ],
+  "evidence_status": [
+    "derived",
+    "numerically checked",
+    "implementation-verified"
+  ]
+}
