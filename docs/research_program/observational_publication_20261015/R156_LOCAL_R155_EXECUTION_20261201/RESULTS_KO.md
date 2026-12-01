@@ -24,6 +24,7 @@ TWIST_TEMPLATES, REGULAR_HISTORY)에 의존하는 결과는 잠정이며 새 BAS
 | J5 cf4_joint, cf4_kband | DONE | 무관 | |
 | J5 속도장 제거량 | PARTIAL | 무관 | 2M++ 대신 2MRS NN, CORAS 사용 |
 | J5 cf4_twompp | NOT_RUN | 무관 | `twompp_velocity.npy` 없음 |
+| J5 CF4, CF4++ cube (2M++ 우회) | DONE | 무관 | CF4 거리로 재구성한 장이라 독립 검정이 아님 |
 | J6 | DONE | 무관 | `frame_lie`만 R148 native 응답을 입력으로 씀 (의존) |
 | J7 | DONE / PROVISIONAL | 일부 | 적합은 무관, 상한 비율은 의존 |
 | J8 | DONE (PROVISIONAL) | 의존 | 새 BASS 뒤 다시 비교 |
@@ -172,11 +173,28 @@ COMMANDER_TENSOR는 572개 leaf 가운데 5개가 1e-9를 넘는데, 모두 0에
 
   영점 이방성과 속도 dipole은 부호·추정량이 다르므로 양이 직접 같지 않다.
 
+- CF4와 CF4++ 재구성 cube로 같은 투영 (`J5/CF4_INTERNAL_FIELD.json`). 두 cube는 이 window들의 자료인 CF4(++) 거리로 재구성된다.
+  자료로 정한 규약: 배열 `[성분, SGX, SGY, SGZ]`, 셀 중심, 원점이 cube 중심, CF4++는 km/s (v·r̂이 공개 반경 성분과 일치), CF4는 52 km/s 단위
+  (발산–밀도 비). 2M++ 군 4,002개 위치의 평균 과밀도는 이 축 순서에서 가장 크다. CF4 공개 velocity FITS는 R104 입력과 SHA가 같다. 위치 규약 두 가지
+  (cz/100, 공변 반경)와 성장률 전이 두 가지 (없음, g/g0) 여덟 변형은 결론이 같다. 공변 반경, 전이 없음, 공통 표본 21,860군:
+
+| window z | dipole 노름 감소 (CF4++ / CF4) | dipole 방향 cos | STF 노름 감소 (CF4++ / CF4) | STF 방향 cos |
+|---|---|---|---|---|
+| 0.025 | 30 % / 47 % | 0.76 / 0.87 | -66 % / -28 % | -0.01 / 0.21 |
+| 0.04 | 11 % / 20 % | 0.51 / 0.61 | -2 % / -2 % | 0.10 / 0.25 |
+| 0.06 | -102 % / -83 % | -0.48 / -0.49 | -38 % / -50 % | -0.36 / -0.41 |
+| 0.08 | -208 % / -184 % | -0.94 / -0.96 | -90 % / -94 % | -0.48 / -0.64 |
+
+  measurement 공분산만 쓴 chi^2: STF 20개 125.9 → 234.2 (CF4++), 195.6 (CF4). dipole 12개 258.3 → 401.4, 287.6. cube 시선속도는 2MRS 시선속도와 상관 0.43.
+  구각별 벌크 (Galactic): CF4++ 0–150 Mpc/h에서 (294–303, 18–37) 방향 152–342 km/s다. 150 Mpc/h 밖에서는 (128–157, 69–80) 방향 400–510 km/s로 뒤집히고 반경 평균은
+  -488에서 +564 km/s까지 바뀐다. 6dFGSv 5-fold 점수 (6dFGSv는 CF4에 포함되므로 holdout이 아님): CF4++ field만 -49.0, CF4 field만 +1.8, 2MRS NN +25.5 nat.
+
 **해석.** 안쪽 window의 dipole은 2MRS 기반 CORAS 속도장이 큰 부분(80, 72 %)을 줄인다. STF는 안쪽에서 조금 (24, 15 %)만 줄고
 바깥에서 줄지 않는다. 바깥 window의 결과는 빠진 표본이 커서 속도장의 검정이 아니다. z < 0.05 dipole 축은 Kalbouneh et al.의 축과
-10도 안팎으로 가깝다. 겉보기 STF를 정칙 균질 shear로 읽을 수 없다는 것은 R155의 결과이며 여기서 새로 시험하지 않았다.
+10도 안팎으로 가깝다. CF4와 CF4++ cube로는 겉보기 STF가 줄지 않고 커지며 (모든 window에서 노름 감소가 0 이하), 바깥 두 window에서는 cube의 dipole이 관측과 반대다. 이는 cube가 150 Mpc/h 밖에서 관측 window의 값과 다른 흐름을 갖기 때문이다. 같은 자료로 만든 장이 자료의 겉보기 계수를 재현하지 못하므로 cube는 속도 효과의 증거도 반증도 아니다. R104 기록의 CF4 cube 축 (SGZ, SGY, SGX)과 달리 실제 축은 (SGX, SGY, SGZ)다. R104의 낮은 상관 (0.09–0.18)은 이 축 해석에서 온다.
+겉보기 STF를 정칙 균질 shear로 읽을 수 없다는 것은 R155의 결과이며 여기서 새로 시험하지 않았다.
 
-**미해결.** 2M++ 속도장 투영 (NOT_RUN). 보정, 선택, 교차 공분산이 없다. chi^2 값은 서술용이며 보정된 유의도가 아니다.
+**미해결.** 2M++ 속도장 투영 (NOT_RUN). CF4/CF4++ cube는 2M++의 대체가 되지 않는다 (아래 해석). 보정, 선택, 교차 공분산이 없다. chi^2 값은 서술용이며 보정된 유의도가 아니다.
 Carrick 속도장을 받으면 `scripts/r108/cf4_2mpp_field.py`를 `--vext 0 0 0`으로 돌려야 한다. README는 V_ext가 이미 더해졌다고
 쓰고, 기본값은 V_ext를 한 번 더 더한다. README는 "i running fastest"라 적으므로 `--axis-order zyx`도 알려진 구조로 확인해야 한다.
 
