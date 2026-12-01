@@ -1,0 +1,7 @@
+export PYTHONPATH=.:htt:htt/src OMP_NUM_THREADS=8; taskset -c 0-7
+.venv/bin/python -m scripts.r160.verify --output $N/VERIFY.json
+.venv/bin/python -m scripts.r160.vizier_redshift --output $N/VIZIER_REDSHIFT.json
+.venv/bin/python -m scripts.r160.audit_b_checks --output $N/AUDIT_B_CHECKS.json
+.venv/bin/python -m scripts.r160.pantheon_overlap
+.venv/bin/python -m pytest -q tests/r160 tests/r158 tests/r157
+Audit A: 27681155a (branch research/r159-cf4-independent-audit-20261201). Audit B: 0e0623870.
