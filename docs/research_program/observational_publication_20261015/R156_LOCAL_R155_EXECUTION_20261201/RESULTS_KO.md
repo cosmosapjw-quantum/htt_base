@@ -23,7 +23,8 @@ TWIST_TEMPLATES, REGULAR_HISTORY)에 의존하는 결과는 잠정이며 새 BAS
 | J5 cf4_overlap | PARTIAL | 무관 | VizieR 메타 파일 2개 없음, VOT 3개 byte 변경 |
 | J5 cf4_joint, cf4_kband | DONE | 무관 | |
 | J5 속도장 제거량 | PARTIAL | 무관 | 2M++ 대신 2MRS NN, CORAS 사용 |
-| J5 cf4_twompp | NOT_RUN | 무관 | `twompp_velocity.npy` 없음 |
+| J5 cf4_twompp (공개 real-space 격자) | NOT_RUN | 무관 | `twompp_velocity.npy` 없음 |
+| J5 2M++ redshift-space 투영 (pvhub) | DONE | 무관 | 같은 Carrick 2015 장의 적색편이 공간판 |
 | J5 CF4, CF4++ cube (2M++ 우회) | DONE | 무관 | CF4 거리로 재구성한 장이라 독립 검정이 아님 |
 | J6 | DONE | 무관 | `frame_lie`만 R148 native 응답을 입력으로 씀 (의존) |
 | J7 | DONE / PROVISIONAL | 일부 | 적합은 무관, 상한 비율은 의존 |
@@ -173,6 +174,23 @@ COMMANDER_TENSOR는 572개 leaf 가운데 5개가 1e-9를 넘는데, 모두 0에
 
   영점 이방성과 속도 dipole은 부호·추정량이 다르므로 양이 직접 같지 않다.
 
+- 2M++ 적색편이 공간 시선속도 (`J5/PVHUB_FIELD.json`, pvhub commit `2b016e9a`, SHA-256은 LFS 포인터와 일치): `2MPP_redshift`는 Carrick et al. 2015
+  (beta* = 0.43, V_ext 포함)를 적색편이 위치로 옮긴 장이고 밀도만으로 예측한 것이다 (맞춘 자유도는 beta와 V_ext의 몇 개). 격자는 초은하 좌표, cz_CMB, 312.5 km/s 간격
+  129^3이고 cz < 19,900 km/s에서 정의된다. `2MRS_redshift`는 Lilow & Nusser 2021, `2MPP_SDSS`, `2MPP_SDSS_6dF`는 SDSS(와 6dF) 거리로 beta와 V_ext를 다시 맞춘 것이다.
+  사용 군은 21,482 (네 window에서 빠진 영향 0, 1.2, 28.4, 85.0 %). 지도 사이 시선속도 상관 0.82–1.00, 로컬 2MRS NN과 2MPP 0.88. `growth` 전이는 결과를 바꾸지 않는다.
+
+| window z | dipole 노름 감소 (2MPP / 2MRS) | dipole cos (2MPP) | STF 노름 감소 (2MPP / 2MRS) | STF chi^2, 측정+CORAS (dof 5): 없음 → 2MPP → 2MRS |
+|---|---|---|---|---|
+| 0.025 | 46 % / 58 % | 0.95 | 12 % / 37 % | 18.1 → 13.0 → 6.9 |
+| 0.04 | 55 % / 62 % | 0.99 | 18 % / 21 % | 35.1 → 22.7 → 21.9 |
+| 0.06 | 43 % / 49 % | 0.93 | 4 % / -5 % | 29.9 → 26.4 → 30.8 |
+| 0.08 | 20 % / 28 % | 0.70 | -6 % / -11 % | 13.4 → 14.7 → 15.6 |
+
+  네 window의 STF 20개 (측정+CORAS): 없음 81.1 → 2MPP 51.6, 2MRS 55.3, 2MPP_SDSS 52.8, 2MPP_SDSS_6dF 52.0. dipole 12개: 69.1 → 32.3, 22.9, 31.9, 31.9. window monopole은 거리 영점이라
+  빼고 dipole과 STF 32개에 배율 s만 맞추면 s = 0.98 ± 0.13 (2MPP), 0.96 ± 0.12 (2MRS), 1.37 ± 0.17 (2MPP_SDSS), 1.28 ± 0.16 (2MPP_SDSS_6dF)이고 chi^2는 160.4 → 100.7, 98.3, 92.6, 94.2 (dof 31)다.
+  균일 V_ext만 더하면 128.7 (dof 29), 배율과 V_ext를 함께 맞추면 84.9–88.2 (dof 28)다. STF는 어떤 적합에서도 51–55 (dof 20) 밑으로 내려가지 않는다 (V_ext만은 83).
+  6dFGSv 5-fold 점수 (v_pred만, pgc): 2MPP 35.3, 2MRS 59.8, 2MPP_SDSS 48.3, 2MPP_SDSS_6dF 44.6, 로컬 2MRS NN 25.5, 무흐름 기준 0 (nat). 2MPP_redshift는 6dFGSv 거리를 쓰지 않는다.
+
 - CF4와 CF4++ 재구성 cube로 같은 투영 (`J5/CF4_INTERNAL_FIELD.json`). 두 cube는 이 window들의 자료인 CF4(++) 거리로 재구성된다.
   자료로 정한 규약: 배열 `[성분, SGX, SGY, SGZ]`, 셀 중심, 원점이 cube 중심, CF4++는 km/s (v·r̂이 공개 반경 성분과 일치), CF4는 52 km/s 단위
   (발산–밀도 비). 2M++ 군 4,002개 위치의 평균 과밀도는 이 축 순서에서 가장 크다. CF4 공개 velocity FITS는 R104 입력과 SHA가 같다. 위치 규약 두 가지
@@ -189,12 +207,13 @@ COMMANDER_TENSOR는 572개 leaf 가운데 5개가 1e-9를 넘는데, 모두 0에
   구각별 벌크 (Galactic): CF4++ 0–150 Mpc/h에서 (294–303, 18–37) 방향 152–342 km/s다. 150 Mpc/h 밖에서는 (128–157, 69–80) 방향 400–510 km/s로 뒤집히고 반경 평균은
   -488에서 +564 km/s까지 바뀐다. 6dFGSv 5-fold 점수 (6dFGSv는 CF4에 포함되므로 holdout이 아님): CF4++ field만 -49.0, CF4 field만 +1.8, 2MRS NN +25.5 nat.
 
-**해석.** 안쪽 window의 dipole은 2MRS 기반 CORAS 속도장이 큰 부분(80, 72 %)을 줄인다. STF는 안쪽에서 조금 (24, 15 %)만 줄고
+**해석.** 속도장의 배율이 발표된 값 1과 맞고 (s = 0.98 ± 0.13, Carrick 장), 6dFGSv 거리에 대한 예측 점수도 양수다. 따라서 안쪽 두 window의 dipole은 대부분 2M++ 또는 2MRS의 밀도장 속도로 설명된다 (2MPP 46–55 %, CORAS 72–80 %). 반면 겉보기 STF는 어떤 속도장으로도 사라지지 않는다: 합친 chi^2가 81에서 52–55로 줄지만 dof 20을 웃돈다 (서술용, 보정되지 않은 tail). 남은 STF는 z = 0.04, 0.06에 몰려 있으며 0.06 window는 표본의 28 %가 빠져 있다. 이 잔차가 비균질 흐름의 미해결 성분인지, 방법·선택·교차 공분산인지 현재 자료로 구분하지 못한다.
+2MRS 기반 CORAS 속도장은 dipole을 더 크게 (80, 72 %) 줄인다. STF는 안쪽에서 조금 (24, 15 %)만 줄고
 바깥에서 줄지 않는다. 바깥 window의 결과는 빠진 표본이 커서 속도장의 검정이 아니다. z < 0.05 dipole 축은 Kalbouneh et al.의 축과
 10도 안팎으로 가깝다. CF4와 CF4++ cube로는 겉보기 STF가 줄지 않고 커지며 (모든 window에서 노름 감소가 0 이하), 바깥 두 window에서는 cube의 dipole이 관측과 반대다. 이는 cube가 150 Mpc/h 밖에서 관측 window의 값과 다른 흐름을 갖기 때문이다. 같은 자료로 만든 장이 자료의 겉보기 계수를 재현하지 못하므로 cube는 속도 효과의 증거도 반증도 아니다. R104 기록의 CF4 cube 축 (SGZ, SGY, SGX)과 달리 실제 축은 (SGX, SGY, SGZ)다. R104의 낮은 상관 (0.09–0.18)은 이 축 해석에서 온다.
 겉보기 STF를 정칙 균질 shear로 읽을 수 없다는 것은 R155의 결과이며 여기서 새로 시험하지 않았다.
 
-**미해결.** 2M++ 속도장 투영 (NOT_RUN). CF4/CF4++ cube는 2M++의 대체가 되지 않는다 (아래 해석). 보정, 선택, 교차 공분산이 없다. chi^2 값은 서술용이며 보정된 유의도가 아니다.
+**미해결.** real-space 2M++ 원본 격자 투영은 NOT_RUN이며 pvhub의 적색편이 공간판으로 대신한다 (지도 사이 차이가 추정값이다). CF4/CF4++ cube는 2M++의 대체가 되지 않는다 (아래 해석). 보정, 선택, 교차 공분산이 없다. chi^2 값은 서술용이며 보정된 유의도가 아니다.
 Carrick 속도장을 받으면 `scripts/r108/cf4_2mpp_field.py`를 `--vext 0 0 0`으로 돌려야 한다. README는 V_ext가 이미 더해졌다고
 쓰고, 기본값은 V_ext를 한 번 더 더한다. README는 "i running fastest"라 적으므로 `--axis-order zyx`도 알려진 구조로 확인해야 한다.
 
