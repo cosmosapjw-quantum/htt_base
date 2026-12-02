@@ -1,0 +1,399 @@
+{
+  "schema": "htt.r162.j2-commander/1",
+  "source_scope": "Real PR3 inpainted Commander temperature, R155 BASS twist templates with conditional R156 J2 acceptance",
+  "run_cost": {
+    "commander_t0_9": {
+      "wall_seconds": 94.07,
+      "max_rss_kib": 3333476
+    },
+    "commander_t0_8": {
+      "wall_seconds": 66.19,
+      "max_rss_kib": 3340216
+    }
+  },
+  "rows": [
+    {
+      "schema": "htt.r162.twisted-row/1",
+      "inputs": {
+        "templates": "24a5706cb32ce4b1cdefe56b55f57afd6ab581f1e6dd6d736e1d9e551f154045",
+        "twist": "b8b3a465a5e94d06a6641f80ae82d536dd80db7730e2ca8a1b4c3f5d0858c1a6",
+        "map": "fe0332e61087ab445656ef272b31578ca4b1edcc7c3784a7662577684e2685a4",
+        "mask": "23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4",
+        "theory": "50eecd4422e22026070bdacf9fa8a7e7ef3badf4fa50fffea040df669715cf51",
+        "r155_likelihood": "695a1dfe645bd6071a34225f9adc6c819041382ba92798e3548f5c05432bd376",
+        "r155_runner": "d901f87373abb383fbc307627a22897669f5817143b8f8c11e9379370dd6d1ed"
+      },
+      "settings": {
+        "cached_geometry": true,
+        "mask_threshold": 0.8,
+        "fwhm_arcmin": 440,
+        "nside": 16,
+        "n_sim": 200,
+        "seed": 155,
+        "noise_uk": 2,
+        "power_retained": 0.999,
+        "grid_factor": 1,
+        "axis_nside_cap": 32,
+        "delta_range": 14,
+        "grid": 280,
+        "map_field": "I_STOKES_INP",
+        "map_unit_uk": 1000000,
+        "mask_field": "0",
+        "lmax": 47
+      },
+      "ordinal_zero_based": 7,
+      "unmasked_pixels": 2229,
+      "preprocess_seconds": 50.9330733390525,
+      "case_seconds": 5.934005612041801,
+      "case": {
+        "tag": "h0.25_n0.05_d0.05",
+        "h": 0.25,
+        "n_today": 0.05,
+        "shear_norm_per_delta": 0.004134259733379322,
+        "curvature_norm_per_delta": 0.007824669680709873,
+        "template_lmax": 4,
+        "retained_power": 0.9999999932080001,
+        "l_95": 2,
+        "odd_m_power_fraction": 9.862878675051128e-22,
+        "axis_nside": 4,
+        "n_psi": 13,
+        "orientations": 4992,
+        "grid_resolves_template": true,
+        "a_min_median_max": [
+          670773.8827482192,
+          687345.3498945095,
+          698013.3671707633
+        ],
+        "observed": {
+          "delta_95": 0.0032476824123728303,
+          "delta_99": 0.0040128698979207305,
+          "grid_tail": 3.20537680656028e-38,
+          "delta_95_flat_amplitude_prior": 0.0026100349893849067,
+          "shear_norm_95": 1.3426762624277212e-05,
+          "best_fit": {
+            "delta": 0.00123240349964838,
+            "delta_chi2": 1.0413235762694488,
+            "axis_galactic_l_b_deg": [
+              236.25,
+              41.81031489577859
+            ],
+            "psi_deg": 76.15384615384615,
+            "handedness": "as computed"
+          },
+          "delta_chi2_null_count": 196,
+          "denominator": 201,
+          "log_evidence_ratio": {
+            "half_normal_scale_1_expected_limit": -1.1584489045233077,
+            "half_normal_scale_3_expected_limit": -2.2141412899344575
+          }
+        },
+        "expected_null": {
+          "delta_95_q16_q50_q84": [
+            0.003551503717512739,
+            0.004135734889040744,
+            0.0049613361832480714
+          ],
+          "shear_norm_95_median": 1.7098202219693147e-05
+        },
+        "injection": {
+          "delta": 0.004135734889040744,
+          "coverage_of_95_limit": 0.995,
+          "n": 200
+        }
+      },
+      "source_scope": "R155 BASS templates; observed PR3 temperature, fiducial Gaussian null",
+      "campaign_setting": "commander_t0.8_f440"
+    },
+    {
+      "schema": "htt.r162.twisted-row/1",
+      "inputs": {
+        "templates": "24a5706cb32ce4b1cdefe56b55f57afd6ab581f1e6dd6d736e1d9e551f154045",
+        "twist": "b8b3a465a5e94d06a6641f80ae82d536dd80db7730e2ca8a1b4c3f5d0858c1a6",
+        "map": "fe0332e61087ab445656ef272b31578ca4b1edcc7c3784a7662577684e2685a4",
+        "mask": "23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4",
+        "theory": "50eecd4422e22026070bdacf9fa8a7e7ef3badf4fa50fffea040df669715cf51",
+        "r155_likelihood": "695a1dfe645bd6071a34225f9adc6c819041382ba92798e3548f5c05432bd376",
+        "r155_runner": "d901f87373abb383fbc307627a22897669f5817143b8f8c11e9379370dd6d1ed"
+      },
+      "settings": {
+        "cached_geometry": true,
+        "mask_threshold": 0.8,
+        "fwhm_arcmin": 440,
+        "nside": 16,
+        "n_sim": 200,
+        "seed": 155,
+        "noise_uk": 2,
+        "power_retained": 0.999,
+        "grid_factor": 1,
+        "axis_nside_cap": 32,
+        "delta_range": 14,
+        "grid": 280,
+        "map_field": "I_STOKES_INP",
+        "map_unit_uk": 1000000,
+        "mask_field": "0",
+        "lmax": 47
+      },
+      "ordinal_zero_based": 8,
+      "unmasked_pixels": 2229,
+      "preprocess_seconds": 50.9330733390525,
+      "case_seconds": 6.061749385087751,
+      "case": {
+        "tag": "h0.25_n0.1_d0.025",
+        "h": 0.25,
+        "n_today": 0.1,
+        "shear_norm_per_delta": 0.01613356371994717,
+        "curvature_norm_per_delta": 0.03031172379015284,
+        "template_lmax": 4,
+        "retained_power": 0.9999995759081105,
+        "l_95": 2,
+        "odd_m_power_fraction": 1.792099719300902e-23,
+        "axis_nside": 4,
+        "n_psi": 13,
+        "orientations": 4992,
+        "grid_resolves_template": true,
+        "a_min_median_max": [
+          10481996.967563614,
+          10742248.643658906,
+          10909619.867757855
+        ],
+        "observed": {
+          "delta_95": 0.0008261792977725452,
+          "delta_99": 0.001021025280271808,
+          "grid_tail": 6.231379284996659e-38,
+          "delta_95_flat_amplitude_prior": 0.0006639988313127201,
+          "shear_norm_95": 1.3329216344714567e-05,
+          "best_fit": {
+            "delta": 0.00033659150381518935,
+            "delta_chi2": 1.2161464267107058,
+            "axis_galactic_l_b_deg": [
+              33.75,
+              -41.81031489577862
+            ],
+            "psi_deg": 62.30769230769231,
+            "handedness": "as computed"
+          },
+          "delta_chi2_null_count": 194,
+          "denominator": 201,
+          "log_evidence_ratio": {
+            "half_normal_scale_1_expected_limit": -1.1651542602591218,
+            "half_normal_scale_3_expected_limit": -2.2214216677171597
+          }
+        },
+        "expected_null": {
+          "delta_95_q16_q50_q84": [
+            0.0008986923638371985,
+            0.0010596329369122004,
+            0.001300028515797511
+          ],
+          "shear_norm_95_median": 1.7095655507427745e-05
+        },
+        "injection": {
+          "delta": 0.0010596329369122004,
+          "coverage_of_95_limit": 0.97,
+          "n": 200
+        }
+      },
+      "source_scope": "R155 BASS templates; observed PR3 temperature, fiducial Gaussian null",
+      "campaign_setting": "commander_t0.8_f440"
+    },
+    {
+      "schema": "htt.r162.twisted-row/1",
+      "inputs": {
+        "templates": "24a5706cb32ce4b1cdefe56b55f57afd6ab581f1e6dd6d736e1d9e551f154045",
+        "twist": "b8b3a465a5e94d06a6641f80ae82d536dd80db7730e2ca8a1b4c3f5d0858c1a6",
+        "map": "fe0332e61087ab445656ef272b31578ca4b1edcc7c3784a7662577684e2685a4",
+        "mask": "23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4",
+        "theory": "50eecd4422e22026070bdacf9fa8a7e7ef3badf4fa50fffea040df669715cf51",
+        "r155_likelihood": "695a1dfe645bd6071a34225f9adc6c819041382ba92798e3548f5c05432bd376",
+        "r155_runner": "d901f87373abb383fbc307627a22897669f5817143b8f8c11e9379370dd6d1ed"
+      },
+      "settings": {
+        "mask_threshold": 0.9,
+        "fwhm_arcmin": 440,
+        "nside": 16,
+        "n_sim": 200,
+        "seed": 155,
+        "noise_uk": 2,
+        "power_retained": 0.999,
+        "grid_factor": 1,
+        "axis_nside_cap": 32,
+        "delta_range": 14,
+        "grid": 280,
+        "map_field": "I_STOKES_INP",
+        "map_unit_uk": 1000000,
+        "mask_field": "0",
+        "lmax": 47
+      },
+      "ordinal_zero_based": 7,
+      "unmasked_pixels": 2063,
+      "preprocess_seconds": 49.603638430009596,
+      "case_seconds": 19.477241251966916,
+      "case": {
+        "tag": "h0.25_n0.05_d0.05",
+        "h": 0.25,
+        "n_today": 0.05,
+        "shear_norm_per_delta": 0.004134259733379322,
+        "curvature_norm_per_delta": 0.007824669680709873,
+        "template_lmax": 4,
+        "retained_power": 0.9999999932080001,
+        "l_95": 2,
+        "odd_m_power_fraction": 9.862878675051128e-22,
+        "axis_nside": 4,
+        "n_psi": 13,
+        "orientations": 4992,
+        "grid_resolves_template": true,
+        "a_min_median_max": [
+          657618.4258856605,
+          681028.6874031699,
+          697688.9210581917
+        ],
+        "observed": {
+          "delta_95": 0.0031809374037226313,
+          "delta_99": 0.003937515559585533,
+          "grid_tail": 3.5984178369429e-39,
+          "delta_95_flat_amplitude_prior": 0.0025522049455585154,
+          "shear_norm_95": 1.3150821422610638e-05,
+          "best_fit": {
+            "delta": 0.0010865580835460941,
+            "delta_chi2": 0.8032344019653094,
+            "axis_galactic_l_b_deg": [
+              33.75,
+              -41.81031489577862
+            ],
+            "psi_deg": 62.30769230769231,
+            "handedness": "as computed"
+          },
+          "delta_chi2_null_count": 197,
+          "denominator": 201,
+          "log_evidence_ratio": {
+            "half_normal_scale_1_expected_limit": -1.2088799170141131,
+            "half_normal_scale_3_expected_limit": -2.268754760327601
+          }
+        },
+        "expected_null": {
+          "delta_95_q16_q50_q84": [
+            0.003684660978582917,
+            0.004262351866363272,
+            0.005079649328059377
+          ],
+          "shear_norm_95_median": 1.7621669690599877e-05
+        },
+        "injection": {
+          "delta": 0.004262351866363272,
+          "coverage_of_95_limit": 0.97,
+          "n": 200
+        }
+      },
+      "source_scope": "R155 BASS templates; observed PR3 temperature, fiducial Gaussian null",
+      "campaign_setting": "commander_t0.9_f440"
+    },
+    {
+      "schema": "htt.r162.twisted-row/1",
+      "inputs": {
+        "templates": "24a5706cb32ce4b1cdefe56b55f57afd6ab581f1e6dd6d736e1d9e551f154045",
+        "twist": "b8b3a465a5e94d06a6641f80ae82d536dd80db7730e2ca8a1b4c3f5d0858c1a6",
+        "map": "fe0332e61087ab445656ef272b31578ca4b1edcc7c3784a7662577684e2685a4",
+        "mask": "23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4",
+        "theory": "50eecd4422e22026070bdacf9fa8a7e7ef3badf4fa50fffea040df669715cf51",
+        "r155_likelihood": "695a1dfe645bd6071a34225f9adc6c819041382ba92798e3548f5c05432bd376",
+        "r155_runner": "d901f87373abb383fbc307627a22897669f5817143b8f8c11e9379370dd6d1ed"
+      },
+      "settings": {
+        "mask_threshold": 0.9,
+        "fwhm_arcmin": 440,
+        "nside": 16,
+        "n_sim": 200,
+        "seed": 155,
+        "noise_uk": 2,
+        "power_retained": 0.999,
+        "grid_factor": 1,
+        "axis_nside_cap": 32,
+        "delta_range": 14,
+        "grid": 280,
+        "map_field": "I_STOKES_INP",
+        "map_unit_uk": 1000000,
+        "mask_field": "0",
+        "lmax": 47
+      },
+      "ordinal_zero_based": 8,
+      "unmasked_pixels": 2063,
+      "preprocess_seconds": 49.603638430009596,
+      "case_seconds": 19.03110818308778,
+      "case": {
+        "tag": "h0.25_n0.1_d0.025",
+        "h": 0.25,
+        "n_today": 0.1,
+        "shear_norm_per_delta": 0.01613356371994717,
+        "curvature_norm_per_delta": 0.03031172379015284,
+        "template_lmax": 4,
+        "retained_power": 0.9999995759081105,
+        "l_95": 2,
+        "odd_m_power_fraction": 1.792099719300902e-23,
+        "axis_nside": 4,
+        "n_psi": 13,
+        "orientations": 4992,
+        "grid_resolves_template": true,
+        "a_min_median_max": [
+          10279983.781279802,
+          10644080.571200036,
+          10903265.895523913
+        ],
+        "observed": {
+          "delta_95": 0.0008088682873342323,
+          "delta_99": 0.0010013345907999651,
+          "grid_tail": 7.475101740805295e-39,
+          "delta_95_flat_amplitude_prior": 0.0006488789733852958,
+          "shear_norm_95": 1.3049928054751375e-05,
+          "best_fit": {
+            "delta": 0.0003015782571809124,
+            "delta_chi2": 0.9660569573255682,
+            "axis_galactic_l_b_deg": [
+              33.75,
+              -41.81031489577862
+            ],
+            "psi_deg": 62.30769230769231,
+            "handedness": "as computed"
+          },
+          "delta_chi2_null_count": 199,
+          "denominator": 201,
+          "log_evidence_ratio": {
+            "half_normal_scale_1_expected_limit": -1.1972790246100402,
+            "half_normal_scale_3_expected_limit": -2.2561915439818123
+          }
+        },
+        "expected_null": {
+          "delta_95_q16_q50_q84": [
+            0.0009204860127815831,
+            0.0010699295961837283,
+            0.0012920739488300591
+          ],
+          "shear_norm_95_median": 1.7261777315887526e-05
+        },
+        "injection": {
+          "delta": 0.0010699295961837283,
+          "coverage_of_95_limit": 0.98,
+          "n": 200
+        }
+      },
+      "source_scope": "R155 BASS templates; observed PR3 temperature, fiducial Gaussian null",
+      "campaign_setting": "commander_t0.9_f440"
+    }
+  ],
+  "execution_sources": {
+    "original_resume_sha256": "9ab91ca0d9935de435bd16db6e6ae8b93c62cd2c9902de561ebad8c838bf4d82",
+    "cached_resume_sha256": "89d3b555fbb0b34784bc3064205c261f884cca9e7cb3158058b11c380f044542",
+    "cached_kernel_sha256": "63df239b899b8e07d50b7e156f8da2d468c42400e5b095b51fcf3400cdb77f96"
+  },
+  "synthetic_timing": {
+    "nside": 16,
+    "cut": 21,
+    "orientations_including_both_handednesses": 512,
+    "delta_grid": 280,
+    "columns": 201,
+    "original_seconds": 10.719422350055538,
+    "cached_cold_seconds": 0.27697877201717347,
+    "cached_warm_seconds": 0.24799826694652438,
+    "max_abs_loglik_delta": 8.881784197001252e-16,
+    "schedule": "one group timing per method on two equatorial HEALPix rings, with precomputed harmonic operator and fixed synthetic inputs; timings include host load, not a full-case runtime"
+  }
+}
