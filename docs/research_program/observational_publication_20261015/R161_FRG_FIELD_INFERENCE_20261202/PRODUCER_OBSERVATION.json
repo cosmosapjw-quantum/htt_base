@@ -1,0 +1,138 @@
+{
+  "pins": {
+    "bass": "95ec57519f3b3460c61c28856813c83ab984bdac",
+    "rec": "3a7ccbb50482148eb810f4d797522b3d5f8562a6",
+    "rei": "b404983c964fcb4bd3c90c93f12c3b209f80c01c"
+  },
+  "sha256": {
+    "bass/SKY_COVARIANCE.npz": "23ca87eea01d36fb3ed63d2cf2ab59e731d28c788a6ffefc3754ddd2345bef59",
+    "rec/LIVE_V2_20_G140_N320.csv": "677a1b12c7cf37655a138ee19b1543ebf6ae7e58c9624e1377611331dfc671fe",
+    "rec/LIVE_V2_20_G140_N640.csv": "17c127a4cfdea726499b47e31159d4e5d6c15fd358a91e3b8103c20991192f33",
+    "rec/LIVE_V2_20_G561_N320.csv": "d28157d638f0ea6b8e049eb82e08d4659e6b14286ee586cfa61d261fd9b39f0f",
+    "rec/LIVE_V2_32_G140_N320.csv": "2a0d9296617ffb403b8c066343f75ec469a382516d5852978787b653ac0e7c3f",
+    "rei/runs/PLUS_packet_4096_S32_B20006/RESULT.csv": "6d7ef7369c9bec208ca7bdd8cea54291f923cd5005422c8a4683d264300f04f7",
+    "rei/runs/ZERO_packet_4096_S32_B20006/RESULT.csv": "7943723beb09da9e2e0a17311284eb63ba2ba229ef1e991a3dfc38130577d50d",
+    "rei/runs/PLUS_packet_8192_S32_B20006/RESULT.csv": "a12ce11ac7065658d308d05e8146b440a6a01ab3aa3fe8a3d3b8394b8be0003f",
+    "rei/runs/ZERO_packet_8192_S32_B20006/RESULT.csv": "2e15e961f71b39ddab2b09c449f6185a238a2d971c88f066ee360b08aeeedc03"
+  },
+  "bass_stochastic_temperature_quadrupole": {
+    "FLRW_GEOMETRY_CONTROL": {
+      "eigenvalues": [
+        0.017507577509825633,
+        0.017507577509825643,
+        0.017507577509825654,
+        0.017507577509825654,
+        0.017507577509825657
+      ],
+      "mean_energy": 0.08753788754912822,
+      "energy_variance": 0.0030651527026255287,
+      "effective_dof": 4.999999999999997,
+      "kl_to_isotropic_same_power_nats": -8.326672684688669e-16
+    },
+    "BI_FINITE_SHEAR": {
+      "eigenvalues": [
+        0.010385670261753847,
+        0.010385670261753872,
+        0.028461357263619293,
+        0.028461357263619345,
+        0.041943113782976146
+      ],
+      "mean_energy": 0.1196371688337225,
+      "energy_variance": 0.0071900936039163855,
+      "effective_dof": 3.9813256836468494,
+      "kl_to_isotropic_same_power_nats": 0.38043273095038876
+    }
+  },
+  "rec_matter_weighted_x": {
+    "base": {
+      "ln_a_support": [
+        -7.063015789639631,
+        -7.013015789639631
+      ],
+      "n_samples": 321,
+      "normalized_column": 0.20642378464019748,
+      "column_centroid_delta_ln_a": 0.022714552171890848
+    },
+    "time": {
+      "ln_a_support": [
+        -7.063015789639631,
+        -7.013015789639631
+      ],
+      "n_samples": 641,
+      "normalized_column": 0.2064237179235968,
+      "column_centroid_delta_ln_a": 0.022714608418177854
+    },
+    "group_grid": {
+      "ln_a_support": [
+        -7.063015789639631,
+        -7.013015789639631
+      ],
+      "n_samples": 321,
+      "normalized_column": 0.20642489428374458,
+      "column_centroid_delta_ln_a": 0.022714493294788654
+    },
+    "atomic_shell": {
+      "ln_a_support": [
+        -7.063015789639631,
+        -7.013015789639631
+      ],
+      "n_samples": 321,
+      "normalized_column": 0.20636150491295535,
+      "column_centroid_delta_ln_a": 0.02271356746175754
+    }
+  },
+  "rec_numerical_column_shifts": {
+    "base": 0.0,
+    "time": -6.671660068846563e-08,
+    "group_grid": 1.1096435471036337e-06,
+    "atomic_shell": -6.227972724212605e-05
+  },
+  "rei_finite_screen": {
+    "PLUS_4096": {
+      "n_samples": 4097,
+      "redshift_support": [
+        20,
+        4
+      ],
+      "interval_tau": 0.03218054607789798,
+      "unscattered_power_fraction": 0.9376663544280263
+    },
+    "ZERO_4096": {
+      "n_samples": 4097,
+      "redshift_support": [
+        20,
+        4
+      ],
+      "interval_tau": 0.03218080627752692,
+      "unscattered_power_fraction": 0.9376658664672782
+    },
+    "PLUS_8192": {
+      "n_samples": 8193,
+      "redshift_support": [
+        20,
+        4
+      ],
+      "interval_tau": 0.03218053942663899,
+      "unscattered_power_fraction": 0.9376663669013499
+    },
+    "ZERO_8192": {
+      "n_samples": 8193,
+      "redshift_support": [
+        20,
+        4
+      ],
+      "interval_tau": 0.03218079963335558,
+      "unscattered_power_fraction": 0.9376658789273037
+    }
+  },
+  "rei_plus_minus_zero_tau_by_packet_steps": {
+    "4096": -2.6019962894030524e-07,
+    "8192": -2.6020671659021666e-07
+  },
+  "rei_zero_refinement_tau": -6.6441713381104606e-09,
+  "rei_screen_on_prescribed_bass_covariance": {
+    "power_ratio": 0.9376658789273038,
+    "energy_variance_ratio": 0.8792173005045129,
+    "shape_kl_shift_nats": -2.220446049250313e-16
+  }
+}
