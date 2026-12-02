@@ -1,0 +1,38 @@
+{
+  "cf4pp": {
+    "source": "https://projets.ip2i.in2p3.fr/cosmicflows/",
+    "file": "https://projets.ip2i.in2p3.fr/cosmicflows/new_CF4pp_mean_std_grids.npz",
+    "bytes_at_2026_12_02": 167773886,
+    "sha256": "b2c8c695c522c286d330a81774334829a2f8b92544990c6978cd8b0d4d43bf3f",
+    "version": "Provider's 2026-10-13 corrected radial-velocity release; ungrouped CF4++",
+    "use": "Field mean and marginal RMS for radial-template sensitivity on the R158 EDD rows. The sky correlations and independent-realization covariance are unavailable in this product.",
+    "reader": "https://projets.ip2i.in2p3.fr/cosmicflows/retrieve_CF4pp_grid_values.py",
+    "reader_sha256": "d70a31466f27f034002dbac483ff9a88b9e0beef7bb7e4797458027f56438ef9",
+    "local_analysis": "Use the provider's supergalactic grid convention, reject coordinates outside the grid instead of clipping, and report retained source IDs by shell. The CF4++ catalogue overlaps the CF4 distance sample."
+  },
+  "manticore": {
+    "source": "https://digitaltwin.fysik.su.se/data-access.html",
+    "api": "https://git.aquila-consortium.org/Aquila-Consortium/manticore_data",
+    "tutorial": "https://github.com/stuartmcalpine/manticore_public_scripts/blob/main/manticore_data_tutorial.ipynb",
+    "tutorial_observed_sha256": "e7e2bb0740ad83ab96824a9a3f6575a6e997cf37514051d676b0e4f62a6d07be",
+    "local_analysis": "manticore_data >= 2: ManticoreDataLoader(ManticoreGeneration.Local).get_velocity_field(1024, mesh_resolution=256). Inspect returned bucket/key, apply the provider tutorial's duplicate bucket-prefix fix if present, then download selected realization IDs via file.download(path). Divide momentum p0,p1,p2 by density for occupied cells. Preserve the realization identity across all EDD target groups. The 80 realizations are conditional on 2M++; check angular conventions, observer location, and Mpc vs Mpc/h."
+  },
+  "desi_fp_dr1": {
+    "release_index": "https://data.desi.lbl.gov/doc/releases/dr1/#value-added-catalogs",
+    "paper": "https://doi.org/10.1017/pasa.2026.10204",
+    "plot_products": "https://doi.org/10.5281/zenodo.17784593",
+    "status_2026_12_02": "Published 98292-row FP study. No catalogue entry identified in the official DR1 VAC listing. Plot products have a separate DOI. Inspect the release listing for the object-level FP distances, flags and log-distance-ratio errors before selecting a file.",
+    "local_analysis": "Crossmatch and stratify overlapping groups before any independent holdout. The paper reports 13112 CF4 matches."
+  },
+  "twompp": {
+    "source": "https://cosmicflows.iap.fr/download.html",
+    "release_readme": "https://git.aquila-consortium.org/guilhem_lavaux/cosmicflows-deployer/raw/branch/main/assets/data/twompp_README.txt",
+    "local_analysis": "Use the publisher's real-space velocity grid when available; keep the redshift-space pvhub comparison separate. Verify axes against a known structure and use --vext 0 0 0 with scripts/r108/cf4_2mpp_field.py because the grid includes the external dipole. A single field cannot supply the map-error covariance."
+  },
+  "firas": {
+    "source": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+    "local_source": "R151_HIGHER_MOMENT_SPECTRAL_APPLICATION_20261130/OBSERVATIONAL_INPUTS/firas_monopole_spec_v1.txt",
+    "sha256": "df793c3dca09ebfa7dbc5aa0ec1951daa8884431bc30eff28a710d7516cf50fa",
+    "local_analysis": "Reuse the 43-channel monopole table, its errors and modeled Galaxy column. For empirical directional leverage, require a separately calibrated anisotropic response and shared covariance. The monopole table alone does not provide them."
+  }
+}
