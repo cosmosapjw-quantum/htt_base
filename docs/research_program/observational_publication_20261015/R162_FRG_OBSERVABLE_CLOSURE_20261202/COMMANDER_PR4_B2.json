@@ -1,0 +1,45 @@
+{
+  "release": "Planck PR4 Commander FULL, R36 LoLLiPoP-masked pseudo E/B",
+  "primary": "E2_linear_residual",
+  "train": "even IDs 0300..0398",
+  "heldout": "odd IDs 0301..0399",
+  "operator": {
+    "frame": "GALACTIC",
+    "polconv": "COSMO",
+    "units": "K_CMB",
+    "native_nside": 2048,
+    "spin": 2,
+    "lmax": 4,
+    "mask_order": "native QU before spin2",
+    "beam_inversion": false,
+    "noise_subtraction": false,
+    "additional_smoothing": false
+  },
+  "mask_sha256": "7d7df63e77066a7739cc7faed3a005593bb3612af6cdeea2ed48a37fb600946d",
+  "ordered_coefficient_and_map_hashes_sha256": "0ae547e6ec964e5aa60cdc296c6fec39a9b8a7724c2fa1c34da001277c0d0852",
+  "observed_sha_tuple": "observed 56da085ee5cceb0d0227685e537d2f67d9a470874745f8b7eb0627f1e7ee7490 61b9060ff4f80248ca52832137867c28697346f460a6a4b80f4654b114f4b900",
+  "results": {
+    "marginal": {
+      "observation_d2": 2.3231773425552102,
+      "upper_rank": [
+        44,
+        51
+      ],
+      "upper_fraction": 0.8627450980392157,
+      "observed_centered_norm_uK": 0.08246211663578101,
+      "heldout_mean_squared_norm_uK2": 0.01908380683572707,
+      "training_residual_covariance_trace_uK2": 0.016642359560949282
+    },
+    "E2_linear_residual": {
+      "observation_d2": 2.013777121125293,
+      "upper_rank": [
+        46,
+        51
+      ],
+      "upper_fraction": 0.9019607843137255,
+      "observed_centered_norm_uK": 0.05723247194821182,
+      "heldout_mean_squared_norm_uK2": 0.01998282852313196,
+      "training_residual_covariance_trace_uK2": 0.015464021340208458
+    }
+  }
+}

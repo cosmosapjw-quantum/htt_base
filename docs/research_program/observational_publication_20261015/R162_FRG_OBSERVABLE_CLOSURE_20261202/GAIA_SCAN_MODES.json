@@ -1,0 +1,215 @@
+{
+  "schema": "htt.r162.gaia-scan-modes/1",
+  "shell_counts": [
+    92686,
+    238552,
+    174944,
+    128051
+  ],
+  "redshift_medians": [
+    0.5958884954452515,
+    1.1713351011276245,
+    1.7612881064414978,
+    2.4607839584350586
+  ],
+  "patch_count": 48,
+  "data_vector_uas_yr_per_z2": [
+    0.5048815028233749,
+    2.149054394275576,
+    2.0803992079515616,
+    -6.753333290698958,
+    -22.238042869754317,
+    2.529581675670534,
+    2.0076449532924303,
+    1.2253422145830504,
+    7.1693550172623075,
+    9.126515861411612
+  ],
+  "scan_summary_sha256": "6799e6be6f788a06b315233a985d1964eb265428b02bb47bb0717b9b957e331b",
+  "r98_patch_cache_sha256": "70d1bc9c959ccfa0197923fc7d7e950ac790eaa1345ca0aca507ade446464c92",
+  "simulated_bank_sha256": {
+    "noise_catalogue": "df42970e59183dc522c3163b4cf8a3da1fa69568bb635490bb7bb68bbb8f2757",
+    "noise_scanshape": "85eeebd87afd4c6172738e8f3e011dc8acf301563dc02df98803b279163ed61a",
+    "sys_blind_tau21600": "8add5a5fb943620fa69f91dd1666b8ff3f571bb8d263dbee9715a35dab0ca4a7",
+    "sys_colour_tau21600": "1e6e40a6a2eaff1a3bba465a4f271ef8af1b1132e016df5bc1d5a73d09b35501",
+    "sys_gmag_tau21600": "9c41637428eeaaa487b5d187129e067558d370828585a625c49bc2287449e39b"
+  },
+  "seeds": {
+    "noise_catalogue": 108311,
+    "noise_scanshape": 108312,
+    "sys_blind_tau21600": 108332,
+    "sys_colour_tau21600": 108322,
+    "sys_gmag_tau21600": 108342
+  },
+  "models": {
+    "noise_scanshape": {
+      "learned_direction": [
+        0.03578055990181842,
+        -0.041747423787134016,
+        -0.0054296621243788545,
+        -0.04829616732071638,
+        0.04728007639473004,
+        0.10847303219165304,
+        -0.03185703835322121,
+        0.10259384331047904,
+        -0.07748133204553928,
+        0.03021995504124234
+      ],
+      "train_variance_ratio_spectrum": [
+        0.7036131439421703,
+        0.8512134560509752,
+        0.8975927221673107,
+        0.9959525271417545,
+        1.1217986752117544,
+        1.153497237725244,
+        1.214092964685184,
+        1.2868404689007984,
+        1.4234232858595335,
+        1.5142831601557007
+      ],
+      "baseline_split": [
+        500,
+        500
+      ],
+      "scenario_split": [
+        500,
+        500
+      ],
+      "heldout_variance_ratio": 1.0897855963550054,
+      "heldout_ratio_95_conditional": [
+        0.9142056370627859,
+        1.2990869864230232
+      ],
+      "observed_projected": -0.7517465958438636,
+      "observed_over_catalogue_mock_sd": -0.6576512702386401,
+      "observed_over_scenario_mock_sd": -0.6299776346775272
+    },
+    "sys_blind_tau21600": {
+      "learned_direction": [
+        -0.1012209292666442,
+        -0.01503339284606496,
+        0.12782504564126837,
+        0.03492658040523233,
+        0.014647260790808561,
+        -0.09413789298422849,
+        0.007609699870022283,
+        0.0953192622289248,
+        0.024816744824481297,
+        0.003214237148393936
+      ],
+      "train_variance_ratio_spectrum": [
+        1.2444038073484798,
+        1.474402777166738,
+        1.6685948087356324,
+        1.7587704418032784,
+        2.0153416416034506,
+        2.1700869678043606,
+        2.5226732690648794,
+        2.834297105010091,
+        3.0896321524693113,
+        3.6983082161933893
+      ],
+      "baseline_split": [
+        500,
+        500
+      ],
+      "scenario_split": [
+        200,
+        200
+      ],
+      "heldout_variance_ratio": 2.5455986061383817,
+      "heldout_ratio_95_conditional": [
+        2.0286117181925714,
+        3.232272571768119
+      ],
+      "observed_projected": -0.27788063903529897,
+      "observed_over_catalogue_mock_sd": -0.2578169292309765,
+      "observed_over_scenario_mock_sd": -0.16159073974821855
+    },
+    "sys_colour_tau21600": {
+      "learned_direction": [
+        -0.025331214549333424,
+        0.00010537118430105631,
+        0.04766887433169608,
+        -0.052835888058719284,
+        0.08048035363961024,
+        0.013663007267243997,
+        -0.030167991874066755,
+        -0.011867765118759038,
+        0.01177211713490264,
+        -0.020665482791924403
+      ],
+      "train_variance_ratio_spectrum": [
+        1.0598204412975143,
+        1.2423895263380262,
+        1.3120098821121646,
+        1.634504244644634,
+        1.8190617004795795,
+        2.0491024222012935,
+        2.100392831694273,
+        2.3647748445004897,
+        2.6719082144779502,
+        4.419948783183262
+      ],
+      "baseline_split": [
+        500,
+        500
+      ],
+      "scenario_split": [
+        200,
+        200
+      ],
+      "heldout_variance_ratio": 2.839885336696778,
+      "heldout_ratio_95_conditional": [
+        2.263131610166023,
+        3.6059430024186883
+      ],
+      "observed_projected": -1.4910520843510495,
+      "observed_over_catalogue_mock_sd": -1.3423678075433971,
+      "observed_over_scenario_mock_sd": -0.7965648268479979
+    },
+    "sys_gmag_tau21600": {
+      "learned_direction": [
+        0.042287070645768345,
+        0.09296294580075459,
+        -0.07772748739688334,
+        0.09266104489514135,
+        -0.07268635061830517,
+        0.02116929153718778,
+        0.06369997542682893,
+        -0.056921415098552065,
+        0.05528181126104057,
+        -0.03979103002047724
+      ],
+      "train_variance_ratio_spectrum": [
+        3.299101335528301,
+        3.895729277906127,
+        4.129173482940725,
+        5.7479971273046955,
+        6.511023086254789,
+        14.377595211863136,
+        15.636442249301224,
+        17.556013614186103,
+        19.703476115266742,
+        29.02808160656606
+      ],
+      "baseline_split": [
+        500,
+        500
+      ],
+      "scenario_split": [
+        200,
+        200
+      ],
+      "heldout_variance_ratio": 21.231306722411784,
+      "heldout_ratio_95_conditional": [
+        16.919430072662415,
+        26.958441215424333
+      ],
+      "observed_projected": 1.1949290832133206,
+      "observed_over_catalogue_mock_sd": 1.0899094060671595,
+      "observed_over_scenario_mock_sd": 0.2365386089031219
+    }
+  },
+  "scope": "The direction is selected using the even-indexed simulations only. Odd-indexed mock variances estimate scan-model sensitivity. The 95% intervals describe finite Gaussian Monte Carlo uncertainty conditional on the direction, per scenario. The one measured sky and all 48 patches enter observed projections only; the scan generator, calibration and common catalogue covariance are conditional."
+}

@@ -1,0 +1,10 @@
+{
+  "service": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+  "table": "AS110.racs_mid_25arcsec_sources_v01",
+  "query": "SELECT id,ra,dec,dec_corr,total_flux,peak_flux,flag FROM AS110.racs_mid_25arcsec_sources_v01 WHERE (total_flux >= 20 OR peak_flux >= 20) AND dec BETWEEN -42 AND 33 ORDER BY id",
+  "rows": 232720,
+  "path": "/mnt/extdrive/workdir/raw/RACS_mid_25arcsec_v01/racs_mid_25arcsec_v01_20mjy.csv",
+  "bytes": 24180000,
+  "sha256": "f9697561baed9b059960b97ddd8fcf0946d0340f97a8d08393c952a4ae3cff91",
+  "scope": "Quality flags retained; source catalogue extraction only. Angular footprint and resolved-source selection require independent review for a survey comparison."
+}

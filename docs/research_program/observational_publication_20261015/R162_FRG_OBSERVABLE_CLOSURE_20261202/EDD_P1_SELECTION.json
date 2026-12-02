@@ -1,0 +1,3388 @@
+{
+  "schema": "htt.r162.edd-p1-selection/1",
+  "source": "edd_20261201",
+  "n_groups": 35932,
+  "historical_groups": 35970,
+  "group_overlap": 35921,
+  "method_changed_within_common_ids": 703,
+  "edd_id_sha256": "64c599a21828d528cff4afc3913d34f41805248043b043c6222d948d9155d81f",
+  "old_id_sha256": "f54706b8ff5c50c25a5a74c4b153f7f9e719a28582db044e00e5930dd30e3c88",
+  "source_sha256": "08bf7dd77fd7fa611aec0d424b6c9727698254a35c062945174e8c7681523664",
+  "historical_source_sha256": "86dfd896d5cf8f223396694dfb945137d1d28ea2227bc984665fb43f77fa376c",
+  "historical_variant_result_sha256": "1598393f673a51d37a0e3796146a8791ecc3571d76a1847fcdd3ea461c85044f",
+  "tensor_sha256": "d7b0d01d85366c838a54beb67bb374b5f755147dfd64bc9da9aeeb4eb4c9510a",
+  "anchor_sha256": "83f3decbb4daa46b466d8fa1d5eeecfedf43f1008ea92d7c10794d1fe7d36883",
+  "R158_result_sha256": "8b2e9d19f3cc2e217b74e67b357a2ea706d7d83311ad10d468a1b1dcef1f90f4",
+  "registered_draw_archive_sha256": "cd38f438a0bf07385b07478c7b5c122df5af1e9bb48a5575fe1cad40ef261f27",
+  "registered_coordinate_replay_max_abs": 1.4210854715202004e-14,
+  "n_draws": 2048,
+  "equal_weights": true,
+  "sobol_scramble_seed": 160916,
+  "centres_z": [
+    0.025,
+    0.04,
+    0.06,
+    0.08
+  ],
+  "default_width_z": 0.012,
+  "source_working_covariance": "shared four-window 36D fit to cz with diagonal assumed source velocity variance",
+  "anchors": {
+    "p95_flat_tensor_prior": [
+      1.8297869290055186e-05,
+      1.8307962863709404e-05,
+      1.831342229515379e-05,
+      1.8310063139107487e-05
+    ],
+    "p95_flat_norm_prior": [
+      1.0874911917686847e-05,
+      1.0880910797812413e-05,
+      1.088415548358086e-05,
+      1.0882159047518157e-05
+    ],
+    "p99_flat_tensor_prior": [
+      2.1361999448769047e-05,
+      2.1373783275149026e-05,
+      2.138015693372407e-05,
+      2.137623525910327e-05
+    ],
+    "p99_flat_norm_prior": [
+      1.4244032458534544e-05,
+      1.4251889831897215e-05,
+      1.4256139743046228e-05,
+      1.4253524797721265e-05
+    ]
+  },
+  "baseline_check": {
+    "R158_max_absolute_theta_difference": 0.0,
+    "R158_max_absolute_covariance_difference": 0.0,
+    "unanchored_all_four_tail_mass_reproduced": {
+      "0.03": 0.27783203125,
+      "0.04": 0.0009765625,
+      "0.05": 0.0,
+      "0.06": 0.0
+    }
+  },
+  "variants": {
+    "base": {
+      "groups_by_window": [
+        35932,
+        35932,
+        35932,
+        35932
+      ],
+      "ordered_active_id_sha256": "64c599a21828d528cff4afc3913d34f41805248043b043c6222d948d9155d81f",
+      "historical_active_count": 35970,
+      "historical_ordered_active_id_sha256": "f54706b8ff5c50c25a5a74c4b153f7f9e719a28582db044e00e5930dd30e3c88",
+      "shared_active_ids_with_historical_variant": 35921,
+      "amplitude_median_by_window": [
+        0.03169086340444141,
+        0.03064345932404789,
+        0.035710146878580776,
+        0.0322099539840408
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            852.0905061244716,
+            786.006052584155,
+            958.290634609985,
+            656.9794306793552
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1433.7073092982748,
+            1322.5151725584083,
+            1612.3971308180728,
+            1105.418033710632
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            729.8680416949915,
+            673.2626337655797,
+            820.8349979612018,
+            562.7433788515721
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1094.5945784489338,
+            1009.7025581235431,
+            1231.0191531100697,
+            843.955093743341
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 458.995262537903,
+      "edd_minus_old_minimum_p95_flat_tensor": 197.98416814145224,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 656.9794306793552,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.961746353852378,
+        1.1200151893205996,
+        1.0181001948057444
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.0224609375,
+          "max_abs_change_from_plain_ratio": 0.3029852926787975,
+          "median_relative_to_first_window": [
+            0.9622768777896412,
+            1.120967190981224,
+            1.0187786650636084
+          ]
+        }
+      }
+    },
+    "north_weighted_0.6": {
+      "groups_by_window": [
+        35932,
+        35932,
+        35932,
+        35932
+      ],
+      "ordered_active_id_sha256": "64c599a21828d528cff4afc3913d34f41805248043b043c6222d948d9155d81f",
+      "historical_active_count": 35970,
+      "historical_ordered_active_id_sha256": "f54706b8ff5c50c25a5a74c4b153f7f9e719a28582db044e00e5930dd30e3c88",
+      "shared_active_ids_with_historical_variant": 35921,
+      "amplitude_median_by_window": [
+        0.03007400978416074,
+        0.031815950073800475,
+        0.03596730707149011,
+        0.031280759880888215
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            829.8558060554229,
+            857.7868181134494,
+            944.3238792062707,
+            572.1446953396612
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1396.2957294485711,
+            1443.2917889702587,
+            1588.8969988889403,
+            962.6771167954788
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            710.8226505300516,
+            734.7472840364985,
+            808.871611041535,
+            490.077198786129
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1066.0319058524344,
+            1101.9120549088555,
+            1213.0774736364167,
+            734.9764809087385
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 522.4724470946996,
+      "edd_minus_old_minimum_p95_flat_tensor": 49.672248244961565,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 572.1446953396612,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.0568630822131762,
+        1.1947422871541349,
+        1.0437408270586026
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.029296875,
+          "max_abs_change_from_plain_ratio": 0.3646313062536155,
+          "median_relative_to_first_window": [
+            1.0574460749755379,
+            1.1957578060973009,
+            1.0444363844425324
+          ]
+        }
+      }
+    },
+    "window_width_0.008": {
+      "groups_by_window": [
+        35932,
+        35932,
+        35932,
+        35932
+      ],
+      "ordered_active_id_sha256": "64c599a21828d528cff4afc3913d34f41805248043b043c6222d948d9155d81f",
+      "historical_active_count": 35970,
+      "historical_ordered_active_id_sha256": "f54706b8ff5c50c25a5a74c4b153f7f9e719a28582db044e00e5930dd30e3c88",
+      "shared_active_ids_with_historical_variant": 35921,
+      "amplitude_median_by_window": [
+        0.03067188093369272,
+        0.03595979257767594,
+        0.03753022611514951,
+        0.029617989708743568
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            956.7541880468752,
+            924.4837169251025,
+            823.9200131831271,
+            285.01554759499106
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1609.8119422118818,
+            1555.5144116218319,
+            1386.3083049128868,
+            479.5604116153564
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            819.5189367727182,
+            791.8772890921813,
+            705.7382780502849,
+            244.13338498738543
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1229.045435452182,
+            1187.5908217931894,
+            1058.4067924987341,
+            366.1306761767375
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 460.7634642969621,
+      "edd_minus_old_minimum_p95_flat_tensor": -175.74791670197106,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 285.01554759499106,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.170392472595581,
+        1.227263667305698,
+        0.9686361991008801
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.001953125,
+          "max_abs_change_from_plain_ratio": 0.14284046907858128,
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.05322265625,
+          "max_abs_change_from_plain_ratio": 0.47534539500092843,
+          "median_relative_to_first_window": [
+            1.1710380910793083,
+            1.228306829095323,
+            0.9692817061493346
+          ]
+        }
+      }
+    },
+    "window_width_0.016": {
+      "groups_by_window": [
+        35932,
+        35932,
+        35932,
+        35932
+      ],
+      "ordered_active_id_sha256": "64c599a21828d528cff4afc3913d34f41805248043b043c6222d948d9155d81f",
+      "historical_active_count": 35970,
+      "historical_ordered_active_id_sha256": "f54706b8ff5c50c25a5a74c4b153f7f9e719a28582db044e00e5930dd30e3c88",
+      "shared_active_ids_with_historical_variant": 35921,
+      "amplitude_median_by_window": [
+        0.031876662421706975,
+        0.02990068461376496,
+        0.03603856363703749,
+        0.038918490253225344
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            865.1100872357256,
+            904.4320374162351,
+            1100.4529645770099,
+            1167.8878620495632
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1455.6137481906705,
+            1521.7759304758276,
+            1851.5961010162262,
+            1965.0604627398575
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            741.020115448964,
+            774.7017895992966,
+            942.6057965208007,
+            1000.3679429200769
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1111.3195188110471,
+            1161.8324551391245,
+            1413.6407344128927,
+            1500.2675336098948
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 1018.9311903284071,
+      "edd_minus_old_minimum_p95_flat_tensor": -153.82110309268148,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 865.1100872357256,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.9341810032437244,
+        1.1290273332384055,
+        1.218102487334395
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.00146484375,
+          "max_abs_change_from_plain_ratio": 0.2711757954733791,
+          "median_relative_to_first_window": [
+            0.9346963214271229,
+            1.129986995130835,
+            1.2189142407481581
+          ]
+        }
+      }
+    },
+    "without_method_FP": {
+      "groups_by_window": [
+        8883,
+        8883,
+        8883,
+        8883
+      ],
+      "ordered_active_id_sha256": "ba85da8b66ceac471341446712d53d381d414da7aaf3307e1ab716c144b7f3a9",
+      "historical_active_count": 9054,
+      "historical_ordered_active_id_sha256": "a43a276e8dbac7bfd0dd976fa3418982ad3efd433e16a71fa9b3ee62996fd2cc",
+      "shared_active_ids_with_historical_variant": 8872,
+      "amplitude_median_by_window": [
+        0.03526094040597964,
+        0.03638741914727299,
+        0.03039106491184612,
+        0.048318913048554575
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            1122.3557732161562,
+            751.99409965224,
+            191.83279939874498,
+            415.94041201100777
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1888.4492482046992,
+            1265.287465910457,
+            322.77332593699174,
+            699.8514883647888
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            961.3669022181089,
+            644.1292995690211,
+            164.3166173354563,
+            356.2786016206775
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1441.7770596235296,
+            966.0108387414518,
+            246.4282147040784,
+            534.3166209136915
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 277.2810224524191,
+      "edd_minus_old_minimum_p95_flat_tensor": -85.44822305367413,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 191.83279939874498,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.0370268622039664,
+        0.8656576862617195,
+        1.3750581984533905
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.00341796875,
+          "max_abs_change_from_plain_ratio": 0.17185920793341813,
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.1044921875,
+          "max_abs_change_from_plain_ratio": 0.45084767435396733,
+          "median_relative_to_first_window": [
+            1.037598912798991,
+            0.8663934865997072,
+            1.3759745484307717
+          ]
+        }
+      }
+    },
+    "without_method_OTHER": {
+      "groups_by_window": [
+        35830,
+        35830,
+        35830,
+        35830
+      ],
+      "ordered_active_id_sha256": "81541f589501378f2b7ecb3b8ca77b1abc2a78c80443dce89938a55ceb8a38c1",
+      "historical_active_count": 35230,
+      "historical_ordered_active_id_sha256": "cc075bfa9c2770fa7dcd5486b98886110cc465c6397ef55c114bebb8ad96200e",
+      "shared_active_ids_with_historical_variant": 35154,
+      "amplitude_median_by_window": [
+        0.02961810825153862,
+        0.030100585114104503,
+        0.03597002758677928,
+        0.03257349842396917
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            767.6993299297466,
+            751.4666282921082,
+            979.7967331820979,
+            668.8965991184552
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1291.7127144975886,
+            1264.3999550896806,
+            1648.5827830412927,
+            1125.469579144446
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            657.5817973783772,
+            643.6774878355227,
+            839.2562970327286,
+            572.9511681986871
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            986.1857612308942,
+            965.3332495805148,
+            1258.6458649809615,
+            859.2638759327251
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 452.95309743180474,
+      "edd_minus_old_minimum_p95_flat_tensor": 215.9435016866505,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 668.8965991184552,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.0108935016021414,
+            1.2095110182358462,
+            1.1047460928143575
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.0108935016021414,
+            1.2095110182358462,
+            1.1047460928143575
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.0108935016021414,
+            1.2095110182358462,
+            1.1047460928143575
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.0108935016021414,
+            1.2095110182358462,
+            1.1047460928143575
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.0108935016021414,
+            1.2095110182358462,
+            1.1047460928143575
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.0108935016021414,
+            1.2095110182358462,
+            1.1047460928143575
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.0103361742746308,
+        1.2084838191285328,
+        1.104010371315499
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            1.0108935016021414,
+            1.2095110182358462,
+            1.1047460928143575
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.0224609375,
+          "max_abs_change_from_plain_ratio": 0.5327091292514408,
+          "median_relative_to_first_window": [
+            1.0107850175595798,
+            1.2095110182358462,
+            1.1047460928143575
+          ]
+        }
+      }
+    },
+    "without_method_SN": {
+      "groups_by_window": [
+        35141,
+        35141,
+        35141,
+        35141
+      ],
+      "ordered_active_id_sha256": "70d181e88642b5260c380fb59f2bd6985f896734270266c4e46a1186e17a4dfc",
+      "historical_active_count": 35270,
+      "historical_ordered_active_id_sha256": "d3664f353edf830fae94ebc406a56ac71b786dbe45c8b1af256379863d6fed97",
+      "shared_active_ids_with_historical_variant": 35104,
+      "amplitude_median_by_window": [
+        0.03566277958747965,
+        0.030736839397320734,
+        0.0391842049170114,
+        0.04420358664502284
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            1016.5415576717924,
+            656.7830390952253,
+            1063.4344362382303,
+            1211.9308349797454
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1710.4087546618023,
+            1105.087589881452,
+            1789.3096017801686,
+            2039.166126116424
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            870.7305041738207,
+            562.575157354109,
+            910.8971451617526,
+            1038.0934640612336
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1305.848228325451,
+            843.7028093185099,
+            1366.0867713883742,
+            1556.8450908548623
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 356.4395667005361,
+      "edd_minus_old_minimum_p95_flat_tensor": 300.3434723946892,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 656.7830390952253,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.8604192295401085,
+            1.0980864729052744,
+            1.2395991433075322
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.8604192295401085,
+            1.0980864729052744,
+            1.2395991433075322
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.8604192295401085,
+            1.0980864729052744,
+            1.2395991433075322
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.8604192295401085,
+            1.0980864729052744,
+            1.2395991433075322
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.8604192295401085,
+            1.0980864729052744,
+            1.2395991433075322
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.8604192295401085,
+            1.0980864729052744,
+            1.2395991433075322
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.859944861914856,
+        1.097153903108294,
+        1.238773614486358
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.8604192295401085,
+            1.0980864729052744,
+            1.2395991433075322
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.00537109375,
+          "max_abs_change_from_plain_ratio": 0.21198214501507517,
+          "median_relative_to_first_window": [
+            0.8604944142161711,
+            1.0980864729052744,
+            1.2395991433075322
+          ]
+        }
+      }
+    },
+    "without_method_TF": {
+      "groups_by_window": [
+        27942,
+        27942,
+        27942,
+        27942
+      ],
+      "ordered_active_id_sha256": "95d8c0ee0dcd36646338ff5ed4158320edd753d85e77671a2fdfbac99aaf5fe7",
+      "historical_active_count": 28356,
+      "historical_ordered_active_id_sha256": "d66e66b2df73e1171a2f80718482f3ef3d12384832b5e406590242d906a58b7f",
+      "shared_active_ids_with_historical_variant": 27930,
+      "amplitude_median_by_window": [
+        0.03412492028571053,
+        0.03153960944636325,
+        0.037584201553926375,
+        0.035024466877058034
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            898.9221398677854,
+            880.0880518323306,
+            1032.2051298016602,
+            691.3864309321172
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1512.505107327444,
+            1480.8153167637472,
+            1736.7639102361231,
+            1163.3104376264741
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            769.9822227167624,
+            753.8496653736808,
+            884.1473192118992,
+            592.2150954293108
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1154.7544464757339,
+            1130.5601965627704,
+            1325.9696368017385,
+            888.1542905031541
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 339.2734513913002,
+      "edd_minus_old_minimum_p95_flat_tensor": 352.1129795408169,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 691.3864309321172,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.927124836111274,
+        1.103182625475878,
+        1.0367908748811687
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.02294921875,
+          "max_abs_change_from_plain_ratio": 0.335136171246913,
+          "median_relative_to_first_window": [
+            0.9276362619320405,
+            1.1041203196263139,
+            1.0374818007603899
+          ]
+        }
+      }
+    },
+    "without_patch_00": {
+      "groups_by_window": [
+        34549,
+        34549,
+        34549,
+        34549
+      ],
+      "ordered_active_id_sha256": "3d4d3ea600b8bf6d699973bec031c7492a1403e7de6eb494b4201df47a4763bd",
+      "historical_active_count": 34585,
+      "historical_ordered_active_id_sha256": "9b51f542d11228c9a5509296763c3ace047e0386a75a104028c05c296aa86123",
+      "shared_active_ids_with_historical_variant": 34535,
+      "amplitude_median_by_window": [
+        0.03063971023909027,
+        0.030879056291255244,
+        0.034716792630533955,
+        0.03555558161401513
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            904.6981749042445,
+            767.7069401821111,
+            848.3868610699701,
+            779.7322764568398
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1522.2237271113906,
+            1291.7255193280168,
+            1427.4756438266847,
+            1311.9590654007973
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            774.929752762598,
+            657.5883160286264,
+            726.6956414116491,
+            667.8887577944661
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1162.174335079581,
+            986.1955373531708,
+            1089.8368798617316,
+            1001.6432718317669
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 701.1989630262389,
+      "edd_minus_old_minimum_p95_flat_tensor": 66.50797715587225,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 767.7069401821111,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.0041674486416439,
+        1.1321228055341441,
+        1.1632664473587688
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.009765625,
+          "max_abs_change_from_plain_ratio": 0.1827313547577578,
+          "median_relative_to_first_window": [
+            1.0047213731419977,
+            1.1330850985469318,
+            1.1640416575890884
+          ]
+        }
+      }
+    },
+    "without_patch_01": {
+      "groups_by_window": [
+        34666,
+        34666,
+        34666,
+        34666
+      ],
+      "ordered_active_id_sha256": "84fabb4fbcec43306cb8c2ec1b94f88666c640732db06daf9f63a83e1628fa83",
+      "historical_active_count": 34702,
+      "historical_ordered_active_id_sha256": "dc2389e82ea64f8363c2f6059d0ee754c20c29f1084c5b3a7410fa7b9948d09c",
+      "shared_active_ids_with_historical_variant": 34653,
+      "amplitude_median_by_window": [
+        0.03248327752284037,
+        0.03506510280265876,
+        0.039328321849389974,
+        0.03229036096207531
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            860.7143005236802,
+            948.844226841936,
+            1136.7958360546857,
+            670.4456659861713
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1448.2175015550404,
+            1596.5028287852258,
+            1912.7457560163957,
+            1128.0760023763366
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            737.2548531720473,
+            812.7435674275174,
+            973.7357061305541,
+            574.2780394559869
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1105.6726957700216,
+            1218.8843075104476,
+            1460.326749335959,
+            861.2538056207918
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 405.4895344948155,
+      "edd_minus_old_minimum_p95_flat_tensor": 264.95613149135585,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 670.4456659861713,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.0775499322185533,
+        1.2068018343839304,
+        1.0037222577175478
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.0185546875,
+          "max_abs_change_from_plain_ratio": 0.3181107614725067,
+          "median_relative_to_first_window": [
+            1.0781443363775587,
+            1.2078276038211064,
+            1.0043911464010895
+          ]
+        }
+      }
+    },
+    "without_patch_02": {
+      "groups_by_window": [
+        34509,
+        34509,
+        34509,
+        34509
+      ],
+      "ordered_active_id_sha256": "764c8f8e5cf3c71a5dd61fa60b6523b474c2b9ec69824c02c47ece9edcae6e1a",
+      "historical_active_count": 34558,
+      "historical_ordered_active_id_sha256": "999672978053d9f22e129c676f644e21e15f270a05934ce9dd809336bd2cba55",
+      "shared_active_ids_with_historical_variant": 34498,
+      "amplitude_median_by_window": [
+        0.033226743130706296,
+        0.030734081382224672,
+        0.03371309729437212,
+        0.03133104087491651
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            869.3191567947066,
+            739.8085690851883,
+            877.9580507175139,
+            584.7321552996281
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1462.695828965755,
+            1244.78438071459,
+            1477.2314273233922,
+            983.8564788707413
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            744.6254429749613,
+            633.6916415173665,
+            752.02518812472,
+            500.85913413790377
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1116.7264851913321,
+            950.3573188414541,
+            1127.8239993447394,
+            751.1463188890833
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 495.66057123077564,
+      "edd_minus_old_minimum_p95_flat_tensor": 89.07158406885242,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 584.7321552996281,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.9210909313001334,
+        1.0122177630561133,
+        0.9513455979864651
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.02880859375,
+          "max_abs_change_from_plain_ratio": 0.2502754474304469,
+          "median_relative_to_first_window": [
+            0.9215990286643638,
+            1.0130781379872134,
+            0.9519795824375796
+          ]
+        }
+      }
+    },
+    "without_patch_03": {
+      "groups_by_window": [
+        33923,
+        33923,
+        33923,
+        33923
+      ],
+      "ordered_active_id_sha256": "69a7b7384cfd0ab6296c2ea8ac824a8087ac2bd8b380db9e19ae401d0ad476f4",
+      "historical_active_count": 33980,
+      "historical_ordered_active_id_sha256": "39ce88313ca3c8c68a6633d954c280973d910d85ebf93ab6c9beb58f7bf9ee32",
+      "shared_active_ids_with_historical_variant": 33908,
+      "amplitude_median_by_window": [
+        0.025712623577089873,
+        0.024059857414714357,
+        0.0326841821990049,
+        0.03428743976320865
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            751.2623562046172,
+            503.71728789688,
+            815.2040253820115,
+            634.1330445048471
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1264.0562517121443,
+            847.5427812971843,
+            1371.6429902210828,
+            1066.9772453037506
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            643.5025162011735,
+            431.4649064186414,
+            698.2724972416576,
+            543.1740408327303
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            965.0708418692576,
+            647.0747044356614,
+            1047.2102436293885,
+            814.6066498115948
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 465.6898666670062,
+      "edd_minus_old_minimum_p95_flat_tensor": 38.02742122987382,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 503.71728789688,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9388178491251098,
+            1.271643914360317,
+            1.3407524216261095
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9388178491251098,
+            1.271643914360317,
+            1.3407524216261095
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9388178491251098,
+            1.271643914360317,
+            1.3407524216261095
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9388178491251098,
+            1.271643914360317,
+            1.3407524216261095
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9388178491251098,
+            1.271643914360317,
+            1.3407524216261095
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9388178491251098,
+            1.271643914360317,
+            1.3407524216261095
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.9383002586548548,
+        1.2705639477672412,
+        1.3398595283290406
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9388178491251098,
+            1.271643914360317,
+            1.3407524216261095
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.14697265625,
+          "max_abs_change_from_plain_ratio": 0.803521940306775,
+          "median_relative_to_first_window": [
+            0.9443404449648487,
+            1.2700966155824627,
+            1.3393252523684291
+          ]
+        }
+      }
+    },
+    "without_patch_04": {
+      "groups_by_window": [
+        35172,
+        35172,
+        35172,
+        35172
+      ],
+      "ordered_active_id_sha256": "d40bd617f3b9d8fb0a3dfd2cd7598ca87bf3ef2cf6bd08fce8420243c20d7b55",
+      "historical_active_count": 35202,
+      "historical_ordered_active_id_sha256": "20d7b07dcd09f9dda5d69e866a9afd70367f80a43e1cc19985705843bff2ce01",
+      "shared_active_ids_with_historical_variant": 35151,
+      "amplitude_median_by_window": [
+        0.03134251483462673,
+        0.03133762219661307,
+        0.036648248856470625,
+        0.03184534328497527
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            841.5015820524937,
+            825.2008310591497,
+            1038.2616396935498,
+            624.5599383180335
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1415.8906363856188,
+            1388.4633787431135,
+            1746.954450370566,
+            1050.869763511531
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            720.79797552183,
+            706.8353775112241,
+            889.3350932599931,
+            534.9740852936327
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1080.9920575928907,
+            1060.0521298109068,
+            1333.7498231133275,
+            802.3090475549263
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 437.24698720638474,
+      "edd_minus_old_minimum_p95_flat_tensor": 187.31295111164872,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 624.5599383180335,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.9950836378764067,
+        1.1625908644943133,
+        1.0175135049036403
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.02490234375,
+          "max_abs_change_from_plain_ratio": 0.33029763024383074,
+          "median_relative_to_first_window": [
+            0.9956325515139346,
+            1.163579055051172,
+            1.0181915841865774
+          ]
+        }
+      }
+    },
+    "without_patch_05": {
+      "groups_by_window": [
+        34595,
+        34595,
+        34595,
+        34595
+      ],
+      "ordered_active_id_sha256": "76423057e17181e56da786af53868fff94860c3fa171069985c9f0039c6303cd",
+      "historical_active_count": 34623,
+      "historical_ordered_active_id_sha256": "fc58e61c404383df14eb8328441d78a2861a39abd88fd877e1f8909ab43a8ea9",
+      "shared_active_ids_with_historical_variant": 34564,
+      "amplitude_median_by_window": [
+        0.034761749342723344,
+        0.03690110986822373,
+        0.039977725291722443,
+        0.03158250421126327
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            894.8544859648954,
+            1009.7538533963647,
+            1134.393552625507,
+            500.41327561714314
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1505.660969186774,
+            1698.9879241712742,
+            1908.7037308011586,
+            841.9835284696707
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            766.4980264171246,
+            864.9164170651122,
+            971.678002295752,
+            428.63481624040924
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1149.5291425002665,
+            1297.1287504688198,
+            1457.2407785399269,
+            642.8303736955177
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 599.8973350094428,
+      "edd_minus_old_minimum_p95_flat_tensor": -99.48405939229968,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 500.41327561714314,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.0621582517112436,
+        1.1505607625145953,
+        0.9179872235629778
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.01904296875,
+          "max_abs_change_from_plain_ratio": 0.21873016894418928,
+          "median_relative_to_first_window": [
+            1.0627441654248095,
+            1.151538727605611,
+            0.918598977721816
+          ]
+        }
+      }
+    },
+    "without_patch_06": {
+      "groups_by_window": [
+        34562,
+        34562,
+        34562,
+        34562
+      ],
+      "ordered_active_id_sha256": "5c8ccac08879f68164fa54d1149df83948c7848d61affd1e15989b76fd7e2350",
+      "historical_active_count": 34594,
+      "historical_ordered_active_id_sha256": "36257fd9b7f84d993b1113c1655e34bff519640d85dec52aa138bb68534c95be",
+      "shared_active_ids_with_historical_variant": 34545,
+      "amplitude_median_by_window": [
+        0.03163374754838123,
+        0.029448828998817643,
+        0.033746347664064674,
+        0.03695772692295002
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            833.0372970840796,
+            684.2654904251322,
+            869.7986214019642,
+            727.0689559713061
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1401.6488309201484,
+            1151.328911743294,
+            1463.502564760878,
+            1223.3490093453227
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            713.5477937044747,
+            586.1155709474591,
+            745.0361339654673,
+            622.779377610482
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1070.118845920797,
+            879.0067377298521,
+            1117.3424049274283,
+            933.9920250777476
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 803.4569279959527,
+      "edd_minus_old_minimum_p95_flat_tensor": -119.19143757082054,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 684.2654904251322,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.9306565400013624,
+        1.0695118187680812,
+        1.1730898646544827
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.01953125,
+          "max_abs_change_from_plain_ratio": 0.36362594011391547,
+          "median_relative_to_first_window": [
+            0.9311699140005083,
+            1.0704208930710308,
+            1.1738716212900577
+          ]
+        }
+      }
+    },
+    "without_patch_07": {
+      "groups_by_window": [
+        34753,
+        34753,
+        34753,
+        34753
+      ],
+      "ordered_active_id_sha256": "a1002a66251147766e4508faf0297cbf20414858a95c6f335618c7ac54bd89c7",
+      "historical_active_count": 34786,
+      "historical_ordered_active_id_sha256": "e6d5596ed029d8889b47e8087cbc6f107b79931513c1df518f67988589704a0d",
+      "shared_active_ids_with_historical_variant": 34738,
+      "amplitude_median_by_window": [
+        0.03172409567304381,
+        0.03158073845077652,
+        0.03737715943819289,
+        0.031151835108425285
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            912.7252282466425,
+            825.4187895886885,
+            1000.9951417507888,
+            518.5226386311338
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1535.7298569959569,
+            1388.8301106039635,
+            1684.2507233504218,
+            872.4539138727225
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            781.8054187411382,
+            707.022072426825,
+            857.4140406501896,
+            444.1466019302668
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1172.4858794593813,
+            1060.332119111392,
+            1285.8773185932905,
+            666.0936425992345
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 469.9573554580287,
+      "edd_minus_old_minimum_p95_flat_tensor": 48.56528317310506,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 518.5226386311338,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.9923969420263684,
+        1.1742202450174841,
+        0.9892535238921227
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.03466796875,
+          "max_abs_change_from_plain_ratio": 0.3070703207972441,
+          "median_relative_to_first_window": [
+            0.9929443736136083,
+            1.1752183204309734,
+            0.9899127704936576
+          ]
+        }
+      }
+    },
+    "without_patch_08": {
+      "groups_by_window": [
+        25411,
+        25411,
+        25411,
+        25411
+      ],
+      "ordered_active_id_sha256": "bad68d85ee4f84b23987948aa2984cdceaf7f7bad79a1256fc6f787b1262a65f",
+      "historical_active_count": 25437,
+      "historical_ordered_active_id_sha256": "5a2e4d73d8d78b87818c0560f1bc23de742e99fe222ac5891047fa91e96fbd4a",
+      "shared_active_ids_with_historical_variant": 25401,
+      "amplitude_median_by_window": [
+        0.029213311443896,
+        0.027229611647236633,
+        0.03449461671560196,
+        0.03811979444228978
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            692.7017069361638,
+            704.7939897049863,
+            878.647661465515,
+            542.0362869624088
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1165.5234898869942,
+            1185.8696785455377,
+            1478.3917500389646,
+            912.017421784749
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            593.3417104009154,
+            603.6994959655551,
+            752.615882238265,
+            464.2874911166855
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            889.8438926907686,
+            905.377626566089,
+            1128.709872594795,
+            696.2992508039675
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 649.0126803583523,
+      "edd_minus_old_minimum_p95_flat_tensor": -106.97639339594355,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 542.0362869624088,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.9333335318828451,
+            1.1756987932003407,
+            1.3164842211868326
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.9333335318828451,
+            1.1756987932003407,
+            1.3164842211868326
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.9333335318828451,
+            1.1756987932003407,
+            1.3164842211868326
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.9333335318828451,
+            1.1756987932003407,
+            1.3164842211868326
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.9333335318828451,
+            1.1756987932003407,
+            1.3164842211868326
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.9333335318828451,
+            1.1756987932003407,
+            1.3164842211868326
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.9328189650346304,
+        1.1747003097366622,
+        1.3156074896457708
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.9333335318828451,
+            1.1756987932003407,
+            1.3164842211868326
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.04833984375,
+          "max_abs_change_from_plain_ratio": 0.7757591997954123,
+          "median_relative_to_first_window": [
+            0.9336912851356716,
+            1.1756987932003407,
+            1.3164842211868326
+          ]
+        }
+      }
+    },
+    "without_patch_09": {
+      "groups_by_window": [
+        24727,
+        24727,
+        24727,
+        24727
+      ],
+      "ordered_active_id_sha256": "7b94a3155f9039497d2bc321afb329147978456d07e0ff1cfda264fe010de879",
+      "historical_active_count": 24755,
+      "historical_ordered_active_id_sha256": "d9c1e2ca2da1755919ae30187fcf132ba9aa88f5817fa4a40ee5943924a2730f",
+      "shared_active_ids_with_historical_variant": 24720,
+      "amplitude_median_by_window": [
+        0.034438302374541464,
+        0.029887405499993858,
+        0.03553107070785089,
+        0.02967819271684955
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            937.3320424486177,
+            645.1320621454837,
+            801.8029314042137,
+            280.0744219646435
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1577.1326999173907,
+            1085.4839319445919,
+            1349.094626813129,
+            471.24659062865055
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            802.8826718789929,
+            552.5953774257792,
+            686.7936342008844,
+            239.90100631203387
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1204.095767405308,
+            828.7359764396588,
+            1029.995212235482,
+            359.78331132812184
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 647.1142144767316,
+      "edd_minus_old_minimum_p95_flat_tensor": -367.0397925120881,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 280.0744219646435,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.8644994158366286,
+            1.0273017393696184,
+            0.8682923816395004
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.8644994158366286,
+            1.0273017393696184,
+            0.8682923816395004
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.8644994158366286,
+            1.0273017393696184,
+            0.8682923816395004
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.8644994158366286,
+            1.0273017393696184,
+            0.8682923816395004
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.8644994158366286,
+            1.0273017393696184,
+            0.8682923816395004
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.8644994158366286,
+            1.0273017393696184,
+            0.8682923816395004
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.8640227987169231,
+        1.026429284787798,
+        0.867714129879551
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0029296875,
+          "max_abs_change_from_plain_ratio": 0.12981809839786895,
+          "median_relative_to_first_window": [
+            0.8644994158366286,
+            1.0273017393696184,
+            0.8682923816395004
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.06396484375,
+          "max_abs_change_from_plain_ratio": 0.49737898111208945,
+          "median_relative_to_first_window": [
+            0.8647119555864021,
+            1.0273017393696184,
+            0.8682923816395004
+          ]
+        }
+      }
+    },
+    "without_patch_10": {
+      "groups_by_window": [
+        33506,
+        33506,
+        33506,
+        33506
+      ],
+      "ordered_active_id_sha256": "dbb13701125f7adbb41f781231778058b26821e5060b2fabc49e3771d6113180",
+      "historical_active_count": 33541,
+      "historical_ordered_active_id_sha256": "ae93c8ad85a3a6aeb6b718082be94cff6485343c6eedb96359ad8c0549b0f162",
+      "shared_active_ids_with_historical_variant": 33497,
+      "amplitude_median_by_window": [
+        0.032171249217739964,
+        0.02842502669099638,
+        0.03420441666360065,
+        0.033955789649330326
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            856.3591369093948,
+            662.5357804515824,
+            758.1605876658591,
+            576.362035373936
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1440.889606381803,
+            1114.7670162708205,
+            1275.6630526283948,
+            969.7731132764593
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            733.5243870823858,
+            567.5027349271054,
+            649.4112766574717,
+            493.6896104840108
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1100.0780571181524,
+            851.0927748851109,
+            973.9323028338963,
+            740.3940715329891
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 543.5379166798242,
+      "edd_minus_old_minimum_p95_flat_tensor": 32.8241186941118,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 576.362035373936,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        0.8784155035641481,
+        1.064317310302451,
+        1.051220516494117
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.03369140625,
+          "max_abs_change_from_plain_ratio": 0.3003660792353664,
+          "median_relative_to_first_window": [
+            0.8789000600687162,
+            1.0652219693253824,
+            1.0519210584039762
+          ]
+        }
+      }
+    },
+    "without_patch_11": {
+      "groups_by_window": [
+        34879,
+        34879,
+        34879,
+        34879
+      ],
+      "ordered_active_id_sha256": "3faac9b1ea891d9ce015de8491c648d9bda07c6dbc8484b33de573478ae51535",
+      "historical_active_count": 34907,
+      "historical_ordered_active_id_sha256": "b3b5c3464b45a144ea4ff19e52fb03d078d30fe14e9581613a37ab137ed90248",
+      "shared_active_ids_with_historical_variant": 34858,
+      "amplitude_median_by_window": [
+        0.0334621454538297,
+        0.03594100149719124,
+        0.03978658635583973,
+        0.03290771111987731
+      ],
+      "anchors": {
+        "p95_flat_tensor_prior": {
+          "minimum_by_window": [
+            907.735283660519,
+            1024.2099220900993,
+            1120.7719044595763,
+            659.0517451224205
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p95_flat_norm_prior": {
+          "minimum_by_window": [
+            1527.333894390227,
+            1723.3113630559433,
+            1885.7842681386655,
+            1108.9048609230372
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_tensor_prior": {
+          "minimum_by_window": [
+            777.5312236209447,
+            877.2989309791484,
+            960.0102209977946,
+            564.518443910348
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        },
+        "p99_flat_norm_prior": {
+          "minimum_by_window": [
+            1166.0758018309216,
+            1315.6990012862088,
+            1439.7424234652033,
+            846.6171867228035
+          ],
+          "strict_mass_by_window": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "strict_mass_all_four_gt_1": 1.0,
+          "strict_mass_all_four_gt_10": 1.0,
+          "threshold_1_tie_mass_any_window": 0.0
+        }
+      },
+      "old_minimum_p95_flat_tensor": 394.5616504171075,
+      "edd_minus_old_minimum_p95_flat_tensor": 264.49009470531297,
+      "smallest_score_all_draws_windows_p95_flat_tensor": 659.0517451224205,
+      "registered_common_anchor_depth": {
+        "0.1": {
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.25": {
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.5": {
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "0.75": {
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.0": {
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        },
+        "1.5": {
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ],
+          "max_abs_difference_from_plain_ratio": 4.440892098500626e-16
+        }
+      },
+      "window_specific_anchor_median_score_ratios": [
+        1.0752559352430247,
+        1.1866267174913925,
+        0.9911529843191896
+      ],
+      "exploratory_depth_floor": {
+        "500.0": {
+          "any_clipped_mass": 0.0,
+          "max_abs_change_from_plain_ratio": 4.440892098500626e-16,
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ]
+        },
+        "1000.0": {
+          "any_clipped_mass": 0.01171875,
+          "max_abs_change_from_plain_ratio": 0.201898894711745,
+          "median_relative_to_first_window": [
+            1.075849073974506,
+            1.1876353382818645,
+            0.991813496736616
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Ratios of apparent finite-law coefficients to independent R155 regular-mode centre anchors. The same centre anchors are held fixed for width and deletion variants. The depth ratio is an apparent score ratio. Physical occupancy and unexplained-sector probability are unidentified."
+}
