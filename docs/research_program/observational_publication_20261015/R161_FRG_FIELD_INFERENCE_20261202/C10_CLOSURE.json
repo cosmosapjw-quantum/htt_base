@@ -1,0 +1,71 @@
+{
+  "schema": "htt.r161.closure/1",
+  "date_KST": "2026-12-02",
+  "remote_at_resume": "295a057a54634022c6b92f96c0182e9eb11c9ff3",
+  "validated_stage_commits_before_this_receipt": {
+    "R1": "8074e05101b56af1cb5d106892c25b8464198b3c",
+    "R2": "a941c686801a05c797b0f1612db5fb62fbf1f6da",
+    "R3": "1ef5d02272825fb56711dab06ced3df84e688a84",
+    "R4": "6015a2e48525a37e6d9ad15025769ca37726c359",
+    "R5": "5944c09ee7e41d8ae69a3b59c64459caa0171e5b",
+    "R6": "2b5ca9c9e6f1cc5f1d1f6debf201d534bc93390d",
+    "R7": "de44f9dbbe021f98dab6a036b7e5ac095174ca56",
+    "R8": "be4b3b02504f9d2a36e3ce8fd4b6235536b35147",
+    "R9": "e5a30cde575e3b9db016d48475e054680799aa88",
+    "R10": "eb52c8b215eb282132b12d38159195ad7cd92888",
+    "C1": "b90373aff44a63a96d985808a9d000b4d64188d5",
+    "C2": "247bb5265f8f7f79842333caa0129f056ac74fea",
+    "C3": "838546059619737ccf2a56504ed808c51a9bce72",
+    "C4": "cfaf8b71d40fb92bd9377f2f653f1ce31726ece8",
+    "C5": "bad555ad083d39866067b4b0a3896d359bad0144",
+    "C6": "e088462bc943b783c8a83f963c0423e2da5b8264",
+    "C7": "47ff0b7a9d3ad58efc41e0ed8377de7e837886c5",
+    "C8": "295a057a54634022c6b92f96c0182e9eb11c9ff3",
+    "C9": "b689cd86f5983c5057c3faff89a57ee287b9ec75"
+  },
+  "tree_checks": {
+    "source_DAG_sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+    "nodes": 60,
+    "edges": 129,
+    "cross_routes": 7,
+    "with_R161_diagnostics": 22,
+    "canonical_state_changes": 0,
+    "r155_dispositions": {
+      "unchanged_completed": 18,
+      "acceptance_review": 11,
+      "local_data_analysis": 13,
+      "drafting": 8,
+      "ceiling_closed": 9,
+      "not_needed_for_result": 1
+    },
+    "overlay_reconstructed_from_seven_products": true
+  },
+  "scope": "Computational R161 closure under the stated source models. Physical gates follow the immutable R78 registry and the R155 dispositions.",
+  "tests": {
+    "r161": "18 passed in 2.73s",
+    "r158_through_r161": "38 passed in 15.15s"
+  },
+  "local_reanalysis": {
+    "pantheon_numeric_max_absolute_difference": 0.0,
+    "selected_rows": 411,
+    "distinct_objects": 349,
+    "joint_95pct_contrast_norm_upper_mag": 0.2533146459625889,
+    "cf4pp_kernel_comparison": "CF4_KERNEL_REPLAY.json",
+    "matched_group_count": 21185,
+    "ordered_group_sha256": "005c7bed2203e65428caad910690beef6d1a4789a83aebca758af6eecb4f508d"
+  },
+  "reproduction": [
+    "export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. OPENBLAS_NUM_THREADS=1",
+    ".venv/bin/python -B -m pytest -q -p no:cacheprovider tests/r158 tests/r159 tests/r160 tests/r161",
+    ".venv/bin/python -B -m scripts.r161.pantheon --data /mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110 --output /tmp/r161_pantheon_replay.json",
+    ".venv/bin/python -B -m scripts.r161.review_cf4_kernel --grid /mnt/extdrive/workdir/raw/CF4pp_IP2I_20261013/new_CF4pp_mean_std_grids.npz"
+  ],
+  "dependencies": {
+    "edd": "/mnt/extdrive/workdir/raw/2M++/EDD",
+    "legacy_anchor_errors": "/mnt/extdrive/workdir/raw/cf4_full/table4.dat",
+    "pvhub_redshift": "/mnt/extdrive/htt_downloads/pvhub/data/2MPP_redshift.txt",
+    "cf4pp": "/mnt/extdrive/workdir/raw/CF4pp_IP2I_20261013/new_CF4pp_mean_std_grids.npz",
+    "pantheon": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110",
+    "remaining": "See ACQUISITION.json. Local DESI_FP_logdists_fiducial.txt has 4191 EDR data rows; R157/R159 already treated this sample. DR1 object-level catalog, cross-reconstruction covariance, independent calibration and held-out groups retain separate status."
+  }
+}
