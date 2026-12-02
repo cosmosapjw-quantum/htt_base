@@ -1,0 +1,124 @@
+{
+  "schema": "htt.r162.workstation-verification/1",
+  "time_utc": "2026-12-02T07:42:05.896241+00:00",
+  "machine": "cosmosapjw",
+  "checkout": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+  "branch": "research/r162-frg-observable-closure-20261202",
+  "tested_commit": "bb42e119d262f33a2687cb1f4b6c89e712c49806",
+  "tested_tree": "0ab4595ff113087bf8d93369b6ff36068623edce",
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "python_executable": "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+    "PYTHONPATH": ".",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "tests": {
+    "command": ".venv/bin/python -B -m pytest -p no:cacheprovider -q tests/r158 tests/r159 tests/r160 tests/r161 tests/r162",
+    "return_code": 0,
+    "result": "77 passed in 4.38s",
+    "log_sha256": "0beef7d3aa7e1fb4565675721ce6ded23e77e0b47b19cd1055e5df7b980130d7"
+  },
+  "graph": {
+    "command": ".venv/bin/python -B -m scripts.r162.program_evidence --check docs/research_program/observational_publication_20261015/R162_FRG_OBSERVABLE_CLOSURE_20261202/PROGRAM_EVIDENCE.json",
+    "return_code": 0,
+    "check_output": "60 nodes, 129 edges, product hashes verified",
+    "canonical_state_changes": 0,
+    "canonical_next": "SQ-CF4",
+    "register_sha256": "690edbb26d3da84e7debcf416868d4821d4c0984f0df86fb8199397be7aaa595",
+    "nodes_receiving_round_evidence": 46
+  },
+  "flux": {
+    "source": "R98 CROSS_PHY_RESULTS.json",
+    "return_code": 0,
+    "prior_59318d0d_nonunique_raw_witness_difference": 0.38009095767060924,
+    "prior_59318d0d_max_abs_endpoint_delta": 1.6653345369377348e-16,
+    "current": {
+      "source_sha256": "22498551b8999750b2bc33416d5e4d005a740d603667738a9ce8cee8d6a5ba63",
+      "max_abs_bound_difference": 1.6653345369377348e-16,
+      "max_abs_witness_coordinate_difference": 2.220446049250313e-16,
+      "min_eigenvalue_P_minus_ffT_both_runs": 1.387778753143143e-16,
+      "max_abs_Af_minus_b_both_runs": 2.5180992502669866e-17,
+      "max_abs_ell_dot_f_minus_endpoint_both_runs": 6.617444900424222e-24,
+      "replayed_truth_projection": -3.582798381380919e-08,
+      "scenarios": {
+        "second_moment_only": {
+          "replayed_endpoints": [
+            -0.5775757745157369,
+            0.5775757745157369
+          ],
+          "max_abs_endpoint_delta": 1.1102230246251565e-16,
+          "max_abs_witness_coordinate_delta": 2.220446049250313e-16
+        },
+        "axes_1_and_2": {
+          "replayed_endpoints": [
+            -0.4084968035275855,
+            0.40849666008642777
+          ],
+          "max_abs_endpoint_delta": 1.6653345369377348e-16,
+          "max_abs_witness_coordinate_delta": 2.220446049250313e-16
+        },
+        "null_direction": {
+          "replayed_endpoints": [
+            -3.582798381380919e-08,
+            -3.582798381380919e-08
+          ],
+          "max_abs_endpoint_delta": 0.0,
+          "max_abs_witness_coordinate_delta": 9.926167350636332e-24
+        },
+        "complete_signed_first_moment": {
+          "replayed_endpoints": [
+            -3.582798381380921e-08,
+            -3.582798381380921e-08
+          ],
+          "max_abs_endpoint_delta": 2.6469779601696886e-23,
+          "max_abs_witness_coordinate_delta": 5.293955920339377e-23
+        }
+      }
+    }
+  },
+  "manticore": {
+    "command": ".venv/bin/python -B -m scripts.r162.cluster_velocity_covariance --fetch /mnt/extdrive/workdir/raw/manticore_named_20261202/clusters.tsv",
+    "return_code": 0,
+    "path": "/mnt/extdrive/workdir/raw/manticore_named_20261202/clusters.tsv",
+    "bytes": 160072,
+    "download_sha256": "df4afc87be005e25fe50ac7af03e081a83a70c5237184c0ff3a9c244998a4216",
+    "prior_raw_response_sha256": "b62058e781b05d9ad52e813fee81c837b93edec1b6fb59d0b7997eba6b41a4a6",
+    "non_comment_rows_byte_sha256": "519fbe2d70d4ee437eee7b0ec3068f8115394f83764229e2ef052d27c642fa19",
+    "source_fields_sha256": "8cc03eb4171b8b0dbc04d5602496cce5f27c8177989bbca04a9b1c82a13f3587",
+    "matched_clusters": 14,
+    "posterior_draws": 80,
+    "max_absolute_difference_covariances_ratios_and_split_sensitivities": 4.618527782440651e-14,
+    "paired_to_independent_variance_ratios": [
+      0.5985669103179536,
+      0.8510300964000059,
+      0.940934414848761,
+      1.0135049073105504,
+      1.6395997453215383
+    ],
+    "scope": "The two VizieR requests have different service timestamps. All noncomment lines and the selected scientific fields are byte-identical."
+  },
+  "additional_source_replays": {
+    "gaia_scan_models": "118 floating-point fields, max absolute difference 0, same source and simulation hashes",
+    "pantheon_flow": "290 numeric fields pass atol=1e-10 rtol=1e-8. Largest absolute difference 1.1920928955078125e-7 on eigenvalue 514423749.8232777; NumPy/Pandas versions differ."
+  },
+  "local_changes": {
+    "worktree_count": 1,
+    "old_branch": "research/r155-cloud-convergent-closure-20261201",
+    "old_tip": "295a057a54634022c6b92f96c0182e9eb11c9ff3",
+    "absorbed_preexisting_paths": [
+      "docs/research_program/observational_publication_20261015/R161_FRG_FIELD_INFERENCE_20261202/CROSS_COVARIANCE_THEORY.md",
+      "docs/research_program/observational_publication_20261015/R161_FRG_FIELD_INFERENCE_20261202/HTT_BRANCH_SURVEY.json",
+      "docs/research_program/observational_publication_20261015/R161_FRG_FIELD_INFERENCE_20261202/INDEPENDENT_REVIEW.md",
+      "scripts/r161/gaussian_response.py",
+      "scripts/r161/review_cf4_kernel.py",
+      "tests/r161/test_pantheon.py"
+    ],
+    "other_status_rows_explicit": 1147,
+    "other_status_rows_sha256": "578cc9bbb492f826e1c58ce1197e1307160e9a492d7495e7adca2f09afab8ae3",
+    "other_unstaged_binary_diff_sha256": "0530fcf631a7a52e82cd6989ffb311a878a3ed27986b3d36c5a417c6bfc15c54",
+    "other_untracked_stat_sha256": "e1eef32352f442ef821200b14bbf6c819d37716156435f5b5cf72b7ae2e5d448",
+    "staged_before_receipt": 0
+  }
+}
