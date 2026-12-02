@@ -38,10 +38,14 @@ def moment_support(second, observation, values, direction):
     u = right[:rank].T @ ((left[:, :rank].T @ y) / s[:rank])
     if (len(y) and np.max(np.abs(design@u-y)) > tol*max(1.,np.max(np.abs(y)))) or u@u > 1+tol:
         raise ValueError("no angular probability measure matches this observation")
-    direction_null = right[rank:] @ (root.T @ v)
+    lifted_direction = root.T @ v
+    direction_null = right[rank:] @ lifted_direction
     norm = np.linalg.norm(direction_null)
+    # An identified linear functional is constant on the feasible fiber.
+    # Normalizing a roundoff-size null projection selects arbitrary endpoints.
+    resolution = 8 * np.finfo(float).eps * len(v) * np.linalg.norm(lifted_direction)
     span = np.sqrt(max(0., 1-u@u))
-    step = right[rank:].T @ (direction_null / norm) * span if norm else np.zeros(3)
+    step = right[rank:].T @ (direction_null / norm) * span if norm > resolution else np.zeros(3)
     witnesses = np.stack([root@(u-step), root@(u+step)])
     return {"lower":float(v@witnesses[0]), "upper":float(v@witnesses[1]),
             "witnesses":witnesses.tolist(), "observed_rank":rank}

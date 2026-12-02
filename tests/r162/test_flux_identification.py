@@ -42,6 +42,19 @@ class TestFluxIdentification(unittest.TestCase):
         calc = moment_support(rot@p@rot.T,(a@rot.T)*units[:,None],(a@f)*units,rot@v)
         np.testing.assert_allclose([calc[k] for k in ('lower','upper')],[ref[k] for k in ('lower','upper')])
 
+    def test_identified_direction_uses_center_but_resolves_small_transverse_component(self):
+        direction = np.array([1., 1., 0.]) / np.sqrt(2)
+        transverse = np.array([0., 0., 1.])
+        p = np.eye(3) / 3
+        a = direction[None, :]
+        b = np.array([0.1])
+        fixed = moment_support(p, a, b, direction)
+        np.testing.assert_allclose(fixed["witnesses"], np.tile(0.1*direction, (2, 1)), atol=1e-15)
+        eps_component = 1e-10
+        near = moment_support(p, a, b, direction + eps_component*transverse)
+        width = 2*eps_component*np.sqrt(1/3-b[0]**2)
+        self.assertAlmostEqual(near["upper"]-near["lower"], width, delta=3e-16)
+
     def test_sharp_near_exception_width_in_r149_chart(self):
         ell = np.array([0.,1,1])/np.sqrt(2)
         e1 = np.eye(3)[0]
