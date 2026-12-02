@@ -36,7 +36,7 @@ def sd_bounds(grouped, cell_sd):
     return lower, np.linalg.norm(lengths, axis=1), upper
 
 
-def projected_posterior(grouped, cells, archive, grid_hash):
+def projected_posterior(grouped, cells, archive, grid_hash, release_moments=None):
     """Consume synchronized radial-velocity draws prepared on the same occupied cells."""
     if (str(archive["grid_sha256"].item()) != grid_hash
             or str(archive["units"].item()) != "km/s"
@@ -49,9 +49,25 @@ def projected_posterior(grouped, cells, archive, grid_hash):
             or velocity.dtype.kind not in "ifu" or not np.isfinite(velocity).all()):
         raise ValueError("expected at least two uniquely indexed, complete finite cell draws")
     samples = velocity @ grouped.T
-    return dict(n_draws=len(ids), mean=samples.mean(axis=0).tolist(),
+    result = dict(n_draws=len(ids), mean=samples.mean(axis=0).tolist(),
                 empirical_covariance_ddof1=np.atleast_2d(np.cov(samples.T, ddof=1)).tolist(),
                 scope="Empirical scatter of the supplied common draws; MCMC autocorrelation, convergence, catalogue overlap and joint coverage need their own assessment.")
+
+    if release_moments is not None:
+        release_mean, release_sd = release_moments
+        draw_mean = velocity.mean(axis=0, dtype=np.float64)
+        # Split into cell blocks to bound the temporary workspace for the SD.
+        draw_sd = np.concatenate([
+            velocity[:, start:start+128].std(axis=0, ddof=1, dtype=np.float64)
+            for start in range(0, len(cells), 128)
+        ])
+        result["release_marginal_comparison"] = {
+            "rms_mean_difference_km_s": float(np.sqrt(np.mean((draw_mean-release_mean)**2))),
+            "rms_sd_difference_km_s": float(np.sqrt(np.mean((draw_sd-release_sd)**2))),
+            "constant_draw_cells_with_positive_release_sd": int(((draw_sd == 0) & (release_sd > 0)).sum()),
+            "reference": "Published vr_mean and vr_std on these occupied cells; finite-bank differences are descriptive.",
+        }
+    return result
 
 
 def export_operator(path, cells, grouped, names, grid_hash):
@@ -134,7 +150,8 @@ def analyse(grid_path, posterior_path=None, operator_path=None):
             with posterior_path.open("rb") as stream:
                 sha = hashlib.file_digest(stream, "sha256").hexdigest()
             with np.load(posterior_path, allow_pickle=False) as posterior:
-                result["common_draw_projection"] = projected_posterior(grouped, cells, posterior, GRID_HASH)
+                result["common_draw_projection"] = projected_posterior(
+                    grouped, cells, posterior, GRID_HASH, (cell_mean, cell_sd))
             result["common_draw_projection"]["source_sha256"] = sha
         return result
 

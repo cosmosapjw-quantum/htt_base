@@ -66,6 +66,16 @@ class CellBoundsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 projected_posterior(coords,cells,bad,"abc")
 
+    def test_supplied_constant_bank_against_release_marginals(self):
+        cells = np.array([3, 7])
+        archive = dict(grid_sha256=np.array("abc"), cell_ids=cells, units=np.array("km/s"),
+                       field=np.array("CF4++ nearest-cell radial velocity"), draw_ids=np.arange(3),
+                       vr_km_s=np.zeros((3, 2)))
+        out = projected_posterior(np.eye(2), cells, archive, "abc",
+                                  (np.array([1., -1.]), np.ones(2)))
+        self.assertEqual(out["release_marginal_comparison"]["constant_draw_cells_with_positive_release_sd"], 2)
+        self.assertEqual(out["release_marginal_comparison"]["rms_mean_difference_km_s"], 1.)
+
     def test_operator_export_names_cells_and_existing_path(self):
         with tempfile.TemporaryDirectory() as root:
             f = Path(root)/"a"/"operator.npz"
