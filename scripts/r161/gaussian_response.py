@@ -30,7 +30,7 @@ def extreme_radius(delta, cov, r):
     a = np.sqrt(v)*(V.T@delta)
     # Use the multiplier shift h=lambda-vmax to avoid cancellation near a pole.
     gaps = v[-1]-v
-    top = gaps <= 8*np.finfo(float).eps*v[-1]
+    top = gaps == 0
     u = np.zeros_like(v)
     u[~top] = a[~top]/gaps[~top]
     atop = np.linalg.norm(a[top])
