@@ -1,0 +1,1167 @@
+{
+  "graph_sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+  "parent_overlay_sha256": "86774a3c156f49a411acfd0feefcb1b1e32805a4373f9dcc0500f218026d2e76",
+  "canonical_state_changes": 0,
+  "canonical_next": "SQ-CF4",
+  "count_original": 42,
+  "source_qualifiers": 11,
+  "paper_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "research_axes": [
+    {
+      "id": "A1",
+      "name": "Tensorized five-variable inference",
+      "paper": "P1",
+      "prior": [
+        "R39",
+        "R58",
+        "R60"
+      ],
+      "role": "typed likelihood, nonlinear identified set"
+    },
+    {
+      "id": "A2",
+      "name": "Low-ell morphology to radiation observables",
+      "paper": "P2",
+      "prior": [
+        "R66"
+      ],
+      "role": "signed photon-stress and DQ quotient"
+    },
+    {
+      "id": "A3",
+      "name": "Radio/source-count dipole anomaly",
+      "paper": "P4",
+      "prior": [
+        "R65"
+      ],
+      "role": "population/flux-selection observer template"
+    },
+    {
+      "id": "A4",
+      "name": "Beyond-FLRW kinematical measurement",
+      "paper": "P6",
+      "prior": [
+        "R61"
+      ],
+      "role": "congruence-compatible sigma,omega,A,beta"
+    },
+    {
+      "id": "A5",
+      "name": "Anisotropy and Bianchi classification",
+      "paper": "P5",
+      "prior": [
+        "R62"
+      ],
+      "role": "source-matched class/equivalence"
+    },
+    {
+      "id": "A6",
+      "name": "Redshift/directional Hubble factor",
+      "paper": "P3",
+      "prior": [
+        "R64"
+      ],
+      "role": "H_D(z,n), calibration & depth"
+    },
+    {
+      "id": "A7",
+      "name": "Local observer boost versus global tilt",
+      "paper": "P4",
+      "prior": [
+        "R63"
+      ],
+      "role": "frame/history and independent probe"
+    }
+  ],
+  "cross_routes": [
+    {
+      "id": "PHY-01",
+      "axes": [
+        "P3",
+        "P6",
+        "P5"
+      ]
+    },
+    {
+      "id": "PHY-02",
+      "axes": [
+        "P2",
+        "P6",
+        "P5"
+      ]
+    },
+    {
+      "id": "PHY-03",
+      "axes": [
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "id": "PHY-04",
+      "axes": [
+        "P6",
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "id": "PHY-05",
+      "axes": [
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "id": "PHY-06",
+      "axes": [
+        "P1",
+        "P2",
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "id": "PHY-07",
+      "axes": [
+        "P1",
+        "P3",
+        "RADIO_DIPOLE"
+      ]
+    }
+  ],
+  "edge_count": 129,
+  "node_count": 60,
+  "canonical_state_counts": {
+    "completed_scoped": 18,
+    "blocked_input": 1,
+    "pending": 23,
+    "ready_scoped": 4,
+    "blocked_physical_anchor": 1,
+    "blocked_source": 3,
+    "pending_conditional": 1,
+    "pending_dependency": 1,
+    "blocked_external": 1,
+    "theory_verified_physical_data_pending": 7
+  },
+  "nodes_receiving_round_evidence": 46,
+  "inputs": {
+    "FLUX_IDENTIFICATION.json": {
+      "sha256": "f30100c7392807664d2fa4ded825ca2d88eaa4ce619ea0f23aedc1c2b35deb68",
+      "role": "conditional_moment_support"
+    },
+    "RACS_MID_ACQUISITION.json": {
+      "sha256": "cc140b777ce25b0da51f0acf1231b172c4d778c0952d05586e645746391f2519",
+      "role": "public_external_source_extract"
+    },
+    "ORDERED_BIANCHI.json": {
+      "sha256": "ce56f53c9854a0f0756c77139106343c34a439a11712ab997bc97976a7f18bf7",
+      "role": "conditional_theory"
+    },
+    "CF4_CELL_BOUNDS.json": {
+      "sha256": "215ac51bb8c14a6d6db68fb175a3cca91a86a9bbf4125aeb6b024dcbd4372b43",
+      "role": "map_uncertainty_bounds"
+    },
+    "CF4_CORRELATION_THRESHOLDS.json": {
+      "sha256": "29e96c6ba3e834db2c4707dcd0dda09d9d77e79d6053f9d62d7a5bc7c56c445c",
+      "role": "conditional_cross_covariance"
+    },
+    "CLUSTER_VELOCITY.json": {
+      "sha256": "8a656355b784bd78f5774ff4adf7762e4ccc843a24907567b8a4e199ed34f501",
+      "role": "different_population_posterior"
+    },
+    "COMMANDER_DRIFT.json": {
+      "sha256": "1739767188bb9844e2fb2470424c6711113fffaef88b66f59d2d8e7690957a16",
+      "role": "PR3_temperature"
+    },
+    "COMMANDER_PR4_B2.json": {
+      "sha256": "2df9002d0fe1a10b91322ff0356156471727637280273308cb6203d6738a48ef",
+      "role": "PR4_polarization"
+    },
+    "TWISTED_COMMANDER.json": {
+      "sha256": "a8fbbdb5f9e2727feba9bd6564a4119d9e3ffe25bc19d811f1928b79fbd23dc7",
+      "role": "four_PR3_temperature_likelihood_rows"
+    },
+    "PANTHEON_FLOW.json": {
+      "sha256": "ab3eda7b01c7bca68d7391a3e953ad9dc3b7c05804ae63852c64d0035189ad86",
+      "role": "magnitude_response"
+    },
+    "PINNED_RECEIVERS.json": {
+      "sha256": "1c17ee2a13fb6f0469b2fde229c2fc59658a3072f116d5d2dacfe84152a93e51",
+      "role": "model_receivers"
+    },
+    "GAIA_SCAN_MODES.json": {
+      "sha256": "87ce291ba8d6e25b28b02d5c90f84e1ec94f9a1d9a62f2f519b3235354f7216a",
+      "role": "measured_sky_plus_mock_covariances"
+    },
+    "EDD_P1_SELECTION.json": {
+      "sha256": "8e4bf8208748b7aab36284a16d9b780b66642714d2f533c11d99ab24de1754bd",
+      "role": "finite_law_on_EDD_owner"
+    },
+    "RADIO_FLUX_COMPOSITION.json": {
+      "sha256": "5ad318febac96ddd38213dfbad58342848cbfdee995075682de79370144d49fd",
+      "role": "source_selection_response"
+    },
+    "PUBLICATION_SYNTHESIS.md": {
+      "sha256": "25f79db3324116c287404881be1e2820c8f36bc9fe2adfd8b256ed22a6ece04c",
+      "role": "manuscript_and_acceptance_review"
+    }
+  },
+  "nodes": [
+    {
+      "id": "E0",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "PR533@13d8d85f source identity available",
+      "depends_on": [],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "E1",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "17 scenarios/12 tests conditional; not physical shear",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [
+        "shell"
+      ],
+      "r162_evidence": []
+    },
+    {
+      "id": "E2",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "13 tests and 26,846 same-mask pixels conditional",
+      "depends_on": [
+        "E1"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "E3",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Original code/ledger present at ancestor",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "X01",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Each claim connected to immutable release/estimator/shared-sky or marked local-uncommitted",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "X02",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Six comparable estimands, releases and matched null/likelihoods with contrasts",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "X03",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Retrospective p=.039 and previous exploratory ranks never promoted to confirmatory",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "S01",
+      "paper": "P1",
+      "state": "completed_scoped",
+      "acceptance": "Signed x, Q source anchor, F sign-clean samplewise, strict Pi unknown mass, G_F fixed floor/depth; F4 separate",
+      "depends_on": [
+        "E3"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "S02",
+      "paper": "P1",
+      "state": "blocked_input",
+      "acceptance": "One joint source, exact normalized weights; posterior unknown mass not silently renormalized",
+      "depends_on": [
+        "S01",
+        "E2"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "firas"
+      ],
+      "r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ]
+    },
+    {
+      "id": "S03",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "Outputs change on declared denominator/selection, zero/missing distinct",
+      "depends_on": [
+        "S02",
+        "X01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ]
+    },
+    {
+      "id": "S04",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "At least one actual selected likelihood or justified outer interval, not synthetic-only",
+      "depends_on": [
+        "S03",
+        "X03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ]
+    },
+    {
+      "id": "S05",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "Distinct from standard pushforward; model comparison and source-linked robustness",
+      "depends_on": [
+        "S04",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "S06",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "All P1 gates shown with actual evidence or HOLD",
+      "depends_on": [
+        "S05"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "L01",
+      "paper": "P2",
+      "state": "completed_scoped",
+      "acceptance": "Match selected T/E/B source supports, corrected NESTED->RING and ell>5 remainder",
+      "depends_on": [
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PINNED_RECEIVERS.json"
+      ]
+    },
+    {
+      "id": "L02",
+      "paper": "P2",
+      "state": "completed_scoped",
+      "acceptance": "Conservation under SO3/O3 and no posthoc pre-registration",
+      "depends_on": [
+        "L01",
+        "X03"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json"
+      ]
+    },
+    {
+      "id": "L03",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "Simulation IDs independent units; actual and null same mask/beam/foreground law",
+      "depends_on": [
+        "L01",
+        "X01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "producers"
+      ],
+      "r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json",
+        "PINNED_RECEIVERS.json"
+      ]
+    },
+    {
+      "id": "L04",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "Correct finite MC ranks, nuisance sensitivity and look elsewhere",
+      "depends_on": [
+        "L02",
+        "L03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json"
+      ]
+    },
+    {
+      "id": "L05",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "No independent-sky multiplication or historical p reuse",
+      "depends_on": [
+        "L04",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "L06",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "Qualified simulations, method novelty over Planck VII and reporting of null results",
+      "depends_on": [
+        "L05"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "H01",
+      "paper": "P3",
+      "state": "completed_scoped",
+      "acceptance": "Not Theta/3 unless independent physical mapping derived; isotropic window null returns zero spurious dipole",
+      "depends_on": [
+        "E1"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "H02",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "Use method-group overlap and correlated errors, reproduce source null simulations",
+      "depends_on": [
+        "H01",
+        "X01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell",
+        "cross",
+        "cf4pp"
+      ],
+      "r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "CLUSTER_VELOCITY.json"
+      ]
+    },
+    {
+      "id": "H03",
+      "paper": "P3",
+      "state": "completed_scoped",
+      "acceptance": "No physical global tilt inferred; nested sky/redshift windows correlated",
+      "depends_on": [
+        "H01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [
+        "shell",
+        "pantheon",
+        "cf4pp"
+      ],
+      "r162_evidence": [
+        "PANTHEON_FLOW.json"
+      ]
+    },
+    {
+      "id": "H04",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "False-positive calibration plus shared calibration posterior predictive checks",
+      "depends_on": [
+        "H02",
+        "H03"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell",
+        "cross",
+        "pantheon",
+        "cf4pp"
+      ],
+      "r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "CLUSTER_VELOCITY.json",
+        "PANTHEON_FLOW.json"
+      ]
+    },
+    {
+      "id": "H05",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "Real novel difference is covariance/window/calibration robustness, not a recycled dipole",
+      "depends_on": [
+        "H04",
+        "X02"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "pantheon"
+      ],
+      "r162_evidence": [
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "PANTHEON_FLOW.json",
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "H06",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "Actual full law, competing models, independent data validation or scientifically informative null",
+      "depends_on": [
+        "H05"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "V01",
+      "paper": "P4",
+      "state": "completed_scoped",
+      "acceptance": "Intrinsic radiation eps1 not raw solar CMB dipole; beta fraction != rapidity",
+      "depends_on": [
+        "E1",
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "V02",
+      "paper": "P4",
+      "state": "completed_scoped",
+      "acceptance": "Matched mask/beam/input and mode leakage",
+      "depends_on": [
+        "V01",
+        "L01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "V03",
+      "paper": "P4",
+      "state": "completed_scoped",
+      "acceptance": "Same-frame, different radial/temporal transfer and exact source units",
+      "depends_on": [
+        "V01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "V04",
+      "paper": "P4",
+      "state": "pending",
+      "acceptance": "Do not identify from a normalization of a null column",
+      "depends_on": [
+        "V02",
+        "V03",
+        "H04"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "RADIO_FLUX_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "V05",
+      "paper": "P4",
+      "state": "pending",
+      "acceptance": "No unqualified Bayes evidence; calibrated null and prior family",
+      "depends_on": [
+        "V04",
+        "X03"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "RACS_MID_ACQUISITION.json",
+        "RADIO_FLUX_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "V06",
+      "paper": "P4",
+      "state": "pending",
+      "acceptance": "Actual distinct transfer or physical non-identifiability statement and real-data significance",
+      "depends_on": [
+        "V05",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "B01",
+      "paper": "P5",
+      "state": "completed_scoped",
+      "acceptance": "Do not count partial synthetic or scalar templates as physically verified T/E/B",
+      "depends_on": [
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "ORDERED_BIANCHI.json"
+      ]
+    },
+    {
+      "id": "B02",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "Einstein/Boltzmann physics, recombination, constraints, IC and mode test actual",
+      "depends_on": [
+        "B01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "producers"
+      ],
+      "r162_evidence": [
+        "TWISTED_COMMANDER.json",
+        "PINNED_RECEIVERS.json"
+      ]
+    },
+    {
+      "id": "B03",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "No fake T/E/B source or forged full-sky score",
+      "depends_on": [
+        "B02",
+        "L03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "TWISTED_COMMANDER.json"
+      ]
+    },
+    {
+      "id": "B04",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "Degenerate families reported equivalence class and compared Saadeh 2016",
+      "depends_on": [
+        "B03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "TWISTED_COMMANDER.json"
+      ]
+    },
+    {
+      "id": "B05",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "Real Planck likelihood and family physical mode calibration, hold if unavailable",
+      "depends_on": [
+        "B04",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "TWISTED_COMMANDER.json",
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "K01",
+      "paper": "P6",
+      "state": "completed_scoped",
+      "acceptance": "n^i Omega_ij n^j=0, apparent STF≠geometry sigma; 4accel dipole not assumed",
+      "depends_on": [
+        "E1",
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "K02",
+      "paper": "P6",
+      "state": "completed_scoped",
+      "acceptance": "No measured omega from radial redshift and no manufactured A posterior",
+      "depends_on": [
+        "K01",
+        "H01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": []
+    },
+    {
+      "id": "K03",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Independent source qualification and nonradial response demonstrated",
+      "depends_on": [
+        "K01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ]
+    },
+    {
+      "id": "K04",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Output unbounded or undefined for genuinely null sectors; no zero fill",
+      "depends_on": [
+        "K02",
+        "H04"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ]
+    },
+    {
+      "id": "K05",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Calibration, source clock, observer frame and shared sky treatment exact",
+      "depends_on": [
+        "K03",
+        "K04",
+        "V03"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ]
+    },
+    {
+      "id": "K06",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Source-supported physical identified combinations with independent error budget",
+      "depends_on": [
+        "K05",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ]
+    },
+    {
+      "id": "SQ-CF4",
+      "paper": "P3",
+      "state": "ready_scoped",
+      "acceptance": "Match exact group/method IDs, form source-level C=N+S_PV+Jcal Sigma_cal Jcal^T+Csel, compare heldout contrast/coverage with an explicit missing-source remainder.",
+      "depends_on": [
+        "E1",
+        "X01",
+        "H01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell",
+        "cross",
+        "pantheon",
+        "cf4pp"
+      ],
+      "r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "CLUSTER_VELOCITY.json",
+        "EDD_P1_SELECTION.json"
+      ]
+    },
+    {
+      "id": "SQ-GAIA",
+      "paper": "P6",
+      "state": "ready_scoped",
+      "acceptance": "Reproduce 16D fit on registered subset with stable cross-hemisphere/patch forecast and a source-specific null; keep local cosmic shear unqualified.",
+      "depends_on": [
+        "X01",
+        "K01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ]
+    },
+    {
+      "id": "SQ-RADIO",
+      "paper": "P4",
+      "state": "ready_scoped",
+      "acceptance": "Estimate one physically selected k,kappa and paired covariance; source-preserving Lorentz aberration/reselection/heldout validation; distinguish log-count vs count-density.",
+      "depends_on": [
+        "V01",
+        "X01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "RACS_MID_ACQUISITION.json",
+        "RADIO_FLUX_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "SQ-FRAME",
+      "paper": "COMMON",
+      "state": "ready_scoped",
+      "acceptance": "Produce a unit-tested local proper Lorentz/Fermi frame dictionary, source frame identity and redshift-dependent applicability; no unmeasured beta.",
+      "depends_on": [
+        "X01",
+        "V01",
+        "K01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "PANTHEON_FLOW.json",
+        "GAIA_SCAN_MODES.json"
+      ]
+    },
+    {
+      "id": "SQ-P1-ANCHOR",
+      "paper": "P1",
+      "state": "blocked_physical_anchor",
+      "acceptance": "One identified physical x with actual source covariance and partial identified interval; original P1 F/common-scale null.",
+      "depends_on": [
+        "S01",
+        "X01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ]
+    },
+    {
+      "id": "SQ-CMB-NULL",
+      "paper": "P2",
+      "state": "blocked_source",
+      "acceptance": "Same-release source-qualified T/E/B null and actual matched cosmic/instrument simulation coverage, no invented PTE.",
+      "depends_on": [
+        "E2",
+        "L01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json"
+      ]
+    },
+    {
+      "id": "SQ-PHOTON-FLUX",
+      "paper": "P2",
+      "state": "blocked_source",
+      "acceptance": "Check P-ff^T PSD and Einstein-Codazzi joint photon-only vs multifluid constraints with independently defined frame.",
+      "depends_on": [
+        "L01",
+        "B01"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "firas"
+      ],
+      "r162_evidence": [
+        "FLUX_IDENTIFICATION.json",
+        "PINNED_RECEIVERS.json"
+      ]
+    },
+    {
+      "id": "SQ-LIE-FLUX",
+      "paper": "P5",
+      "state": "blocked_source",
+      "acceptance": "Rank-aware normal Codazzi residual using independently sourced shear+u with covariance and Hamiltonian consistency.",
+      "depends_on": [
+        "B01",
+        "K01"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "FLUX_IDENTIFICATION.json"
+      ]
+    },
+    {
+      "id": "SQ-OPTICAL",
+      "paper": "COMMON",
+      "state": "pending_conditional",
+      "acceptance": "Validate z->0 local H and same-tensor scalar/E2 consistency; compute T_C(z), T_G(z), and precise finite-z optical remainder with heldout prediction.",
+      "depends_on": [
+        "H01",
+        "K01",
+        "B01",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "ORDERED_BIANCHI.json"
+      ]
+    },
+    {
+      "id": "SQ-CROSS-COV",
+      "paper": "COMMON",
+      "state": "pending_dependency",
+      "acceptance": "Independent source-level cross-covariance and calibrated heldout predictive test; report identifiable target rank and nuisance profile.",
+      "depends_on": [
+        "SQ-CF4",
+        "SQ-GAIA",
+        "SQ-RADIO",
+        "SQ-FRAME",
+        "SQ-OPTICAL"
+      ],
+      "disposition_r155": "not_needed_for_result",
+      "prior_r161_diagnostics": [
+        "cross"
+      ],
+      "r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json"
+      ]
+    },
+    {
+      "id": "SQ-NATIVE",
+      "paper": "P5",
+      "state": "blocked_external",
+      "acceptance": "Qualify actual external solver provenance, CMB/Planck response family confusion and injection with heldout calibrated null.",
+      "depends_on": [
+        "B01",
+        "L01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "producers"
+      ],
+      "r162_evidence": [
+        "TWISTED_COMMANDER.json",
+        "PINNED_RECEIVERS.json"
+      ]
+    },
+    {
+      "id": "PHY-01",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CF4",
+        "SQ-OPTICAL",
+        "SQ-LIE-FLUX"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "CF4_CELL_BOUNDS.json"
+      ]
+    },
+    {
+      "id": "PHY-02",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CMB-NULL",
+        "SQ-PHOTON-FLUX",
+        "SQ-LIE-FLUX"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "FLUX_IDENTIFICATION.json"
+      ]
+    },
+    {
+      "id": "PHY-03",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-RADIO",
+        "SQ-PHOTON-FLUX",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "RADIO_FLUX_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "PHY-04",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-GAIA",
+        "SQ-RADIO",
+        "SQ-OPTICAL",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ]
+    },
+    {
+      "id": "PHY-05",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-LIE-FLUX",
+        "SQ-OPTICAL"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "r162_evidence": [
+        "FLUX_IDENTIFICATION.json"
+      ]
+    },
+    {
+      "id": "PHY-06",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CMB-NULL",
+        "SQ-PHOTON-FLUX",
+        "SQ-LIE-FLUX",
+        "SQ-OPTICAL"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "firas"
+      ],
+      "r162_evidence": [
+        "ORDERED_BIANCHI.json",
+        "PINNED_RECEIVERS.json"
+      ]
+    },
+    {
+      "id": "PHY-07",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CF4",
+        "SQ-RADIO",
+        "SQ-OPTICAL",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell"
+      ],
+      "r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "PANTHEON_FLOW.json"
+      ]
+    }
+  ]
+}
