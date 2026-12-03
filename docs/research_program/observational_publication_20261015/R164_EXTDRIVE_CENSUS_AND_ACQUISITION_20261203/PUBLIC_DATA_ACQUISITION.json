@@ -1,0 +1,382 @@
+{
+  "schema": "htt.r164.public-data-acquisition/1",
+  "generated_utc": "2026-12-03T09:06:37.059108+00:00",
+  "download_root": "/mnt/extdrive/htt_downloads/htt_r164",
+  "receipts_jsonl": "/mnt/extdrive/htt_downloads/htt_r164/RECEIPTS.jsonl",
+  "total_acquired_bytes": 112214876,
+  "total_acquired_mb": 112.215,
+  "elapsed_seconds": 124.945,
+  "acquisitions": {
+    "racs_high": {
+      "lane": "radio",
+      "id": "racs_high_v01_15mjy",
+      "action": "FETCHED",
+      "service": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+      "table": "AS110.racs_high_sources_v01",
+      "frequency_mhz": 1655.5,
+      "query": "SELECT id,ra,dec,dec_corr,total_flux,peak_flux,flag FROM AS110.racs_high_sources_v01 WHERE (total_flux >= 15 OR peak_flux >= 15) AND dec BETWEEN -42 AND 33 ORDER BY id",
+      "path": "/mnt/extdrive/htt_downloads/htt_r164/radio/racs_high_v01_15mjy.csv",
+      "rows": 264080,
+      "bytes": 27474674,
+      "sha256": "ec11479fa40a9f7949746bdca1eb3377acc2d563242054ede6063a6c998355e8",
+      "flag_counts": {
+        "0": 73582,
+        "1": 187779,
+        "2": 2719
+      }
+    },
+    "vizier_frame_tables": {
+      "cf4_w1tf_table1": {
+        "lane": "frame",
+        "id": "cf4_w1tf_table1",
+        "source": "J/ApJ/902/145/table1",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/902/145/table1&-out=PGC,Name,HRV,Wmx,e_Wmx,W1mag,QWflag,_RA,_DE&-out.max=unlimited",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/frame/vizier_J_ApJ_902_145_table1.tsv",
+        "columns": [
+          "PGC",
+          "Name",
+          "HRV",
+          "Wmx",
+          "e_Wmx",
+          "W1mag",
+          "QWflag",
+          "_RA",
+          "_DE"
+        ],
+        "required_columns_verified": [
+          "PGC",
+          "HRV",
+          "QWflag",
+          "_RA",
+          "_DE"
+        ],
+        "rows": 10737,
+        "bytes": 840181,
+        "raw_sha256": "a636228f5c836ecb3beff998628776a4b2930c8f65f58b7d810fbc713c20e08b",
+        "canonical_sorted_rows_sha256": "0dc481ba8f69d42c70dc908bfba5cfa4bb9b90bab50c6247ce7429da3d7b261a"
+      },
+      "cf4_w1tf_table4": {
+        "lane": "frame",
+        "id": "cf4_w1tf_table4",
+        "source": "J/ApJ/902/145/table4",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/902/145/table4&-out.all&-out.max=unlimited",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/frame/vizier_J_ApJ_902_145_table4.tsv",
+        "columns": [
+          "recno",
+          "PGC",
+          "Vls",
+          "Vcmb",
+          "f",
+          "DMbest",
+          "e_DMbest",
+          "DM-r",
+          "e_DM-r",
+          "RMS-r",
+          "DM-i",
+          "e_DM-i",
+          "RMS-i",
+          "DM-z",
+          "e_DM-z",
+          "RMS-z",
+          "DM-W1",
+          "e_DM-W1",
+          "RMS-W1"
+        ],
+        "required_columns_verified": [
+          "PGC",
+          "Vls",
+          "Vcmb",
+          "f",
+          "DM-W1",
+          "e_DM-W1"
+        ],
+        "rows": 9792,
+        "bytes": 1154938,
+        "raw_sha256": "1c4f56d2cb440a32d23b388d21cf528ae9a5dadb2d77d9d40c36ca6d91ee3fcb",
+        "canonical_sorted_rows_sha256": "1a28c0bc20784c738436ebbb1619a93523c0fb21fe701bcdb9b265ad02809e4f"
+      },
+      "twomrs_table3": {
+        "lane": "frame",
+        "id": "twomrs_table3",
+        "source": "J/ApJS/199/26/table3",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/199/26/table3&-out=ID,RAJ2000,DEJ2000,Ktmag,Kcmag,E(B-V),cz,type&-out.max=unlimited",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/frame/vizier_J_ApJS_199_26_table3.tsv",
+        "columns": [
+          "ID",
+          "RAJ2000",
+          "DEJ2000",
+          "Ktmag",
+          "Kcmag",
+          "E(B-V)",
+          "cz",
+          "type"
+        ],
+        "required_columns_verified": [
+          "ID",
+          "RAJ2000",
+          "DEJ2000",
+          "Ktmag",
+          "cz"
+        ],
+        "rows": 44599,
+        "bytes": 3002942,
+        "raw_sha256": "d19a684d816bafab1989551c6cbbba229298f56b869200e28a5de4d175d29f34",
+        "canonical_sorted_rows_sha256": "125c34705d14a5a8a0266748ddad747176d5122b9cc262a5dfde3069dac9c79e"
+      }
+    },
+    "ip2i_cosmicflows": {
+      "CF4gp_new_64-z008_velocity.fits": {
+        "lane": "cosmicflows_ip2i",
+        "id": "CF4gp_new_64-z008_velocity.fits",
+        "url": "https://projets.ip2i.in2p3.fr/cosmicflows/CF4gp_new_64-z008_velocity.fits",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4gp_new_64-z008_velocity.fits",
+        "bytes": 3150720,
+        "sha256": "f51e2687fb4cb25ef3dbbacb9209f105daca7e516faf0f76c7ffb63804c88c5f",
+        "format": "fits",
+        "n_hdus": 1,
+        "primary_shape": [
+          3,
+          64,
+          64,
+          64
+        ],
+        "primary_dtype": ">f4",
+        "header_summary": {
+          "NAXIS": 4,
+          "NAXIS1": 64,
+          "NAXIS2": 64,
+          "NAXIS3": 64,
+          "NAXIS4": 3
+        }
+      },
+      "CF4gp_new_64-z008_delta.fits": {
+        "lane": "cosmicflows_ip2i",
+        "id": "CF4gp_new_64-z008_delta.fits",
+        "url": "https://projets.ip2i.in2p3.fr/cosmicflows/CF4gp_new_64-z008_delta.fits",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4gp_new_64-z008_delta.fits",
+        "bytes": 1054080,
+        "sha256": "fe954d85dd21a4f99bd0157fb9f06c3329aa5940f6446d6a07e2d42de0b573f8",
+        "format": "fits",
+        "n_hdus": 1,
+        "primary_shape": [
+          64,
+          64,
+          64
+        ],
+        "primary_dtype": ">f4",
+        "header_summary": {
+          "NAXIS": 3,
+          "NAXIS1": 64,
+          "NAXIS2": 64,
+          "NAXIS3": 64
+        }
+      },
+      "CF4gp_new_64-z008_velocity_cube_error.fits": {
+        "lane": "cosmicflows_ip2i",
+        "id": "CF4gp_new_64-z008_velocity_cube_error.fits",
+        "url": "https://projets.ip2i.in2p3.fr/cosmicflows/CF4gp_new_64-z008_velocity_cube_error.fits",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4gp_new_64-z008_velocity_cube_error.fits",
+        "bytes": 2102400,
+        "sha256": "7a5594d6abf3ae6bde16dd45df41fcff039202480fbe34d772b382fc20869239",
+        "format": "fits",
+        "n_hdus": 1,
+        "primary_shape": [
+          64,
+          64,
+          64
+        ],
+        "primary_dtype": ">f8",
+        "header_summary": {
+          "NAXIS": 3,
+          "NAXIS1": 64,
+          "NAXIS2": 64,
+          "NAXIS3": 64
+        }
+      },
+      "CF4_new_64-z008_velocity.fits": {
+        "lane": "cosmicflows_ip2i",
+        "id": "CF4_new_64-z008_velocity.fits",
+        "url": "https://projets.ip2i.in2p3.fr/cosmicflows/CF4_new_64-z008_velocity.fits",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4_new_64-z008_velocity.fits",
+        "bytes": 3150720,
+        "sha256": "3c536f327dc844d97a3dceeafded1d26f4ffb1b7f9b995d93146bd3add576948",
+        "format": "fits",
+        "n_hdus": 1,
+        "primary_shape": [
+          3,
+          64,
+          64,
+          64
+        ],
+        "primary_dtype": ">f4",
+        "header_summary": {
+          "NAXIS": 4,
+          "NAXIS1": 64,
+          "NAXIS2": 64,
+          "NAXIS3": 64,
+          "NAXIS4": 3
+        }
+      },
+      "CF4_new_64-z008_delta.fits": {
+        "lane": "cosmicflows_ip2i",
+        "id": "CF4_new_64-z008_delta.fits",
+        "url": "https://projets.ip2i.in2p3.fr/cosmicflows/CF4_new_64-z008_delta.fits",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4_new_64-z008_delta.fits",
+        "bytes": 1054080,
+        "sha256": "f6fe90b44f653da4255a5777fe5f7c8ecd38e84062d52354207ef5be740576b9",
+        "format": "fits",
+        "n_hdus": 1,
+        "primary_shape": [
+          64,
+          64,
+          64
+        ],
+        "primary_dtype": ">f4",
+        "header_summary": {
+          "NAXIS": 3,
+          "NAXIS1": 64,
+          "NAXIS2": 64,
+          "NAXIS3": 64
+        }
+      },
+      "CF4_new_64-z008_velocity_cube_error.fits": {
+        "lane": "cosmicflows_ip2i",
+        "id": "CF4_new_64-z008_velocity_cube_error.fits",
+        "url": "https://projets.ip2i.in2p3.fr/cosmicflows/CF4_new_64-z008_velocity_cube_error.fits",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4_new_64-z008_velocity_cube_error.fits",
+        "bytes": 2102400,
+        "sha256": "5f7082e028a234445401e3f7b858533f352478a63d93818100f0acdf07a619f5",
+        "format": "fits",
+        "n_hdus": 1,
+        "primary_shape": [
+          64,
+          64,
+          64
+        ],
+        "primary_dtype": ">f8",
+        "header_summary": {
+          "NAXIS": 3,
+          "NAXIS1": 64,
+          "NAXIS2": 64,
+          "NAXIS3": 64
+        }
+      },
+      "CF4_new_128-z008_watersheds-fits.zip": {
+        "lane": "cosmicflows_ip2i",
+        "id": "CF4_new_128-z008_watersheds-fits.zip",
+        "url": "https://projets.ip2i.in2p3.fr/cosmicflows/CF4_new_128-z008_watersheds-fits.zip",
+        "action": "FETCHED",
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4_new_128-z008_watersheds-fits.zip",
+        "bytes": 67127665,
+        "sha256": "9056733ac715cb59622039703afeda096e88a54c6bb977d8c17166eb4ae1c5cc",
+        "format": "zip",
+        "crc_ok": true,
+        "member_count": 4,
+        "members": [
+          {
+            "name": "CF4_new_128-z008_BoA.fits",
+            "size": 16781760
+          },
+          {
+            "name": "CF4_new_128-z008_BoR.fits",
+            "size": 16781760
+          },
+          {
+            "name": "CF4gp_new_128-z008_BoA.fits",
+            "size": 16781760
+          },
+          {
+            "name": "CF4gp_new_128-z008_BoR.fits",
+            "size": 16781760
+          }
+        ]
+      }
+    },
+    "desi_fp_and_probes": {
+      "zenodo_17784593": {
+        "lane": "desi_fp_dr1",
+        "id": "zenodo_17784593",
+        "title": "The DESI DR1 Peculiar Velocity Survey: Fundamental Plane Catalogue",
+        "doi": "10.5281/zenodo.17784593",
+        "record_action": "FETCHED",
+        "readme_action": "FETCHED",
+        "readme_path": "/mnt/extdrive/htt_downloads/htt_r164/desi_fp_dr1/README.md",
+        "readme_bytes": 76,
+        "readme_md5": "f6667d0d084a917625b70d3f1e4d3622",
+        "readme_md5_match": true,
+        "readme_sha256": "fd3c7436f39d5557abdc963b2c9dbfb1c22c5edc7846d21916ad6be86cf23469",
+        "readme_text": "Data to reproduce plots will be made available upon acceptance of the paper.",
+        "file_count_in_record": 1
+      },
+      "upstream_route_probes": {
+        "desi_dr1_vac_directory": {
+          "url": "https://data.desi.lbl.gov/public/dr1/vac/dr1/",
+          "http_status": 200,
+          "vac_subdir_count": 32,
+          "vac_subdirs": [
+            "agngal",
+            "agnqso",
+            "bao-cosmo-params",
+            "bgs-groups",
+            "cigale",
+            "civ-absorber",
+            "desivast",
+            "dla-cnn-gp",
+            "dla-toolkit",
+            "emfit",
+            "extragalactic-dwarfs",
+            "fastphot",
+            "fastspecfit",
+            "full-shape-bao-clustering",
+            "full-shape-cosmo-params",
+            "gfinder",
+            "hetdex",
+            "lsdr9-photometry",
+            "lss",
+            "lya-correlations",
+            "lya-deltas",
+            "mgii-absorber",
+            "mws",
+            "mws-bhb",
+            "mws-spdist",
+            "mws-specdis",
+            "qmassiron",
+            "skyspec",
+            "stellar-mass-emline",
+            "stellar-reddening",
+            "strong-lensing",
+            "zlya"
+          ],
+          "fp_or_pv_vac_present": false,
+          "fp_or_pv_matches": []
+        },
+        "manticore_local_s3_iap": {
+          "url": "https://data-2-osu.iap.fr/manticore-local/R1024/mcmc_0/velocity_fields/N256/field.h5",
+          "reachable": false,
+          "error": "TimeoutError: The read operation timed out"
+        },
+        "twompp_iap_portal": {
+          "url": "https://cosmicflows.iap.fr/download.html",
+          "reachable": false,
+          "error": "TimeoutError: The read operation timed out"
+        },
+        "edd_hawaii_portal": {
+          "url": "https://edd.ifa.hawaii.edu/",
+          "reachable": null,
+          "status": "SKIPPED_CAPTCHA_POLICY",
+          "note": "Excluded without network contact because edd.ifa.hawaii.edu serves a human-verification challenge."
+        }
+      }
+    }
+  },
+  "scope": "Public, unauthenticated, non-CAPTCHA astronomy datasets acquired to /mnt/extdrive/htt_downloads/htt_r164/ with byte/schema/FITS/ZIP verification and SHA-256 receipts."
+}
