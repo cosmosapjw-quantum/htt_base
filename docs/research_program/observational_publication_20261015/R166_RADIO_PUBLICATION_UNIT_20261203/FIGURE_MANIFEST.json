@@ -1,0 +1,191 @@
+{
+  "schema": "htt.r166.figure_manifest/1",
+  "owner": "obsstat",
+  "claim_tier": "C0",
+  "artifact_mode": "observational_diagnostic_summary",
+  "transfer_source": "empirical_proxy",
+  "null_status": "paired_spatial_bootstrap_cr1_and_heldout_cv_only_no_physical_survey_null",
+  "covariance_status": "paired_block_bootstrap_cr1_and_released_working_covariances_only",
+  "allowed_use": [
+    "Narrow C0 observational/methodological publication figures documenting R165 same-source radio contrasts, heldout score trade-offs, deterministic overshoot, and secondary-branch boundaries"
+  ],
+  "forbidden_uses": [
+    "Full-population radio cosmic-dipole correction or cosmic dipole amplitude claim",
+    "Bianchi family identification or native BASS solver attribution",
+    "Joint cross-probe cosmological p-value or independent CF4-Pantheon+ confirmation"
+  ],
+  "transfer_note": "Purely observational/statistical multi-catalogue diagnostic; zero Bianchi Boltzmann transfer or native BASS solver output.",
+  "generating_script": "scripts/r166/build_radio_publication_unit.py",
+  "generating_command": "taskset -c 0-7 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m scripts.r166.build_radio_publication_unit",
+  "figures": [
+    {
+      "id": "fig1_radio_contrast_and_variants",
+      "title": "Same-Source Four-Catalogue Radio Spectral Contrast Decomposition and Robustness",
+      "owner": "obsstat",
+      "claim_tier": "C0",
+      "artifact_mode": "observational_diagnostic_summary",
+      "transfer_source": "empirical_proxy",
+      "null_status": "paired_spatial_bootstrap_NSIDE4_and_CR1_NSIDE2_8_not_physical_survey_null",
+      "covariance_status": "paired_block_bootstrap_20000_draws_NSIDE4_and_CR1_sandwich_NSIDE2_8",
+      "allowed_use": [
+        "Reporting same-source matched-parent relative log-flux contrast coefficients and paired spatial-bootstrap uncertainty",
+        "Demonstrating stability across 5/10 arcsec reciprocal matching, NSIDE=2/4/8 blocks, brightness cuts, and outer-band controls"
+      ],
+      "forbidden_uses": [
+        "Quoting z=+0.01830 as a cosmic radio dipole amplitude or full-sky gain law",
+        "Claiming physical flux-scale independence between RACS-mid/high and NVSS",
+        "Bianchi family identification or calibrated cosmological p-value"
+      ],
+      "source_inputs": [
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO.json",
+          "sha256": "d9d140119b2c03524f9e12e1794b5e5774619ad3c24813bb6b0d48c13eae49b7",
+          "bytes": 558360
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/INTEGRATED_RESULTS.json",
+          "sha256": "8fd1d1c5db8e11533ccef45c8a5193f52e1d5439c9e85f0942b96e0e2f5918a2",
+          "bytes": 18148
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R166_RADIO_PUBLICATION_UNIT_20261203/LOCAL_PROVENANCE_LEDGER.json",
+          "sha256": "5942b64e169fb0d8714392234b2853e637bebbd6267f7aaead2d2dfba6b97268",
+          "bytes": 23479
+        }
+      ],
+      "outputs": [
+        {
+          "path": "docs/research_program/observational_publication_20261015/R166_RADIO_PUBLICATION_UNIT_20261203/figures/fig1_radio_contrast_and_variants.pdf",
+          "format": "pdf",
+          "bytes": 35210,
+          "sha256": "dd1b26000a92cbdc4978b0bec5f8863cd531d304b6bbf45f17b160b995e703cb"
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R166_RADIO_PUBLICATION_UNIT_20261203/figures/fig1_radio_contrast_and_variants.png",
+          "format": "png",
+          "bytes": 275815,
+          "sha256": "573c8a7b9189c39976d17a7db28ad7afd44408fe667a1c6f521ea5282a4ca2f5"
+        }
+      ]
+    },
+    {
+      "id": "fig2_heldout_scores_and_transport_failures",
+      "title": "Heldout Proper-Score Heterogeneity, Residual-Family Trade-Offs, and Deterministic 200 mJy Overshoot",
+      "owner": "obsstat",
+      "claim_tier": "C0",
+      "artifact_mode": "observational_diagnostic_summary",
+      "transfer_source": "empirical_proxy",
+      "null_status": "leave_one_NSIDE4_block_out_cross_validation_125_blocks",
+      "covariance_status": "descriptive_fixed_prediction_block_influence_only",
+      "allowed_use": [
+        "Comparing source-weighted vs equal-block proper scores on the frozen 50-1000 mJy parent",
+        "Documenting empirical-CDF vs properly normalized 50-1000 mJy truncated Gaussian trade-offs and deterministic plug-in 200 mJy overshoot"
+      ],
+      "forbidden_uses": [
+        "Attributing truncated-Gaussian vs empirical-CDF differences causally to truncation normalization alone",
+        "Extrapolating matched-parent threshold probabilities to full-survey cosmic dipole corrections"
+      ],
+      "source_inputs": [
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO.json",
+          "sha256": "d9d140119b2c03524f9e12e1794b5e5774619ad3c24813bb6b0d48c13eae49b7",
+          "bytes": 558360
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO_COUNT_SCATTER.json",
+          "sha256": "d44e2674c20e46667edb5bcc2acfab9fd81189848d917a4aa49d231afecd3085",
+          "bytes": 1204991
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO_COUNT_TRUNCATED.json",
+          "sha256": "36d68e8d7291005104d29a9bfd8ce743d38e38862ea5d2b98d5f7a023afda0c4",
+          "bytes": 1594600
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO_TRUNCATED_CDF_COMPARISON.json",
+          "sha256": "b47a75787a22cc4bd2e5d4c2d895f3620cfafd5b53f4c16a38bbd9d3c40c4105",
+          "bytes": 25794
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO_COUNT_BLOCK_INFLUENCE.json",
+          "sha256": "444b2bcf5767bea4c04bacd7f0a2b278f41a7ca2c204eb98c30b7d80b6257411",
+          "bytes": 6669
+        }
+      ],
+      "outputs": [
+        {
+          "path": "docs/research_program/observational_publication_20261015/R166_RADIO_PUBLICATION_UNIT_20261203/figures/fig2_heldout_scores_and_transport_failures.pdf",
+          "format": "pdf",
+          "bytes": 39703,
+          "sha256": "0818f3353e5edcc406e0682c9b84f8f73d5fa82f4901cf797050ea495b3edda8"
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R166_RADIO_PUBLICATION_UNIT_20261203/figures/fig2_heldout_scores_and_transport_failures.png",
+          "format": "png",
+          "bytes": 310823,
+          "sha256": "bb12e34deaa8d632195c5a022321b5c2a67d0be4cfa77c11c8c2fbf15a2b1442"
+        }
+      ]
+    },
+    {
+      "id": "fig3_dependence_and_secondary_diagnostics",
+      "title": "Paired-Dependence Diagnostics and Secondary-Branch Boundaries (Pantheon+xCF4, CAMB, SDSS, Planck)",
+      "owner": "obsstat",
+      "claim_tier": "C0",
+      "artifact_mode": "observational_diagnostic_summary",
+      "transfer_source": "empirical_proxy",
+      "null_status": "separate_probe_conditional_diagnostics_no_joint_null_or_foreground_law",
+      "covariance_status": "released_working_covariances_and_unconditioned_linear_reference_only",
+      "allowed_use": [
+        "Illustrating separate-probe dependence scales and explicit boundary conditions blocking cross-probe combination",
+        "Documenting Pantheon+xCF4 radial CV drop, SDSS parent-aware ranks, and Planck foreground-incomplete reference rank"
+      ],
+      "forbidden_uses": [
+        "Forming a joint cross-probe p-value or cosmological discovery claim",
+        "Treating CAMB linear PV matrix as CF4-conditioned residual covariance",
+        "Treating Planck 1/151 rank as calibrated cosmological significance"
+      ],
+      "source_inputs": [
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/INTEGRATED_RESULTS.json",
+          "sha256": "8fd1d1c5db8e11533ccef45c8a5193f52e1d5439c9e85f0942b96e0e2f5918a2",
+          "bytes": 18148
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/PANTHEON.json",
+          "sha256": "c5e422ffcf01962c2676d9ceed409f0b005b83ee413b1013d671b6fa9fa61fa3",
+          "bytes": 51320
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/SDSS_PARENT.json",
+          "sha256": "1fbd90af0146e29556a373301b8cdc3c7cd46831347e9105e907847b31b675ef",
+          "bytes": 49844
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/PLANCK.json",
+          "sha256": "7ef07c517e77e69a82e429b5b1ccabb995f2b11351b87c27b57fefce9f497566",
+          "bytes": 61659
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/CAMB_LINEAR_PV_COMPONENT.json",
+          "sha256": "dc10046adca9743e5d3edac93845cfa90c3963919c25692490aac51b3b2506d6",
+          "bytes": 32553
+        }
+      ],
+      "outputs": [
+        {
+          "path": "docs/research_program/observational_publication_20261015/R166_RADIO_PUBLICATION_UNIT_20261203/figures/fig3_dependence_and_secondary_diagnostics.pdf",
+          "format": "pdf",
+          "bytes": 36576,
+          "sha256": "cfcce193c38e3e5f094c1fc575ee0b8a69df1a63824611733a270ef50dbf263b"
+        },
+        {
+          "path": "docs/research_program/observational_publication_20261015/R166_RADIO_PUBLICATION_UNIT_20261203/figures/fig3_dependence_and_secondary_diagnostics.png",
+          "format": "png",
+          "bytes": 300018,
+          "sha256": "6900e5f1f897e194633a7c0f8d17d28cea2d64f987be9748a643278c1652d8e1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,638 @@
+{
+  "schema": "htt.r166.local_provenance_ledger/1",
+  "scope": "P1 local-only provenance, schema, genealogy, and R165 byte-seal verification; zero network downloads and zero model refits.",
+  "r165_and_session_seals": {
+    "branch": "research/r162-frg-observable-closure-20261202",
+    "git_head_at_audit": "8860fab06b761037af2a870631ff37d0aa5165d3",
+    "r165_start_commit": "2da8f5a1879fa1eda58fc5e281150c936abd879f",
+    "r165_final_commit": "8860fab06b761037af2a870631ff37d0aa5165d3",
+    "r165_final_commit_log": "8860fab06b761037af2a870631ff37d0aa5165d3 research(r165): close paired observational analysis and calibrated claim audit",
+    "r165_final_commit_matches_expected": true,
+    "run_manifest_sha256": "48a6c1bdc4be5b213aaf15586f61188ded22d8511acb3260d8a22dccc1d2bd33",
+    "run_manifest_matches_expected": true,
+    "run_manifest_source_count": 30,
+    "run_manifest_source_mismatches": [],
+    "run_manifest_artifact_count": 15,
+    "run_manifest_artifact_mismatches": [],
+    "closeout_sha256": "acee85c2dcbecb963a5de6a27e5841e03c1a3ce68933c0045f8ff9a98d0b8cf6",
+    "closeout_matches_expected": true,
+    "closeout_document_count": 17,
+    "closeout_document_mismatches": [],
+    "camb_npz_sha256": {
+      "disk": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30",
+      "source_json": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30",
+      "integrated_results": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30",
+      "all_match": true
+    },
+    "r78_dag": {
+      "sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+      "matches_immutable_expected": true,
+      "node_count": 60,
+      "edge_count": 129,
+      "next_action_id": "SQ-CF4"
+    },
+    "preexisting_dirty_preservation": {
+      "state_json_path": "/home/cosmosapjw/htt_r165_session_20261203/STATE.json",
+      "state_json_present": true,
+      "n_initial_dirty_paths": 15,
+      "all_preserved": true,
+      "mismatches": []
+    },
+    "reused_r165_execution_without_rerun": true,
+    "reuse_justification": "All 30 R165 source hashes, 15 execution artifacts, and 17 sealed documents match RUN_MANIFEST.json and CLOSEOUT.json byte-for-byte; no numerical input or R165 code changed."
+  },
+  "radio_four_catalogue_provenance": {
+    "catalogues": {
+      "RACS_low": {
+        "frequency_MHz": 887.5,
+        "release_table": "AS110.racs_dr1_sources_galacticcut_v2021_08_v01",
+        "release_version": "v1",
+        "local_path": "/mnt/extdrive/htt_downloads/htt_r108/radio/derived/racs_dr1_galcut_v01_columns.npz",
+        "sha256": "80aa50ecbf0172ba7571b95a5c99df29eabb8359cd91ee298d1d7280881db4e7",
+        "bytes": 152904706,
+        "rows_loaded": 2123638,
+        "s_code_counts_full": {
+          "M": 251277,
+          "S": 1872361
+        },
+        "columns_local": [
+          "source_key",
+          "id",
+          "ra",
+          "dec",
+          "total_flux_source",
+          "peak_flux",
+          "e_total_flux_source",
+          "e_peak_flux",
+          "gal_lat",
+          "s_code"
+        ],
+        "tap_slice_receipt_count": 30,
+        "resolution_and_epoch": "25 arcsec common Gaussian-convolved DR1 Galactic-cut source table (2019-04 to 2020-06; Hale et al. 2021 / McConnell et al. 2020; distinct from RACS-low3 943.5 MHz in Oayda et al. 2026).",
+        "flux_standard_genealogy": "ASKAP PKS B1934-638 primary scale (Reynolds 1994); compared against SUMSS/NVSS in release validation.",
+        "coordinates_used": "ra, dec (J2000 ICRS)"
+      },
+      "RACS_mid": {
+        "frequency_MHz": 1367.5,
+        "release_table": "AS110.racs_mid_25arcsec_sources_v01",
+        "casda_query": "SELECT id,ra,dec,dec_corr,total_flux,peak_flux,flag FROM AS110.racs_mid_25arcsec_sources_v01 WHERE (total_flux >= 20 OR peak_flux >= 20) AND dec BETWEEN -42 AND 33 ORDER BY id",
+        "local_path": "/mnt/extdrive/workdir/raw/RACS_mid_25arcsec_v01/racs_mid_25arcsec_v01_20mjy.csv",
+        "sha256": "f9697561baed9b059960b97ddd8fcf0946d0340f97a8d08393c952a4ae3cff91",
+        "bytes": 24180000,
+        "rows_raw_csv": 232720,
+        "rows_retained_flag_ne_2": 232472,
+        "flag_counts_raw": {
+          "0": 95936,
+          "1": 136536,
+          "2": 248
+        },
+        "resolution_and_epoch": "25 arcsec common-resolution RACS-mid DR1 source catalogue (2020-12 to 2022-02; Duchesne et al. 2023/2024).",
+        "flux_standard_genealogy": "PKS B1934-638 primary scale with SUMSS/NVSS crossmatch flux-scale tie (Duchesne et al. 2025 PASA 42 e038 §3.1); NOT flux-scale independent of NVSS.",
+        "coordinates_used": "ra, dec_corr (astrometrically corrected declination)"
+      },
+      "RACS_high": {
+        "frequency_MHz": 1655.5,
+        "release_table": "AS110.racs_high_sources_v01",
+        "casda_query": "SELECT id,ra,dec,dec_corr,total_flux,peak_flux,flag FROM AS110.racs_high_sources_v01 WHERE (total_flux >= 15 OR peak_flux >= 15) AND dec BETWEEN -42 AND 33 ORDER BY id",
+        "local_path": "/mnt/extdrive/htt_downloads/htt_r164/radio/racs_high_v01_15mjy.csv",
+        "sha256": "ec11479fa40a9f7949746bdca1eb3377acc2d563242054ede6063a6c998355e8",
+        "bytes": 27474674,
+        "rows_raw_csv": 264080,
+        "rows_retained_flag_ne_2": 261361,
+        "flag_counts_raw": {
+          "0": 73582,
+          "1": 187779,
+          "2": 2719
+        },
+        "resolution_and_epoch": "Native declination-dependent PSF (~8-20 arcsec) RACS-high DR1 source catalogue (2021-12 to 2022-03; Duchesne et al. 2025 PASA 42 e038).",
+        "flux_standard_genealogy": "PKS B1934-638 primary scale with NVSS-ratio time-dependent flux-scale correction (Duchesne et al. 2025 §3.1); NOT flux-scale independent of NVSS.",
+        "coordinates_used": "ra, dec_corr (astrometrically corrected declination)"
+      },
+      "NVSS": {
+        "frequency_MHz": 1400.0,
+        "release_table": "Full_NVSS_combined_named.dat (Condon et al. 1998 VLA 1.4 GHz catalogue)",
+        "local_path": "/mnt/extdrive/workdir/raw/new_acquisitions/radio_hi/RACS_SBI_20261117/Full_NVSS_combined_named.dat",
+        "sha256": "52eb576c1e3e71837f2fca26121789ccc0b316152cca3f25ea2f37ea8ef5a38e",
+        "bytes": 140767191,
+        "rows_loaded": 1773488,
+        "resolution_and_epoch": "45 arcsec FWHM Gaussian components, VLA D/DnC configurations (1993-09 to 1996-10; Condon et al. 1998).",
+        "flux_standard_genealogy": "Baars et al. (1977) VLA 1.4 GHz scale (3C286/3C48/3C147); serves as external transfer reference for RACS-mid/high checks.",
+        "coordinates_used": "ra, dec (J2000 ICRS)"
+      }
+    },
+    "common_mask": {
+      "nside": 64,
+      "ordering": "RING",
+      "frame": "ICRS",
+      "n_pixels": 21935,
+      "mask_sha256": "1c4b81c16f5620c59ded044a53f6bb7b560dd3285c5ee4bf83b6f31d41bd1f19",
+      "carrier_path": "docs/research_program/observational_publication_20261015/R65_DIPOLE_ANOMALY_20261117/RESULTS/PROVIDER_NVSS_CARRIERS.npz",
+      "carrier_sha256": "a51da9a98c3d0563446eb61f21aceff69fbfeed5446ec74471177170b8664e89",
+      "construction": "RACS-low all-flux coverage >= 0.5x median & |b| > 10 deg & dec in [-78, 28] intersected with R65 NVSS carrier pixels & dec >= -37 deg."
+    },
+    "matched_parent_descriptive_provenance": {
+      "radius_5_arcsec": {
+        "n_selected": 25962,
+        "matched_row_index_sha256": "e974108fa5103d0e93a2b786ba85e3899405d3b2f30f008cb650ec2e2e648346",
+        "matches_r165_radio_json": true,
+        "mid_flag_counts": {
+          "0": 23183,
+          "1": 2779
+        },
+        "high_flag_counts": {
+          "0": 13792,
+          "1": 12170
+        },
+        "mid_dec_corr_minus_dec_arcsec_q0_q05_q50_q95_q100": [
+          -0.3618770764134638,
+          -0.3609899068302269,
+          -0.23337788159913941,
+          0.3764960694164895,
+          0.49815141257454343
+        ],
+        "high_dec_corr_minus_dec_arcsec_q0_q05_q50_q95_q100": [
+          -0.2905298344174412,
+          -0.2897433358703516,
+          -0.2073732755818014,
+          0.3631675587712373,
+          0.589790566938575
+        ],
+        "match_sep_arcsec_median_p95_max": {
+          "low": [
+            0.8872957830977769,
+            2.006627895314709,
+            4.815338607760002
+          ],
+          "high": [
+            0.6615439428231266,
+            1.678972818542649,
+            4.642471138167407
+          ],
+          "nvss": [
+            0.8264288881384813,
+            1.9722757964404491,
+            4.993012762077021
+          ]
+        },
+        "dec_corr_range_deg": [
+          -37.09669728466241,
+          28.53632857816465
+        ],
+        "flux_mid_mJy_q0_q50_q95_q100": [
+          50.00168054430013,
+          88.3965711463583,
+          373.304718480516,
+          998.4029777964876
+        ],
+        "spectral_slope_beta_LH_q05_q50_q95": [
+          -1.2518129324708165,
+          -0.8795316434494784,
+          0.10160963504194351
+        ]
+      },
+      "radius_10_arcsec": {
+        "n_selected": 26047,
+        "matched_row_index_sha256": "3356f2ec11c6c4d262ce8234683f28e325caf05638a879572e8b0a88c73c6866",
+        "matches_r165_radio_json": true,
+        "mid_flag_counts": {
+          "0": 23195,
+          "1": 2852
+        },
+        "high_flag_counts": {
+          "0": 13842,
+          "1": 12205
+        },
+        "mid_dec_corr_minus_dec_arcsec_q0_q05_q50_q95_q100": [
+          -0.3618770764134638,
+          -0.3609865161517689,
+          -0.23307643114733878,
+          0.37653873703121105,
+          0.49815141257454343
+        ],
+        "high_dec_corr_minus_dec_arcsec_q0_q05_q50_q95_q100": [
+          -0.2905298344174412,
+          -0.28974071395278855,
+          -0.20728747413585324,
+          0.36323949142627016,
+          0.589790566938575
+        ],
+        "match_sep_arcsec_median_p95_max": {
+          "low": [
+            0.8891111662854679,
+            2.046840966247498,
+            9.997813225088274
+          ],
+          "high": [
+            0.6631227879989269,
+            1.7020838359269441,
+            9.416926146200945
+          ],
+          "nvss": [
+            0.8284105167059721,
+            2.0034325150768124,
+            9.78187187196515
+          ]
+        },
+        "dec_corr_range_deg": [
+          -37.09669728466241,
+          28.53632857816465
+        ],
+        "flux_mid_mJy_q0_q50_q95_q100": [
+          50.00168054430013,
+          88.35162847266427,
+          373.43459528694723,
+          998.4029777964876
+        ],
+        "spectral_slope_beta_LH_q05_q50_q95": [
+          -1.2519165784712316,
+          -0.8797583590051394,
+          0.10106164302897884
+        ]
+      }
+    },
+    "votable_header_sample": {
+      "parsed_ok": true,
+      "path": "/mnt/extdrive/htt_downloads/htt_r108/radio/racs_dr1_casda_tap/racs_dr1_galcut_dec_+000.0_+010.0.vot",
+      "infos": {
+        "Instrument": "ASKAP",
+        "Query": "SELECT id, source_name, source_id, tile_id, sbid, n_gaus, ra, dec, total_flux_source, e_total_flux_source, peak_flux, e_peak_flux, maj_axis, min_axis, dc_maj, dc_min, s_code, separation_tile_centre, noise, gal_lon, gal_lat, flag_close FROM AS110.racs_dr1_sources_galacticcut_v2021_08_v01 WHERE dec >= 0.0 AND dec < 10.0",
+        "Datetime Requested": "2026-11-24 14:07:51 UTC",
+        "Table Name": "AS110.racs_dr1_sources_galacticcut_v2021_08_v01",
+        "Catalogue Name": "RACS_DR1_Sources_GalacticCut_v2021_08",
+        "Thisversion": "v1",
+        "Latestversion": "v2"
+      },
+      "fields": [
+        {
+          "name": "id",
+          "unit": null,
+          "description": "Primary key"
+        },
+        {
+          "name": "source_name",
+          "unit": null,
+          "description": "Source name using IAU convention"
+        },
+        {
+          "name": "source_id",
+          "unit": null,
+          "description": "Source ID as a combination of RACS tile ID and PyBDSF Src_ID"
+        },
+        {
+          "name": "tile_id",
+          "unit": null,
+          "description": "Tile ID in which source was found"
+        },
+        {
+          "name": "sbid",
+          "unit": null,
+          "description": "Scheduling block associated with observation"
+        },
+        {
+          "name": "n_gaus",
+          "unit": null,
+          "description": "Number of Gaussian components used to fit the source"
+        },
+        {
+          "name": "ra",
+          "unit": "deg",
+          "description": "J2000 right ascension in decimal degrees"
+        },
+        {
+          "name": "dec",
+          "unit": "deg",
+          "description": "J2000 declination in decimal degrees"
+        },
+        {
+          "name": "total_flux_source",
+          "unit": "mJy",
+          "description": "Total flux density of source"
+        },
+        {
+          "name": "e_total_flux_source",
+          "unit": "mJy",
+          "description": "Error in total flux density of source"
+        },
+        {
+          "name": "peak_flux",
+          "unit": "mJy/beam",
+          "description": "Modelled peak flux density for source"
+        },
+        {
+          "name": "e_peak_flux",
+          "unit": "mJy/beam",
+          "description": "Error in modelled peak flux density for source from PyBDSF"
+        },
+        {
+          "name": "maj_axis",
+          "unit": "arcsec",
+          "description": "FWHM major axis before deconvolution"
+        },
+        {
+          "name": "min_axis",
+          "unit": "arcsec",
+          "description": "FWHM minor axis before deconvolution"
+        },
+        {
+          "name": "dc_maj",
+          "unit": "arcsec",
+          "description": "FWHM major axis after deconvolution"
+        },
+        {
+          "name": "dc_min",
+          "unit": "arcsec",
+          "description": "FWHM minor axis after deconvolution"
+        },
+        {
+          "name": "s_code",
+          "unit": null,
+          "description": "Code indicating single(S), multiple(M) or complex(C) source"
+        },
+        {
+          "name": "separation_tile_centre",
+          "unit": "deg",
+          "description": "Angular separation between source and tile centre"
+        },
+        {
+          "name": "noise",
+          "unit": "mJy/beam",
+          "description": "The rms noise within island boundary from PyBDSF Isl_rms column"
+        },
+        {
+          "name": "gal_lon",
+          "unit": "deg",
+          "description": "Galactic longitude"
+        },
+        {
+          "name": "gal_lat",
+          "unit": "deg",
+          "description": "Galactic latitude"
+        },
+        {
+          "name": "flag_close",
+          "unit": null,
+          "description": "Flagged with 'C' if another source within 25 arcsec found, 'CD' if there is a close source with duplicate Source_Name"
+        }
+      ]
+    }
+  },
+  "cf4_pantheon_lineage_boundary": {
+    "cf4_owner_release": {
+      "wrapper": "scripts/cf4_release.py",
+      "selected_groups": 35932,
+      "all_group_rows": 38057,
+      "kcf4sniagroup_rows": 945,
+      "selected_groups_with_SNIa": 854,
+      "selected_groups_without_SNIa": 35078,
+      "geometric_host_candidates_30arcsec_500kms": 302,
+      "total_unique_pantheon_cids": 349
+    },
+    "edd_local_schemas": {
+      "kallcf4": {
+        "path": "/mnt/extdrive/workdir/raw/2M++/EDD/kallcf4.csv",
+        "sha256": "be66e6b5dd0829333245b06caa7f8f12d7c4f104b2cb7d0cbb4cc47e6d418690",
+        "n_rows": 55874,
+        "columns": [
+          "pgc",
+          "kallcf4.1PGC",
+          "kallcf4.T17",
+          "kallcf4.Vcmb",
+          "kallcf4.DM",
+          "kallcf4.eDM",
+          "kallcf4.DMsnIa",
+          "kallcf4.eDMsn1",
+          "kallcf4.DMtf",
+          "kallcf4.eDMtf",
+          "kallcf4.DMfp",
+          "kallcf4.eDMfp",
+          "kallcf4.DMsbf",
+          "kallcf4.eDMsbf",
+          "kallcf4.DMsnII",
+          "kallcf4.eDMsn2",
+          "kallcf4.DMtrgb",
+          "kallcf4.eDMt",
+          "kallcf4.DMcep",
+          "kallcf4.eDMcep",
+          "kallcf4.DMmas",
+          "kallcf4.eDMmas",
+          "kallcf4.RA",
+          "kallcf4.DE",
+          "kallcf4.glon",
+          "kallcf4.glat",
+          "kallcf4.sgl",
+          "kallcf4.sgb"
+        ],
+        "contains_sn_cid_or_iau_name_column": false
+      },
+      "kcf4allgroup": {
+        "path": "/mnt/extdrive/workdir/raw/2M++/EDD/kcf4allgroup.csv",
+        "sha256": "c41f3c480a0d20d45076e6542412650b7449cc08da63989ddf58274144ca4829",
+        "n_rows": 38057,
+        "columns": [
+          "pgc",
+          "kcf4allgroup.DM_zp",
+          "kcf4allgroup.DM_av",
+          "kcf4allgroup.eDM_av",
+          "kcf4allgroup.Vcmb",
+          "kcf4allgroup.RA",
+          "kcf4allgroup.DE",
+          "kcf4allgroup.GLong",
+          "kcf4allgroup.GLat",
+          "kcf4allgroup.SGL",
+          "kcf4allgroup.SGB",
+          "kcf4allgroup.Nc",
+          "kcf4allgroup.DM_cal",
+          "kcf4allgroup.Nsn",
+          "kcf4allgroup.DM_SNIa",
+          "kcf4allgroup.eDM_SNIa",
+          "kcf4allgroup.Nfp",
+          "kcf4allgroup.DM_FP",
+          "kcf4allgroup.eDM_FP",
+          "kcf4allgroup.Ntf",
+          "kcf4allgroup.DM_TFR",
+          "kcf4allgroup.eDM_TFR",
+          "kcf4allgroup.Nsbfo",
+          "kcf4allgroup.DM_SBFo",
+          "kcf4allgroup.eDM_SBFo",
+          "kcf4allgroup.Nsbfi",
+          "kcf4allgroup.DM_SBFir",
+          "kcf4allgroup.eDM_SBFir",
+          "kcf4allgroup.DM_SNII",
+          "kcf4allgroup.eDM_SNII"
+        ],
+        "contains_sn_cid_or_iau_name_column": false
+      },
+      "kcf4allvel": {
+        "path": "/mnt/extdrive/workdir/raw/2M++/EDD/kcf4allvel.csv",
+        "sha256": "d1a658b6d76e571b6f33eb3aab47ccc8344b7b3c43f8c794110aaf34693a5484",
+        "n_rows": 38057,
+        "columns": [
+          "pgc",
+          "kcf4allvel.DMzp",
+          "kcf4allvel.eDM",
+          "kcf4allvel.D",
+          "kcf4allvel.Vhel",
+          "kcf4allvel.Vls",
+          "kcf4allvel.Vcmb",
+          "kcf4allvel.fV",
+          "kcf4allvel.Vpds",
+          "kcf4allvel.Vpwf",
+          "kcf4allvel.Vpec",
+          "kcf4allvel.Hi",
+          "kcf4allvel.logH",
+          "kcf4allvel.RA",
+          "kcf4allvel.DE",
+          "kcf4allvel.glon",
+          "kcf4allvel.glat",
+          "kcf4allvel.sgl",
+          "kcf4allvel.sgb",
+          "kcf4allvel.SGX",
+          "kcf4allvel.SGY",
+          "kcf4allvel.SGZ"
+        ],
+        "contains_sn_cid_or_iau_name_column": false
+      },
+      "kcf4sniagroup": {
+        "path": "/mnt/extdrive/workdir/raw/2M++/EDD/kcf4sniagroup.csv",
+        "sha256": "acc26c99f13f3245627f7ea8867c71971ed0c089b8304d40882e0e9624d35559",
+        "n_rows": 945,
+        "columns": [
+          "pgc",
+          "kcf4sniagroup.Nest",
+          "kcf4sniagroup.N",
+          "kcf4sniagroup.DMzp",
+          "kcf4sniagroup.DM",
+          "kcf4sniagroup.eDM",
+          "kcf4sniagroup.rms",
+          "kcf4sniagroup.StDv",
+          "kcf4sniagroup.Ng",
+          "kcf4sniagroup.gVcmb",
+          "kcf4sniagroup.gSGL",
+          "kcf4sniagroup.gSGB"
+        ],
+        "contains_sn_cid_or_iau_name_column": false
+      }
+    },
+    "pantheon_local_schema": {
+      "path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES.dat",
+      "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "columns": [
+        "CID",
+        "IDSURVEY",
+        "zHD",
+        "zHDERR",
+        "zCMB",
+        "zCMBERR",
+        "zHEL",
+        "zHELERR",
+        "m_b_corr",
+        "m_b_corr_err_DIAG",
+        "MU_SH0ES",
+        "MU_SH0ES_ERR_DIAG",
+        "CEPH_DIST",
+        "IS_CALIBRATOR",
+        "USED_IN_SH0ES_HF",
+        "c",
+        "cERR",
+        "x1",
+        "x1ERR",
+        "mB",
+        "mBERR",
+        "x0",
+        "x0ERR",
+        "COV_x1_c",
+        "COV_x1_x0",
+        "COV_c_x0",
+        "RA",
+        "DEC",
+        "HOST_RA",
+        "HOST_DEC",
+        "HOST_ANGSEP",
+        "VPEC",
+        "VPECERR",
+        "MWEBV",
+        "HOST_LOGMASS",
+        "HOST_LOGMASS_ERR",
+        "PKMJD",
+        "PKMJDERR",
+        "NDOF",
+        "FITCHI2",
+        "FITPROB",
+        "m_b_corr_err_RAW",
+        "m_b_corr_err_VPEC",
+        "biasCor_m_b",
+        "biasCorErr_m_b",
+        "biasCor_m_b_COVSCALE",
+        "biasCor_m_b_COVADD"
+      ],
+      "contains_pgc_or_nest_column": false
+    },
+    "velocity_field_local_headers": {
+      "CF4gp_64_velocity": {
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4gp_new_64-z008_velocity.fits",
+        "sha256": "f51e2687fb4cb25ef3dbbacb9209f105daca7e516faf0f76c7ffb63804c88c5f",
+        "header_cards": {
+          "SIMPLE": true,
+          "BITPIX": -32,
+          "NAXIS": 4,
+          "NAXIS1": 64,
+          "NAXIS2": 64,
+          "NAXIS3": 64,
+          "NAXIS4": 3,
+          "EXTEND": true
+        },
+        "has_training_object_ledger_or_offdiag_cov": false
+      },
+      "CF4_128_velocity": {
+        "path": "/mnt/extdrive/workdir/raw/2M++/CF4_new_128-z008_velocity.fits",
+        "sha256": "4cd0cc0404ae949fe27297d3b167bfce57ded8539102706d8d92c699f19563d6",
+        "header_cards": {
+          "SIMPLE": true,
+          "BITPIX": -32,
+          "NAXIS": 4,
+          "NAXIS1": 128,
+          "NAXIS2": 128,
+          "NAXIS3": 128,
+          "NAXIS4": 3,
+          "EXTEND": true
+        },
+        "has_training_object_ledger_or_offdiag_cov": false
+      },
+      "CF4pp_mean_std_grids": {
+        "path": "/mnt/extdrive/workdir/raw/CF4pp_IP2I_20261013/new_CF4pp_mean_std_grids.npz",
+        "sha256": "b2c8c695c522c286d330a81774334829a2f8b92544990c6978cd8b0d4d43bf3f",
+        "npz_keys": [
+          "d_mean",
+          "d_std",
+          "vr_mean",
+          "vr_std",
+          "v_mean",
+          "v_std",
+          "N"
+        ],
+        "has_training_object_ledger_or_offdiag_cov": false
+      }
+    },
+    "unresolved_local_provenance_items": [
+      {
+        "item": "CF4-Pantheon+ deterministic SN/distance-observation identifier crosswalk",
+        "failure_category": "missing-input/provenance",
+        "status": "UNRESOLVED_IN_LOCAL_INPUTS",
+        "evidence": "Local EDD tables (including kcf4sniagroup.csv, 945 rows) are keyed only by pgc/Nest with no SN CID/IAU name column; Pantheon+SH0ES.dat has CID/RA/DEC (HOST_RA/HOST_DEC columns exist in schema but have 0 valid pairs on the frozen 411 rows) with no PGC/Nest column. The 302/349 count at <=30 arcsec, |Delta cz|<=500 km/s remains a geometric host-candidate ledger only."
+      },
+      {
+        "item": "CF4 HMC reconstruction training-object lineage and SNIa-free refit",
+        "failure_category": "missing-input/provenance",
+        "status": "UNRESOLVED_IN_LOCAL_INPUTS",
+        "evidence": "Local CF4gp_new_64 and CF4_new_128 FITS headers contain only 8 minimal shape cards and CF4pp NPZ stores marginal mean/std grids only; subsetting no-SNIa evaluation rows does not erase training information from published fields."
+      },
+      {
+        "item": "Actual CF4-conditioned residual peculiar-velocity covariance on 411 Pantheon+ rows",
+        "failure_category": "missing-input/provenance",
+        "status": "UNRESOLVED_IN_LOCAL_INPUTS",
+        "evidence": "Naive full - (VPEC_group - STAT) subtraction yields 13 negative eigenvalues (lambda_min = -0.01375); shared-CID m_b_corr_err_VPEC outer-product subtraction yields 2 negative eigenvalues (lambda_min = -0.08176); column semantics mix redshift/PV errors. Arbitrary jitter, covariance cap, CAMB injection, or SDSS mock transplantation are explicitly refused."
+      }
+    ]
+  },
+  "seconds": 10.436416829994414
+}
