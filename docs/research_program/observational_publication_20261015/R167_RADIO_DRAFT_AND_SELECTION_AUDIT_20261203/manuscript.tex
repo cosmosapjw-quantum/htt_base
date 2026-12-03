@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ns}{N_{\mathrm{side}}}
+\newcommand{\mjy}{\,\mathrm{mJy}}
+\newcommand{\nhat}{\hat{\bm n}}
+\newcommand{\I}{\mathbb{I}}
+\title{Relative radio photometry and threshold selection on a common sky:\\
+a matched-source comparison of RACS and NVSS}
+\author{Author names and affiliations to be confirmed}
+\date{First research draft, 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Radio number-count anisotropy depends not only on the source population but also on the response and selection of each catalogue. We examine the latter using reciprocal associations between the three Rapid ASKAP Continuum Survey bands and the NRAO VLA Sky Survey. In a sample of 26,047 compact, isolated, four-catalogue associations, a spectral-index-cancelling log-flux contrast has an equatorial $z$ coefficient of $0.01830$ with a paired spatial-block bootstrap standard deviation of $0.00351$. Defining the parent instead from low- and high-frequency photometry and then restricting to clean four-catalogue associations gives a consistent coefficient of $0.01896$ in 25,697 associations. The coefficient remains non-zero in a contrast that annihilates quadratic log-spectra, but decreases to $0.01274$ when peak rather than integrated fluxes are used. Moreover, allowing a step at the known NVSS array-configuration boundary, $\delta=-10^\circ$, changes the smooth coefficient to $0.00275\pm0.00580$ (cluster-sandwich standard deviation). On the outer-band parent of 25,860 objects, retaining unmatched target associations reduces the 100-mJy threshold-contrast coefficient from a both-associated contribution of $0.01110$ to $0.00269\pm0.00526$. Spatially held-out predictions on the original parent show small, threshold- and weighting-dependent gains, and a deterministic flux correction does not transport consistently to counts. These measurements establish a conditional relative-photometry and association effect, rather than an absolute calibration or a cosmological dipole amplitude. They give direct tests of when a flux-level angular contrast can, and cannot, be carried into thresholded counts.
+\end{abstract}
+\noindent\textbf{Keywords:} radio continuum: galaxies; catalogues; surveys; methods: statistical; large-scale structure of Universe.
+
+\section{Introduction}\label{sec:intro}
+The number-count dipole of extragalactic radio sources provides a test of the relation between the matter distribution and the cosmic microwave background rest frame. For a power-law spectrum $S_\nu\propto\nu^{-\alpha}$ and cumulative counts $N(>S)\propto S^{-x}$, the usual first-order kinematic response is proportional to $[2+x(1+\alpha)]v/c$. A direction-dependent flux scale also changes the number of sources above a fixed threshold. Consequently the interpretation of the number-count dipole requires the separation of observer motion, population anisotropy and observational response.
+
+Several analyses have considered the joint use of radio catalogues, the dependence of their counts on frequency, and the role of survey-specific nuisance terms \citep{Siewert2021,Wagenveld2023,Oayda2024,Wagenveld2025}. In particular, the source density of NVSS depends on the array configuration at low flux thresholds. The RACS release papers themselves use external catalogues to diagnose and correct flux-scale and resolution effects \citep{Hale2021,Duchesne2024,Duchesne2025}. Recent simulation-based work also includes a temperature-dependent flux response in RACS-low3 and RACS-mid1 \citep{Oayda2026}. Thus neither cross-catalogue photometry nor the existence of direction-dependent selection is a new idea.
+
+Here we ask a narrower question. For the same astronomical associations, what relative angular flux modes are supported by several bands, and to what extent do these modes predict the difference between thresholded catalogue memberships? To this end, we compare the near-frequency RACS-mid and NVSS measurements while using RACS-low and RACS-high as outer spectral anchors. The contribution is the combination of a paired spectral contrast, explicitly different parent selections, a curvature-cancelling and peak-flux check, a fixed configuration-boundary alternative, and a decomposition of threshold events that retains unmatched associations. The analysis does not require a choice of cosmological dipole direction or amplitude.
+
+The distinction between a flux contrast and a count contrast is central. A contrast on jointly detected sources can be well measured while the count contrast of their parent is poorly identified. In Sections~\ref{sec:data} and \ref{sec:method} we describe the data and estimands. Section~\ref{sec:results} presents the paired measurements and predictive checks. Section~\ref{sec:discussion} discusses their implications and limitations.
+
+\section{Data and common-parent definitions}\label{sec:data}
+We use existing catalogue snapshots of RACS-low, RACS-mid, RACS-high and NVSS \citep{Hale2021,Duchesne2024,Duchesne2025,Condon1998}. The band labels $L,M,H,N$ denote these four catalogues in that order. RACS-low is the 887.5-MHz DR1 product, not the 943.5-MHz RACS-low3 product. The RACS-low and RACS-mid inputs have a common nominal restoring resolution of 25 arcsec, whereas RACS-high has a varying native beam and NVSS has a 45-arcsec restoring beam. The integrated and peak flux columns are retained; numerical peak-to-integrated ratios use the respective catalogue conventions. They should not be interpreted as measurements at a common beam size.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Local catalogue inputs and their roles. The row counts describe the exact available snapshots after exclusion of flag 2 in the two relevant RACS catalogues; they are not the sizes of the complete survey releases.}\label{tab:catalogues}
+\begin{tabular}{llrrl}
+\toprule
+Band & Catalogue & $\nu$ (MHz) & Input rows & Angular resolution\\
+\midrule
+$L$ & RACS-low DR1 & 887.5 & 2,123,638 & 25 arcsec\\
+$M$ & RACS-mid DR1 & 1367.5 & 232,472 & 25 arcsec\\
+$H$ & RACS-high DR1 & 1655.5 & 261,361 & native, variable\\
+$N$ & NVSS & 1400.0 & 1,773,488 & 45 arcsec\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The RACS-mid and high snapshots have native input cuts of 20 and 15 mJy, respectively. We use their corrected declinations, where available, and ICRS positions. The common mask comprises 21,935 HEALPix RING pixels at $\ns=64$, built from the RACS-low coverage criterion, $|b|>10^\circ$, a declination range limited by the common footprint, and the existing NVSS carrier mask. Its exact pixel identity is preserved in the reproducibility material. Reciprocal nearest-neighbour associations are constructed on unit vectors, with separation cut $r=10$ arcsec; $r=5$ arcsec is a sensitivity check. Association is not equivalent to an independently established astrophysical identity, particularly for resolved or multiple sources.
+
+The original parent is defined using the RACS-mid anchor, positive finite fluxes, a mid-band integrated flux between 50 and 1000 mJy, isolation from second neighbours within 30 arcsec, $0.8\le S_{\rm int}/S_{\rm peak}\le1.3$ in all four catalogues, and the low-band single-source classification. It contains 26,047 (25,962) associations at 10 (5) arcsec. We use it to reproduce the earlier relative-photometry and held-out prediction results.
+
+To reduce the explicit conditioning on target flux, we also define
+\begin{equation}
+ \ell_\star=\ell_L+\frac{\ln(\nu_M/\nu_L)}{\ln(\nu_H/\nu_L)}
+                    (\ell_H-\ell_L),\qquad \ell_j=\ln(S_j/1\,{\rm mJy}).
+ \label{eq:outer}
+\end{equation}
+We select an outer-band parent by $50\le \exp(\ell_\star)\le1000$, using reciprocal low/high associations anchored on the high-band catalogue, the common mask, and low/high compactness and isolation only. The two target catalogues are matched subsequently. The parent therefore does not require their detection or a cut on their measured flux or morphology. The clean four-way subset additionally imposes valid target fluxes, compactness and isolation in the two targets for the photometric comparison. Repeating the outer reference-flux cut on the original mid-anchor associations separates the effect of the flux cut from the effect of changing anchors. The mask, outer data and flux-standard genealogy remain common, so these are sensitivity experiments, not independent survey replications.
+
+\section{Methods}\label{sec:method}
+\subsection{Spectral contrasts and physical interpretation}
+Let $x_j=\ln(\nu_j/\nu_L)$, so $x_L=0$. For each source define
+\begin{align}
+ r_j&=\ell_j-\ell_L-\frac{x_j}{x_H}(\ell_H-\ell_L),\\
+ y_1&=r_M-r_N
+   =\ell_M-\ell_N-w(\ell_H-\ell_L),\qquad
+ w=\frac{x_M-x_N}{x_H}.
+ \label{eq:linear}
+\end{align}
+In the order $(L,M,H,N)$, the coefficient vector of $y_1$ is $(w,1,-w,-1)$, where $w=-0.0376742$. Its sum and its first moment in $x$ vanish. For a common log-spectrum $\ell(x)=a+b x$, the contrast is thus exactly zero, irrespective of $a$ and $b$.
+
+If instead $\ell(x)=a+b x+\kappa x^2/2$, interpolation leaves
+\begin{equation}
+ r_j=\frac{\kappa}{2}x_j(x_j-x_H).
+\end{equation}
+The linear contrast need not be zero. This suggests a further contrast
+\begin{equation}
+ y_2=r_M-A r_N,\qquad
+ A=\frac{x_M(x_M-x_H)}{x_N(x_N-x_H)}=1.081367987.
+ \label{eq:quadratic}
+\end{equation}
+Its coefficient vector is $(-0.0157963,1,0.0971643,-1.0813680)$, annihilating the constant, linear and quadratic log-spectral terms. The three columns of the Vandermonde matrix on the four distinct $x_j$ are independent, so this null space is one-dimensional; fixing the coefficient of $\ell_M$ to unity fixes the contrast. This is a polynomial interpolation construction, not a new general statistical theorem.
+
+For a common Doppler factor $D$, the idealised unresolved-source transformation may be written $\ell^{\rm obs}(x)=C(D)+\ell^{\rm rest}(x-\ln D)$. A common shift of $x$ preserves the space of quadratic polynomials and the additive term is cancelled by the contrast. Hence $y_2$ is also insensitive to this idealised common transformation for quadratic log-spectra. Finite-band responses, variability between observing epochs, source structure and direction-dependent transfer violate these assumptions. In particular, a non-zero $y_2$ cannot by itself be interpreted as a measurement of the observer velocity.
+
+Write the observed log-flux vector schematically as $\ell=V\bm a+\bm g+\bm e$, where $V$ contains the three polynomial columns, $\bm a$ is source-dependent, $\bm g$ denotes additive log-gains, and $\bm e$ denotes the remaining effects. Equation~\eqref{eq:quadratic} determines only $\bm c_2^\top(\bm g+\bm e)$. Replacing $\bm a$ by $\bm a+\bm h$ and $\bm g$ by $\bm g-V\bm h$ leaves $\ell$ unchanged. Even with $\bm e=0$, an absolute gain decomposition requires additional information. This matters here because the RACS-mid and high calibration procedures use comparisons with NVSS and/or SUMSS \citep{Duchesne2025}. We do not regard their flux standards as independent anchors.
+
+A separate check follows from $S_{\rm int}=R S_{\rm peak}$ in the numerical catalogue units. On the same objects,
+\begin{equation}
+ y_{1,{\rm int}}-y_{1,{\rm peak}}=\bm c_1^\top\ln \bm R.
+ \label{eq:morph}
+\end{equation}
+This identity separates the numerical contribution of integrated-to-peak ratios to the contrast; it does not attribute that contribution solely to morphology or calibration. The same construction applies to $y_2$.
+
+\subsection{Spatial regression and paired uncertainty}
+Let $\nhat=(n_x,n_y,n_z)$ denote the ICRS direction; $n_z=\sin\delta$. We fit the contrast using an intercept, three dipole and five trace-free quadrupole basis functions, and five outer-band controls. The latter are the mean of the low/high log-fluxes relative to a 100-mJy reference, its square, the low/high spectral slope, and the two logarithmic integrated-to-peak ratios. The complete design has 14 columns. The baseline contains only the intercept and five controls. In all decomposition tests the design is held fixed between outcomes, including between integrated and peak contrasts. Thus linear identities in the outcomes remain exact in the fitted coefficients.
+
+For a design matrix $X$, coefficient vector $\widehat\theta=(X^\top X)^{-1}X^\top y$, and residual $e=y-X\widehat\theta$, let $u_g=X_g^\top e_g$ be a sky-block score. We use the cluster sandwich
+\begin{equation}
+ \widehat C= \frac{G}{G-1}\frac{n-1}{n-p}
+   (X^\top X)^{-1}\left(\sum_{g=1}^{G}u_g u_g^\top\right)
+   (X^\top X)^{-1},
+ \label{eq:cr1}
+\end{equation}
+with occupied HEALPix blocks at $\ns=4$. For multiple outcomes we retain all score cross-products or resample the common blocks together. In particular, if $y_1=r_M-r_N$, then the variance of its fitted coefficient is the sum of the component variances minus twice their covariance. We use 20,000 paired block bootstrap draws for the original analysis and 4,000 draws for the outer-anchor photometric sensitivity. The percentile intervals and sandwich standard deviations quantify variation under these specified approximations. Their interpretation requires adequate block-level dependence modelling; neither is an independently calibrated cosmological null.
+
+We examine a competing fixed response at $\delta=-10^\circ$, the relevant NVSS D/DnC configuration boundary on the common footprint \citep{Wagenveld2023,Oayda2024}. The additional regressor is $h(\delta)=\I(\delta<-10^\circ)$. It is not a fitted break location. Four designs are compared: outer controls alone, outer controls plus angular modes, the latter plus $h$, and outer controls plus $h$ only. We compute mean squared prediction error by excluding an entire occupied sky block from the fit. We also report the correlation between the $n_z$ and $h$ columns after projecting both off the other columns. A configuration-aligned step is a competing description, not a causal identification of an NVSS effect.
+
+\subsection{Threshold association events}
+For the two target catalogues let $A_M,A_N\in\{0,1\}$ denote valid reciprocal associations in the available catalogue snapshots. Use $B_M(t)=\I(S_M\ge t)$ and $B_N(t)=\I(S_N^\star\ge t)$, where $S_N^\star=S_N\exp[b_{LH}(x_M-x_N)]$ and $b_{LH}=(\ell_H-\ell_L)/x_H$. A threshold event in a target catalogue is $A_j B_j$. Values of $B_j$ on unmatched rows do not affect the products. The signed difference on the full outer parent is
+\begin{align}
+ D_t&=A_M B_M-A_N B_N \nonumber\\
+    &= A_M A_N(B_M-B_N)+ A_M(1-A_N)B_M
+       -(1-A_M)A_NB_N .
+ \label{eq:marks}
+\end{align}
+The first term isolates threshold differences among jointly associated sources; the others retain the asymmetric association contributions. All three terms are defined on the full parent with zeros outside their respective subsets. Because regression is linear in its outcome, their angular coefficients add exactly, provided the same design and parent are used. This is not the coefficient of a regression restricted to the both-associated subset.
+
+Equation~\eqref{eq:marks} measures membership of a selected catalogue at a specified threshold and matching radius. A missing association is not necessarily a physical non-detection. No correction for unobserved sources is inferred.
+
+For a hypothetical uniform log-gain $g$ applied to matched target $M$ records with association fixed, define $p_M(g,t)=E[A_M\I(\ell_M+g\ge\ln(t/1\,{\rm mJy}))]$. If the conditional log-flux density exists and is continuous at the threshold,
+\begin{equation}
+ \left.\frac{\partial p_M}{\partial g}\right|_{g=0}
+ =P(A_M=1) f_{\ell_M\mid A_M=1}\bigl(\ln(t/1\,{\rm mJy})\bigr).
+ \label{eq:thresholdresponse}
+\end{equation}
+For the actual finite sample we evaluate a centred difference at $g=\pm0.01$ rather than differentiating its step function. This response holds the catalogue associations fixed; the derivative of an association or survey selection probability would require further information. Furthermore, a given $y_1$ or $y_2$ does not determine how a gain perturbation is distributed among the four bands. A flux contrast alone is therefore insufficient to infer an absolute count correction.
+
+\subsection{Held-out probabilistic transport on the original parent}
+We retain the earlier comparison of threshold predictions on the mid-selected parent for continuity. For each held-out sky block, we fit the log ratio of RACS-mid to spectrally adjusted NVSS flux on the remaining blocks and use the training residual empirical distribution to obtain probabilities at 100 and 200 mJy. The six-column outer-only baseline, 14-column angular design and 17-column angular/brightness-interaction design are compared. We score each prediction using Brier loss $(p-B)^2$ and log score $B\ln p+(1-B)\ln(1-p)$, reporting both source-weighted and equal-block means. The empirical residual family is a predictor conditional on the selected sample.
+
+As a sensitivity we fit constant-$\sigma$ Gaussian log-flux ratios with the known mid-band truncation explicitly normalised. For a reference flux $S_{\rm ref}$ and $Y=\ln(S_M/S_{\rm ref})$, define $a_i=(\ln(50/S_{{\rm ref},i})-\mu_i)/\sigma$ and $b_i=(\ln(1000/S_{{\rm ref},i})-\mu_i)/\sigma$. For $Y$ within the interval the density is
+\begin{equation}
+ f_i(Y)=\frac{\phi((Y-\mu_i)/\sigma)}
+                 {\sigma[\Phi(b_i)-\Phi(a_i)]}.
+ \label{eq:trunc}
+\end{equation}
+The probabilities use the corresponding truncated Gaussian tail. The empirical and Gaussian families are not nested and change both the residual law and the estimation procedure. Comparing them does not isolate the effect of the normalisation. The training sets overlap between folds, and we assign no independent-fold significance to the score differences.
+
+\section{Results}\label{sec:results}
+\subsection{Photometric contrast and parent sensitivity}
+The original 10-arcsec mid-selected sample gives $\widehat\theta_z(y_1)=0.01829766$ with paired bootstrap standard deviation $0.00351037$ and percentile 95 per cent interval $[0.0116301,0.0254597]$. The 5-arcsec value is $0.01827090$. The same-source correlation of the two fitted $z$ coefficients is 0.4685; their independent variance sum is 1.8802 times the paired difference variance. This comparison illustrates why separately measured catalogue coefficients cannot be treated as independent on a matched sample.
+
+The outer-reference cut on the original mid-anchor associations gives 0.0189633 in 25,697 objects at 10 arcsec. Changing to the high-band anchor produces 25,860 parent objects, of which 25,697 pass the clean four-way cut. The corresponding coefficient is 0.01896235. Thus neither the explicit mid-band brightness cut nor the change of anchor eliminates the relative mode. This does not remove dependence on the common outer reference, the footprint or source association.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Coefficients on the clean outer-anchor parent. Uncertainty columns are paired spatial-block bootstrap standard deviations and percentile 95 per cent intervals (4,000 resamples, 10-arcsec associations). The 5-arcsec results use 25,633 clean associations; the 10-arcsec results use 25,697.}\label{tab:contrast}
+\begin{tabular}{lrrrr}
+\toprule
+Outcome & $z$ (5 arcsec) & $z$ (10 arcsec) & SD (10 arcsec) & 95 per cent interval\\
+\midrule
+$r_M$ & 0.001637 & 0.001797 & 0.003483 & $[-0.00509,0.00875]$\\
+$r_N$ & $-0.017312$ & $-0.017166$ & 0.003353 & $[-0.02375,-0.01070]$\\
+$y_{1,\rm int}$ & 0.018949 & 0.018962 & 0.003386 & $[0.01240,0.02588]$\\
+$y_{1,\rm peak}$ & 0.012832 & 0.012739 & 0.003295 & $[0.00644,0.01950]$\\
+$y_{1,\rm int}-y_{1,\rm peak}$ & 0.006117 & 0.006223 & 0.000600 & $[0.00504,0.00737]$\\
+$y_{2,\rm int}$ & 0.020357 & 0.020359 & 0.003522 & $[0.01363,0.02766]$\\
+$y_{2,\rm peak}$ & 0.014011 & 0.013906 & 0.003430 & $[0.00735,0.02097]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:contrast} and Fig.~\ref{fig:contrast} show that cancellation of quadratic curvature does not eliminate the mode. For the integrated contrast, the bulk of the smooth $z$ coefficient comes from the NVSS residual relative to the outer interpolation, not the mid residual. However, replacing integrated by peak flux reduces the linear coefficient by 0.006223, approximately one-third of the integrated result. The algebraic decomposition in Eq.~\eqref{eq:morph} is exact in the common design. Neither the integrated nor the peak estimator provides a unique absolute calibration, and the curvature check does not exclude higher-order spectral structure or variability.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.9\linewidth,height=6.3cm,xlabel={ICRS $z$ log-flux coefficient},xmin=-.03,xmax=.034,
+ymin=.5,ymax=6.5,ytick={1,2,3,4,5,6},
+yticklabels={$r_N$,$r_M$,$y_{1,\rm peak}$,$y_{1,\rm int}$,$y_{2,\rm peak}$,$y_{2,\rm int}$},
+axis y line*=left,axis x line*=bottom,xmajorgrids,grid style={gray!20},tick label style={font=\small}]
+\addplot[gray,dashed,forget plot] coordinates {(0,.5)(0,6.5)};
+\addplot+[only marks,mark=*,mark size=2.3pt,blue!60!black,error bars/.cd,x dir=both,x explicit]
+table[x index=0,y index=1,x error plus index=2,x error minus index=3,row sep=\\]{
+-.0171655 1 .0064698 .0065865\\
+.00179685 2 .00695053 .00688497\\
+.01273948 3 .00676074 .00629598\\
+.01896235 4 .00692058 .00656050\\
+.01390582 5 .00706136 .00655314\\
+.02035907 6 .00730468 .00672677\\
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Relative photometry in the 10-arcsec clean outer-band parent. Bars denote paired bootstrap percentile intervals, not cosmological confidence intervals. The quadratic-nulled result remains comparable in magnitude, while peak flux yields a smaller coefficient.}\label{fig:contrast}
+\end{figure}
+
+\subsection{Configuration-boundary alternative}
+The smooth angular coefficient depends strongly on whether the fixed configuration step is included. The 10-arcsec outer-parent value changes from $0.018962\pm0.003314$ to $0.002754\pm0.005801$, where both errors here are CR1 sandwich standard deviations. The south-minus-north step is $-0.013804\pm0.004308$. At 5 arcsec the corresponding values are 0.002790 and $-0.013762$. The residualised design-column correlation is $-0.803$ at either radius. This is substantial confounding between the two descriptions on the available footprint.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Spatial leave-one-block-out squared-error comparison for $y_{1,\rm int}$ on the clean 10-arcsec outer parent. All models use the same 125 occupied sky blocks. The difference between step-only and smooth-plus-step is small and depends on source versus block weighting.}\label{tab:step}
+\begin{tabular}{lrrr}
+\toprule
+Design & Columns & Source mean MSE & Equal-block MSE\\
+\midrule
+Outer controls & 6 & 0.01367327 & 0.01487940\\
+Outer + angular & 14 & 0.01361926 & 0.01481034\\
+Outer + angular + step & 15 & 0.01360910 & 0.01480898\\
+Outer + step & 7 & 0.01360606 & 0.01482029\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The step-only predictor gives a slightly lower source-weighted error than the angular predictor (Table~\ref{tab:step}), whereas the combined design gives a slightly lower equal-block error. In the combined model the step coefficients of $r_M$ and $r_N$ are $-0.013327$ and $+0.000477$, respectively. Thus the component carrying the smooth coefficient without a step is not the component carrying the fitted step. In view of the shared calibration and the simultaneous changes in the fitted angular coefficients, it would be incorrect to attribute the result uniquely to the NVSS array configuration. We conclude instead that the smooth dipole interpretation is not stable with respect to a physically motivated alternative response.
+
+\subsection{Association and threshold transport}
+In the 10-arcsec outer parent of 25,860 objects, 25,729 have both target associations, four have a mid-only association, 126 have an NVSS-only association and one has neither. These counts concern the available filtered snapshots and the fixed reciprocal rule. At 5 arcsec the parent contains 25,854 objects, 25,663 with both targets, 15 mid-only, 173 NVSS-only and three with neither. We do not remove any of the latter objects for the threshold decomposition.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Threshold-event coefficients on the entire outer parent at 10 arcsec. The joint-association contribution and the asymmetric association contributions use the same parent, angular basis and outer controls. SDs refer to the full difference from Eq.~\eqref{eq:cr1}. The units of all coefficients are absolute threshold-event fractions, not fractional number-count dipoles.}\label{tab:marks}
+\begin{tabular}{lrr}
+\toprule
+ & 100 mJy & 200 mJy\\
+\midrule
+Mid threshold events & 11,120 & 4,003\\
+NVSS-equivalent threshold events & 11,497 & 4,221\\
+Both-associated contribution (count) & $-325$ & $-200$\\
+Mid-only contribution (count) & 2 & 0\\
+NVSS-only contribution (count) & $-54$ & $-18$\\
+\midrule
+Both-associated $z$ contribution & 0.011096 & 0.000967\\
+Mid-only $z$ contribution & $-0.000126$ & 0\\
+NVSS-only $z$ contribution & $-0.008275$ & $-0.002652$\\
+Full $z$ difference & 0.002694 & $-0.001685$\\
+CR1 SD of full $z$ difference & 0.005257 & 0.002823\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Despite the small fraction of asymmetric associations, their contributions change the angular coefficient considerably (Table~\ref{tab:marks} and Fig.~\ref{fig:marks}). At 100 mJy the both-associated contribution of 0.011096 falls to 0.002694 after the asymmetric terms are included; at 200 mJy the total changes sign relative to the both-associated term. At 5 arcsec the full coefficients are 0.001649 and $-0.002295$, respectively. The finite uniform mid-band gain responses, per unit log-gain, are 0.57038 and 0.24942 at 100 and 200 mJy at 10 arcsec; these apply only to associations retained in the fixed parent. Equation~\eqref{eq:thresholdresponse} explains why the same nominal flux perturbation cannot be assigned a single threshold-independent count response.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.9\linewidth,height=6.1cm,ybar,bar width=14pt,xtick={1,2,3,4},
+xticklabels={Both,Mid only,Minus NVSS only,Full},
+xlabel={Contribution on the full parent},ylabel={$z$ coefficient of threshold contrast},
+ymin=-.011,ymax=.014,legend style={at={(.98,.98)},anchor=north east,font=\small},ymajorgrids,grid style={gray!20},tick label style={font=\small}]
+\addplot[fill=blue!55!gray,draw=blue!65!black] coordinates {(1,.01109562)(2,-.00012624)(3,-.00827538)(4,.00269400)};
+\addplot[fill=orange!65!gray,draw=orange!70!black] coordinates {(1,.00096684)(2,0)(3,-.00265210)(4,-.00168526)};
+\legend{100 mJy,200 mJy}
+\end{axis}
+\end{tikzpicture}
+\caption{Decomposition of threshold-event differences on the same 25,860-object outer parent. The asymmetric association contributions cancel a substantial fraction of the both-associated mode. The sums are exact up to displayed rounding; this is a selected-parent diagnostic.}\label{fig:marks}
+\end{figure}
+
+\subsection{Predictive consequences on the original parent}
+On the original mid-selected sample, adding angular terms reduces held-out contrast MSE by 0.4005 per cent at 10 arcsec and 0.3930 per cent at 5 arcsec. The corresponding threshold probability gains are small. The equal-block mean at 100 mJy worsens, although the source-weighted mean improves. Both weighting choices improve at 200 mJy (Table~\ref{tab:scores}). Brightness interactions do not improve the source-weighted proper scores relative to the 14-column model. Removing a single evaluation block while holding the already fitted predictions fixed does not reverse the source-weighted improvement; that check does not yield the uncertainty of a refitted cross-validation experiment.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Changes in held-out proper scores, angular versus outer-only, on the original 10-arcsec parent. All changes are signed so positive favours angular terms; Brier change is baseline loss minus angular loss. The source and block weights define distinct estimands.}\label{tab:scores}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Empirical residual CDF} & \multicolumn{2}{c}{Truncated Gaussian}\\
+ & 100 mJy & 200 mJy & 100 mJy & 200 mJy\\
+\midrule
+Source $\Delta$Brier ($10^{-4}$) & 0.872 & 1.324 & 0.644 & 0.390\\
+Block $\Delta$Brier ($10^{-4}$) & $-2.480$ & 4.100 & $-0.924$ & 2.760\\
+Source $\Delta$log score ($10^{-4}$) & 1.809 & 2.912 & 1.696 & 1.002\\
+Block $\Delta$log score ($10^{-4}$) & $-6.740$ & 10.845 & $-5.494$ & 6.700\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The deterministic angular flux adjustment has a different limitation: in the 100--1000-mJy bright parent the 200-mJy mark coefficient changes from $+0.00257$ to $-0.00940$, overshooting zero. In the 50--1000-mJy parent it changes from $+0.00164$ to $-0.00299$. A correction selected to remove the mean log-flux mode does not necessarily remove a threshold mode.
+
+For Eq.~\eqref{eq:trunc}, all 500 fits across the two radii and two designs satisfied the fixed numerical acceptance criteria. Nonetheless the absolute Brier losses of the angular model at 100 and 200 mJy were 0.02921325 and 0.01382159, compared with 0.02799365 and 0.01235445 for the empirical family. The count overpredictions changed from 129.75 to 18.74 objects at 100 mJy and from 92.09 to 206.81 at 200 mJy. The same qualitative pattern holds at 5 arcsec. This negative result is a limitation of these conditional predictive specifications, not an optimisation failure. It does not establish that truncation normalisation alone causes the differences.
+
+\section{Discussion}\label{sec:discussion}
+The matched photometric contrast, the configuration-aligned step and the threshold-event decomposition answer different questions. First, the observed relative flux mode is not removed by the alternate parent, polynomial curvature cancellation or tightening the association radius. Its change under the integrated-to-peak substitution shows that the catalogue measurement convention matters. Second, the smooth dipole coefficient is strongly dependent on a competing response motivated by an independently known survey boundary. The relative comparison does not determine which instrument or selection process produces the effect. Third, the association terms change the threshold response even when they involve a small fraction of the parent. It is this last distinction that prevents the photometric measurement from being directly carried into a population dipole correction.
+
+These results complement radio dipole analyses that include catalogue-specific nuisance terms in count likelihoods \citep{Wagenveld2023,Oayda2024,Wagenveld2025,Oayda2026}. The present estimand is neither a number-count likelihood over the full sky nor a remeasurement of a published dipole. Rather, the common-parent construction directly exposes a failure of transport from one measured channel to another. The algebraic contrast and paired covariance are standard linear constructions; the empirical contribution lies in their use with these four catalogue snapshots and in the selection and response tests. We make no claim of priority for polynomial cancellation, crossmatching, or configuration-dependent nuisance models.
+
+Several limitations remain. First, the outer-selected parent is not a complete extragalactic population: the low/high snapshots, common mask, resolution, quality cuts and matching rule select it. Second, the absence of an association could reflect catalogue truncation, quality flags, blending, association ambiguity or an actual detection failure. Its cause cannot be assigned from the current match alone. Third, broadband effective frequencies, variable beam sizes and non-contemporaneous observations limit the spectral interpretation. Fourth, the block approximations do not fully model long-range common calibration fluctuations. The reported uncertainty and prediction comparisons are internal, exploratory diagnostics; the additional tests use the same sky rather than a fresh confirmatory sample.
+
+An independent flux standard, overlapping images or observation-level calibration metadata would allow some of these alternatives to be tested more directly. In particular, an injection-recovery selection law and sufficiently broad external flux comparison would be needed to predict counts for a population not restricted to these associations. The recently published MeerKLASS L-band release \citep{MeerKLASS2026} illustrates an additional comparison and injection-recovery route, but we have not used those newly released observations in the present analysis. The current data can support the relative and conditional claims without that extension.
+
+\section{Conclusions}
+We have constructed a spectral contrast on reciprocal RACS-low/mid/high and NVSS associations and evaluated its response to a change of parent, removal of quadratic log-spectral curvature, photometric convention, a known survey boundary and retention of asymmetric associations. The smooth relative log-flux mode remains near 0.019 under the alternate outer-band selection. It is reduced for peak photometry and is strongly confounded with a configuration-aligned step. The threshold difference of the entire outer-band parent is substantially smaller than its both-associated contribution at 100 mJy, and has the opposite sign at 200 mJy. On the original parent, probability predictions show small, weighting-dependent gains, while a deterministic correction and a constant Gaussian residual law have limited transport.
+
+The principal conclusion is that a measured same-source relative flux mode does not specify a count correction without the association and selection response. The results provide concrete catalogue-level tests of this distinction. They do not establish an intrinsic cosmic anisotropy, an absolute flux-scale error, or a correction to the cosmological number-count dipole.
+
+\section*{Data and code availability}
+The analysis uses existing public release products and fixed local filtered snapshots. Catalogue identifiers, selection definitions, masks, exact input hashes and output provenance are recorded in the project research packages R165--R167. The R165 and R166 source commits are \href{https://github.com/cosmosapjw-quantum/htt_base/commit/8860fab06b761037af2a870631ff37d0aa5165d3}{\texttt{8860fab06}} and \href{https://github.com/cosmosapjw-quantum/htt_base/commit/1599eb2c5035757a0ef673d62f957df453fda355}{\texttt{1599eb2c5}}, respectively. The R167 code and evidence are preserved with this draft; the containing commit identifies their version. A public archive, author list, affiliations and acknowledgements should be agreed before submission. No new catalogue acquisition was required for the additional experiments.
+
+\begin{thebibliography}{99}
+\bibitem[Condon et al.(1998)]{Condon1998} Condon J. J., Cotton W. D., Greisen E. W., Yin Q. F., Perley R. A., Taylor G. B., Broderick J. J., 1998, AJ, 115, 1693. The NRAO VLA Sky Survey.
+\bibitem[Duchesne et al.(2024)]{Duchesne2024} Duchesne S. W. et al., 2024, PASA, 41, e003. \href{https://doi.org/10.1017/pasa.2023.60}{The Rapid ASKAP Continuum Survey V: Cataloguing the sky at 1367.5 MHz and the second data release of RACS-mid}.
+\bibitem[Duchesne et al.(2025)]{Duchesne2025} Duchesne S. W. et al., 2025, PASA, 42, e038. \href{https://doi.org/10.1017/pasa.2025.2}{The Rapid ASKAP Continuum Survey (RACS) VI: The RACS-high 1655.5 MHz images and catalogue}.
+\bibitem[Hale et al.(2021)]{Hale2021} Hale C. L. et al., 2021, PASA, 38, e058. \href{https://doi.org/10.1017/pasa.2021.47}{The Rapid ASKAP Continuum Survey Paper II: First Stokes I Source Catalogue Data Release}.
+\bibitem[Mangla et al.(2027)]{MeerKLASS2026} Mangla S., et al., 2027, MNRAS, 554, stag1975 (published online 2 December 2026). \href{https://doi.org/10.1093/mnras/stag1975}{The MeerKLASS L-band on-the-fly continuum survey: data release 1}.
+\bibitem[Oayda et al.(2024)]{Oayda2024} Oayda O. T., Mittal V., Lewis G. F., Murphy T., 2024, MNRAS, 531, 4545. \href{https://doi.org/10.1093/mnras/stae1399}{A Bayesian approach to the cosmic dipole in radio galaxy surveys: joint analysis of NVSS \& RACS}.
+\bibitem[Oayda et al.(2026)]{Oayda2026} Oayda O. T. et al., 2026, MNRAS, stag2049, accepted manuscript published 30 October 2026. \href{https://doi.org/10.1093/mnras/stag2049}{Cracking into RACS - I. Measuring the cosmic dipole in the RACS-low3 and RACS-mid1 radio surveys with simulation-based inference}.
+\bibitem[Siewert et al.(2021)]{Siewert2021} Siewert T. M., Schmidt-Rubart M., Schwarz D. J., 2021, A\&A, 653, A9. \href{https://doi.org/10.1051/0004-6361/202039840}{Cosmic radio dipole: Estimators and frequency dependence}.
+\bibitem[Wagenveld et al.(2023)]{Wagenveld2023} Wagenveld J. D., Kl\"ockner H.-R., Schwarz D. J., 2023, A\&A, 675, A72. \href{https://doi.org/10.1051/0004-6361/202346210}{The cosmic radio dipole: Bayesian estimators on new and old radio surveys}.
+\bibitem[Wagenveld et al.(2025)]{Wagenveld2025} Wagenveld J. D., von Hausegger S., Kl\"ockner H.-R., Schwarz D. J., 2025, A\&A, 697, A112. \href{https://doi.org/10.1051/0004-6361/202453397}{The kinematic contribution to the cosmic number count dipole}.
+\end{thebibliography}
+
+\appendix
+\section{Numerical and provenance checks}
+The original mid-anchor coefficient is reproduced with a fixed design to better than $10^{-10}$. On the new 10-arcsec clean parent the maximum difference between the normal-equation coefficients and an independent SVD least-squares calculation is $7.3\times10^{-15}$. The moment constraints of Eqs.~\eqref{eq:linear} and \eqref{eq:quadratic}, common-shift invariance, the peak/integrated identity, all binary membership configurations of Eq.~\eqref{eq:marks}, and cross-outcome covariance additivity are tested. The residualised step/dipole design and its joint sandwich covariance are recorded rather than discarding the nuisance term that reduces the dipole. The exact machine-readable output is \texttt{SELECTION\_AUDIT.json}. The 5- and 10-arcsec selection and prediction results, unfavourable comparisons included, remain in the output rather than being selected for the best coefficient.
+
+The 4000 block resamples use a fixed recorded seed, 167031. The earlier R165 20,000-draw results, including the empirical and truncated Gaussian predictive variants, are read from the frozen R165/R166 evidence. No further astrophysical null calibration or independent sky is implied by the numerical checks.
+\end{document}
