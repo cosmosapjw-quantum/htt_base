@@ -1,0 +1,428 @@
+{
+  "schema": "htt.r163.reorganization-ledger/1",
+  "generated_utc": "2026-12-03T06:10:50.333372+00:00",
+  "execution_policy": {
+    "solver_free": true,
+    "max_cpu_cores": 8,
+    "affinity_enforcement": "taskset -c 0-7",
+    "existing_checkout": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+    "edd_web_prohibited": "edd.ifa.hawaii.edu carries a human-verification challenge and must never be queried"
+  },
+  "git_lineage": {
+    "active_branch": "research/r162-frg-observable-closure-20261202",
+    "head_at_ledger_generation": "3b7f8fb81097f606374739dc143d96b811158f9e",
+    "origin_main": "f1007dd3e41c07eccd64024dd6b44fb5a40a3612",
+    "claude_code_r160_tip": "e7bf71200d0250f2607e3473c10016853089b024",
+    "r161_c8_remote_tip": "295a057a54634022c6b92f96c0182e9eb11c9ff3",
+    "r162_base_tip": "3b7f8fb81097f606374739dc143d96b811158f9e"
+  },
+  "pr_backlog": {
+    "total_prs": 291,
+    "counts": {
+      "completed": 226,
+      "background_in_progress": 1,
+      "pending": 20,
+      "blocked": 16,
+      "dormant_external": 28
+    },
+    "completion_pct": 77.66,
+    "non_completed_by_bucket": {
+      "background_in_progress": [
+        "PR-151"
+      ],
+      "pending": [
+        "PR-155",
+        "PR-156",
+        "PR-157",
+        "PR-158",
+        "PR-178",
+        "PR-181",
+        "PR-191",
+        "PR-192",
+        "PR-193",
+        "PR-194",
+        "PR-195",
+        "PR-198",
+        "PR-199",
+        "PR-201",
+        "PR-202",
+        "PR-203",
+        "PR-205",
+        "PR-206",
+        "PR-207",
+        "PR-208"
+      ],
+      "blocked": [
+        "PR-R36-09-ATLAS-INTAKE",
+        "PR-R36-07-FOREGROUND-BUDGET",
+        "PR-REBOOT-16",
+        "PR-REBOOT-14",
+        "PR-REBOOT-13",
+        "PR-REBOOT-15",
+        "PR-REBOOT-12",
+        "PR-REBOOT-11",
+        "PR-REBOOT-10",
+        "PR-REBOOT-08",
+        "PR-REBOOT-09",
+        "PR-MES-R7-SOURCE-IMAGE",
+        "PR-R9-DEPTH-MATHLIB",
+        "PR-172",
+        "PR-247",
+        "PR-190"
+      ],
+      "dormant_external": [
+        "PR-159",
+        "PR-160",
+        "PR-161",
+        "PR-162",
+        "PR-163",
+        "PR-164",
+        "PR-165",
+        "PR-166",
+        "PR-183",
+        "PR-196",
+        "PR-229",
+        "PR-230",
+        "PR-231",
+        "PR-232",
+        "PR-233",
+        "PR-234",
+        "PR-235",
+        "PR-236",
+        "PR-237",
+        "PR-238",
+        "PR-239",
+        "PR-240",
+        "PR-241",
+        "PR-242",
+        "PR-243",
+        "PR-244",
+        "PR-245",
+        "PR-246"
+      ]
+    }
+  },
+  "science_dag": {
+    "integrated_dag_sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+    "r162_program_evidence_sha256": "690edbb26d3da84e7debcf416868d4821d4c0984f0df86fb8199397be7aaa595",
+    "node_count": 60,
+    "edge_count": 129,
+    "canonical_state_changes": 0,
+    "canonical_next": "SQ-CF4",
+    "canonical_state_counts": {
+      "completed_scoped": 18,
+      "blocked_input": 1,
+      "pending": 23,
+      "ready_scoped": 4,
+      "blocked_physical_anchor": 1,
+      "blocked_source": 3,
+      "pending_conditional": 1,
+      "pending_dependency": 1,
+      "blocked_external": 1,
+      "theory_verified_physical_data_pending": 7
+    },
+    "nodes_receiving_r162_evidence": 46,
+    "dag_original_count": 60
+  },
+  "storage_and_inputs": {
+    "extdrive_mountpoint": "/mnt/extdrive",
+    "extdrive_mounted": false,
+    "extdrive_device_note": "/dev/sda2 (3.6T ntfs SAMSUNG) unmounted after 2026-12-02 reboot; mount requires interactive admin auth",
+    "local_inputs": {
+      "pantheonplus_dat": {
+        "path": "/home/cosmosapjw/.cache/sqs_ledger/pantheonplus_sh0es.dat",
+        "exists": true,
+        "bytes": 579283,
+        "expected_sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+        "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+        "sha256_match": true
+      },
+      "pantheonplus_cov": {
+        "path": "/home/cosmosapjw/.cache/sqs_ledger/pantheonplus_sh0es_stat_sys.cov",
+        "exists": true,
+        "bytes": 33284960,
+        "expected_sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+        "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+        "sha256_match": true
+      },
+      "cf4pp_corrected_grid": {
+        "path": "/home/cosmosapjw/workdir/htt_external_physics_20261015/raw/new_CF4pp_mean_std_grids.npz",
+        "exists": true,
+        "bytes": 167773886,
+        "expected_sha256": "b2c8c695c522c286d330a81774334829a2f8b92544990c6978cd8b0d4d43bf3f",
+        "sha256": "b2c8c695c522c286d330a81774334829a2f8b92544990c6978cd8b0d4d43bf3f",
+        "sha256_match": true
+      },
+      "cf4_128_velocity_fits": {
+        "path": "/home/cosmosapjw/workdir/htt_external_physics_20261015/raw/CF4_new_128-z008_velocity.fits",
+        "exists": true,
+        "bytes": 25171200,
+        "expected_sha256": null,
+        "sha256": "4cd0cc0404ae949fe27297d3b167bfce57ded8539102706d8d92c699f19563d6"
+      },
+      "cf4_128_delta_fits": {
+        "path": "/home/cosmosapjw/workdir/htt_external_physics_20261015/raw/CF4_new_128-z008_delta.fits",
+        "exists": true,
+        "bytes": 8392320,
+        "expected_sha256": null,
+        "sha256": "947f368a7d48649cecf2411615836287646208c9e8b4a5a21af66a87dc6dc9d1"
+      },
+      "commander_r300_map": {
+        "path": "/home/cosmosapjw/htt-r156-run-20261201/data/COM_CMB_IQU-commander_2048_R3.00_full.fits",
+        "exists": true,
+        "bytes": 1610660160,
+        "expected_sha256": "fe0332e61087ab445656ef272b31578ca4b1edcc7c3784a7662577684e2685a4",
+        "sha256": "fe0332e61087ab445656ef272b31578ca4b1edcc7c3784a7662577684e2685a4",
+        "sha256_match": true
+      },
+      "smica_r300_map": {
+        "path": "/home/cosmosapjw/htt-r156-run-20261201/data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+        "exists": true,
+        "bytes": 2013312960,
+        "expected_sha256": null,
+        "sha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac"
+      },
+      "planck_common_mask": {
+        "path": "/home/cosmosapjw/htt-r156-run-20261201/data/COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits",
+        "exists": true,
+        "bytes": 201335040,
+        "expected_sha256": "23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4",
+        "sha256": "23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4",
+        "sha256_match": true
+      },
+      "planck_theory": {
+        "path": "/home/cosmosapjw/htt-r156-run-20261201/data/theory.txt",
+        "exists": true,
+        "bytes": 205647,
+        "expected_sha256": "50eecd4422e22026070bdacf9fa8a7e7ef3badf4fa50fffea040df669715cf51",
+        "sha256": "50eecd4422e22026070bdacf9fa8a7e7ef3badf4fa50fffea040df669715cf51",
+        "sha256_match": true
+      },
+      "r155_twist_templates": {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R155_CLOUD_CONVERGENT_CLOSURE_20261201/TWIST_TEMPLATES.npz",
+        "exists": true,
+        "bytes": 811733,
+        "expected_sha256": "24a5706cb32ce4b1cdefe56b55f57afd6ab581f1e6dd6d736e1d9e551f154045",
+        "sha256": "24a5706cb32ce4b1cdefe56b55f57afd6ab581f1e6dd6d736e1d9e551f154045",
+        "sha256_match": true
+      },
+      "r155_twist_json": {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R155_CLOUD_CONVERGENT_CLOSURE_20261201/TWIST.json",
+        "exists": true,
+        "bytes": 22615,
+        "expected_sha256": "b8b3a465a5e94d06a6641f80ae82d536dd80db7730e2ca8a1b4c3f5d0858c1a6",
+        "sha256": "b8b3a465a5e94d06a6641f80ae82d536dd80db7730e2ca8a1b4c3f5d0858c1a6",
+        "sha256_match": true
+      },
+      "pvhub_2mpp_redshift": {
+        "path": "/home/cosmosapjw/htt-r156-run-20261201/data/pvhub/2MPP_redshift.npy",
+        "exists": true,
+        "bytes": 68694176,
+        "expected_sha256": null,
+        "sha256": "09b60f30402965253570d36a4b3491e2220fa6a43ea228a01c768361da975299"
+      },
+      "pvhub_2mrs_redshift": {
+        "path": "/home/cosmosapjw/htt-r156-run-20261201/data/pvhub/2MRS_redshift.npy",
+        "exists": true,
+        "bytes": 68694176,
+        "expected_sha256": null,
+        "sha256": "ea44610006289d530b0b8ddfc67917789e237b9a1ff7ae9cd5e927070e8ee61f"
+      },
+      "nvss_carrier": {
+        "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R65_DIPOLE_ANOMALY_20261117/RESULTS/PROVIDER_NVSS_CARRIERS.npz",
+        "exists": true,
+        "bytes": 981001,
+        "expected_sha256": null,
+        "sha256": "a51da9a98c3d0563446eb61f21aceff69fbfeed5446ec74471177170b8664e89"
+      }
+    },
+    "dossier_volumes_viii_to_x": {
+      "volume_VIII.tex": {
+        "exists": true,
+        "bytes": 60221,
+        "sha256": "2771e39de9c65bfef6a268e1f4c76e12a91e60ee2984c70f04408f035d2997de"
+      },
+      "volume_IX.tex": {
+        "exists": true,
+        "bytes": 68737,
+        "sha256": "a7c9bde6ccff5a956291562271da2199e7e4d7a2202e6f9d85bef7e6a31db04e"
+      },
+      "volume_IX_R164.tex": {
+        "exists": true,
+        "bytes": 71109,
+        "sha256": "d96c82e9e0379bee89a854c03254f5febdf6a7319726c454821ba43c717ed658"
+      },
+      "volume_X.tex": {
+        "exists": true,
+        "bytes": 49235,
+        "sha256": "960ad45c5c981f6ea1a341ec4e8a941108300a03b68016868df0f03690a2c0d3"
+      }
+    }
+  },
+  "bucket_counts": {
+    "completed_in_r161_r162": 3,
+    "executed_in_r163_solver_free": 5,
+    "blocked_unmounted_extdrive_sda2": 1,
+    "blocked_external_upstream_release": 1,
+    "blocked_native_bass_solver": 1
+  },
+  "items": [
+    {
+      "id": "ITEM-01",
+      "origin": "R161/R162",
+      "topic": "Pantheon+ STAT+SYS shell contrast and released flow-correction profiling",
+      "bucket": "completed_in_r161_r162",
+      "evidence": "R161_FRG_FIELD_INFERENCE_20261202/PANTHEON.json; R162_FRG_OBSERVABLE_CLOSURE_20261202/PANTHEON_FLOW.json",
+      "nodes": [
+        "H04",
+        "H05",
+        "SQ-FRAME",
+        "PHY-07"
+      ]
+    },
+    {
+      "id": "ITEM-02",
+      "origin": "R161/R162",
+      "topic": "CF4++ 21,185-group / 10,191-cell sharp uncertainty envelope and inverse cross-correlation threshold rho=0.161818",
+      "bucket": "completed_in_r161_r162",
+      "evidence": "R162_FRG_OBSERVABLE_CLOSURE_20261202/CF4_CELL_BOUNDS.json; CF4_CORRELATION_THRESHOLDS.json",
+      "nodes": [
+        "SQ-CF4",
+        "H02",
+        "H04",
+        "H05",
+        "PHY-01"
+      ]
+    },
+    {
+      "id": "ITEM-03",
+      "origin": "R162",
+      "topic": "Manticore 14 named clusters 80-realization shared posterior covariance, RACS-mid/low/NVSS composition dipole, Gaia E2 scan modes, EDD 20-variant P1 refits, ordered Bianchi I optics, VI_h flux bounds",
+      "bucket": "completed_in_r161_r162",
+      "evidence": "R162_FRG_OBSERVABLE_CLOSURE_20261202/PROGRAM_EVIDENCE.json",
+      "nodes": [
+        "S03",
+        "H02",
+        "V05",
+        "K03",
+        "K05",
+        "SQ-RADIO",
+        "SQ-GAIA",
+        "SQ-OPTICAL",
+        "PHY-02",
+        "PHY-05",
+        "PHY-06"
+      ]
+    },
+    {
+      "id": "ITEM-04",
+      "origin": "Claude Code R156 J2 / R162 LOCAL_ANALYSIS #2",
+      "topic": "Complete remaining 69 PR3 Commander twisted-background likelihood rows (73/73 total) plus SMICA cross-component verification on pinned R155 TWIST_TEMPLATES.npz",
+      "bucket": "executed_in_r163_solver_free",
+      "stage": "R163-S2",
+      "nodes": [
+        "B03",
+        "B04",
+        "B05"
+      ]
+    },
+    {
+      "id": "ITEM-05",
+      "origin": "R155 J1/J3 / R162 LOCAL_ANALYSIS",
+      "topic": "Multi-component Planck PR3 low-ell closure (Commander, SMICA, conditional NILC/SEVEM L2..L6 drift, null-treatment, and lmax=256 vs 512 kernel check)",
+      "bucket": "executed_in_r163_solver_free",
+      "stage": "R163-S3",
+      "nodes": [
+        "L03",
+        "L04",
+        "B03",
+        "B04",
+        "SQ-CMB-NULL"
+      ]
+    },
+    {
+      "id": "ITEM-06",
+      "origin": "R162 PUBLICATION_SYNTHESIS S03/H04/H05/PHY-07 & R160 §4 #1",
+      "topic": "Window-integrated regular optical kernel K_L(z) across S03 bandwidths, CID-disjoint Pantheon+ STAT+SYS held-out model competition (M0-M4), and 3D CF4++/CF4/pvhub scale-separation cross-check",
+      "bucket": "executed_in_r163_solver_free",
+      "stage": "R163-S3",
+      "nodes": [
+        "S03",
+        "S05",
+        "H04",
+        "H05",
+        "PHY-07"
+      ]
+    },
+    {
+      "id": "ITEM-07",
+      "origin": "Claude Code R160 §4 #6",
+      "topic": "R54-R94 VizieR->EDD impact reconciliation table and active manuscript quarantine verification without mutating archived receipts",
+      "bucket": "executed_in_r163_solver_free",
+      "stage": "R163-S4",
+      "nodes": [
+        "S05",
+        "H05",
+        "SQ-CF4"
+      ]
+    },
+    {
+      "id": "ITEM-08",
+      "origin": "2026-12-02 Dossier Volumes VIII, IX, X (R162-R164)",
+      "topic": "Independent execution, residual verification, and provenance registration of all 16 standalone generalized-harmonic / observer-boost / positive-filter / class-B bandwidth / Bianchi-IX sky-projection checks",
+      "bucket": "executed_in_r163_solver_free",
+      "stage": "R163-S5",
+      "nodes": [
+        "B02",
+        "B04",
+        "SQ-OPTICAL",
+        "SQ-FRAME",
+        "PHY-02",
+        "PHY-06"
+      ]
+    },
+    {
+      "id": "ITEM-09",
+      "origin": "R157/R158/R160/R162 local raw tables",
+      "topic": "Direct replay of /mnt/extdrive-only raw tables (EDD kallcf4/kcf4allgroup/kcf4allvel CSVs, SDSS_MOCK_WINDOWS.npz, RACS-mid CSV, Gaia scan_null banks, PR4 NPIPE analysis dir)",
+      "bucket": "blocked_unmounted_extdrive_sda2",
+      "remediation": "Mount /dev/sda2 at /mnt/extdrive (interactive root mount) and re-run R158-R162 full workstation verification; do not query CAPTCHA-gated edd.ifa.hawaii.edu.",
+      "nodes": [
+        "SQ-CF4",
+        "SQ-GAIA",
+        "SQ-RADIO",
+        "L03"
+      ]
+    },
+    {
+      "id": "ITEM-10",
+      "origin": "R161 ACQUISITION.json / R162 LOCAL_ANALYSIS #1,#3,#4",
+      "topic": "Synchronized CF4++ HMC cell draws, Manticore N256 3D full-field downloads (remote timeout), DESI DR1 object-level FP VAC (not yet in official DR1 VAC index), CF4++ZOA, PR4 common foreground/instrument residual law, and owner human-decision proof nodes (GR-CAS-04/11/18)",
+      "bucket": "blocked_external_upstream_release",
+      "nodes": [
+        "SQ-CF4",
+        "H02",
+        "H04",
+        "SQ-CMB-NULL",
+        "SQ-RADIO",
+        "SQ-GAIA",
+        "V05",
+        "K03",
+        "K05"
+      ]
+    },
+    {
+      "id": "ITEM-11",
+      "origin": "Owner R163 directive ('without BASS solver') & pr_backlog dormant_external (28 PRs)",
+      "topic": "Live BASS Boltzmann solver execution, new native polarized/high-ell transfer generation, and Bianchi family-identification claims",
+      "bucket": "blocked_native_bass_solver",
+      "nodes": [
+        "B02",
+        "B04",
+        "SQ-NATIVE",
+        "SQ-PHOTON-FLUX",
+        "SQ-LIE-FLUX"
+      ]
+    }
+  ]
+}

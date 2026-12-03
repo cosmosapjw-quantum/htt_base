@@ -44,7 +44,10 @@ def test_baseline_reproduction_artifact():
 
 
 def test_subsample_coras_psd_and_mahalanobis_symmetry():
-    M = np.load("/mnt/extdrive/htt_downloads/htt_r157/SDSS_MOCK_WINDOWS.npz")
+    mock_path = Path("/mnt/extdrive/htt_downloads/htt_r157/SDSS_MOCK_WINDOWS.npz")
+    if not mock_path.exists() or not (ci.EDD / "kallcf4.csv").exists():
+        pytest.skip("requires /mnt/extdrive mount")
+    M = np.load(mock_path)
     obs_m = M["obs"]
     _, _, x_pos, _, _, _ = sm.data_coefficients(sign=1.0)
     _, _, x_neg, _, _, _ = sm.data_coefficients(sign=-1.0)
@@ -64,8 +67,17 @@ def test_subsample_coras_psd_and_mahalanobis_symmetry():
 def test_cf4_fits_axis_divergence_parity():
     from astropy.io import fits
 
-    vel = fits.getdata(ci.RAW / "CF4_new_128-z008_velocity.fits").astype(float) * cif.CF4_UNIT_KMS
-    delta = fits.getdata(ci.RAW / "CF4_new_128-z008_delta.fits").astype(float)
+    local_raw = Path("/home/cosmosapjw/workdir/htt_external_physics_20261015/raw")
+    vel_path = ci.RAW / "CF4_new_128-z008_velocity.fits"
+    delta_path = ci.RAW / "CF4_new_128-z008_delta.fits"
+    if not (vel_path.exists() and delta_path.exists()):
+        vel_path = local_raw / "CF4_new_128-z008_velocity.fits"
+        delta_path = local_raw / "CF4_new_128-z008_delta.fits"
+    if not (vel_path.exists() and delta_path.exists()):
+        pytest.skip("requires CF4 128^3 FITS velocity/delta cubes")
+
+    vel = fits.getdata(vel_path).astype(float) * cif.CF4_UNIT_KMS
+    delta = fits.getdata(delta_path).astype(float)
     step = cif.STEP
     div_raw = (
         np.gradient(vel[0], step, axis=0)
