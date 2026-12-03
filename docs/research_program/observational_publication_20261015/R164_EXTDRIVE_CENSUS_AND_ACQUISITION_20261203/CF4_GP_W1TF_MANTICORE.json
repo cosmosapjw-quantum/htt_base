@@ -330,6 +330,7 @@
       "CF4gp_64": {
         "n_selected_edd": 35932,
         "n_inside_box": 35932,
+        "n_unique_occupied_voxels": 6811,
         "vlos_mean_kms": 500.1760594881179,
         "vlos_rms_kms": 696.9004653940718,
         "marginal_error_mean_kms": 81.64938582722553,
@@ -346,16 +347,23 @@
           0.01860098478594433,
           0.023505734836142073
         ],
-        "window_stf_uncorrelated_voxel_rms": [
+        "window_stf_uncorrelated_group_rms": [
           0.0009231067232708591,
           0.0009689595520671544,
           0.0012661642584079723,
           0.0013822772437109112
+        ],
+        "window_stf_uncorrelated_voxel_rms": [
+          0.0020477687059134836,
+          0.0013549976973320197,
+          0.0010549987131019266,
+          0.001056124704486711
         ]
       },
       "CF4_64": {
         "n_selected_edd": 35932,
         "n_inside_box": 35932,
+        "n_unique_occupied_voxels": 6811,
         "vlos_mean_kms": 407.0211132429791,
         "vlos_rms_kms": 765.8640130752966,
         "marginal_error_mean_kms": 100.28611583165193,
@@ -372,11 +380,17 @@
           0.02570483456334895,
           0.03642248390965368
         ],
-        "window_stf_uncorrelated_voxel_rms": [
+        "window_stf_uncorrelated_group_rms": [
           0.0010886020036666878,
           0.001137811929832234,
           0.0015025704626012092,
           0.0017727909611437173
+        ],
+        "window_stf_uncorrelated_voxel_rms": [
+          0.0024094809386968593,
+          0.0015892030891463517,
+          0.0012863286936097074,
+          0.0013624058476411052
         ]
       }
     },
@@ -521,7 +535,7 @@
         ]
       }
     },
-    "scope": "Compares IP2I CF4 Gaussian-Process (CF4gp_64) against HMC (CF4_64, CF4_128), CF4++, and 2MPP_redshift shells. Marginal velocity_cube_error.fits values do not encode off-diagonal inter-voxel covariance; uncorrelated voxel error propagation is a reference floor only."
+    "scope": "Compares IP2I grouped CF4 HMC (CF4gp_64) against ungrouped CF4 HMC (CF4_64, CF4_128), CF4++, and 2MPP_redshift shells (Courtois et al. 2023: CF4gp denotes the grouped CF4 catalog). Marginal velocity_cube_error.fits values do not encode off-diagonal inter-voxel covariance; independent-group and independent-voxel error propagations are diagonal reference floors only."
   },
   "part_b_w1tf_and_2mrs": {
     "w1tf": {

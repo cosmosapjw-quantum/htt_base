@@ -1,0 +1,1427 @@
+{
+  "schema": "htt.r164.program-evidence/1",
+  "graph_sha256": "90aba8c1ca9c8e3a7744be0f071dcfe09b81e5353892aca13878191e20f58c11",
+  "parent_r163_evidence_sha256": "12294c4129577f133e2b7be51ae3f46fbf3c96c3b3c053cf1554dc553682d5f8",
+  "canonical_state_changes": 0,
+  "canonical_next": "SQ-CF4",
+  "count_original": 42,
+  "source_qualifiers": 11,
+  "paper_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "research_axes": [
+    {
+      "id": "A1",
+      "name": "Tensorized five-variable inference",
+      "paper": "P1",
+      "prior": [
+        "R39",
+        "R58",
+        "R60"
+      ],
+      "role": "typed likelihood, nonlinear identified set"
+    },
+    {
+      "id": "A2",
+      "name": "Low-ell morphology to radiation observables",
+      "paper": "P2",
+      "prior": [
+        "R66"
+      ],
+      "role": "signed photon-stress and DQ quotient"
+    },
+    {
+      "id": "A3",
+      "name": "Radio/source-count dipole anomaly",
+      "paper": "P4",
+      "prior": [
+        "R65"
+      ],
+      "role": "population/flux-selection observer template"
+    },
+    {
+      "id": "A4",
+      "name": "Beyond-FLRW kinematical measurement",
+      "paper": "P6",
+      "prior": [
+        "R61"
+      ],
+      "role": "congruence-compatible sigma,omega,A,beta"
+    },
+    {
+      "id": "A5",
+      "name": "Anisotropy and Bianchi classification",
+      "paper": "P5",
+      "prior": [
+        "R62"
+      ],
+      "role": "source-matched class/equivalence"
+    },
+    {
+      "id": "A6",
+      "name": "Redshift/directional Hubble factor",
+      "paper": "P3",
+      "prior": [
+        "R64"
+      ],
+      "role": "H_D(z,n), calibration & depth"
+    },
+    {
+      "id": "A7",
+      "name": "Local observer boost versus global tilt",
+      "paper": "P4",
+      "prior": [
+        "R63"
+      ],
+      "role": "frame/history and independent probe"
+    }
+  ],
+  "cross_routes": [
+    {
+      "id": "PHY-01",
+      "axes": [
+        "P3",
+        "P6",
+        "P5"
+      ]
+    },
+    {
+      "id": "PHY-02",
+      "axes": [
+        "P2",
+        "P6",
+        "P5"
+      ]
+    },
+    {
+      "id": "PHY-03",
+      "axes": [
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "id": "PHY-04",
+      "axes": [
+        "P6",
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "id": "PHY-05",
+      "axes": [
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "id": "PHY-06",
+      "axes": [
+        "P1",
+        "P2",
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "id": "PHY-07",
+      "axes": [
+        "P1",
+        "P3",
+        "RADIO_DIPOLE"
+      ]
+    }
+  ],
+  "edge_count": 129,
+  "node_count": 60,
+  "canonical_state_counts": {
+    "completed_scoped": 18,
+    "blocked_input": 1,
+    "pending": 23,
+    "ready_scoped": 4,
+    "blocked_physical_anchor": 1,
+    "blocked_source": 3,
+    "pending_conditional": 1,
+    "pending_dependency": 1,
+    "blocked_external": 1,
+    "theory_verified_physical_data_pending": 7
+  },
+  "nodes_receiving_r164_evidence": 37,
+  "nodes_receiving_r162_to_r164_evidence": 49,
+  "inputs": {
+    "EXTDRIVE_FULL_INVENTORY.json": {
+      "sha256": "aec91d213fecfb0f16def980d4b8406646bd0d8f474da360080427d808b888d1",
+      "bytes": 172441,
+      "role": "extdrive_full_data_census_and_r162_post_remount_replay_verification"
+    },
+    "PUBLIC_DATA_ACQUISITION.json": {
+      "sha256": "6906315a7b49ccf57383f0d5a39c1c350e49eb4fa97947f3441949f7707f1fbd",
+      "bytes": 13118,
+      "role": "public_external_astronomy_acquisition_and_upstream_blocker_probes"
+    },
+    "RADIO_THREE_BAND_COMPOSITION.json": {
+      "sha256": "f253bce5fd327cee81a6b1106017a178b8475dd29a16c6ed61a1fac8c2ff8577",
+      "bytes": 34397,
+      "role": "three_band_askap_racs_low_mid_high_and_nvss_brightness_composition_ladder"
+    },
+    "CF4_GP_W1TF_MANTICORE.json": {
+      "sha256": "b53027bd6041946acdef6eed1067bec9ee97ad58241e8830a2669810ac154772",
+      "bytes": 36124,
+      "role": "cf4_grouped_vs_ungrouped_hmc_velocity_error_cubes_w1tf_2mrs_frame_dipole_and_48_cluster_manticore_covariance"
+    },
+    "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json": {
+      "sha256": "e0e570e8d69bfb4a87586af75252d40c4dde053134bda0399d450abd713af618",
+      "bytes": 44573,
+      "role": "pr3_commander_300_pair_merge_multirelease_l2_splits_and_gaia_dr3_d10_agn_cross_id_closure"
+    },
+    "README.md": {
+      "sha256": "f6c573d3168c0cf22875713bd9f923c640aac001599402c636f418f917096ee4",
+      "bytes": 11392,
+      "role": "r164_extdrive_census_acquisition_and_closure_synthesis"
+    }
+  },
+  "nodes": [
+    {
+      "id": "E0",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "PR533@13d8d85f source identity available",
+      "depends_on": [],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "E1",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "17 scenarios/12 tests conditional; not physical shear",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [
+        "shell"
+      ],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "E2",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "13 tests and 26,846 same-mask pixels conditional",
+      "depends_on": [
+        "E1"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "E3",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Original code/ledger present at ancestor",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "X01",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Each claim connected to immutable release/estimator/shared-sky or marked local-uncommitted",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "X02",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Six comparable estimands, releases and matched null/likelihoods with contrasts",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "X03",
+      "paper": "COMMON",
+      "state": "completed_scoped",
+      "acceptance": "Retrospective p=.039 and previous exploratory ranks never promoted to confirmatory",
+      "depends_on": [
+        "E0"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "S01",
+      "paper": "P1",
+      "state": "completed_scoped",
+      "acceptance": "Signed x, Q source anchor, F sign-clean samplewise, strict Pi unknown mass, G_F fixed floor/depth; F4 separate",
+      "depends_on": [
+        "E3"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "S02",
+      "paper": "P1",
+      "state": "blocked_input",
+      "acceptance": "One joint source, exact normalized weights; posterior unknown mass not silently renormalized",
+      "depends_on": [
+        "S01",
+        "E2"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "firas"
+      ],
+      "prior_r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "S03",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "Outputs change on declared denominator/selection, zero/missing distinct",
+      "depends_on": [
+        "S02",
+        "X01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "S04",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "At least one actual selected likelihood or justified outer interval, not synthetic-only",
+      "depends_on": [
+        "S03",
+        "X03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "S05",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "Distinct from standard pushforward; model comparison and source-linked robustness",
+      "depends_on": [
+        "S04",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json",
+        "CF4_R54_R94_RECONCILIATION.json",
+        "README.md"
+      ],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "S06",
+      "paper": "P1",
+      "state": "pending",
+      "acceptance": "All P1 gates shown with actual evidence or HOLD",
+      "depends_on": [
+        "S05"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "README.md"
+      ],
+      "r164_evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "L01",
+      "paper": "P2",
+      "state": "completed_scoped",
+      "acceptance": "Match selected T/E/B source supports, corrected NESTED->RING and ell>5 remainder",
+      "depends_on": [
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PINNED_RECEIVERS.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "L02",
+      "paper": "P2",
+      "state": "completed_scoped",
+      "acceptance": "Conservation under SO3/O3 and no posthoc pre-registration",
+      "depends_on": [
+        "L01",
+        "X03"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json"
+      ],
+      "prior_r163_evidence": [
+        "PLANCK_MULTICOMPONENT_CLOSURE.json"
+      ],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "L03",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "Simulation IDs independent units; actual and null same mask/beam/foreground law",
+      "depends_on": [
+        "L01",
+        "X01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "producers"
+      ],
+      "prior_r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json",
+        "PINNED_RECEIVERS.json"
+      ],
+      "prior_r163_evidence": [
+        "PLANCK_MULTICOMPONENT_CLOSURE.json"
+      ],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "L04",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "Correct finite MC ranks, nuisance sensitivity and look elsewhere",
+      "depends_on": [
+        "L02",
+        "L03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json"
+      ],
+      "prior_r163_evidence": [
+        "PLANCK_MULTICOMPONENT_CLOSURE.json"
+      ],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "L05",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "No independent-sky multiplication or historical p reuse",
+      "depends_on": [
+        "L04",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "README.md"
+      ],
+      "r164_evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "L06",
+      "paper": "P2",
+      "state": "pending",
+      "acceptance": "Qualified simulations, method novelty over Planck VII and reporting of null results",
+      "depends_on": [
+        "L05"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "README.md"
+      ],
+      "r164_evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "H01",
+      "paper": "P3",
+      "state": "completed_scoped",
+      "acceptance": "Not Theta/3 unless independent physical mapping derived; isotropic window null returns zero spurious dipole",
+      "depends_on": [
+        "E1"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "H02",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "Use method-group overlap and correlated errors, reproduce source null simulations",
+      "depends_on": [
+        "H01",
+        "X01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell",
+        "cross",
+        "cf4pp"
+      ],
+      "prior_r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "CLUSTER_VELOCITY.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "H03",
+      "paper": "P3",
+      "state": "completed_scoped",
+      "acceptance": "No physical global tilt inferred; nested sky/redshift windows correlated",
+      "depends_on": [
+        "H01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [
+        "shell",
+        "pantheon",
+        "cf4pp"
+      ],
+      "prior_r162_evidence": [
+        "PANTHEON_FLOW.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json"
+      ],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "H04",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "False-positive calibration plus shared calibration posterior predictive checks",
+      "depends_on": [
+        "H02",
+        "H03"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell",
+        "cross",
+        "pantheon",
+        "cf4pp"
+      ],
+      "prior_r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "CLUSTER_VELOCITY.json",
+        "PANTHEON_FLOW.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json"
+      ],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "H05",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "Real novel difference is covariance/window/calibration robustness, not a recycled dipole",
+      "depends_on": [
+        "H04",
+        "X02"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "pantheon"
+      ],
+      "prior_r162_evidence": [
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "PANTHEON_FLOW.json",
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json",
+        "CF4_R54_R94_RECONCILIATION.json",
+        "README.md"
+      ],
+      "r164_evidence": [
+        "PUBLIC_DATA_ACQUISITION.json",
+        "CF4_GP_W1TF_MANTICORE.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "H06",
+      "paper": "P3",
+      "state": "pending",
+      "acceptance": "Actual full law, competing models, independent data validation or scientifically informative null",
+      "depends_on": [
+        "H05"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "README.md"
+      ],
+      "r164_evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "V01",
+      "paper": "P4",
+      "state": "completed_scoped",
+      "acceptance": "Intrinsic radiation eps1 not raw solar CMB dipole; beta fraction != rapidity",
+      "depends_on": [
+        "E1",
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "V02",
+      "paper": "P4",
+      "state": "completed_scoped",
+      "acceptance": "Matched mask/beam/input and mode leakage",
+      "depends_on": [
+        "V01",
+        "L01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "RADIO_THREE_BAND_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "V03",
+      "paper": "P4",
+      "state": "completed_scoped",
+      "acceptance": "Same-frame, different radial/temporal transfer and exact source units",
+      "depends_on": [
+        "V01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "RADIO_THREE_BAND_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "V04",
+      "paper": "P4",
+      "state": "pending",
+      "acceptance": "Do not identify from a normalization of a null column",
+      "depends_on": [
+        "V02",
+        "V03",
+        "H04"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "RADIO_FLUX_COMPOSITION.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "PUBLIC_DATA_ACQUISITION.json",
+        "RADIO_THREE_BAND_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "V05",
+      "paper": "P4",
+      "state": "pending",
+      "acceptance": "No unqualified Bayes evidence; calibrated null and prior family",
+      "depends_on": [
+        "V04",
+        "X03"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "RACS_MID_ACQUISITION.json",
+        "RADIO_FLUX_COMPOSITION.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "RADIO_THREE_BAND_COMPOSITION.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "V06",
+      "paper": "P4",
+      "state": "pending",
+      "acceptance": "Actual distinct transfer or physical non-identifiability statement and real-data significance",
+      "depends_on": [
+        "V05",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "README.md"
+      ],
+      "r164_evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "B01",
+      "paper": "P5",
+      "state": "completed_scoped",
+      "acceptance": "Do not count partial synthetic or scalar templates as physically verified T/E/B",
+      "depends_on": [
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "ORDERED_BIANCHI.json"
+      ],
+      "prior_r163_evidence": [
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "B02",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "Einstein/Boltzmann physics, recombination, constraints, IC and mode test actual",
+      "depends_on": [
+        "B01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "producers"
+      ],
+      "prior_r162_evidence": [
+        "TWISTED_COMMANDER.json",
+        "PINNED_RECEIVERS.json"
+      ],
+      "prior_r163_evidence": [
+        "TWISTED_FULL_CAMPAIGN.json",
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "B03",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "No fake T/E/B source or forged full-sky score",
+      "depends_on": [
+        "B02",
+        "L03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "TWISTED_COMMANDER.json"
+      ],
+      "prior_r163_evidence": [
+        "TWISTED_FULL_CAMPAIGN.json",
+        "PLANCK_MULTICOMPONENT_CLOSURE.json"
+      ],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "B04",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "Degenerate families reported equivalence class and compared Saadeh 2016",
+      "depends_on": [
+        "B03"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "TWISTED_COMMANDER.json"
+      ],
+      "prior_r163_evidence": [
+        "TWISTED_FULL_CAMPAIGN.json",
+        "PLANCK_MULTICOMPONENT_CLOSURE.json",
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "B05",
+      "paper": "P5",
+      "state": "pending",
+      "acceptance": "Real Planck likelihood and family physical mode calibration, hold if unavailable",
+      "depends_on": [
+        "B04",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "TWISTED_COMMANDER.json",
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "TWISTED_FULL_CAMPAIGN.json",
+        "README.md"
+      ],
+      "r164_evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "K01",
+      "paper": "P6",
+      "state": "completed_scoped",
+      "acceptance": "n^i Omega_ij n^j=0, apparent STF≠geometry sigma; 4accel dipole not assumed",
+      "depends_on": [
+        "E1",
+        "E2"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": []
+    },
+    {
+      "id": "K02",
+      "paper": "P6",
+      "state": "completed_scoped",
+      "acceptance": "No measured omega from radial redshift and no manufactured A posterior",
+      "depends_on": [
+        "K01",
+        "H01"
+      ],
+      "disposition_r155": "unchanged_completed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "K03",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Independent source qualification and nonradial response demonstrated",
+      "depends_on": [
+        "K01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "K04",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Output unbounded or undefined for genuinely null sectors; no zero fill",
+      "depends_on": [
+        "K02",
+        "H04"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "K05",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Calibration, source clock, observer frame and shared sky treatment exact",
+      "depends_on": [
+        "K03",
+        "K04",
+        "V03"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "K06",
+      "paper": "P6",
+      "state": "pending",
+      "acceptance": "Source-supported physical identified combinations with independent error budget",
+      "depends_on": [
+        "K05",
+        "X02"
+      ],
+      "disposition_r155": "drafting",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PUBLICATION_SYNTHESIS.md"
+      ],
+      "prior_r163_evidence": [
+        "CF4_R54_R94_RECONCILIATION.json",
+        "README.md"
+      ],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "SQ-CF4",
+      "paper": "P3",
+      "state": "ready_scoped",
+      "acceptance": "Match exact group/method IDs, form source-level C=N+S_PV+Jcal Sigma_cal Jcal^T+Csel, compare heldout contrast/coverage with an explicit missing-source remainder.",
+      "depends_on": [
+        "E1",
+        "X01",
+        "H01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell",
+        "cross",
+        "pantheon",
+        "cf4pp"
+      ],
+      "prior_r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json",
+        "CLUSTER_VELOCITY.json",
+        "EDD_P1_SELECTION.json"
+      ],
+      "prior_r163_evidence": [
+        "REORGANIZATION_LEDGER.json",
+        "CF4_R54_R94_RECONCILIATION.json"
+      ],
+      "r164_evidence": [
+        "EXTDRIVE_FULL_INVENTORY.json",
+        "PUBLIC_DATA_ACQUISITION.json",
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "SQ-GAIA",
+      "paper": "P6",
+      "state": "ready_scoped",
+      "acceptance": "Reproduce 16D fit on registered subset with stable cross-hemisphere/patch forecast and a source-specific null; keep local cosmic shear unqualified.",
+      "depends_on": [
+        "X01",
+        "K01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ],
+      "prior_r163_evidence": [
+        "REORGANIZATION_LEDGER.json"
+      ],
+      "r164_evidence": [
+        "EXTDRIVE_FULL_INVENTORY.json",
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "SQ-RADIO",
+      "paper": "P4",
+      "state": "ready_scoped",
+      "acceptance": "Estimate one physically selected k,kappa and paired covariance; source-preserving Lorentz aberration/reselection/heldout validation; distinguish log-count vs count-density.",
+      "depends_on": [
+        "V01",
+        "X01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "RACS_MID_ACQUISITION.json",
+        "RADIO_FLUX_COMPOSITION.json"
+      ],
+      "prior_r163_evidence": [
+        "REORGANIZATION_LEDGER.json"
+      ],
+      "r164_evidence": [
+        "EXTDRIVE_FULL_INVENTORY.json",
+        "PUBLIC_DATA_ACQUISITION.json",
+        "RADIO_THREE_BAND_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "SQ-FRAME",
+      "paper": "COMMON",
+      "state": "ready_scoped",
+      "acceptance": "Produce a unit-tested local proper Lorentz/Fermi frame dictionary, source frame identity and redshift-dependent applicability; no unmeasured beta.",
+      "depends_on": [
+        "X01",
+        "V01",
+        "K01"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "PANTHEON_FLOW.json",
+        "GAIA_SCAN_MODES.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json",
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": [
+        "PUBLIC_DATA_ACQUISITION.json",
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "SQ-P1-ANCHOR",
+      "paper": "P1",
+      "state": "blocked_physical_anchor",
+      "acceptance": "One identified physical x with actual source covariance and partial identified interval; original P1 F/common-scale null.",
+      "depends_on": [
+        "S01",
+        "X01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "EDD_P1_SELECTION.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json"
+      ],
+      "r164_evidence": [
+        "EXTDRIVE_FULL_INVENTORY.json"
+      ]
+    },
+    {
+      "id": "SQ-CMB-NULL",
+      "paper": "P2",
+      "state": "blocked_source",
+      "acceptance": "Same-release source-qualified T/E/B null and actual matched cosmic/instrument simulation coverage, no invented PTE.",
+      "depends_on": [
+        "E2",
+        "L01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "COMMANDER_DRIFT.json",
+        "COMMANDER_PR4_B2.json"
+      ],
+      "prior_r163_evidence": [
+        "PLANCK_MULTICOMPONENT_CLOSURE.json"
+      ],
+      "r164_evidence": [
+        "EXTDRIVE_FULL_INVENTORY.json",
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "SQ-PHOTON-FLUX",
+      "paper": "P2",
+      "state": "blocked_source",
+      "acceptance": "Check P-ff^T PSD and Einstein-Codazzi joint photon-only vs multifluid constraints with independently defined frame.",
+      "depends_on": [
+        "L01",
+        "B01"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "firas"
+      ],
+      "prior_r162_evidence": [
+        "FLUX_IDENTIFICATION.json",
+        "PINNED_RECEIVERS.json"
+      ],
+      "prior_r163_evidence": [
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "SQ-LIE-FLUX",
+      "paper": "P5",
+      "state": "blocked_source",
+      "acceptance": "Rank-aware normal Codazzi residual using independently sourced shear+u with covariance and Hamiltonian consistency.",
+      "depends_on": [
+        "B01",
+        "K01"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "FLUX_IDENTIFICATION.json"
+      ],
+      "prior_r163_evidence": [
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "SQ-OPTICAL",
+      "paper": "COMMON",
+      "state": "pending_conditional",
+      "acceptance": "Validate z->0 local H and same-tensor scalar/E2 consistency; compute T_C(z), T_G(z), and precise finite-z optical remainder with heldout prediction.",
+      "depends_on": [
+        "H01",
+        "K01",
+        "B01",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "ORDERED_BIANCHI.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json",
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "SQ-CROSS-COV",
+      "paper": "COMMON",
+      "state": "pending_dependency",
+      "acceptance": "Independent source-level cross-covariance and calibrated heldout predictive test; report identifiable target rank and nuisance profile.",
+      "depends_on": [
+        "SQ-CF4",
+        "SQ-GAIA",
+        "SQ-RADIO",
+        "SQ-FRAME",
+        "SQ-OPTICAL"
+      ],
+      "disposition_r155": "not_needed_for_result",
+      "prior_r161_diagnostics": [
+        "cross"
+      ],
+      "prior_r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "CF4_CORRELATION_THRESHOLDS.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "EXTDRIVE_FULL_INVENTORY.json",
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "SQ-NATIVE",
+      "paper": "P5",
+      "state": "blocked_external",
+      "acceptance": "Qualify actual external solver provenance, CMB/Planck response family confusion and injection with heldout calibrated null.",
+      "depends_on": [
+        "B01",
+        "L01"
+      ],
+      "disposition_r155": "acceptance_review",
+      "prior_r161_diagnostics": [
+        "producers"
+      ],
+      "prior_r162_evidence": [
+        "TWISTED_COMMANDER.json",
+        "PINNED_RECEIVERS.json"
+      ],
+      "prior_r163_evidence": [
+        "REORGANIZATION_LEDGER.json",
+        "TWISTED_FULL_CAMPAIGN.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "PHY-01",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CF4",
+        "SQ-OPTICAL",
+        "SQ-LIE-FLUX"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "CF4_CELL_BOUNDS.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json"
+      ],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    },
+    {
+      "id": "PHY-02",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CMB-NULL",
+        "SQ-PHOTON-FLUX",
+        "SQ-LIE-FLUX"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "FLUX_IDENTIFICATION.json"
+      ],
+      "prior_r163_evidence": [
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "PHY-03",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-RADIO",
+        "SQ-PHOTON-FLUX",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "RADIO_FLUX_COMPOSITION.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "PHY-04",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-GAIA",
+        "SQ-RADIO",
+        "SQ-OPTICAL",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "surveys"
+      ],
+      "prior_r162_evidence": [
+        "GAIA_SCAN_MODES.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "RADIO_THREE_BAND_COMPOSITION.json"
+      ]
+    },
+    {
+      "id": "PHY-05",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-LIE-FLUX",
+        "SQ-OPTICAL"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [],
+      "prior_r162_evidence": [
+        "FLUX_IDENTIFICATION.json"
+      ],
+      "prior_r163_evidence": [],
+      "r164_evidence": [
+        "CMB_AND_GAIA_EXTDRIVE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "PHY-06",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CMB-NULL",
+        "SQ-PHOTON-FLUX",
+        "SQ-LIE-FLUX",
+        "SQ-OPTICAL"
+      ],
+      "disposition_r155": "ceiling_closed",
+      "prior_r161_diagnostics": [
+        "firas"
+      ],
+      "prior_r162_evidence": [
+        "ORDERED_BIANCHI.json",
+        "PINNED_RECEIVERS.json"
+      ],
+      "prior_r163_evidence": [
+        "DOSSIER_VIII_X_VERIFICATION.json"
+      ],
+      "r164_evidence": []
+    },
+    {
+      "id": "PHY-07",
+      "paper": "CROSS",
+      "state": "theory_verified_physical_data_pending",
+      "acceptance": "Physically matched source/null/frames and heldout independent predictive discriminator; preserve signed source data and joint covariance.",
+      "depends_on": [
+        "SQ-CF4",
+        "SQ-RADIO",
+        "SQ-OPTICAL",
+        "SQ-FRAME"
+      ],
+      "disposition_r155": "local_data_analysis",
+      "prior_r161_diagnostics": [
+        "shell"
+      ],
+      "prior_r162_evidence": [
+        "CF4_CELL_BOUNDS.json",
+        "PANTHEON_FLOW.json"
+      ],
+      "prior_r163_evidence": [
+        "PANTHEON_WINDOW_OPTICS.json"
+      ],
+      "r164_evidence": [
+        "CF4_GP_W1TF_MANTICORE.json"
+      ]
+    }
+  ]
+}

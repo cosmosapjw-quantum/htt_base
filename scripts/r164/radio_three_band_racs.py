@@ -23,6 +23,7 @@ DEFAULT_HIGH = Path("/mnt/extdrive/htt_downloads/htt_r164/radio/racs_high_v01_15
 
 EXPECTED_LOW_SHA = "80aa50ecbf0172ba7571b95a5c99df29eabb8359cd91ee298d1d7280881db4e7"
 EXPECTED_MID_SHA = "f9697561baed9b059960b97ddd8fcf0946d0340f97a8d08393c952a4ae3cff91"
+EXPECTED_HIGH_SHA = "ec11479fa40a9f7949746bdca1eb3377acc2d563242054ede6063a6c998355e8"
 EXPECTED_MASK_SHA = "1c4b81c16f5620c59ded044a53f6bb7b560dd3285c5ee4bf83b6f31d41bd1f19"
 
 NU_MID_MHZ = 1367.5
@@ -103,7 +104,7 @@ def analyse_three_band(
             thresholds[key] = [float(t1), float(t2)]
 
     # 3. RACS-high (1655.5 MHz) — download floor is 15 mJy, strictly below t1 = 16.91 mJy (alpha=1.00)
-    high_df, high_info = _load_casda_csv(high_path, expected_sha=None)
+    high_df, high_info = _load_casda_csv(high_path, expected_sha=EXPECTED_HIGH_SHA)
     high_info["frequency_mhz"] = NU_HIGH_MHZ
     pix_high = hp.ang2pix(base.NSIDE, high_df["ra"].to_numpy(), high_df["dec_corr"].to_numpy(), lonlat=True)
     for mode, col in (("integrated", "total_flux"), ("peak", "peak_flux")):

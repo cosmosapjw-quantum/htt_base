@@ -198,8 +198,17 @@ def part_a_commander_300_pairs() -> dict:
         cov_prd = np.cov(s_prd.T, ddof=1)
         cov_sig = np.cov(s_sig.T, ddof=1)
         cov_noi = np.cov(s_noi.T, ddof=1)
+        m_prd = s_prd.mean(axis=0)
+        m_sig = s_sig.mean(axis=0)
+        m_noi = s_noi.mean(axis=0)
+        noi_se = np.sqrt(np.diag(cov_noi) / len(s_noi))
+        noi_z = np.abs(m_noi) / np.maximum(noi_se, 1e-30)
         fields_out[fname] = {
             "observed_fit_uK": obs_f.tolist(),
+            "sim_300_mean_uK": m_prd.tolist(),
+            "signal_300_mean_uK": m_sig.tolist(),
+            "noise_300_mean_uK": m_noi.tolist(),
+            "noise_mean_max_zscore": float(np.max(noi_z)),
             "observed_mean_square_uK2": ms_obs,
             "sim_300_mean_square_uK2_median": float(np.median(ms_prd)),
             "sim_300_mean_square_uK2_q05_q95": [float(np.quantile(ms_prd, 0.05)), float(np.quantile(ms_prd, 0.95))],

@@ -279,7 +279,7 @@ def acquire_vizier_frame_tables() -> dict:
             **parsed,
         }
         if key == "twomrs_table3":
-            cds_gz = Path("/mnt/extdrive/workdir/raw/jwst_sn/cds_2mrs_table3.dat.gz")
+            cds_gz = Path("/mnt/extdrive/workdir/raw/jwst_sn/2mrs/cds_2mrs_table3.dat.gz")
             if cds_gz.is_file():
                 with gzip.open(cds_gz, "rt", encoding="utf-8", errors="replace") as gz:
                     n_gz = sum(1 for ln in gz if ln.strip())
@@ -527,7 +527,7 @@ def main(argv=None) -> None:
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
     args.out_md.write_text(render_markdown(payload))
-    print(f"Wrote {args.out_json} and {args.out_md} ({payload['total_acquired_mb']:.2f} MB verified)")
+    print(f"Wrote {args.out_json} and {args.out_md} ({total_bytes / 1e6:.2f} MB verified)")
 
 
 if __name__ == "__main__":

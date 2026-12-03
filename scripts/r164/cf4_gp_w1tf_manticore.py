@@ -1,4 +1,4 @@
-"""R164 Stage 3: CF4gp/CF4_64 velocity & error cubes, CF4 W1-TF/2MRS frame & dipole fit, and 48-cluster Manticore covariance."""
+"""R164 Stage 3: CF4 grouped (CF4gp_64) vs ungrouped (CF4_64/128) HMC cubes, W1-TF/2MRS frame & dipole fit, and 48-cluster Manticore covariance."""
 from __future__ import annotations
 
 import argparse
@@ -232,22 +232,44 @@ def part_a_cf4gp_and_error_cubes() -> dict:
             vlos = np.where(ok, np.einsum("ij,ij->i", vv, sg), 0.0)
             elos = np.where(ok, ee, 0.0)
             b36 = A @ (conv * vlos)
-            # Independent per-voxel diagonal error propagation (lower/marginal reference only; no inter-voxel cov)
+            # Independent per-group propagation of interpolated marginal errors
             w_err = conv * elos
-            var_diag_36 = np.sum((A * w_err[None, :]) ** 2, axis=1)
+            var_grp_36 = np.sum((A * w_err[None, :]) ** 2, axis=1)
+            # Independent per-voxel propagation accumulating trilinear 8-corner weights onto unique 64^3 voxels
+            n_grid = ecube.shape[0]
+            step = 1000.0 / n_grid
+            centre = (n_grid - 1) / 2.0
+            u_grid = x_edd / step + centre
+            base = np.clip(np.floor(u_grid).astype(int), 0, n_grid - 2)
+            frac = u_grid - base
+            nearest = np.clip(np.rint(u_grid).astype(int), 0, n_grid - 1)
+            n_occ_voxels = int(len(np.unique(nearest[ok, 0] * n_grid * n_grid + nearest[ok, 1] * n_grid + nearest[ok, 2])))
+            sens_vox = np.zeros((A.shape[0], n_grid ** 3), dtype=np.float64)
+            for cx, cy, cz in np.ndindex(2, 2, 2):
+                c = np.array([cx, cy, cz])
+                w_corner = np.where(ok, np.prod(np.where(c, frac, 1.0 - frac), axis=1), 0.0)
+                v_idx = (base[:, 0] + cx) * (n_grid * n_grid) + (base[:, 1] + cy) * n_grid + (base[:, 2] + cz)
+                eff = A * (conv * w_corner)[None, :]
+                for row_k in range(A.shape[0]):
+                    np.add.at(sens_vox[row_k], v_idx, eff[row_k])
+            var_vox_36 = np.sum((sens_vox * ecube.ravel()[None, :]) ** 2, axis=1)
+
             win_dip = [float(np.linalg.norm(b36[9 * w + 1 : 9 * w + 4])) for w in range(4)]
             win_stf = [float(np.linalg.norm(b36[9 * w + 4 : 9 * w + 9])) for w in range(4)]
-            win_stf_diag_sd = [float(np.sqrt(np.sum(var_diag_36[9 * w + 4 : 9 * w + 9]))) for w in range(4)]
+            win_stf_grp_sd = [float(np.sqrt(np.sum(var_grp_36[9 * w + 4 : 9 * w + 9]))) for w in range(4)]
+            win_stf_vox_sd = [float(np.sqrt(np.sum(var_vox_36[9 * w + 4 : 9 * w + 9]))) for w in range(4)]
             edd_proj[label] = {
                 "n_selected_edd": int(len(j)),
                 "n_inside_box": int(ok.sum()),
+                "n_unique_occupied_voxels": n_occ_voxels,
                 "vlos_mean_kms": float(vlos[ok].mean()),
                 "vlos_rms_kms": float(np.sqrt(np.mean(vlos[ok] ** 2))),
                 "marginal_error_mean_kms": float(elos[ok].mean()),
                 "marginal_error_rms_kms": float(np.sqrt(np.mean(elos[ok] ** 2))),
                 "window_dipole_norms": win_dip,
                 "window_stf_norms": win_stf,
-                "window_stf_uncorrelated_voxel_rms": win_stf_diag_sd,
+                "window_stf_uncorrelated_group_rms": win_stf_grp_sd,
+                "window_stf_uncorrelated_voxel_rms": win_stf_vox_sd,
             }
 
     # Watershed archive summary (4 cubes inside CF4_new_128-z008_watersheds-fits.zip)
@@ -278,9 +300,10 @@ def part_a_cf4gp_and_error_cubes() -> dict:
         "edd_35932_projection": edd_proj,
         "watersheds_128_summary": ws_summary,
         "scope": (
-            "Compares IP2I CF4 Gaussian-Process (CF4gp_64) against HMC (CF4_64, CF4_128), CF4++, and "
-            "2MPP_redshift shells. Marginal velocity_cube_error.fits values do not encode off-diagonal "
-            "inter-voxel covariance; uncorrelated voxel error propagation is a reference floor only."
+            "Compares IP2I grouped CF4 HMC (CF4gp_64) against ungrouped CF4 HMC (CF4_64, CF4_128), CF4++, and "
+            "2MPP_redshift shells (Courtois et al. 2023: CF4gp denotes the grouped CF4 catalog). Marginal "
+            "velocity_cube_error.fits values do not encode off-diagonal inter-voxel covariance; independent-group "
+            "and independent-voxel error propagations are diagonal reference floors only."
         ),
     }
 
@@ -655,9 +678,9 @@ def render_markdown(data: dict) -> str:
     pc = data["part_c_manticore_48_clusters"]
 
     lines = [
-        "# CF4gp vs HMC Velocity Cubes, CF4 W1-TF/2MRS Frame & Dipole Fit, and 48-Cluster Manticore Posterior Covariance",
+        "# Grouped (`CF4gp_64`) vs Ungrouped (`CF4_64/128`) HMC Velocity Cubes, CF4 W1-TF/2MRS Frame & Dipole Fit, and 48-Cluster Manticore Posterior Covariance",
         "",
-        "## 1. CF4 Gaussian-Process (`CF4gp_64`) vs HMC (`CF4_64`, `CF4_128`), `CF4++`, and `2MPP` Shells",
+        "## 1. Grouped CF4 HMC (`CF4gp_64`) vs Ungrouped CF4 HMC (`CF4_64`, `CF4_128`), `CF4++`, and `2MPP` Shells",
         "",
         f"Continuity check (`-div v_fits / delta` slope at `1 FITS unit = 52 km/s`): "
         f"`CF4gp_64` corr = `{pa['continuity_calibration']['CF4gp_64']['corr_div_delta']:+.4f}` "

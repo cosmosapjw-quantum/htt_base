@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import math
 import numpy as np
-import pytest
 
 from scripts.r105.commander_transfer import chunk_terms, design, fit_vectors
 from scripts.r164 import cmb_and_gaia_extdrive_closure as cgc
@@ -37,9 +36,23 @@ def test_unit_response_scaling_equivalence():
     np.testing.assert_allclose(fit_scaled, fit_direct, rtol=1e-12, atol=1e-13)
 
 
+def test_mahalanobis_eval_synthetic():
+    """Verify _mahalanobis_eval handles centred/about_zero and held-out vs in-sample modes cleanly."""
+    rng = np.random.default_rng(16440)
+    sims = rng.normal(loc=5.0, scale=1.0, size=(100, 5))
+    obs = np.zeros(5)  # far from sim mean (5.0), at origin
+    tr = np.arange(100) % 2 == 0
+    r_zero = cgc._mahalanobis_eval(obs, sims, centre=False, train_mask=tr)
+    r_cent = cgc._mahalanobis_eval(obs, sims, centre=True, train_mask=tr)
+    assert math.isclose(r_zero["observation_d2"], 0.0, abs_tol=1e-14)
+    assert r_cent["observation_d2"] > 20.0
+    assert r_cent["one_sided_plus_one_rank"] == 1.0 / 51.0
+    r_in = cgc._mahalanobis_eval(obs, sims, centre=True, train_mask=None)
+    assert r_in["n_pairs"] == 100 and r_in["observation_d2"] > 20.0
+
+
 def test_cmb_and_gaia_closure_artifact():
-    if not OUT_JSON.is_file():
-        pytest.skip("CMB_AND_GAIA_EXTDRIVE_CLOSURE.json not generated yet")
+    assert OUT_JSON.is_file(), f"missing {OUT_JSON}"
     data = json.loads(OUT_JSON.read_text())
     assert data["schema"] == "htt.r164.cmb-and-gaia-extdrive-closure/1"
 
@@ -53,10 +66,16 @@ def test_cmb_and_gaia_closure_artifact():
     assert math.isclose(pa["unwhitened_rank_300_TEB"]["resolution"], 1.0 / 301.0, rel_tol=1e-12)
     for fn in ("T", "E", "B"):
         f = pa["fields"][fn]
+        assert len(f["sim_300_mean_uK"]) == 5
+        assert len(f["noise_300_mean_uK"]) == 5
+        assert math.isfinite(f["noise_mean_max_zscore"])
         assert 0.0 < f["unwhitened_rank_300"]["one_sided_plus_one_rank"] <= 1.0
         assert 0.0 < f["covariance_trace_decomposition_uK2"]["noise_to_paired_trace_fraction"] < 1.0
         assert f["mahalanobis_centred_heldout_150"]["n_train"] == 150
         assert f["mahalanobis_centred_heldout_150"]["n_eval_sims"] == 150
+    assert pa["fields"]["B"]["noise_mean_max_zscore"] > 30.0
+    b2e2 = pa["pr3_b2_given_e2_heldout_even_odd"]
+    assert b2e2["E2_linear_residual"]["upper_rank"][1] == 151
 
     pb = data["part_b_multirelease_splits"]
     assert pb["commander_r108_split_audit"]["fits_verified_against_receipts"] == 32
@@ -80,6 +99,8 @@ def test_cmb_and_gaia_closure_artifact():
     assert d10["in_agn_cross_id"] == 634233
     assert d10["not_in_agn_cross_id"] == 0
     assert pc["aip_crf3_gaia_source_audit"]["n_files"] == 277
-    assert pc["splits"]["d10_allwise_vs_other"]["status"] == "RUN"
-    assert pc["splits"]["d10_allwise_vs_other"]["n_A"] + pc["splits"]["d10_allwise_vs_other"]["n_B"] == 634233
+    for sname in ("d10_allwise_vs_other", "d10_optical_radio_vs_wise_only"):
+        sp = pc["splits"][sname]
+        assert sp["status"] == "RUN"
+        assert sp["n_A"] + sp["n_B"] == 634233
     assert OUT_MD.read_text() == cgc.render_markdown(data)

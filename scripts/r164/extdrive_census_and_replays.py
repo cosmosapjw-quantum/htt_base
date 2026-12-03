@@ -297,9 +297,13 @@ def compare_numeric_trees(got, want, *, ignore_keys: set[str] | None = None) -> 
     def walk(a, b, path: str) -> None:
         nonlocal n_num, max_abs, max_rel
         if isinstance(a, dict) and isinstance(b, dict):
-            for k in sorted(set(a) & set(b)):
-                if k in ignore:
-                    continue
+            ka = {k for k in a if k not in ignore}
+            kb = {k for k in b if k not in ignore}
+            for k in sorted(ka - kb):
+                mismatches.append(f"{path}.{k}: extra key in got" if path else f"{k}: extra key in got")
+            for k in sorted(kb - ka):
+                mismatches.append(f"{path}.{k}: missing key in got" if path else f"{k}: missing key in got")
+            for k in sorted(ka & kb):
                 walk(a[k], b[k], f"{path}.{k}" if path else k)
         elif isinstance(a, list) and isinstance(b, list):
             if len(a) != len(b):
@@ -318,6 +322,10 @@ def compare_numeric_trees(got, want, *, ignore_keys: set[str] | None = None) -> 
                 max_rel = rd
             if not math.isclose(float(a), float(b), rel_tol=1e-7, abs_tol=1e-10):
                 mismatches.append(f"{path}: {a} != {b} (abs={ad:.3e})")
+        elif type(a) is not type(b):
+            mismatches.append(f"{path}: type {type(a).__name__} != {type(b).__name__}")
+        elif a != b:
+            mismatches.append(f"{path}: {a!r} != {b!r}")
 
     walk(got, want, "")
     return {

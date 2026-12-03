@@ -1,6 +1,6 @@
-# CF4gp vs HMC Velocity Cubes, CF4 W1-TF/2MRS Frame & Dipole Fit, and 48-Cluster Manticore Posterior Covariance
+# Grouped (`CF4gp_64`) vs Ungrouped (`CF4_64/128`) HMC Velocity Cubes, CF4 W1-TF/2MRS Frame & Dipole Fit, and 48-Cluster Manticore Posterior Covariance
 
-## 1. CF4 Gaussian-Process (`CF4gp_64`) vs HMC (`CF4_64`, `CF4_128`), `CF4++`, and `2MPP` Shells
+## 1. Grouped CF4 HMC (`CF4gp_64`) vs Ungrouped CF4 HMC (`CF4_64`, `CF4_128`), `CF4++`, and `2MPP` Shells
 
 Continuity check (`-div v_fits / delta` slope at `1 FITS unit = 52 km/s`): `CF4gp_64` corr = `-0.9975` (slope `0.892`), `CF4_64` corr = `-0.9973` (slope `0.880`).
 
