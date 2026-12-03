@@ -1,0 +1,749 @@
+{
+  "review_date_utc": "2026-12-03",
+  "numerical_validation": {
+    "validation": {
+      "log_cdf_quadrature": [
+        {
+          "interval": [
+            -40,
+            -39
+          ],
+          "log_probability": -765.0831565643776,
+          "quadrature_log_abs_error": 0
+        },
+        {
+          "interval": [
+            -10,
+            -9
+          ],
+          "log_probability": -43.628216632280825,
+          "quadrature_log_abs_error": 0
+        },
+        {
+          "interval": [
+            -8.00001,
+            -8
+          ],
+          "log_probability": -44.43190399804072,
+          "quadrature_log_abs_error": 7.796074896759819e-11
+        },
+        {
+          "interval": [
+            -1,
+            1
+          ],
+          "log_probability": -0.38171514630212605,
+          "quadrature_log_abs_error": 5.551115123125783e-17
+        },
+        {
+          "interval": [
+            -0.000001,
+            0.000001
+          ],
+          "log_probability": -14.041301910669452,
+          "quadrature_log_abs_error": 6.02842220587263e-11
+        },
+        {
+          "interval": [
+            -30,
+            30
+          ],
+          "log_probability": -4.906713927147908e-198,
+          "quadrature_log_abs_error": 2.220446049250313e-16
+        },
+        {
+          "interval": [
+            8,
+            8.00001
+          ],
+          "log_probability": -44.43190399804072,
+          "quadrature_log_abs_error": 7.796074896759819e-11
+        },
+        {
+          "interval": [
+            9,
+            10
+          ],
+          "log_probability": -43.628216632280825,
+          "quadrature_log_abs_error": 0
+        },
+        {
+          "interval": [
+            39,
+            40
+          ],
+          "log_probability": -765.0831565643776,
+          "quadrature_log_abs_error": 0
+        }
+      ],
+      "analytic_gradient": [
+        {
+          "sigma": 0.08,
+          "max_abs_error": 1.585740427856308e-10,
+          "max_scaled_error": 4.262743349173198e-11,
+          "analytic": [
+            2.181729342436917,
+            -2.0916898201037712,
+            -4.0532688208899295,
+            -2.904223034208539,
+            -2.7199997700163636
+          ],
+          "finite_difference": [
+            2.181729342346347,
+            -2.091689819998622,
+            -4.0532688207478165,
+            -2.9042230343379267,
+            -2.7199997701749377
+          ]
+        },
+        {
+          "sigma": 0.25,
+          "max_abs_error": 5.857409002274494e-11,
+          "max_scaled_error": 5.097451402814378e-11,
+          "analytic": [
+            0.13004795264274857,
+            -0.1187751721490561,
+            0.14908579590195442,
+            -0.15921496007499994,
+            0.7179900595540524
+          ],
+          "finite_difference": [
+            0.13004795261836866,
+            -0.11877517209667554,
+            0.14908579584338033,
+            -0.1592149600885208,
+            0.7179900594960736
+          ]
+        },
+        {
+          "sigma": 0.7,
+          "max_abs_error": 1.4212298005134016e-11,
+          "max_scaled_error": 7.740588341250492e-12,
+          "analytic": [
+            -0.03383671021492642,
+            -0.03292089259245618,
+            0.33838303692955146,
+            0.036787376387090516,
+            0.8895716339353678
+          ],
+          "finite_difference": [
+            -0.033836710212831723,
+            -0.032920892587122316,
+            0.3383830369328659,
+            0.03678737637906517,
+            0.88957163394958
+          ]
+        }
+      ],
+      "probability_symmetry_monotonicity": "passed",
+      "status": "passed"
+    },
+    "independent_KKT_and_budget_fixtures": {
+      "lower_sigma_bound": {
+        "accepted": true,
+        "sigma": 0.010000000000000004,
+        "sigma_bound_hit": true,
+        "gradient_inf": 1,
+        "projected_gradient_inf": 0,
+        "optimizer_success": true
+      },
+      "upper_sigma_bound": {
+        "accepted": true,
+        "sigma": 1,
+        "sigma_bound_hit": true,
+        "gradient_inf": 3.000014867203671,
+        "projected_gradient_inf": 0,
+        "optimizer_success": true
+      },
+      "expired_budget": {
+        "accepted": false,
+        "status": "not_run_budget_limit",
+        "seconds": 0
+      }
+    }
+  },
+  "scatter_actual_audit": {
+    "audit": "actual radio-scatter held-block/direct-survival and score aggregation",
+    "checks": [
+      {
+        "radius_arcsec": 5,
+        "block": 40,
+        "n_train": 25874,
+        "n_test": 88,
+        "least_squares_direct_survival_max_abs_metric_error": 1.7763568394002505e-15
+      },
+      {
+        "radius_arcsec": 10,
+        "block": 40,
+        "n_train": 25959,
+        "n_test": 88,
+        "least_squares_direct_survival_max_abs_metric_error": 7.105427357601002e-15
+      }
+    ],
+    "all_micro_macro_aggregation_checks_passed": true,
+    "comparisons": [
+      {
+        "radius_arcsec": 5,
+        "model": "outer_only",
+        "threshold": 100,
+        "micro_delta_brier": 0,
+        "micro_delta_log_score": 0,
+        "macro_delta_brier": 0,
+        "macro_delta_log_score": 0,
+        "observed_count": 11074,
+        "predicted_count": 11203.984308599167
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_only",
+        "threshold": 200,
+        "micro_delta_brier": 0,
+        "micro_delta_log_score": 0,
+        "macro_delta_brier": 0,
+        "macro_delta_log_score": 0,
+        "observed_count": 3985,
+        "predicted_count": 4076.4476897462123
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_angular",
+        "threshold": 100,
+        "micro_delta_brier": 0.00008652615705806097,
+        "micro_delta_log_score": 0.0001770545885112912,
+        "macro_delta_brier": -0.0002394908076422432,
+        "macro_delta_log_score": -0.0006527383059744957,
+        "observed_count": 11074,
+        "predicted_count": 11202.516087025073
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_angular",
+        "threshold": 200,
+        "micro_delta_brier": 0.0001276227200690712,
+        "micro_delta_log_score": 0.0002788378411989201,
+        "macro_delta_brier": 0.00040772954359845,
+        "macro_delta_log_score": 0.0010764060211993984,
+        "observed_count": 3985,
+        "predicted_count": 4078.5187213735035
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_angular_brightness_interaction",
+        "threshold": 100,
+        "micro_delta_brier": 0.00008526019300064344,
+        "micro_delta_log_score": 0.00017203454935615925,
+        "macro_delta_brier": -0.00024008439477757673,
+        "macro_delta_log_score": -0.0006408602824493626,
+        "observed_count": 11074,
+        "predicted_count": 11202.400879977979
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_angular_brightness_interaction",
+        "threshold": 200,
+        "micro_delta_brier": 0.00012316495622792002,
+        "micro_delta_log_score": 0.00026536651224952357,
+        "macro_delta_brier": 0.00040654817848023543,
+        "macro_delta_log_score": 0.00108039927951252,
+        "observed_count": 3985,
+        "predicted_count": 4078.605534352379
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_only",
+        "threshold": 100,
+        "micro_delta_brier": 0,
+        "micro_delta_log_score": 0,
+        "macro_delta_brier": 0,
+        "macro_delta_log_score": 0,
+        "observed_count": 11099,
+        "predicted_count": 11230.207643320888
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_only",
+        "threshold": 200,
+        "micro_delta_brier": 0,
+        "micro_delta_log_score": 0,
+        "macro_delta_brier": 0,
+        "macro_delta_log_score": 0,
+        "observed_count": 3995,
+        "predicted_count": 4084.8448243719977
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_angular",
+        "threshold": 100,
+        "micro_delta_brier": 0.00008716467118064994,
+        "micro_delta_log_score": 0.00018094711388579043,
+        "macro_delta_brier": -0.0002480298052784588,
+        "macro_delta_log_score": -0.0006739678795361914,
+        "observed_count": 11099,
+        "predicted_count": 11228.748247270421
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_angular",
+        "threshold": 200,
+        "micro_delta_brier": 0.00013242788911410446,
+        "micro_delta_log_score": 0.00029123575809475444,
+        "macro_delta_brier": 0.0004100213413992509,
+        "macro_delta_log_score": 0.0010844721411469027,
+        "observed_count": 3995,
+        "predicted_count": 4087.0874182125976
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_angular_brightness_interaction",
+        "threshold": 100,
+        "micro_delta_brier": 0.0000863534790388476,
+        "micro_delta_log_score": 0.0001748464984205611,
+        "macro_delta_brier": -0.00024920222928814795,
+        "macro_delta_log_score": -0.0006649439053483253,
+        "observed_count": 11099,
+        "predicted_count": 11228.6036747637
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_angular_brightness_interaction",
+        "threshold": 200,
+        "micro_delta_brier": 0.00012747189478245526,
+        "micro_delta_log_score": 0.00027573630683217637,
+        "macro_delta_brier": 0.0004081057557631315,
+        "macro_delta_log_score": 0.0010881913758610043,
+        "observed_count": 3995,
+        "predicted_count": 4087.132755108891
+      }
+    ],
+    "source_sha256": {
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r165/radio_count_scatter.py": "c935be8db0ecc4eb4e5461e770583c336272feabe7fab651a479b83f728521b8",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r165/radio_count_truncated.py": "a8613e88eff13b7d8c68407040dcd56d6d5dac9e005bb7cd9acc537a393bc428",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/tests/r165/test_radio_count_scatter.py": "2fdda911cc4e83516fb2a725c76dda56421011e163fb9ad91e52ca7532a6f752",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/tests/r165/test_radio_count_truncated.py": "e83cdbe877e3fcaf4c85015176cfa9272cbc6eca0720ba6b26d447eaaca29e4c",
+      "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO_COUNT_SCATTER.json": "618886c1a49c554d47c2ee5ab7dea06f0892efc3308a13bfb9c479034ab49be3"
+    },
+    "artifact_unchanged": true,
+    "seconds": 4.1392790420068195,
+    "run_manifest_observed_status": "EXECUTED_AND_TESTED",
+    "run_manifest_observed_jobs": [
+      [
+        "calibration",
+        0
+      ],
+      [
+        "pantheon",
+        0
+      ],
+      [
+        "radio",
+        0
+      ],
+      [
+        "planck",
+        0
+      ],
+      [
+        "sdss_parent",
+        0
+      ],
+      [
+        "source_audit",
+        0
+      ],
+      [
+        "camb_component",
+        0
+      ],
+      [
+        "radio_count_scatter",
+        0
+      ],
+      [
+        "radio_count_truncated",
+        0
+      ],
+      [
+        "integration",
+        0
+      ],
+      [
+        "tests",
+        0
+      ]
+    ]
+  },
+  "truncated_and_integration_actual_audit": {
+    "truncated_fits": {
+      "count": 500,
+      "all_accepted": true,
+      "max_projected_gradient": 0.000022081482767140606,
+      "sigma_bound_hits": 0,
+      "completion": {
+        "seconds": 42.889165522006806,
+        "complete_primary_comparisons": [
+          true,
+          true
+        ],
+        "total_accepted_fits": 500,
+        "total_failed_fits": 0,
+        "no_model_extension": true
+      }
+    },
+    "actual_truncated_fold_checks": [
+      {
+        "radius_arcsec": 5,
+        "block": 40,
+        "independent_scipy_truncnorm_max_abs_metric_error": 0
+      },
+      {
+        "radius_arcsec": 10,
+        "block": 40,
+        "independent_scipy_truncnorm_max_abs_metric_error": 0
+      }
+    ],
+    "source_and_block_aggregations_passed": true,
+    "absolute_law_comparisons": [
+      {
+        "radius_arcsec": 5,
+        "model": "outer_only",
+        "threshold_mJy": 100,
+        "truncated_brier": 0.029305211283834745,
+        "empirical_brier": 0.02810233090274301,
+        "truncated_mean_log_score": -0.11758100182904672,
+        "empirical_mean_log_score": -0.10754779771601017,
+        "truncated_predicted_minus_observed": 18.37714306837006
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_only",
+        "threshold_mJy": 200,
+        "truncated_brier": 0.013868977396845263,
+        "empirical_brier": 0.012473446898783323,
+        "truncated_mean_log_score": -0.05538325504449038,
+        "empirical_mean_log_score": -0.04806797863591992,
+        "truncated_predicted_minus_observed": 208.09481063205385
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_angular",
+        "threshold_mJy": 100,
+        "truncated_brier": 0.029242917596786537,
+        "empirical_brier": 0.02801580474568495,
+        "truncated_mean_log_score": -0.11741711666093449,
+        "empirical_mean_log_score": -0.10737074312749888,
+        "truncated_predicted_minus_observed": 17.121114202225726
+      },
+      {
+        "radius_arcsec": 5,
+        "model": "outer_angular",
+        "threshold_mJy": 200,
+        "truncated_brier": 0.013831973334631814,
+        "empirical_brier": 0.012345824178714252,
+        "truncated_mean_log_score": -0.05528804814171368,
+        "empirical_mean_log_score": -0.047789140794721,
+        "truncated_predicted_minus_observed": 208.1077415782911
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_only",
+        "threshold_mJy": 100,
+        "truncated_brier": 0.029277630389783427,
+        "empirical_brier": 0.02808081269049763,
+        "truncated_mean_log_score": -0.11741862698162596,
+        "empirical_mean_log_score": -0.10745547827135216,
+        "truncated_predicted_minus_observed": 19.94999378864304
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_only",
+        "threshold_mJy": 200,
+        "truncated_brier": 0.013860560788117142,
+        "empirical_brier": 0.012486879045148093,
+        "truncated_mean_log_score": -0.055299155803865116,
+        "empirical_mean_log_score": -0.0480794612784288,
+        "truncated_predicted_minus_observed": 206.69038274515515
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_angular",
+        "threshold_mJy": 100,
+        "truncated_brier": 0.029213249675394244,
+        "empirical_brier": 0.02799364801931698,
+        "truncated_mean_log_score": -0.11724903982523817,
+        "empirical_mean_log_score": -0.10727453115746637,
+        "truncated_predicted_minus_observed": 18.738235953249387
+      },
+      {
+        "radius_arcsec": 10,
+        "model": "outer_angular",
+        "threshold_mJy": 200,
+        "truncated_brier": 0.013821588047794335,
+        "empirical_brier": 0.012354451156033988,
+        "truncated_mean_log_score": -0.05519894129305062,
+        "empirical_mean_log_score": -0.04778822552033404,
+        "truncated_predicted_minus_observed": 206.80784240978937
+      }
+    ],
+    "integrated_diagonalisation_QR_max_relative_ratio_error": 1.7593628404046741e-15,
+    "same_marginal_ratios": {
+      "0.2": {
+        "joint_four_field_amplitudes": {
+          "variance": [
+            1.916414081892263,
+            4.106721129711839,
+            6.735575460338979,
+            3.0459818854358396
+          ],
+          "sd": [
+            1.3843460845801034,
+            2.026504658201367,
+            2.5952987227560103,
+            1.7452741576714643
+          ]
+        },
+        "five_stf_coefficients": {
+          "variance": [
+            6.522851584235635,
+            4.800093310401046,
+            6.504728078989543,
+            9.312108032692219,
+            6.620051286702607
+          ],
+          "sd": [
+            2.5539873892084186,
+            2.190911525005299,
+            2.5504368408156166,
+            3.051574680831557,
+            2.572946032605932
+          ]
+        }
+      },
+      "1.0": {
+        "joint_four_field_amplitudes": {
+          "variance": [
+            1.8183229894390547,
+            3.6601262283835885,
+            5.893832047259986,
+            2.77656273973997
+          ],
+          "sd": [
+            1.3484520716136168,
+            1.9131456370029931,
+            2.427721575317068,
+            1.6663021153860333
+          ]
+        },
+        "five_stf_coefficients": {
+          "variance": [
+            5.750499522926944,
+            4.252735449084658,
+            5.731806273862297,
+            8.08783179241166,
+            5.8072800635279
+          ],
+          "sd": [
+            2.39801991712474,
+            2.0622161499427403,
+            2.3941191018540193,
+            2.8439113545277146,
+            2.409829882694606
+          ]
+        }
+      }
+    },
+    "radio_ratios": {
+      "independent_to_paired_z_variance_ratio": 1.880168181110903,
+      "same_source_z_cross_correlation": 0.46850278685727886
+    },
+    "integrated_npz_provenance_present": false,
+    "artifact_hashes_unchanged": {
+      "RADIO_COUNT_TRUNCATED.json": "eaad64b5a53e4563c0d0b73fa5c093849a5f931ad7232b630df67ed4e4f975ac",
+      "RADIO_COUNT_SCATTER.json": "618886c1a49c554d47c2ee5ab7dea06f0892efc3308a13bfb9c479034ab49be3",
+      "INTEGRATED_RESULTS.json": "2cf293b3a15c0449a6b93680713c815e44bcdc4e5b97cec62aca4be003f47ea2",
+      "CAMB_LINEAR_PV_COMPONENT.json": "48197acedeba58c684262061432cacbd91c3690de39f7adf806e9f2ae1f9cddb",
+      "CAMB_LINEAR_PV_COMPONENT.npz": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30",
+      "RADIO.json": "55143ab5a7d8aa835419134e040322c6612a2fb7d7e9a4cbe638ca472e0f3eac"
+    },
+    "source_sha256": {
+      "scripts/r165/run_all.py": "ae1b4a8eae060bc97c46ca4d62431a039a88cf4f407287d7059f5048325b2c45",
+      "scripts/r165/integrate_results.py": "b7005cee9a12e6f9d15ff5e971bab9b21ad6ac1a11421b85a92cc3eb6357dcce"
+    },
+    "run_manifest": {
+      "status": "EXECUTED_AND_TESTED",
+      "all_jobs_zero": true,
+      "source_unchanged_during_run": true,
+      "all_preexisting_dirty_preserved": true
+    },
+    "seconds": 5.426343701998121
+  },
+  "corrupt_npz_fixture": {
+    "test": "one-byte corruption of scratch NPZ rejected before synthesis",
+    "passed": true,
+    "expected_component_sha256": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30",
+    "corrupted_scratch_sha256": "5639cc63ba06fcce73f771767a087dde94dbe3c5c1d8aab547466e84acabb681",
+    "exception_type": "ValueError",
+    "message": "CAMB component NPZ does not match its source JSON identity",
+    "make_data_not_called": true,
+    "production_component_unchanged": true,
+    "production_integrator_unchanged": true,
+    "integrator_sha256": "6821f37e6678f5b4791ded8242ed91e9b5045bfd0618cb5345f051a91229adb5",
+    "temporary_fixture_cleaned": true
+  },
+  "final_identity": {
+    "status": "EXECUTED_AND_TESTED",
+    "started_utc": "2026-12-03T12:20:03.330061+00:00",
+    "finished_utc": "2026-12-03T12:21:37.374405+00:00",
+    "jobs": [
+      {
+        "name": "calibration",
+        "exit_code": 0
+      },
+      {
+        "name": "pantheon",
+        "exit_code": 0
+      },
+      {
+        "name": "radio",
+        "exit_code": 0
+      },
+      {
+        "name": "planck",
+        "exit_code": 0
+      },
+      {
+        "name": "sdss_parent",
+        "exit_code": 0
+      },
+      {
+        "name": "source_audit",
+        "exit_code": 0
+      },
+      {
+        "name": "camb_component",
+        "exit_code": 0
+      },
+      {
+        "name": "radio_count_scatter",
+        "exit_code": 0
+      },
+      {
+        "name": "radio_count_truncated",
+        "exit_code": 0
+      },
+      {
+        "name": "integration",
+        "exit_code": 0
+      },
+      {
+        "name": "tests",
+        "exit_code": 0
+      }
+    ],
+    "integrated_inputs_match_current_files": {
+      "RADIO.json": true,
+      "PANTHEON.json": true,
+      "PLANCK.json": true,
+      "SDSS_PARENT.json": true,
+      "CAMB_LINEAR_PV_COMPONENT.json": true,
+      "CALIBRATION.json": true,
+      "RADIO_COUNT_SCATTER.json": true,
+      "RADIO_COUNT_TRUNCATED.json": true,
+      "CAMB_LINEAR_PV_COMPONENT.npz": true
+    },
+    "component_json_npz_identity_agrees": true,
+    "reviewed_sources_match_final_run_manifest": {
+      "scripts/r165/radio_count_scatter.py": "c935be8db0ecc4eb4e5461e770583c336272feabe7fab651a479b83f728521b8",
+      "scripts/r165/radio_count_truncated.py": "a8613e88eff13b7d8c68407040dcd56d6d5dac9e005bb7cd9acc537a393bc428",
+      "scripts/r165/integrate_results.py": "6821f37e6678f5b4791ded8242ed91e9b5045bfd0618cb5345f051a91229adb5",
+      "scripts/r165/run_all.py": "ae1b4a8eae060bc97c46ca4d62431a039a88cf4f407287d7059f5048325b2c45",
+      "tests/r165/test_radio_count_scatter.py": "2fdda911cc4e83516fb2a725c76dda56421011e163fb9ad91e52ca7532a6f752",
+      "tests/r165/test_radio_count_truncated.py": "e83cdbe877e3fcaf4c85015176cfa9272cbc6eca0720ba6b26d447eaaca29e4c"
+    },
+    "integrated_result_sha256": "8fd1d1c5db8e11533ccef45c8a5193f52e1d5439c9e85f0942b96e0e2f5918a2",
+    "run_manifest_sha256": "48a6c1bdc4be5b213aaf15586f61188ded22d8511acb3260d8a22dccc1d2bd33",
+    "integrated_matches_manifest": true,
+    "source_unchanged_during_run": true,
+    "preexisting_dirty_count": 15,
+    "all_preexisting_dirty_preserved": true,
+    "actual_test_stdout": "..................................                                       [100%]\n34 passed in 2.48s"
+  },
+  "raw_receipts": {
+    "target_tests_and_fixtures": {
+      "content": [
+        {
+          "type": "text",
+          "text": "[Reading 164 new lines (total: 164 lines)]\n\n....                                                                     [100%]\n4 passed in 3.15s\n{\n  \"validation\": {\n    \"log_cdf_quadrature\": [\n      {\n        \"interval\": [\n          -40.0,\n          -39.0\n        ],\n        \"log_probability\": -765.0831565643776,\n        \"quadrature_log_abs_error\": 0.0\n      },\n      {\n        \"interval\": [\n          -10.0,\n          -9.0\n        ],\n        \"log_probability\": -43.628216632280825,\n        \"quadrature_log_abs_error\": 0.0\n      },\n      {\n        \"interval\": [\n          -8.00001,\n          -8.0\n        ],\n        \"log_probability\": -44.43190399804072,\n        \"quadrature_log_abs_error\": 7.796074896759819e-11\n      },\n      {\n        \"interval\": [\n          -1.0,\n          1.0\n        ],\n        \"log_probability\": -0.38171514630212605,\n        \"quadrature_log_abs_error\": 5.551115123125783e-17\n      },\n      {\n        \"interval\": [\n          -1e-06,\n          1e-06\n        ],\n        \"log_probability\": -14.041301910669452,\n        \"quadrature_log_abs_error\": 6.02842220587263e-11\n      },\n      {\n        \"interval\": [\n          -30.0,\n          30.0\n        ],\n        \"log_probability\": -4.906713927147908e-198,\n        \"quadrature_log_abs_error\": 2.220446049250313e-16\n      },\n      {\n        \"interval\": [\n          8.0,\n          8.00001\n        ],\n        \"log_probability\": -44.43190399804072,\n        \"quadrature_log_abs_error\": 7.796074896759819e-11\n      },\n      {\n        \"interval\": [\n          9.0,\n          10.0\n        ],\n        \"log_probability\": -43.628216632280825,\n        \"quadrature_log_abs_error\": 0.0\n      },\n      {\n        \"interval\": [\n          39.0,\n          40.0\n        ],\n        \"log_probability\": -765.0831565643776,\n        \"quadrature_log_abs_error\": 0.0\n      }\n    ],\n    \"analytic_gradient\": [\n      {\n        \"sigma\": 0.08,\n        \"max_abs_error\": 1.585740427856308e-10,\n        \"max_scaled_error\": 4.262743349173198e-11,\n        \"analytic\": [\n          2.181729342436917,\n          -2.0916898201037712,\n          -4.0532688208899295,\n          -2.904223034208539,\n          -2.7199997700163636\n        ],\n        \"finite_difference\": [\n          2.181729342346347,\n          -2.091689819998622,\n          -4.0532688207478165,\n          -2.9042230343379267,\n          -2.7199997701749377\n        ]\n      },\n      {\n        \"sigma\": 0.25,\n        \"max_abs_error\": 5.857409002274494e-11,\n        \"max_scaled_error\": 5.097451402814378e-11,\n        \"analytic\": [\n          0.13004795264274857,\n          -0.1187751721490561,\n          0.14908579590195442,\n          -0.15921496007499994,\n          0.7179900595540524\n        ],\n        \"finite_difference\": [\n          0.13004795261836866,\n          -0.11877517209667554,\n          0.14908579584338033,\n          -0.1592149600885208,\n          0.7179900594960736\n        ]\n      },\n      {\n        \"sigma\": 0.7,\n        \"max_abs_error\": 1.4212298005134016e-11,\n        \"max_scaled_error\": 7.740588341250492e-12,\n        \"analytic\": [\n          -0.03383671021492642,\n          -0.03292089259245618,\n          0.33838303692955146,\n          0.036787376387090516,\n          0.8895716339353678\n        ],\n        \"finite_difference\": [\n          -0.033836710212831723,\n          -0.032920892587122316,\n          0.3383830369328659,\n          0.03678737637906517,\n          0.88957163394958\n        ]\n      }\n    ],\n    \"probability_symmetry_monotonicity\": \"passed\",\n    \"status\": \"passed\"\n  },\n  \"independent_KKT_and_budget_fixtures\": {\n    \"lower_sigma_bound\": {\n      \"accepted\": true,\n      \"sigma\": 0.010000000000000004,\n      \"sigma_bound_hit\": true,\n      \"gradient_inf\": 1.0,\n      \"projected_gradient_inf\": 0.0,\n      \"optimizer_success\": true\n    },\n    \"upper_sigma_bound\": {\n      \"accepted\": true,\n      \"sigma\": 1.0,\n      \"sigma_bound_hit\": true,\n      \"gradient_inf\": 3.000014867203671,\n      \"projected_gradient_inf\": 0.0,\n      \"optimizer_success\": true\n    },\n    \"expired_budget\": {\n      \"accepted\": false,\n      \"status\": \"not_run_budget_limit\",\n      \"seconds\": 0.0\n    }\n  }\n}\n✅ Process completed with exit code 0 (runtime: 6.14s)"
+        },
+        {
+          "type": "text",
+          "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "scatter": {
+      "content": [
+        {
+          "type": "text",
+          "text": "[Reading 210 new lines (total: 210 lines)]\n\n{\n  \"audit\": \"actual radio-scatter held-block/direct-survival and score aggregation\",\n  \"checks\": [\n    {\n      \"radius_arcsec\": 5,\n      \"block\": 40,\n      \"n_train\": 25874,\n      \"n_test\": 88,\n      \"least_squares_direct_survival_max_abs_metric_error\": 1.7763568394002505e-15\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"block\": 40,\n      \"n_train\": 25959,\n      \"n_test\": 88,\n      \"least_squares_direct_survival_max_abs_metric_error\": 7.105427357601002e-15\n    }\n  ],\n  \"all_micro_macro_aggregation_checks_passed\": true,\n  \"comparisons\": [\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_only\",\n      \"threshold\": 100.0,\n      \"micro_delta_brier\": 0.0,\n      \"micro_delta_log_score\": 0.0,\n      \"macro_delta_brier\": 0.0,\n      \"macro_delta_log_score\": 0.0,\n      \"observed_count\": 11074,\n      \"predicted_count\": 11203.984308599167\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_only\",\n      \"threshold\": 200.0,\n      \"micro_delta_brier\": 0.0,\n      \"micro_delta_log_score\": 0.0,\n      \"macro_delta_brier\": 0.0,\n      \"macro_delta_log_score\": 0.0,\n      \"observed_count\": 3985,\n      \"predicted_count\": 4076.4476897462123\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_angular\",\n      \"threshold\": 100.0,\n      \"micro_delta_brier\": 8.652615705806097e-05,\n      \"micro_delta_log_score\": 0.0001770545885112912,\n      \"macro_delta_brier\": -0.0002394908076422432,\n      \"macro_delta_log_score\": -0.0006527383059744957,\n      \"observed_count\": 11074,\n      \"predicted_count\": 11202.516087025073\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_angular\",\n      \"threshold\": 200.0,\n      \"micro_delta_brier\": 0.0001276227200690712,\n      \"micro_delta_log_score\": 0.0002788378411989201,\n      \"macro_delta_brier\": 0.00040772954359845,\n      \"macro_delta_log_score\": 0.0010764060211993984,\n      \"observed_count\": 3985,\n      \"predicted_count\": 4078.5187213735035\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_angular_brightness_interaction\",\n      \"threshold\": 100.0,\n      \"micro_delta_brier\": 8.526019300064344e-05,\n      \"micro_delta_log_score\": 0.00017203454935615925,\n      \"macro_delta_brier\": -0.00024008439477757673,\n      \"macro_delta_log_score\": -0.0006408602824493626,\n      \"observed_count\": 11074,\n      \"predicted_count\": 11202.400879977979\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_angular_brightness_interaction\",\n      \"threshold\": 200.0,\n      \"micro_delta_brier\": 0.00012316495622792002,\n      \"micro_delta_log_score\": 0.00026536651224952357,\n      \"macro_delta_brier\": 0.00040654817848023543,\n      \"macro_delta_log_score\": 0.00108039927951252,\n      \"observed_count\": 3985,\n      \"predicted_count\": 4078.605534352379\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_only\",\n      \"threshold\": 100.0,\n      \"micro_delta_brier\": 0.0,\n      \"micro_delta_log_score\": 0.0,\n      \"macro_delta_brier\": 0.0,\n      \"macro_delta_log_score\": 0.0,\n      \"observed_count\": 11099,\n      \"predicted_count\": 11230.207643320888\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_only\",\n      \"threshold\": 200.0,\n      \"micro_delta_brier\": 0.0,\n      \"micro_delta_log_score\": 0.0,\n      \"macro_delta_brier\": 0.0,\n      \"macro_delta_log_score\": 0.0,\n      \"observed_count\": 3995,\n      \"predicted_count\": 4084.8448243719977\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_angular\",\n      \"threshold\": 100.0,\n      \"micro_delta_brier\": 8.716467118064994e-05,\n      \"micro_delta_log_score\": 0.00018094711388579043,\n      \"macro_delta_brier\": -0.0002480298052784588,\n      \"macro_delta_log_score\": -0.0006739678795361914,\n      \"observed_count\": 11099,\n      \"predicted_count\": 11228.748247270421\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_angular\",\n      \"threshold\": 200.0,\n      \"micro_delta_brier\": 0.00013242788911410446,\n      \"micro_delta_log_score\": 0.00029123575809475444,\n      \"macro_delta_brier\": 0.0004100213413992509,\n      \"macro_delta_log_score\": 0.0010844721411469027,\n      \"observed_count\": 3995,\n      \"predicted_count\": 4087.0874182125976\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_angular_brightness_interaction\",\n      \"threshold\": 100.0,\n      \"micro_delta_brier\": 8.63534790388476e-05,\n      \"micro_delta_log_score\": 0.0001748464984205611,\n      \"macro_delta_brier\": -0.00024920222928814795,\n      \"macro_delta_log_score\": -0.0006649439053483253,\n      \"observed_count\": 11099,\n      \"predicted_count\": 11228.6036747637\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_angular_brightness_interaction\",\n      \"threshold\": 200.0,\n      \"micro_delta_brier\": 0.00012747189478245526,\n      \"micro_delta_log_score\": 0.00027573630683217637,\n      \"macro_delta_brier\": 0.0004081057557631315,\n      \"macro_delta_log_score\": 0.0010881913758610043,\n      \"observed_count\": 3995,\n      \"predicted_count\": 4087.132755108891\n    }\n  ],\n  \"source_sha256\": {\n    \"/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r165/radio_count_scatter.py\": \"c935be8db0ecc4eb4e5461e770583c336272feabe7fab651a479b83f728521b8\",\n    \"/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r165/radio_count_truncated.py\": \"a8613e88eff13b7d8c68407040dcd56d6d5dac9e005bb7cd9acc537a393bc428\",\n    \"/home/cosmosapjw/Dropbox/bianchi/htt_base/tests/r165/test_radio_count_scatter.py\": \"2fdda911cc4e83516fb2a725c76dda56421011e163fb9ad91e52ca7532a6f752\",\n    \"/home/cosmosapjw/Dropbox/bianchi/htt_base/tests/r165/test_radio_count_truncated.py\": \"e83cdbe877e3fcaf4c85015176cfa9272cbc6eca0720ba6b26d447eaaca29e4c\",\n    \"/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO_COUNT_SCATTER.json\": \"618886c1a49c554d47c2ee5ab7dea06f0892efc3308a13bfb9c479034ab49be3\"\n  },\n  \"artifact_unchanged\": true,\n  \"seconds\": 4.1392790420068195,\n  \"run_manifest_observed_status\": \"EXECUTED_AND_TESTED\",\n  \"run_manifest_observed_jobs\": [\n    [\n      \"calibration\",\n      0\n    ],\n    [\n      \"pantheon\",\n      0\n    ],\n    [\n      \"radio\",\n      0\n    ],\n    [\n      \"planck\",\n      0\n    ],\n    [\n      \"sdss_parent\",\n      0\n    ],\n    [\n      \"source_audit\",\n      0\n    ],\n    [\n      \"camb_component\",\n      0\n    ],\n    [\n      \"radio_count_scatter\",\n      0\n    ],\n    [\n      \"radio_count_truncated\",\n      0\n    ],\n    [\n      \"integration\",\n      0\n    ],\n    [\n      \"tests\",\n      0\n    ]\n  ]\n}\n✅ Process completed with exit code 0 (runtime: 5.78s)"
+        },
+        {
+          "type": "text",
+          "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "truncated_and_integration": {
+      "content": [
+        {
+          "type": "text",
+          "text": "[Reading 204 new lines (total: 204 lines)]\n\n{\n  \"truncated_fits\": {\n    \"count\": 500,\n    \"all_accepted\": true,\n    \"max_projected_gradient\": 2.2081482767140606e-05,\n    \"sigma_bound_hits\": 0,\n    \"completion\": {\n      \"seconds\": 42.889165522006806,\n      \"complete_primary_comparisons\": [\n        true,\n        true\n      ],\n      \"total_accepted_fits\": 500,\n      \"total_failed_fits\": 0,\n      \"no_model_extension\": true\n    }\n  },\n  \"actual_truncated_fold_checks\": [\n    {\n      \"radius_arcsec\": 5,\n      \"block\": 40,\n      \"independent_scipy_truncnorm_max_abs_metric_error\": 0.0\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"block\": 40,\n      \"independent_scipy_truncnorm_max_abs_metric_error\": 0.0\n    }\n  ],\n  \"source_and_block_aggregations_passed\": true,\n  \"absolute_law_comparisons\": [\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_only\",\n      \"threshold_mJy\": 100.0,\n      \"truncated_brier\": 0.029305211283834745,\n      \"empirical_brier\": 0.02810233090274301,\n      \"truncated_mean_log_score\": -0.11758100182904672,\n      \"empirical_mean_log_score\": -0.10754779771601017,\n      \"truncated_predicted_minus_observed\": 18.37714306837006\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_only\",\n      \"threshold_mJy\": 200.0,\n      \"truncated_brier\": 0.013868977396845263,\n      \"empirical_brier\": 0.012473446898783323,\n      \"truncated_mean_log_score\": -0.05538325504449038,\n      \"empirical_mean_log_score\": -0.04806797863591992,\n      \"truncated_predicted_minus_observed\": 208.09481063205385\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_angular\",\n      \"threshold_mJy\": 100.0,\n      \"truncated_brier\": 0.029242917596786537,\n      \"empirical_brier\": 0.02801580474568495,\n      \"truncated_mean_log_score\": -0.11741711666093449,\n      \"empirical_mean_log_score\": -0.10737074312749888,\n      \"truncated_predicted_minus_observed\": 17.121114202225726\n    },\n    {\n      \"radius_arcsec\": 5,\n      \"model\": \"outer_angular\",\n      \"threshold_mJy\": 200.0,\n      \"truncated_brier\": 0.013831973334631814,\n      \"empirical_brier\": 0.012345824178714252,\n      \"truncated_mean_log_score\": -0.05528804814171368,\n      \"empirical_mean_log_score\": -0.047789140794721,\n      \"truncated_predicted_minus_observed\": 208.1077415782911\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_only\",\n      \"threshold_mJy\": 100.0,\n      \"truncated_brier\": 0.029277630389783427,\n      \"empirical_brier\": 0.02808081269049763,\n      \"truncated_mean_log_score\": -0.11741862698162596,\n      \"empirical_mean_log_score\": -0.10745547827135216,\n      \"truncated_predicted_minus_observed\": 19.94999378864304\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_only\",\n      \"threshold_mJy\": 200.0,\n      \"truncated_brier\": 0.013860560788117142,\n      \"empirical_brier\": 0.012486879045148093,\n      \"truncated_mean_log_score\": -0.055299155803865116,\n      \"empirical_mean_log_score\": -0.0480794612784288,\n      \"truncated_predicted_minus_observed\": 206.69038274515515\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_angular\",\n      \"threshold_mJy\": 100.0,\n      \"truncated_brier\": 0.029213249675394244,\n      \"empirical_brier\": 0.02799364801931698,\n      \"truncated_mean_log_score\": -0.11724903982523817,\n      \"empirical_mean_log_score\": -0.10727453115746637,\n      \"truncated_predicted_minus_observed\": 18.738235953249387\n    },\n    {\n      \"radius_arcsec\": 10,\n      \"model\": \"outer_angular\",\n      \"threshold_mJy\": 200.0,\n      \"truncated_brier\": 0.013821588047794335,\n      \"empirical_brier\": 0.012354451156033988,\n      \"truncated_mean_log_score\": -0.05519894129305062,\n      \"empirical_mean_log_score\": -0.04778822552033404,\n      \"truncated_predicted_minus_observed\": 206.80784240978937\n    }\n  ],\n  \"integrated_diagonalisation_QR_max_relative_ratio_error\": 1.7593628404046741e-15,\n  \"same_marginal_ratios\": {\n    \"0.2\": {\n      \"joint_four_field_amplitudes\": {\n        \"variance\": [\n          1.916414081892263,\n          4.106721129711839,\n          6.735575460338979,\n          3.0459818854358396\n        ],\n        \"sd\": [\n          1.3843460845801034,\n          2.026504658201367,\n          2.5952987227560103,\n          1.7452741576714643\n        ]\n      },\n      \"five_stf_coefficients\": {\n        \"variance\": [\n          6.522851584235635,\n          4.800093310401046,\n          6.504728078989543,\n          9.312108032692219,\n          6.620051286702607\n        ],\n        \"sd\": [\n          2.5539873892084186,\n          2.190911525005299,\n          2.5504368408156166,\n          3.051574680831557,\n          2.572946032605932\n        ]\n      }\n    },\n    \"1.0\": {\n      \"joint_four_field_amplitudes\": {\n        \"variance\": [\n          1.8183229894390547,\n          3.6601262283835885,\n          5.893832047259986,\n          2.77656273973997\n        ],\n        \"sd\": [\n          1.3484520716136168,\n          1.9131456370029931,\n          2.427721575317068,\n          1.6663021153860333\n        ]\n      },\n      \"five_stf_coefficients\": {\n        \"variance\": [\n          5.750499522926944,\n          4.252735449084658,\n          5.731806273862297,\n          8.08783179241166,\n          5.8072800635279\n        ],\n        \"sd\": [\n          2.39801991712474,\n          2.0622161499427403,\n          2.3941191018540193,\n          2.8439113545277146,\n          2.409829882694606\n        ]\n      }\n    }\n  },\n  \"radio_ratios\": {\n    \"independent_to_paired_z_variance_ratio\": 1.880168181110903,\n    \"same_source_z_cross_correlation\": 0.46850278685727886\n  },\n  \"integrated_npz_provenance_present\": false,\n  \"artifact_hashes_unchanged\": {\n    \"RADIO_COUNT_TRUNCATED.json\": \"eaad64b5a53e4563c0d0b73fa5c093849a5f931ad7232b630df67ed4e4f975ac\",\n    \"RADIO_COUNT_SCATTER.json\": \"618886c1a49c554d47c2ee5ab7dea06f0892efc3308a13bfb9c479034ab49be3\",\n    \"INTEGRATED_RESULTS.json\": \"2cf293b3a15c0449a6b93680713c815e44bcdc4e5b97cec62aca4be003f47ea2\",\n    \"CAMB_LINEAR_PV_COMPONENT.json\": \"48197acedeba58c684262061432cacbd91c3690de39f7adf806e9f2ae1f9cddb\",\n    \"CAMB_LINEAR_PV_COMPONENT.npz\": \"5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30\",\n    \"RADIO.json\": \"55143ab5a7d8aa835419134e040322c6612a2fb7d7e9a4cbe638ca472e0f3eac\"\n  },\n  \"source_sha256\": {\n    \"scripts/r165/run_all.py\": \"ae1b4a8eae060bc97c46ca4d62431a039a88cf4f407287d7059f5048325b2c45\",\n    \"scripts/r165/integrate_results.py\": \"b7005cee9a12e6f9d15ff5e971bab9b21ad6ac1a11421b85a92cc3eb6357dcce\"\n  },\n  \"run_manifest\": {\n    \"status\": \"EXECUTED_AND_TESTED\",\n    \"all_jobs_zero\": true,\n    \"source_unchanged_during_run\": true,\n    \"all_preexisting_dirty_preserved\": true\n  },\n  \"seconds\": 5.426343701998121\n}\n✅ Process completed with exit code 0 (runtime: 7.21s)"
+        },
+        {
+          "type": "text",
+          "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "input_guard": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Process started with PID 3783283 (shell: /bin/bash)\nInitial output:\n{\n  \"test\": \"one-byte corruption of scratch NPZ rejected before synthesis\",\n  \"passed\": true,\n  \"expected_component_sha256\": \"5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30\",\n  \"corrupted_scratch_sha256\": \"5639cc63ba06fcce73f771767a087dde94dbe3c5c1d8aab547466e84acabb681\",\n  \"exception_type\": \"ValueError\",\n  \"message\": \"CAMB component NPZ does not match its source JSON identity\",\n  \"make_data_not_called\": true,\n  \"production_component_unchanged\": true,\n  \"production_integrator_unchanged\": true,\n  \"integrator_sha256\": \"6821f37e6678f5b4791ded8242ed91e9b5045bfd0618cb5345f051a91229adb5\",\n  \"temporary_fixture_cleaned\": true\n}\n\n✅ Process 3783283 has finished execution"
+        },
+        {
+          "type": "text",
+          "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "final_identity": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Process started with PID 3786564 (shell: /bin/bash)\nInitial output:\n{\n  \"status\": \"EXECUTED_AND_TESTED\",\n  \"started_utc\": \"2026-12-03T12:20:03.330061+00:00\",\n  \"finished_utc\": \"2026-12-03T12:21:37.374405+00:00\",\n  \"jobs\": [\n    {\n      \"name\": \"calibration\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"pantheon\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"radio\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"planck\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"sdss_parent\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"source_audit\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"camb_component\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"radio_count_scatter\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"radio_count_truncated\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"integration\",\n      \"exit_code\": 0\n    },\n    {\n      \"name\": \"tests\",\n      \"exit_code\": 0\n    }\n  ],\n  \"integrated_inputs_match_current_files\": {\n    \"RADIO.json\": true,\n    \"PANTHEON.json\": true,\n    \"PLANCK.json\": true,\n    \"SDSS_PARENT.json\": true,\n    \"CAMB_LINEAR_PV_COMPONENT.json\": true,\n    \"CALIBRATION.json\": true,\n    \"RADIO_COUNT_SCATTER.json\": true,\n    \"RADIO_COUNT_TRUNCATED.json\": true,\n    \"CAMB_LINEAR_PV_COMPONENT.npz\": true\n  },\n  \"component_json_npz_identity_agrees\": true,\n  \"reviewed_sources_match_final_run_manifest\": {\n    \"scripts/r165/radio_count_scatter.py\": \"c935be8db0ecc4eb4e5461e770583c336272feabe7fab651a479b83f728521b8\",\n    \"scripts/r165/radio_count_truncated.py\": \"a8613e88eff13b7d8c68407040dcd56d6d5dac9e005bb7cd9acc537a393bc428\",\n    \"scripts/r165/integrate_results.py\": \"6821f37e6678f5b4791ded8242ed91e9b5045bfd0618cb5345f051a91229adb5\",\n    \"scripts/r165/run_all.py\": \"ae1b4a8eae060bc97c46ca4d62431a039a88cf4f407287d7059f5048325b2c45\",\n    \"tests/r165/test_radio_count_scatter.py\": \"2fdda911cc4e83516fb2a725c76dda56421011e163fb9ad91e52ca7532a6f752\",\n    \"tests/r165/test_radio_count_truncated.py\": \"e83cdbe877e3fcaf4c85015176cfa9272cbc6eca0720ba6b26d447eaaca29e4c\"\n  },\n  \"integrated_result_sha256\": \"8fd1d1c5db8e11533ccef45c8a5193f52e1d5439c9e85f0942b96e0e2f5918a2\",\n  \"run_manifest_sha256\": \"48a6c1bdc4be5b213aaf15586f61188ded22d8511acb3260d8a22dccc1d2bd33\",\n  \"integrated_matches_manifest\": true,\n  \"source_unchanged_during_run\": true,\n  \"preexisting_dirty_count\": 15,\n  \"all_preexisting_dirty_preserved\": true,\n  \"actual_test_stdout\": \"..................................                                       [100%]\\n34 passed in 2.48s\"\n}\n\n✅ Process 3786564 has finished execution"
+        },
+        {
+          "type": "text",
+          "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "commands": {
+    "target_numerical": "cd /home/cosmosapjw/Dropbox/bianchi/htt_base && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python - <<'PY'\nimport json,time\nimport numpy as np\nimport pytest\nresult=pytest.main(['-q','-p','no:cacheprovider','tests/r165/test_radio_count_scatter.py','tests/r165/test_radio_count_truncated.py'])\nassert result==0\nfrom scripts.r165 import radio_count_truncated as t\nchecks=t.validation_checks()\nfixtures={}\nfor label,y,lo,hi in [('lower_sigma_bound',np.zeros(40),-np.ones(40),np.ones(40)),\n                     ('upper_sigma_bound',np.tile([-2.,2.],20),-5*np.ones(40),5*np.ones(40))]:\n    audit,fit=t.fit_model(np.ones((40,1)),y,lo,hi,time.monotonic()+10)\n    assert audit['accepted'] and audit['sigma_bound_hit'] and fit is not None\n    assert audit['projected_gradient_inf'] <= t.GRADIENT_ACCEPT\n    expected=.01 if label.startswith('lower') else 1.\n    assert np.isclose(audit['sigma'],expected,rtol=1e-10)\n    fixtures[label]={k:audit[k] for k in ['accepted','sigma','sigma_bound_hit','gradient_inf','projected_gradient_inf','optimizer_success']}\naudit,fit=t.fit_model(np.ones((40,1)),np.zeros(40),-np.ones(40),np.ones(40),time.monotonic()-1)\nassert fit is None and not audit['accepted'] and audit['status']=='not_run_budget_limit'\nfixtures['expired_budget']=audit\nprint(json.dumps({'validation':checks,'independent_KKT_and_budget_fixtures':fixtures},indent=2))\nPY",
+    "scatter": "cd /home/cosmosapjw/Dropbox/bianchi/htt_base && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python - <<'PY'\n\"\"\"Read-only bounded actual-data audit of radio count-scatter scoring.\"\"\"\nfrom pathlib import Path\nimport json,hashlib,time\nimport numpy as np\nimport healpy as hp\nfrom scripts.r165 import radio_cross as r,radio_count_scatter as s\nstart=time.monotonic()\nrepo=Path('/home/cosmosapjw/Dropbox/bianchi/htt_base')\nout=repo/'docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203'\npath=out/'RADIO_COUNT_SCATTER.json'\nrecord=json.loads(path.read_text())\ndigest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nbefore=digest(path)\ndata=r.prepare()\nchecks=[];aggregations=[]\nfor radius in (5,10):\n    summary=next(x for x in record['summaries'] if x['radius_arcsec']==radius)\n    folds=[f for f in record['folds'] if f['radius_arcsec']==radius]\n    assert len({f['block'] for f in folds})==len(folds)==summary['blocks']\n    assert sum(f['n_test'] for f in folds)==summary['n']\n    keep=r.get_selection(data,radius,s.VARIANT)\n    assert digest(path)==before\n    assert hashlib.sha256(np.flatnonzero(keep).astype('<i8').tobytes()).hexdigest()==summary['selected_anchor_index_sha256']\n    sky,matrices,_=s.feature_matrices(data,keep)\n    group=hp.vec2pix(4,*data['vec'][keep].T)\n    y=data['Y'][keep,2];flux=data['flux'][keep];slope=data['beta'][keep]\n    ref=flux[:,3]*np.exp(slope*np.log(r.FREQUENCIES_MHZ[1]/r.FREQUENCIES_MHZ[3]))\n    cuts=np.log(np.array(s.THRESHOLDS)[None,:])-np.log(ref)[:,None]\n    actual=(flux[:,1,None]>=np.array(s.THRESHOLDS)[None,:]).astype(float)\n    fold=min(folds,key=lambda f:f['block']);test=group==fold['block'];train=~test\n    errors=[]\n    for m,X in enumerate(matrices):\n        beta=np.linalg.lstsq(X[train],y[train],rcond=None)[0]\n        mu=X[test]@beta;residual=y[train]-X[train]@beta;nt=int(train.sum())\n        for t in range(2):\n            # Direct count implements >= independently of the production sorted survival.\n            raw=np.count_nonzero(residual[:,None]>=(cuts[test,t]-mu)[None,:],axis=0)/nt\n            p=np.clip(raw,1/(nt+2),1-1/(nt+2));z=actual[test,t]\n            metrics={'brier':np.mean((z-p)**2),'mean_log_score':np.mean(z*np.log(p)+(1-z)*np.log1p(-p)),\n                     'predicted_count':p.sum(),'observed_count':int(z.sum())}\n            for key,value in metrics.items():\n                errors.append(abs(value-fold['models'][m]['count_metrics'][t][key]))\n    checks.append({'radius_arcsec':radius,'block':fold['block'],'n_train':int(train.sum()),'n_test':int(test.sum()),\n                   'least_squares_direct_survival_max_abs_metric_error':max(errors)})\n    weights=np.array([f['n_test'] for f in folds],float)\n    for m,model in enumerate(summary['models']):\n        for t,metric in enumerate(model['count_metrics']):\n            rows=[f['models'][m]['count_metrics'][t] for f in folds]\n            for micro,macro in [('brier','macro_mean_block_brier'),('mean_log_score','macro_mean_block_log_score')]:\n                values=np.array([rr[micro] for rr in rows])\n                assert abs(np.average(values,weights=weights)-metric[micro])<1e-14\n                assert abs(values.mean()-metric[macro])<1e-14\n            assert abs(sum(rr['predicted_count'] for rr in rows)-metric['predicted_count'])<1e-8\n            assert sum(rr['observed_count'] for rr in rows)==metric['observed_count']\n            base=summary['models'][0]['count_metrics'][t]\n            aggregations.append({'radius_arcsec':radius,'model':model['model'],'threshold':metric['threshold_mJy'],\n               'micro_delta_brier':metric['delta_brier_vs_outer_only'],'micro_delta_log_score':metric['delta_log_score_vs_outer_only'],\n               'macro_delta_brier':base['macro_mean_block_brier']-metric['macro_mean_block_brier'],\n               'macro_delta_log_score':metric['macro_mean_block_log_score']-base['macro_mean_block_log_score'],\n               'observed_count':metric['observed_count'],'predicted_count':metric['predicted_count']})\nassert digest(path)==before\nmanifest=json.loads((out/'RUN_MANIFEST.json').read_text())\nprint(json.dumps({'audit':'actual radio-scatter held-block/direct-survival and score aggregation',\n    'checks':checks,'all_micro_macro_aggregation_checks_passed':True,'comparisons':aggregations,\n    'source_sha256':{str(p):digest(p) for p in [repo/'scripts/r165/radio_count_scatter.py',repo/'scripts/r165/radio_count_truncated.py',\n        repo/'tests/r165/test_radio_count_scatter.py',repo/'tests/r165/test_radio_count_truncated.py',path]},\n    'artifact_unchanged':True,'seconds':time.monotonic()-start,\n    'run_manifest_observed_status':manifest.get('status','in_progress'),\n    'run_manifest_observed_jobs':[(j['name'],j['exit_code']) for j in manifest['jobs']]},indent=2))\n\nPY",
+    "truncated_integration": "cd /home/cosmosapjw/Dropbox/bianchi/htt_base && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python - <<'PY'\n\"\"\"Read-only final receipt audit: actual truncated predictions and integrated covariance ratios.\"\"\"\nfrom pathlib import Path\nimport json,hashlib,time\nimport numpy as np\nimport healpy as hp\nfrom scipy.linalg import solve_triangular\nfrom scipy.stats import truncnorm\nfrom scripts.r165 import radio_cross as radio, radio_count_scatter as scatter\nfrom scripts.r165.pantheon_cross import make_data\n\nstart=time.monotonic()\nrepo=Path('/home/cosmosapjw/Dropbox/bianchi/htt_base')\nroot=repo/'docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203'\ndigest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nnames=['RADIO_COUNT_TRUNCATED.json','RADIO_COUNT_SCATTER.json','INTEGRATED_RESULTS.json','CAMB_LINEAR_PV_COMPONENT.json','CAMB_LINEAR_PV_COMPONENT.npz','RADIO.json']\nbefore={name:digest(root/name) for name in names}\ntruncated=json.loads((root/names[0]).read_text())\nempirical=json.loads((root/names[1]).read_text())\nintegrated=json.loads((root/names[2]).read_text())\ncomponent=json.loads((root/names[3]).read_text())\nrj=json.loads((root/'RADIO.json').read_text())\nassert digest(root/names[4])==component['component_npz']['sha256']\nfits=[m['fit'] for f in truncated['folds'] for m in f['models']]\nassert len(fits)==500 and all(f['accepted'] and f['optimizer_success'] for f in fits)\nassert all(np.isfinite(f['projected_gradient_inf']) and f['projected_gradient_inf']<=5e-5 for f in fits)\nassert all(s['complete_primary_comparison'] for s in truncated['summaries'])\ndata=radio.prepare();fold_checks=[];family_comparisons=[]\nfor radius in (5,10):\n    summary=next(s for s in truncated['summaries'] if s['radius_arcsec']==radius)\n    base_emp=next(s for s in empirical['summaries'] if s['radius_arcsec']==radius)\n    folds=[f for f in truncated['folds'] if f['radius_arcsec']==radius]\n    assert len(folds)==len({f['block'] for f in folds})==125 and sum(f['n_test'] for f in folds)==summary['n']\n    keep=radio.get_selection(data,radius,scatter.VARIANT)\n    assert hashlib.sha256(np.flatnonzero(keep).astype('<i8').tobytes()).hexdigest()==summary['selected_anchor_index_sha256']\n    _,matrices,_=scatter.feature_matrices(data,keep)\n    flux=data['flux'][keep];slope=data['beta'][keep]\n    ref=flux[:,3]*np.exp(slope*np.log(radio.FREQUENCIES_MHZ[1]/radio.FREQUENCIES_MHZ[3]))\n    lower=np.log(50/ref);upper=np.log(1000/ref)\n    cut=np.log(np.array([100.,200.])[None,:]/ref[:,None])\n    group=hp.vec2pix(4,*data['vec'][keep].T);fold=min(folds,key=lambda f:f['block'])\n    test=group==fold['block'];actual=(flux[test,1,None]>=np.array([100.,200.])[None,:]).astype(float)\n    errors=[]\n    for m in range(2):\n        fit=fold['models'][m]['fit'];mu=matrices[m][test]@np.array(fit['coefficients_original_basis']);sigma=fit['sigma']\n        a=(lower[test]-mu)/sigma;b=(upper[test]-mu)/sigma\n        p=truncnorm.sf(cut[test],a[:,None],b[:,None],loc=mu[:,None],scale=sigma)\n        eps=1/(fold['n_train']+2);p=np.clip(p,eps,1-eps)\n        for j in range(2):\n            metrics={'brier':np.mean((actual[:,j]-p[:,j])**2),\n                     'mean_log_score':np.mean(actual[:,j]*np.log(p[:,j])+(1-actual[:,j])*np.log1p(-p[:,j])),\n                     'predicted_count':float(p[:,j].sum())}\n            errors.extend(abs(value-fold['models'][m]['count_metrics'][j][key]) for key,value in metrics.items())\n    fold_checks.append({'radius_arcsec':radius,'block':fold['block'],'independent_scipy_truncnorm_max_abs_metric_error':max(errors)})\n    weights=np.array([f['n_test'] for f in folds],float)\n    for m,model in enumerate(summary['models']):\n        for j,score in enumerate(model['count_metrics']):\n            ff=[f['models'][m]['count_metrics'][j] for f in folds]\n            for field,macro in [('brier','macro_mean_block_brier'),('mean_log_score','macro_mean_block_log_score')]:\n                values=np.array([f[field] for f in ff])\n                assert abs(np.average(values,weights=weights)-score[field])<1e-14\n                assert abs(values.mean()-score[macro])<1e-14\n            previous=base_emp['models'][m]['count_metrics'][j]\n            family_comparisons.append({'radius_arcsec':radius,'model':model['model'],'threshold_mJy':score['threshold_mJy'],\n                'truncated_brier':score['brier'],'empirical_brier':previous['brier'],\n                'truncated_mean_log_score':score['mean_log_score'],'empirical_mean_log_score':previous['mean_log_score'],\n                'truncated_predicted_minus_observed':score['predicted_count']-score['observed_count']})\n    for filename,rr in [('RADIO_COUNT_TRUNCATED.json',truncated),('RADIO_COUNT_SCATTER.json',empirical)]:\n        expected=next(s for s in rr['summaries'] if s['radius_arcsec']==radius)\n        for model in expected['models']:\n            for j,score in enumerate(model['count_metrics']):\n                actual_row=next(row for row in integrated['radio_count_followups'][filename]['comparisons']\n                                if row['radius_arcsec']==radius and row['model']==model['model'] and row['threshold_mJy']==score['threshold_mJy'])\n                reference=expected['models'][0]['count_metrics'][j]\n                assert np.isclose(actual_row['macro_delta_brier'],reference['macro_mean_block_brier']-score['macro_mean_block_brier'],rtol=0,atol=1e-14)\n                assert np.isclose(actual_row['fractional_brier_reduction'],score['fractional_brier_reduction_vs_outer_only'],rtol=0,atol=1e-14)\npantheon=make_data();L=np.linalg.cholesky(pantheon['cov']);nuisance=pantheon['X_base'];ratios={};errors=[]\nwith np.load(root/'CAMB_LINEAR_PV_COMPONENT.npz',allow_pickle=False) as zz:\n    for cutoff in ('0.2','1.0'):\n        C=zz['magnitude_covariance_kmax'+cutoff];D=np.diag(np.diag(C));ratios[cutoff]={}\n        for name,X in {'joint_four_field_amplitudes':np.column_stack(list(pantheon['templates'].values())),\n                       'five_stf_coefficients':pantheon['D_stf']}.items():\n            full=np.column_stack((nuisance,X));Q,R=np.linalg.qr(solve_triangular(L,full,lower=True),mode='reduced')\n            B=solve_triangular(R,Q.T,lower=False)\n            E=solve_triangular(L.T,B.T,lower=False).T[nuisance.shape[1]:]\n            ratio=np.diag(E@C@E.T)/np.diag(E@D@E.T)\n            saved=np.array(integrated['camb_same_marginal_diagonalisation'][cutoff][name]['full_over_diagonal_variance_ratio'])\n            errors.append(float(np.max(np.abs(ratio-saved)/np.abs(saved))))\n            ratios[cutoff][name]={'variance':ratio.tolist(),'sd':np.sqrt(ratio).tolist()}\nprimary=next(row for row in rj['analyses'] if row['radius_arcsec']==10 and row['variant']=='bright_compact_isolated_outercontrolled' and row['block_nside']==4)\nm,n,d=[row['cov_xyz'][2][2] for row in primary['rows']]\ncross=(m+n-d)/2\nradio_ratios={'independent_to_paired_z_variance_ratio':(m+n)/d,'same_source_z_cross_correlation':cross/np.sqrt(m*n)}\nfor key,val in radio_ratios.items():assert np.isclose(val,integrated['radio'][key],rtol=1e-14)\nafter={name:digest(root/name) for name in names}\nassert before==after\nmanifest=json.loads((root/'RUN_MANIFEST.json').read_text())\nprint(json.dumps({'truncated_fits':{'count':len(fits),'all_accepted':True,'max_projected_gradient':max(f['projected_gradient_inf'] for f in fits),\n          'sigma_bound_hits':sum(f['sigma_bound_hit'] for f in fits),'completion':truncated['completion']},\n    'actual_truncated_fold_checks':fold_checks,'source_and_block_aggregations_passed':True,'absolute_law_comparisons':family_comparisons,\n    'integrated_diagonalisation_QR_max_relative_ratio_error':max(errors),'same_marginal_ratios':ratios,'radio_ratios':radio_ratios,\n    'integrated_npz_provenance_present':'CAMB_LINEAR_PV_COMPONENT.npz' in integrated['input_sha256'],\n    'artifact_hashes_unchanged':before,'source_sha256':{str(p.relative_to(repo)):digest(p) for p in [repo/'scripts/r165/run_all.py',repo/'scripts/r165/integrate_results.py']},\n    'run_manifest':{'status':manifest.get('status'),'all_jobs_zero':all(j['exit_code']==0 for j in manifest['jobs']),\n      'source_unchanged_during_run':manifest.get('source_unchanged_during_run'),\n      'all_preexisting_dirty_preserved':all(manifest.get('preexisting_dirty_preserved',{}).values())},\n    'seconds':time.monotonic()-start},indent=2))\n\nPY",
+    "input_guard": "cd /home/cosmosapjw/Dropbox/bianchi/htt_base && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python - <<'PY'\n\"\"\"Scratch-only corrupted-component fixture; production files remain read-only.\"\"\"\nfrom pathlib import Path\nimport hashlib,json,tempfile\nfrom unittest.mock import patch\nfrom scripts.r165 import integrate_results as integration\nrepo=Path('/home/cosmosapjw/Dropbox/bianchi/htt_base')\nroot=repo/'docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203'\nproduction=root/'CAMB_LINEAR_PV_COMPONENT.npz'\ndigest=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nbefore=digest(production);source_before=digest(integration.__file__)\nnames=['RADIO.json','PANTHEON.json','PLANCK.json','SDSS_PARENT.json','CAMB_LINEAR_PV_COMPONENT.json','CALIBRATION.json','RADIO_COUNT_SCATTER.json','RADIO_COUNT_TRUNCATED.json']\nwith tempfile.TemporaryDirectory(prefix='r165_c9_npz_guard_') as folder:\n    folder=Path(folder)\n    for name in names:(folder/name).write_text('{}')\n    (folder/'CAMB_LINEAR_PV_COMPONENT.json').write_text(json.dumps({'component_npz':{'sha256':before}}))\n    corrupted=bytearray(production.read_bytes())\n    corrupted[len(corrupted)//2]^=1\n    (folder/production.name).write_bytes(corrupted)\n    altered=digest(folder/production.name)\n    assert altered!=before\n    with patch.object(integration,'make_data',side_effect=AssertionError('synthesis reached before input guard')) as spy:\n        try:\n            integration.run(folder)\n        except ValueError as exc:\n            assert str(exc)=='CAMB component NPZ does not match its source JSON identity'\n            message=str(exc)\n        else:\n            raise AssertionError('mutated component was accepted')\n        assert not spy.called\nassert digest(production)==before and digest(integration.__file__)==source_before\nprint(json.dumps({'test':'one-byte corruption of scratch NPZ rejected before synthesis',\n  'passed':True,'expected_component_sha256':before,'corrupted_scratch_sha256':altered,\n  'exception_type':'ValueError','message':message,'make_data_not_called':True,\n  'production_component_unchanged':True,'production_integrator_unchanged':True,\n  'integrator_sha256':source_before,'temporary_fixture_cleaned':not folder.exists()},indent=2))\n\nPY",
+    "final_identity": "cd /home/cosmosapjw/Dropbox/bianchi/htt_base && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nrepo=Path('.').resolve()\nroot=repo/'docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203'\nsha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nm=json.loads((root/'RUN_MANIFEST.json').read_text())\nr={'status':m.get('status','in_progress'),'started_utc':m['started_utc'],'finished_utc':m.get('finished_utc'),\n   'jobs':[{'name':j['name'],'exit_code':j['exit_code']} for j in m['jobs']]}\nif m.get('status')=='EXECUTED_AND_TESTED' and len(m['jobs'])==11:\n    j=json.loads((root/'INTEGRATED_RESULTS.json').read_text())\n    checks={name:sha(root/name)==expected for name,expected in j['input_sha256'].items()}\n    assert 'CAMB_LINEAR_PV_COMPONENT.npz' in checks and all(checks.values())\n    c=json.loads((root/'CAMB_LINEAR_PV_COMPONENT.json').read_text())\n    assert j['input_sha256']['CAMB_LINEAR_PV_COMPONENT.npz']==c['component_npz']['sha256']\n    paths=['scripts/r165/radio_count_scatter.py','scripts/r165/radio_count_truncated.py','scripts/r165/integrate_results.py','scripts/r165/run_all.py','tests/r165/test_radio_count_scatter.py','tests/r165/test_radio_count_truncated.py']\n    sources={p:sha(repo/p) for p in paths}\n    assert all(sources[p]==m['source_hashes'][p] for p in paths)\n    test=next(x for x in m['jobs'] if x['name']=='tests')\n    testlog=root/test['stdout']\n    assert sha(testlog)==test['stdout_sha256']\n    r.update(integrated_inputs_match_current_files=checks,component_json_npz_identity_agrees=True,\n             reviewed_sources_match_final_run_manifest=sources,\n             integrated_result_sha256=sha(root/'INTEGRATED_RESULTS.json'),\n             run_manifest_sha256=sha(root/'RUN_MANIFEST.json'),\n             integrated_matches_manifest=sha(root/'INTEGRATED_RESULTS.json')==m['artifacts']['INTEGRATED_RESULTS.json']['sha256'],\n             source_unchanged_during_run=m['source_unchanged_during_run'],\n             preexisting_dirty_count=len(m.get('preexisting_dirty_preserved',{})),\n             all_preexisting_dirty_preserved=all(m.get('preexisting_dirty_preserved',{}).values()),\n             actual_test_stdout=testlog.read_text().strip())\nprint(json.dumps(r,indent=2))\nPY"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "schema": "htt.r165.claim_provenance/1",
+  "date": "2026-12-03",
+  "scope": "observational data and statistical methodology; no theory manuscript or BASS work",
+  "baseline_commit": "2da8f5a1879fa1eda58fc5e281150c936abd879f",
+  "tier_vocabulary_source": "htt/src/common/bianchi_transfer_adapter.py::ClaimTier",
+  "interpretation": "C0 diagnostic scope throughout; implementation validation does not promote physical inference",
+  "claims": [
+    {
+      "claim_id": "R165-MATH-01",
+      "text": "The canonical-correlation-cap scalar sharp discrepancy envelope is a known result after notation translation to Hanebeck-Horn2003; R165 supplies conditional calibration/implementation, not new-theorem priority.",
+      "owner": "common",
+      "status": "DERIVED",
+      "evidence_type": "citation",
+      "transfer_source": "none",
+      "claim_tier": "C0",
+      "science_status": [
+        "literature-supported",
+        "derived",
+        "numerically checked"
+      ],
+      "evidence": [
+        "LITERATURE_REVIEW.md",
+        "LITERATURE_EQUIVALENCE_CHECK.json",
+        "STATISTICAL_DERIVATION.md"
+      ],
+      "caveats": [
+        "Explicit witness/support-boundary priority is not established.",
+        "Gaussian fixed-known-covariance domination is not automatic for estimated or physically unqualified covariances."
+      ]
+    },
+    {
+      "claim_id": "R165-RADIO-01",
+      "text": "A same-source relative log-flux ICRS-z coefficient0.018297659989 with paired spatial-bootstrap SD0.003510367263 is measured in the fixed26,047-source10arcsec compact/isolated parent.",
+      "owner": "obsstat",
+      "status": "CONDITIONAL",
+      "evidence_type": "artifact",
+      "transfer_source": "empirical_proxy",
+      "claim_tier": "C0",
+      "science_status": [
+        "numerically checked",
+        "implementation-verified",
+        "conditional"
+      ],
+      "evidence": [
+        "RADIO.json",
+        "INDEPENDENT_CORE_REVIEW.md"
+      ],
+      "caveats": [
+        "Relative coefficient in a specified basis, not global gain or absolute instrument attribution.",
+        "RACS-mid/high share flux-standard genealogy with NVSS.",
+        "Spatial bootstrap, full exploratory selection, curvature/variability and residual source selection do not supply a calibrated cosmological null."
+      ]
+    },
+    {
+      "claim_id": "R165-RADIO-02",
+      "text": "Frozen angular predictors have small source-weighted heldout flux/probability gains, while100mJy equal-block scores and deterministic200mJy transport remain unfavorable.",
+      "owner": "obsstat",
+      "status": "CONDITIONAL",
+      "evidence_type": "artifact",
+      "transfer_source": "empirical_proxy",
+      "claim_tier": "C0",
+      "science_status": [
+        "numerically checked",
+        "implementation-verified",
+        "conditional"
+      ],
+      "evidence": [
+        "RADIO_COUNT_SCATTER.json",
+        "RADIO_COUNT_TRUNCATED.json",
+        "RADIO_COUNT_BLOCK_INFLUENCE.json",
+        "INDEPENDENT_FINAL_REVIEW.md"
+      ],
+      "caveats": [
+        "Overlapping training folds are not independent trials.",
+        "No calibrated significance is assigned to score gains.",
+        "All500 truncated fits converged; worse absolute proper scores are residual-law performance findings.",
+        "Truncation normalization and residual family/estimated coefficients changed together; no normalization-only causal claim.",
+        "No full-population count correction."
+      ]
+    },
+    {
+      "claim_id": "R165-PV-01",
+      "text": "Grouped CF4 fixed endpoints improve Pantheon CID/sky conditional predictive scores but not the inner-to-outer radial split; bulk nuisance removes most CID gain and STF lacks stable additional gain.",
+      "owner": "obsstat",
+      "status": "CONDITIONAL",
+      "evidence_type": "artifact",
+      "transfer_source": "empirical_proxy",
+      "claim_tier": "C0",
+      "science_status": [
+        "numerically checked",
+        "implementation-verified",
+        "conditional"
+      ],
+      "evidence": [
+        "PANTHEON.json",
+        "PANTHEON_SOURCE_AUDIT.json",
+        "INDEPENDENT_CORE_REVIEW.md"
+      ],
+      "caveats": [
+        "Full working STAT+SYS covariance retained; no physically qualified PV subtraction.",
+        "302of349 matches are host candidates, not confirmed shared-distance identities.",
+        "Shared reconstruction/calibration genealogy prevents independent confirmation.",
+        "Template scale is not growth rate f_sigma8.",
+        "Summed conditional fold scores are not joint marginal likelihood or Bayes factors."
+      ]
+    },
+    {
+      "claim_id": "R165-CAMB-01",
+      "text": "For the fixed unconditioned linear reference component, equal-marginal off-diagonal correlations raise projected STF component SD by2.19–3.05 relative to its diagonalization at kmax0.2h/Mpc.",
+      "owner": "obsstat",
+      "status": "DIAGNOSTIC_ONLY",
+      "evidence_type": "artifact",
+      "transfer_source": "none",
+      "claim_tier": "C0",
+      "science_status": [
+        "numerically checked",
+        "implementation-verified",
+        "conditional"
+      ],
+      "evidence": [
+        "CAMB_LINEAR_PV_COMPONENT.json",
+        "CAMB_LINEAR_PV_COMPONENT.npz",
+        "INTEGRATED_RESULTS.json",
+        "INDEPENDENT_ADDED_REVIEW.md"
+      ],
+      "caveats": [
+        "Not the actual CF4-conditioned residual covariance or a posterior-error inflation.",
+        "No component addition/subtraction to the released covariance.",
+        "Finite k band and fixed reference cosmology; no observer conditioning or nonlinear validity at kmax1."
+      ]
+    },
+    {
+      "claim_id": "R165-CMB-01",
+      "text": "Aligned Commander-SMICA simulations show strong shared-signal cancellation and conditional heldout global rank1/151.",
+      "owner": "obsstat",
+      "status": "DIAGNOSTIC_ONLY",
+      "evidence_type": "artifact",
+      "transfer_source": "empirical_proxy",
+      "claim_tier": "C0",
+      "science_status": [
+        "numerically checked",
+        "implementation-verified",
+        "conditional"
+      ],
+      "evidence": [
+        "PLANCK.json",
+        "INDEPENDENT_CORE_REVIEW.md"
+      ],
+      "caveats": [
+        "Reference bank contains CMB+noise but not a complete foreground residual law.",
+        "Rank is not a physical p-value.",
+        "All retained output vectors are ell2; L2/3/4/6 denote maximum joint-fit nuisance multipole."
+      ]
+    },
+    {
+      "claim_id": "R165-SDSS-01",
+      "text": "The existing256-parent8-view SDSS design has grand-mean cluster/iid variance ratio0.98349 and ordinary primary parent-heldout data ranks56/129 and101/129; a universal large parent penalty is not supported in these controls.",
+      "owner": "obsstat",
+      "status": "DIAGNOSTIC_ONLY",
+      "evidence_type": "artifact",
+      "transfer_source": "empirical_proxy",
+      "claim_tier": "C0",
+      "science_status": [
+        "numerically checked",
+        "implementation-verified",
+        "conditional"
+      ],
+      "evidence": [
+        "SDSS_PARENT.json",
+        "INDEPENDENT_ADDED_REVIEW.md"
+      ],
+      "caveats": [
+        "Mean design effect is not a covariance degree of freedom or tail effective sample size.",
+        "Parent exchangeability is source-model conditional.",
+        "Repeated64splits reuse the bank and are not independent replications.",
+        "No transport of SDSS null to CF4/Pantheon/DESI."
+      ]
+    },
+    {
+      "claim_id": "R165-INTEGRATION-01",
+      "text": "Dependence effects differ by estimand: paired radio/map differences cancel common terms, coherent PV coefficients can increase uncertainty, and this SDSS mean statistic has near-unity design effect.",
+      "owner": "obsstat",
+      "status": "DIAGNOSTIC_ONLY",
+      "evidence_type": "artifact",
+      "transfer_source": "none",
+      "claim_tier": "C0",
+      "science_status": [
+        "derived",
+        "numerically checked",
+        "implementation-verified"
+      ],
+      "evidence": [
+        "INTEGRATED_RESULTS.json",
+        "INDEPENDENT_FINAL_REVIEW.md"
+      ],
+      "caveats": [
+        "No joint physical likelihood or summed/multiplied p-value.",
+        "No universal independence-correction factor."
+      ]
+    },
+    {
+      "claim_id": "R165-SOFTWARE-01",
+      "text": "The11-job bounded package and34scoped tests execute successfully with preserved pre-existing tracked dirty files and unchanged scientific DAG.",
+      "owner": "common",
+      "status": "VALIDATED",
+      "evidence_type": "test",
+      "transfer_source": "none",
+      "claim_tier": "C0",
+      "science_status": [
+        "implementation-verified"
+      ],
+      "evidence": [
+        "RUN_MANIFEST.json",
+        "run_logs/tests.stdout.log",
+        "INDEPENDENT_FINAL_REVIEW.md"
+      ],
+      "caveats": [
+        "Scoped implementation validation only; no repo-wide PASS or physical-hypothesis PASS.",
+        "Existing optional ABI warnings in CAMB interpreter are preserved in logs."
+      ]
+    }
+  ],
+  "not_established": [
+    "decisive new cosmological discovery",
+    "new general canonical-correlation covariance theorem priority",
+    "absolute radio gain attribution",
+    "universal full-population radio count correction",
+    "independent CF4-Pantheon cosmological confirmation",
+    "qualified actual peculiar-velocity residual covariance",
+    "foreground-complete Planck significance",
+    "Bianchi family identification"
+  ],
+  "revision_rounds": 2,
+  "max_authorized_revision_rounds": 5,
+  "stop_decision": "Freeze both count-model families and all negative results; no further automatic model/threshold search."
+}

@@ -1,0 +1,490 @@
+{
+  "schema": "htt.r165.integration/1",
+  "input_sha256": {
+    "RADIO.json": "d9d140119b2c03524f9e12e1794b5e5774619ad3c24813bb6b0d48c13eae49b7",
+    "PANTHEON.json": "c5e422ffcf01962c2676d9ceed409f0b005b83ee413b1013d671b6fa9fa61fa3",
+    "PLANCK.json": "7ef07c517e77e69a82e429b5b1ccabb995f2b11351b87c27b57fefce9f497566",
+    "SDSS_PARENT.json": "1fbd90af0146e29556a373301b8cdc3c7cd46831347e9105e907847b31b675ef",
+    "CAMB_LINEAR_PV_COMPONENT.json": "dc10046adca9743e5d3edac93845cfa90c3963919c25692490aac51b3b2506d6",
+    "CALIBRATION.json": "da2145b1380b6bd9f1df571bc84d8ac214e5442d4cd245013f8db47c91af3cb5",
+    "RADIO_COUNT_SCATTER.json": "d44e2674c20e46667edb5bcc2acfab9fd81189848d917a4aa49d231afecd3085",
+    "RADIO_COUNT_TRUNCATED.json": "36d68e8d7291005104d29a9bfd8ce743d38e38862ea5d2b98d5f7a023afda0c4",
+    "CAMB_LINEAR_PV_COMPONENT.npz": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30"
+  },
+  "calibration_status": "Each number retains its own explicitly conditional law; no p multiplication, evidence addition, or common cosmological likelihood is supplied.",
+  "radio": {
+    "n": 26047,
+    "paired_z_sd": 0.0035103672631473164,
+    "same_source_z_cross_covariance": 5.4230146826223694e-06,
+    "same_source_z_cross_correlation": 0.46850278685727886,
+    "independent_to_paired_z_variance_ratio": 1.880168181110903,
+    "z_bootstrap_tail_reference_bonferroni": 0.012599370031498424,
+    "wald_bootstrap_tail_reference_bonferroni": 0.012599370031498424,
+    "bootstrap_resolution": 4.999750012499375e-05,
+    "threshold_transport": [
+      {
+        "variant": "bright_compact_isolated_outercontrolled",
+        "n": 26047,
+        "fixed_parent_bright_mark_threshold_mJy": 100.0,
+        "fractional_mse_reduction": [
+          0.020740021477742607,
+          0.006097593595117345,
+          0.004004832670774065
+        ],
+        "marked_count_xyz_before": [
+          0.00296267819170719,
+          0.0013015988730968784,
+          0.0099974613093955
+        ],
+        "marked_count_xyz_after_train_only_angular_correction": [
+          0.0037745279673423973,
+          0.00026714964710029024,
+          -7.53513191647641e-06
+        ]
+      },
+      {
+        "variant": "verybright_compact_isolated_outercontrolled",
+        "n": 11099,
+        "fixed_parent_bright_mark_threshold_mJy": 200.0,
+        "fractional_mse_reduction": [
+          0.024475545194270355,
+          0.006336055357397237,
+          0.003047209317417666
+        ],
+        "marked_count_xyz_before": [
+          -0.004888689845134903,
+          -0.003978706859644543,
+          0.002572711489809125
+        ],
+        "marked_count_xyz_after_train_only_angular_correction": [
+          -0.004677993072047012,
+          -0.006318769119444264,
+          -0.009397819311441754
+        ]
+      }
+    ]
+  },
+  "planck": {
+    "T_L2_independent_to_paired_trace_ratio": 309643.7677246803,
+    "global_rank": [
+      1,
+      151
+    ],
+    "qualification": "shared-sky difference, incomplete foreground law"
+  },
+  "sdss": {
+    "grand_mean_variance_ratio_cluster_to_iid": 0.9834901534435294,
+    "qualification": "mean variance only; not a covariance degree of freedom or tail effective sample size"
+  },
+  "camb_same_marginal_diagonalisation": {
+    "0.2": {
+      "joint_four_field_amplitudes": {
+        "full_component_sd": [
+          0.19875021536027052,
+          0.3198328225435114,
+          0.3449382020209317,
+          0.21712455545661838
+        ],
+        "same_marginal_diagonal_component_sd": [
+          0.14356974572623218,
+          0.1578248642306998,
+          0.13290886285900586,
+          0.12440713368855753
+        ],
+        "full_over_diagonal_sd_ratio": [
+          1.384346084580103,
+          2.026504658201367,
+          2.5952987227560107,
+          1.7452741576714634
+        ],
+        "full_over_diagonal_variance_ratio": [
+          1.9164140818922621,
+          4.106721129711838,
+          6.735575460338979,
+          3.045981885435836
+        ]
+      },
+      "five_stf_coefficients": {
+        "full_component_sd": [
+          0.025586080807288372,
+          0.03016187085917648,
+          0.02006396613451252,
+          0.030471784473255544,
+          0.032284482949948755
+        ],
+        "same_marginal_diagonal_component_sd": [
+          0.01001809206866072,
+          0.013766813727954408,
+          0.00786687433831773,
+          0.009985593557537302,
+          0.012547672022972968
+        ],
+        "full_over_diagonal_sd_ratio": [
+          2.55398738920842,
+          2.190911525005299,
+          2.550436840815617,
+          3.051574680831557,
+          2.5729460326059326
+        ],
+        "full_over_diagonal_variance_ratio": [
+          6.5228515842356405,
+          4.800093310401046,
+          6.504728078989546,
+          9.312108032692219,
+          6.620051286702609
+        ]
+      }
+    },
+    "1.0": {
+      "joint_four_field_amplitudes": {
+        "full_component_sd": [
+          0.21043252783915367,
+          0.32819947519335674,
+          0.35072542197038664,
+          0.22532711489656224
+        ],
+        "same_marginal_diagonal_component_sd": [
+          0.1560548811997011,
+          0.17154965562762495,
+          0.14446690491045328,
+          0.1352258469913547
+        ],
+        "full_over_diagonal_sd_ratio": [
+          1.348452071613616,
+          1.9131456370029938,
+          2.427721575317068,
+          1.666302115386032
+        ],
+        "full_over_diagonal_variance_ratio": [
+          1.8183229894390522,
+          3.6601262283835907,
+          5.893832047259985,
+          2.776562739739965
+        ]
+      },
+      "five_stf_coefficients": {
+        "full_component_sd": [
+          0.026112727140898448,
+          0.03085901404166992,
+          0.02047209984273505,
+          0.030867706800839237,
+          0.032867295545299643
+        ],
+        "same_marginal_diagonal_component_sd": [
+          0.0108892870131821,
+          0.01496400561237325,
+          0.008550994738265665,
+          0.010853962361272477,
+          0.013638844709049887
+        ],
+        "full_over_diagonal_sd_ratio": [
+          2.39801991712474,
+          2.0622161499427403,
+          2.3941191018540207,
+          2.843911354527714,
+          2.4098298826946065
+        ],
+        "full_over_diagonal_variance_ratio": [
+          5.750499522926945,
+          4.252735449084659,
+          5.7318062738623015,
+          8.087831792411658,
+          5.807280063527901
+        ]
+      }
+    }
+  },
+  "radio_count_followups": {
+    "RADIO_COUNT_SCATTER.json": {
+      "completion": null,
+      "scope": "Source-selected conditional predictive scores; pooled residual law is approximate. No physical tail probability.",
+      "comparisons": [
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_only",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 11074,
+          "predicted_count": 11203.984308599167,
+          "predicted_minus_observed_count": 129.98430859916698
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_only",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 3985,
+          "predicted_count": 4076.4476897462123,
+          "predicted_minus_observed_count": 91.44768974621229
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_angular",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0030789672699219617,
+          "delta_log_score": 0.0001770545885112912,
+          "macro_delta_brier": -0.0002394908076422432,
+          "macro_delta_log_score": -0.0006527383059744957,
+          "observed_count": 11074,
+          "predicted_count": 11202.516087025073,
+          "predicted_minus_observed_count": 128.51608702507292
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_angular",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.010231551960310115,
+          "delta_log_score": 0.0002788378411989201,
+          "macro_delta_brier": 0.00040772954359845,
+          "macro_delta_log_score": 0.0010764060211993984,
+          "observed_count": 3985,
+          "predicted_count": 4078.5187213735035,
+          "predicted_minus_observed_count": 93.51872137350347
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_angular_brightness_interaction",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0030339189050087034,
+          "delta_log_score": 0.00017203454935615925,
+          "macro_delta_brier": -0.00024008439477757673,
+          "macro_delta_log_score": -0.0006408602824493626,
+          "observed_count": 11074,
+          "predicted_count": 11202.400879977979,
+          "predicted_minus_observed_count": 128.40087997797855
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_angular_brightness_interaction",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.009874171688656008,
+          "delta_log_score": 0.00026536651224952357,
+          "macro_delta_brier": 0.00040654817848023543,
+          "macro_delta_log_score": 0.00108039927951252,
+          "observed_count": 3985,
+          "predicted_count": 4078.605534352379,
+          "predicted_minus_observed_count": 93.60553435237898
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_only",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 11099,
+          "predicted_count": 11230.207643320888,
+          "predicted_minus_observed_count": 131.20764332088766
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_only",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 3995,
+          "predicted_count": 4084.8448243719977,
+          "predicted_minus_observed_count": 89.84482437199767
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_angular",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0031040651188185553,
+          "delta_log_score": 0.00018094711388579043,
+          "macro_delta_brier": -0.0002480298052784588,
+          "macro_delta_log_score": -0.0006739678795361914,
+          "observed_count": 11099,
+          "predicted_count": 11228.748247270421,
+          "predicted_minus_observed_count": 129.74824727042142
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_angular",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.01060536332860218,
+          "delta_log_score": 0.00029123575809475444,
+          "macro_delta_brier": 0.0004100213413992509,
+          "macro_delta_log_score": 0.0010844721411469027,
+          "observed_count": 3995,
+          "predicted_count": 4087.0874182125976,
+          "predicted_minus_observed_count": 92.08741821259764
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_angular_brightness_interaction",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.003075177345849056,
+          "delta_log_score": 0.0001748464984205611,
+          "macro_delta_brier": -0.00024920222928814795,
+          "macro_delta_log_score": -0.0006649439053483253,
+          "observed_count": 11099,
+          "predicted_count": 11228.6036747637,
+          "predicted_minus_observed_count": 129.60367476370084
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_angular_brightness_interaction",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.01020846716954349,
+          "delta_log_score": 0.00027573630683217637,
+          "macro_delta_brier": 0.0004081057557631315,
+          "macro_delta_log_score": 0.0010881913758610043,
+          "observed_count": 3995,
+          "predicted_count": 4087.132755108891,
+          "predicted_minus_observed_count": 92.13275510889116
+        }
+      ],
+      "uncertainty": "paired spatial heldout point scores; no independent-fold significance assigned"
+    },
+    "RADIO_COUNT_TRUNCATED.json": {
+      "completion": {
+        "seconds": 41.02420368300227,
+        "complete_primary_comparisons": [
+          true,
+          true
+        ],
+        "total_accepted_fits": 500,
+        "total_failed_fits": 0,
+        "no_model_extension": true
+      },
+      "scope": "Other matching, compactness, isolation, and four-catalogue selection remain conditioned on; constant Gaussian residual shape is a limitation; no cosmological p-value.",
+      "comparisons": [
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_only",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 11074,
+          "predicted_count": 11092.37714306837,
+          "predicted_minus_observed_count": 18.37714306837006
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_only",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 3985,
+          "predicted_count": 4193.094810632054,
+          "predicted_minus_observed_count": 208.09481063205385
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_angular",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0021256863308325435,
+          "delta_log_score": 0.00016388516811223497,
+          "macro_delta_brier": -8.717873343019877e-05,
+          "macro_delta_log_score": -0.0005266041870039817,
+          "observed_count": 11074,
+          "predicted_count": 11091.121114202226,
+          "predicted_minus_observed_count": 17.121114202225726
+        },
+        {
+          "radius_arcsec": 5,
+          "n": 25962,
+          "model": "outer_angular",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.002668117565889583,
+          "delta_log_score": 9.520690277670107e-05,
+          "macro_delta_brier": 0.0002732051046427809,
+          "macro_delta_log_score": 0.0006619547753524552,
+          "observed_count": 3985,
+          "predicted_count": 4193.107741578291,
+          "predicted_minus_observed_count": 208.1077415782911
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_only",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 11099,
+          "predicted_count": 11118.949993788643,
+          "predicted_minus_observed_count": 19.94999378864304
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_only",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.0,
+          "delta_log_score": 0.0,
+          "macro_delta_brier": 0.0,
+          "macro_delta_log_score": 0.0,
+          "observed_count": 3995,
+          "predicted_count": 4201.690382745155,
+          "predicted_minus_observed_count": 206.69038274515515
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_angular",
+          "threshold_mJy": 100.0,
+          "fractional_brier_reduction": 0.002198972851698011,
+          "delta_log_score": 0.00016958715638779043,
+          "macro_delta_brier": -9.243624654342586e-05,
+          "macro_delta_log_score": -0.000549373468374359,
+          "observed_count": 11099,
+          "predicted_count": 11117.73823595325,
+          "predicted_minus_observed_count": 18.738235953249387
+        },
+        {
+          "radius_arcsec": 10,
+          "n": 26047,
+          "model": "outer_angular",
+          "threshold_mJy": 200.0,
+          "fractional_brier_reduction": 0.002811772259331602,
+          "delta_log_score": 0.00010021451081449612,
+          "macro_delta_brier": 0.0002759846234414477,
+          "macro_delta_log_score": 0.000670031701938377,
+          "observed_count": 3995,
+          "predicted_count": 4201.807842409789,
+          "predicted_minus_observed_count": 206.80784240978937
+        }
+      ],
+      "uncertainty": "paired spatial heldout point scores; no independent-fold significance assigned"
+    }
+  },
+  "conclusion": "The effect of discarding dependence is estimand-specific: paired differences cancel common contributions, whereas correlated velocity fields can enlarge the variance of coherent low-order coefficients. Parent sharing can have a small measured effect in a particular SDSS mean statistic. No universal independence correction follows.",
+  "limitations": [
+    "Radio relative transfer is source/selection-conditioned and does not identify absolute gain.",
+    "CF4/Pantheon share reconstruction/calibration lineage; no-SNIa evaluation rows do not remove it.",
+    "CAMB is an unconditional finite-band reference component, not CF4-conditioned residual covariance or a fit.",
+    "Planck ranks describe a CMB+noise reference lacking a complete foreground law.",
+    "Independent-parent SDSS mock exchangeability remains a source-model assumption."
+  ]
+}

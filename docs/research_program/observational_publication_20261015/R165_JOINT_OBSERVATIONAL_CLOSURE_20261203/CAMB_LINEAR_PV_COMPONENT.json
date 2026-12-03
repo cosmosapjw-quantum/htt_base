@@ -1,0 +1,821 @@
+{
+  "schema": "htt.r165.linear_pv_component/1",
+  "status": "conditional_model_component_only",
+  "n_rows": 411,
+  "n_cids": 349,
+  "reference_cosmology": {
+    "H0": 70.0,
+    "Omega_m": 0.3,
+    "ombh2": 0.0245,
+    "omch2": 0.1225,
+    "mnu": 0.0,
+    "nnu": 3.044,
+    "As": 2.1e-09,
+    "ns": 0.965,
+    "Omega_k": 0.0,
+    "tau": 0.06,
+    "TCMB": 2.7255
+  },
+  "camb_version": "2.0.5",
+  "camb_module": "/home/cosmosapjw/.local/lib/python3.12/site-packages/camb/__init__.py",
+  "camb_parameters_repr": "camb.model.CAMBparams.dict({'WantCls': False, 'WantTransfer': True, 'WantScalars': True, 'WantTensors': False, 'WantVectors': False, 'WantDerivedParameters': True, 'Want_cl_2D_array': True, 'Want_CMB': True, 'Want_CMB_lensing': True, 'DoLensing': True, 'NonLinear': 'NonLinear_none', 'Transfer': camb.model.TransferParams.dict({'high_precision': True, 'accurate_massive_neutrinos': False, 'kmax': 1.0, 'k_per_logint': 0, 'PK_num_redshifts': 65, 'PK_redshifts': [0.11, 0.10828125, 0.1065625, 0.10484375, 0.103125, 0.10140625, 0.0996875, 0.09796875000000001, 0.09625, 0.09453125, 0.0928125, 0.09109375, 0.089375, 0.08765625, 0.0859375, 0.08421875, 0.0825, 0.08078125, 0.0790625, 0.07734375, 0.075625, 0.07390625, 0.0721875, 0.07046875, 0.06875, 0.06703125, 0.0653125, 0.06359375, 0.061875, 0.06015625, 0.0584375, 0.05671875, 0.055, 0.05328125, 0.0515625, 0.04984375, 0.048125, 0.04640625, 0.0446875, 0.04296875, 0.04125, 0.03953125, 0.0378125, 0.03609375, 0.034375, 0.03265625, 0.0309375, 0.02921875, 0.0275, 0.02578125, 0.0240625, 0.02234375, 0.020625, 0.01890625, 0.0171875, 0.01546875, 0.01375, 0.01203125, 0.0103125, 0.00859375, 0.006875, 0.00515625, 0.0034375, 0.00171875, 0.0]}), 'want_zstar': False, 'want_zdrag': False, 'min_l': 2, 'max_l': 2500, 'max_l_tensor': 600, 'lens_output_margin': 200, 'max_eta_k': 6250.0, 'max_eta_k_tensor': 1200.0, 'ombh2': 0.0245, 'omch2': 0.1225, 'omk': 0.0, 'omnuh2': 0.0, 'H0': 70.0, 'TCMB': 2.7255, 'YHe': 0.24652345623066468, 'num_nu_massless': 3.044, 'num_nu_massive': 0, 'nu_mass_eigenstates': 0, 'share_delta_neff': False, 'nu_mass_degeneracies': [], 'nu_mass_fractions': [], 'nu_mass_numbers': [], 'InitPower': camb.initialpower.InitialPowerLaw.dict({'tensor_parameterization': 'tensor_param_rpivot', 'ns': 0.965, 'nrun': 0.0, 'nrunrun': 0.0, 'nt': 0.0, 'ntrun': 0.0, 'r': 0.0, 'pivot_scalar': 0.05, 'pivot_tensor': 0.05, 'As': 2.1e-09, 'At': 1.0}), 'Recomb': camb.recombination.Recfast.dict({'min_a_evolve_Tm': 0.0011098779505118728, 'RECFAST_fudge': 1.125, 'RECFAST_fudge_He': 0.8472367977, 'RECFAST_Hswitch': True, 'RECFAST_He_rate_correction': True, 'AGauss1': -0.1395272483, 'AGauss2': 0.0729891952, 'zGauss1': 7.2813061282, 'zGauss2': 6.7667038679, 'wGauss1': 0.163896641, 'wGauss2': 0.2785834127, 'Nz': 2046, 'use_rosenbrock': True, 'rosenbrock_handoff_xH': 0.976, 'rosenbrock_tol': 0.0003}), 'Reion': camb.reionization.TanhReionization.dict({'Reionization': True, 'include_heating': False, 'reion_temperature': 10000.0, 'use_optical_depth': True, 'redshift': 10.0, 'optical_depth': 0.06, 'fraction': -1.0, 'include_helium_fullreion': True, 'helium_redshift': 3.5, 'helium_delta_redshift': 0.4, 'helium_redshiftstart': 5.5, 'tau_solve_accuracy_boost': 1.0, 'timestep_boost': 1.0, 'max_redshift': 50.0, 'delta_redshift': 0.5}), 'DarkEnergy': camb.dark_energy.DarkEnergyFluid.dict({'w': -1.0, 'wa': 0.0, 'cs2': 1.0, 'use_tabulated_w': False}), 'NonLinearModel': camb.nonlinear.Halofit.dict({'Min_kh_nonlinear': 0.005, 'halofit_version': 'mead2020', 'HMCode_A_baryon': 3.13, 'HMCode_eta_baryon': 0.603, 'HMCode_logT_AGN': 7.8, 'HMCode_wiggle_max_fnu': 0.01}), 'Accuracy': camb.model.AccuracyParams.dict({'AccuracyBoost': 1.0, 'lSampleBoost': 1.0, 'lAccuracyBoost': 1.0, 'AccuratePolarization': True, 'AccurateBB': False, 'AccurateReionization': True, 'TimeStepBoost': 1.0, 'BackgroundTimeStepBoost': 1.0, 'TimeSwitchBoost': 1.0, 'IntTolBoost': 1.0, 'SourcekAccuracyBoost': 1.0, 'IntkAccuracyBoost': 1.0, 'TransferkBoost': 1.0, 'NonFlatIntAccuracyBoost': 1.0, 'BessIntBoost': 1.0, 'LensingBoost': 1.0, 'NonlinSourceBoost': 1.0, 'BesselBoost': 1.0, 'LimberBoost': 1.0, 'SourceLimberBoost': 1.0, 'KmaxBoost': 1.0, 'neutrino_q_boost': 1.0}), 'SourceTerms': camb.model.SourceTermParams.dict({'limber_windows': False, 'limber_phi_lmin': 100, 'counts_density': True, 'counts_redshift': True, 'counts_lensing': False, 'counts_velocity': True, 'counts_radial': False, 'counts_timedelay': True, 'counts_ISW': True, 'counts_potential': True, 'counts_evolve': False, 'line_phot_dipole': False, 'line_phot_quadrupole': False, 'line_basic': True, 'line_distortions': True, 'line_extra': False, 'line_reionization': False, 'use_21cm_mK': True}), 'z_outputs': [], 'scalar_initial_condition': 'initial_adiabatic', 'InitialConditionVector': [], 'OutputNormalization': 1, 'Alens': 1.0, 'MassiveNuMethod': 'Nu_best', 'DoLateRadTruncation': True, 'Evolve_baryon_cs': False, 'Evolve_delta_xe': False, 'Evolve_delta_Ts': False, 'Do21cm': False, 'transfer_21cm_cl': False, 'Log_lvalues': False, 'use_cl_spline_template': True, 'min_l_logl_sampling': 5000, 'SourceWindows': [], 'CustomSources': camb.model.CustomSources.dict({'num_custom_sources': 0, 'c_source_func': None, 'custom_source_ell_scales': []})})",
+  "installed_camb_binary_identity": [
+    {
+      "path": "/home/cosmosapjw/.local/lib/python3.12/site-packages/camb/camblib.so",
+      "bytes": 1856089,
+      "sha256": "f6e0cfb59f919ad166e801306096a723d61c6e6b73a3e1135dd2a2096f5bffcf"
+    }
+  ],
+  "numpy": "2.4.2",
+  "scipy": "1.17.0",
+  "python": "3.12.3",
+  "python_executable": "/usr/bin/python3",
+  "thread_limit": 2,
+  "sigma8_z0": 0.8264050134803574,
+  "fsigma8_z0": 0.42376551250751615,
+  "growth_definition": "fD(z)=CAMB fsigma8(z)/sigma8(0); massless-neutrino reference model",
+  "power_interpolator_support_h_Mpc": [
+    7.142857066355646e-05,
+    1.4999998807907104
+  ],
+  "power_lower_integration_limit_policy": "max(1e-5, actual CAMB interpolator kmin); no evaluation outside supported k domain",
+  "units": {
+    "k": "h/Mpc",
+    "P0": "(Mpc/h)^3",
+    "positions": "Mpc/h",
+    "q": "a H fD / h",
+    "covariance": "(km/s)^2"
+  },
+  "position_convention": "flat Om=.3 radiation-free comoving(zCMB), matching existing row-position convention",
+  "camb_distance_max_relative_difference_from_fixed_position": 8.757867773545591e-06,
+  "model_boundary": "Unconditioned linear LCDM radial-velocity covariance on fixed positions. Not total noise, not cross covariance with reconstructed fields, not residual covariance conditional on CF4, and not a calibrated detection.",
+  "covariance_policy": "Released full covariance retained only as fixed GLS weights. No subtraction, replacement, or addition of this component.",
+  "magnitude_transport": "Derivative of fixed-zHEL-prefactor endpoint used in R165; -5/ln(10)*(1+z)/(H_flat(z)*chi_Mpc).",
+  "source": {
+    "data_path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES.dat",
+    "data_sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+    "covariance_path": "/mnt/extdrive/workdir/raw/pantheonplus_release_c447f0f_20261110/Pantheon+SH0ES_STAT+SYS.cov",
+    "covariance_sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+    "field_provenance": {
+      "cf4_128": {
+        "path": "/mnt/extdrive/workdir/raw/2M++/CF4_new_128-z008_velocity.fits",
+        "sha256": "4cd0cc0404ae949fe27297d3b167bfce57ded8539102706d8d92c699f19563d6",
+        "bytes": 25171200
+      },
+      "cf4_gp64": {
+        "path": "/mnt/extdrive/htt_downloads/htt_r164/cosmicflows_ip2i/CF4gp_new_64-z008_velocity.fits",
+        "sha256": "f51e2687fb4cb25ef3dbbacb9209f105daca7e516faf0f76c7ffb63804c88c5f",
+        "bytes": 3150720
+      },
+      "cf4pp": {
+        "path": "/mnt/extdrive/workdir/raw/CF4pp_IP2I_20261013/new_CF4pp_mean_std_grids.npz",
+        "sha256": "b2c8c695c522c286d330a81774334829a2f8b92544990c6978cd8b0d4d43bf3f",
+        "bytes": 167773886
+      }
+    },
+    "module_path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r165/linear_pv_component.py",
+    "module_sha256": "5a694f77bf786247668c4012b2970a0f66eb9ff8f5dd360f59c171cde8da5dce",
+    "pantheon_cross_path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/scripts/r165/pantheon_cross.py",
+    "pantheon_cross_sha256": "c72178752d15dec8b3fb51b5083a7c56ae600f5ed8453011a15ae6d09dcdf360"
+  },
+  "template_order": [
+    "released_zHD",
+    "cf4_128",
+    "cf4_gp64",
+    "cf4pp"
+  ],
+  "cutoffs": {
+    "0.2": {
+      "checks": {
+        "k_min_h_Mpc": 7.142857066355646e-05,
+        "k_max_h_Mpc": 0.2,
+        "k_nodes": 4353,
+        "radial_nodes": 4419,
+        "maximum_separation_Mpc_h": 552.2022902210288,
+        "actual_radial_step_Mpc_h": 0.1249892010459549,
+        "I0_zero_Mpc_h_squared": 1763.0060309584849,
+        "I2_zero": 0.0,
+        "interpolation_probe_max_abs_error_over_I0zero": 3.898742311682291e-12,
+        "zero_separation_diagonal_max_relative_error": 5.541651894874914e-16,
+        "minimum_eigenvalue_km2_s2": -1.4011385265573435e-10,
+        "maximum_eigenvalue_km2_s2": 4827324.466330804,
+        "min_eigenvalue_over_max": -2.9025157441350395e-17,
+        "psd_roundoff_tolerance_relative": 1e-09,
+        "psd_within_numerical_tolerance": true,
+        "coarse_to_fine_relative_frobenius_change": 2.5483172001885777e-05,
+        "coarse_to_fine_max_diagonal_relative_change": 4.864384632407868e-06
+      },
+      "velocity_sd_kms_range": [
+        280.4900807055836,
+        282.04049559653726
+      ],
+      "median_velocity_sd_kms": 280.80030490335986,
+      "magnitude_sd_range": [
+        0.02200165659404477,
+        0.06222823624502246,
+        0.09307392643643657
+      ],
+      "offdiagonal_correlation_quantiles": [
+        -0.05943351134596598,
+        -0.023006119599350172,
+        0.03753750341804426,
+        0.08167904959187308,
+        0.2931645942934875,
+        0.6930864158910005,
+        1.0000000000000002
+      ],
+      "correlation_effective_rank_trace2_over_frobenius2": 26.744452086190975,
+      "coefficient_projections": {
+        "joint_four_field_amplitudes": {
+          "linear_lss": {
+            "component_covariance": [
+              [
+                0.03950164810575397,
+                -0.0017662797273475667,
+                0.00471114722112991,
+                -0.003062833498799586
+              ],
+              [
+                -0.0017662797273475552,
+                0.10229303437614812,
+                -0.05819141539446529,
+                -0.05008278387041268
+              ],
+              [
+                0.004711147221129907,
+                -0.05819141539446536,
+                0.11898236321343295,
+                -0.00548273229238907
+              ],
+              [
+                -0.003062833498799588,
+                -0.050082783870412664,
+                -0.005482732292389072,
+                0.047143072582233825
+              ]
+            ],
+            "component_sd": [
+              0.19875021536027065,
+              0.31983282254350964,
+              0.3449382020209315,
+              0.21712455545661763
+            ],
+            "released_working_covariance": [
+              [
+                0.09764917121464822,
+                -0.003981584730948932,
+                -0.020334831383829955,
+                -0.00529024316644683
+              ],
+              [
+                -0.00398158473094889,
+                0.13019309075764823,
+                -0.04060699424593754,
+                -0.09036632938676441
+              ],
+              [
+                -0.02033483138382994,
+                -0.04060699424593703,
+                0.0823124360453135,
+                2.214391453535186e-06
+              ],
+              [
+                -0.0052902431664467965,
+                -0.09036632938676475,
+                2.214391454005115e-06,
+                0.08386813844092197
+              ]
+            ],
+            "released_working_sd": [
+              0.3124886737381824,
+              0.3608227968929461,
+              0.28690143960132636,
+              0.2895999627778325
+            ],
+            "full_design_gram_condition_number": 1225.0173384549023
+          },
+          "independent_diagonal250_benchmark": {
+            "component_covariance": [
+              [
+                0.01634101763334278,
+                -0.0008168553676452047,
+                -0.0022308005711904454,
+                -0.0008604947585568747
+              ],
+              [
+                -0.0008168553676452047,
+                0.019736277408332017,
+                -0.007131934640934439,
+                -0.013381180195301412
+              ],
+              [
+                -0.002230800571190445,
+                -0.007131934640934439,
+                0.014004399420087299,
+                0.00026774895795297595
+              ],
+              [
+                -0.0008604947585568747,
+                -0.013381180195301412,
+                0.0002677489579529761,
+                0.01226293820984186
+              ]
+            ],
+            "component_sd": [
+              0.1278319898669452,
+              0.14048586195177085,
+              0.11834018514472291,
+              0.11073815155510706
+            ],
+            "released_working_covariance": [
+              [
+                0.09764917121464822,
+                -0.003981584730948932,
+                -0.020334831383829955,
+                -0.00529024316644683
+              ],
+              [
+                -0.00398158473094889,
+                0.13019309075764823,
+                -0.04060699424593754,
+                -0.09036632938676441
+              ],
+              [
+                -0.02033483138382994,
+                -0.04060699424593703,
+                0.0823124360453135,
+                2.214391453535186e-06
+              ],
+              [
+                -0.0052902431664467965,
+                -0.09036632938676475,
+                2.214391454005115e-06,
+                0.08386813844092197
+              ]
+            ],
+            "released_working_sd": [
+              0.3124886737381824,
+              0.3608227968929461,
+              0.28690143960132636,
+              0.2895999627778325
+            ],
+            "full_design_gram_condition_number": 1225.0173384549023
+          }
+        },
+        "five_stf_coefficients": {
+          "linear_lss": {
+            "component_covariance": [
+              [
+                0.0006546475310770896,
+                0.0001420958282599482,
+                4.012553146300047e-05,
+                4.695013613358196e-05,
+                -0.00019525843748340364
+              ],
+              [
+                0.0001420958282599481,
+                0.0009097384537256384,
+                4.740258035807889e-06,
+                2.670512173280792e-05,
+                -2.8201003518521137e-05
+              ],
+              [
+                4.012553146300046e-05,
+                4.7402580358078675e-06,
+                0.0004025627370468651,
+                -4.647644139189536e-06,
+                1.7550122748407568e-06
+              ],
+              [
+                4.695013613358205e-05,
+                2.6705121732808e-05,
+                -4.647644139189482e-06,
+                0.0009285296489845375,
+                -9.391977046501071e-05
+              ],
+              [
+                -0.00019525843748340372,
+                -2.8201003518521185e-05,
+                1.7550122748407704e-06,
+                -9.391977046501062e-05,
+                0.001042287839345532
+              ]
+            ],
+            "component_sd": [
+              0.025586080807288355,
+              0.030161870859176466,
+              0.020063966134512515,
+              0.03047178447325554,
+              0.032284482949948755
+            ],
+            "released_working_covariance": [
+              [
+                0.0005028994553278331,
+                0.0001525349862566916,
+                2.263098247558726e-05,
+                -3.337664410478156e-05,
+                -0.0001590621571520564
+              ],
+              [
+                0.00015253498625669178,
+                0.000889898980195079,
+                2.9937377659843405e-05,
+                0.00016194408485661134,
+                2.6451831498141504e-05
+              ],
+              [
+                2.2630982475587283e-05,
+                2.993737765984338e-05,
+                0.00032405554715937544,
+                -2.204490669677389e-06,
+                6.290904641160078e-05
+              ],
+              [
+                -3.337664410478152e-05,
+                0.00016194408485661137,
+                -2.2044906696773754e-06,
+                0.0005139925043177574,
+                -2.5602401929166968e-05
+              ],
+              [
+                -0.0001590621571520563,
+                2.6451831498141504e-05,
+                6.29090464116008e-05,
+                -2.560240192916694e-05,
+                0.000752803336043905
+              ]
+            ],
+            "released_working_sd": [
+              0.022425419847303486,
+              0.029831174636528797,
+              0.018001542910522292,
+              0.02267140278672137,
+              0.027437261817533923
+            ],
+            "full_design_gram_condition_number": 1427.880730680983
+          },
+          "independent_diagonal250_benchmark": {
+            "component_covariance": [
+              [
+                7.956037338215323e-05,
+                2.6365130407689166e-05,
+                6.819266465742854e-06,
+                1.9123928861047703e-06,
+                -2.5146702610307147e-05
+              ],
+              [
+                2.6365130407689166e-05,
+                0.00015023911747195825,
+                5.008517574229995e-06,
+                2.876192702007522e-05,
+                6.270411830146558e-06
+              ],
+              [
+                6.819266465742852e-06,
+                5.008517574229994e-06,
+                4.904033823003696e-05,
+                -1.3457408202780842e-06,
+                1.0965096452425129e-05
+              ],
+              [
+                1.912392886104771e-06,
+                2.876192702007522e-05,
+                -1.3457408202780838e-06,
+                7.904796634778343e-05,
+                -8.420168790958563e-06
+              ],
+              [
+                -2.514670261030713e-05,
+                6.270411830146561e-06,
+                1.0965096452425126e-05,
+                -8.420168790958572e-06,
+                0.00012481910717920323
+              ]
+            ],
+            "component_sd": [
+              0.008919662178701233,
+              0.012257206756515052,
+              0.0070028807093964526,
+              0.008890892325733308,
+              0.011172247185736773
+            ],
+            "released_working_covariance": [
+              [
+                0.0005028994553278331,
+                0.0001525349862566916,
+                2.263098247558726e-05,
+                -3.337664410478156e-05,
+                -0.0001590621571520564
+              ],
+              [
+                0.00015253498625669178,
+                0.000889898980195079,
+                2.9937377659843405e-05,
+                0.00016194408485661134,
+                2.6451831498141504e-05
+              ],
+              [
+                2.2630982475587283e-05,
+                2.993737765984338e-05,
+                0.00032405554715937544,
+                -2.204490669677389e-06,
+                6.290904641160078e-05
+              ],
+              [
+                -3.337664410478152e-05,
+                0.00016194408485661137,
+                -2.2044906696773754e-06,
+                0.0005139925043177574,
+                -2.5602401929166968e-05
+              ],
+              [
+                -0.0001590621571520563,
+                2.6451831498141504e-05,
+                6.29090464116008e-05,
+                -2.560240192916694e-05,
+                0.000752803336043905
+              ]
+            ],
+            "released_working_sd": [
+              0.022425419847303486,
+              0.029831174636528797,
+              0.018001542910522292,
+              0.02267140278672137,
+              0.027437261817533923
+            ],
+            "full_design_gram_condition_number": 1427.880730680983
+          }
+        }
+      }
+    },
+    "1.0": {
+      "checks": {
+        "k_min_h_Mpc": 7.142857066355646e-05,
+        "k_max_h_Mpc": 1.0,
+        "k_nodes": 4353,
+        "radial_nodes": 4419,
+        "maximum_separation_Mpc_h": 552.2022902210288,
+        "actual_radial_step_Mpc_h": 0.1249892010459549,
+        "I0_zero_Mpc_h_squared": 2082.968250634696,
+        "I2_zero": 0.0,
+        "interpolation_probe_max_abs_error_over_I0zero": 1.9169800544126898e-11,
+        "zero_separation_diagonal_max_relative_error": 4.69223016637743e-16,
+        "minimum_eigenvalue_km2_s2": -1.4033562411004747e-10,
+        "maximum_eigenvalue_km2_s2": 4851466.837323343,
+        "min_eigenvalue_over_max": -2.892643169905158e-17,
+        "psd_roundoff_tolerance_relative": 1e-09,
+        "psd_within_numerical_tolerance": true,
+        "coarse_to_fine_relative_frobenius_change": 5.4396728020877794e-05,
+        "coarse_to_fine_max_diagonal_relative_change": 1.045061834701773e-05
+      },
+      "velocity_sd_kms_range": [
+        304.8821045185337,
+        306.56734684026475
+      ],
+      "median_velocity_sd_kms": 305.2193064832259,
+      "magnitude_sd_range": [
+        0.02391496821710213,
+        0.0676397382008428,
+        0.1011678362969614
+      ],
+      "offdiagonal_correlation_quantiles": [
+        -0.05056503075081205,
+        -0.01971568166789389,
+        0.031726002345683374,
+        0.06914473847119396,
+        0.24840550517403323,
+        0.5804637759565694,
+        1.0000000000000002
+      ],
+      "correlation_effective_rank_trace2_over_frobenius2": 35.94055530902024,
+      "coefficient_projections": {
+        "joint_four_field_amplitudes": {
+          "linear_lss": {
+            "component_covariance": [
+              [
+                0.04428184877277626,
+                -0.001588035080493406,
+                0.004018379503355495,
+                -0.003623772904972278
+              ],
+              [
+                -0.0015880350804934067,
+                0.10771489551719357,
+                -0.05998590938654649,
+                -0.053903256237912624
+              ],
+              [
+                0.0040183795033554865,
+                -0.059985909386546486,
+                0.12300832161630562,
+                -0.005586559979229046
+              ],
+              [
+                -0.0036237729049722884,
+                -0.05390325623791263,
+                -0.005586559979229069,
+                0.050772308707608224
+              ]
+            ],
+            "component_sd": [
+              0.21043252783915384,
+              0.3281994751933549,
+              0.3507254219703864,
+              0.2253271148965615
+            ],
+            "released_working_covariance": [
+              [
+                0.09764917121464822,
+                -0.003981584730948932,
+                -0.020334831383829955,
+                -0.00529024316644683
+              ],
+              [
+                -0.00398158473094889,
+                0.13019309075764823,
+                -0.04060699424593754,
+                -0.09036632938676441
+              ],
+              [
+                -0.02033483138382994,
+                -0.04060699424593703,
+                0.0823124360453135,
+                2.214391453535186e-06
+              ],
+              [
+                -0.0052902431664467965,
+                -0.09036632938676475,
+                2.214391454005115e-06,
+                0.08386813844092197
+              ]
+            ],
+            "released_working_sd": [
+              0.3124886737381824,
+              0.3608227968929461,
+              0.28690143960132636,
+              0.2895999627778325
+            ],
+            "full_design_gram_condition_number": 1225.0173384549023
+          },
+          "independent_diagonal250_benchmark": {
+            "component_covariance": [
+              [
+                0.01634101763334278,
+                -0.0008168553676452047,
+                -0.0022308005711904454,
+                -0.0008604947585568747
+              ],
+              [
+                -0.0008168553676452047,
+                0.019736277408332017,
+                -0.007131934640934439,
+                -0.013381180195301412
+              ],
+              [
+                -0.002230800571190445,
+                -0.007131934640934439,
+                0.014004399420087299,
+                0.00026774895795297595
+              ],
+              [
+                -0.0008604947585568747,
+                -0.013381180195301412,
+                0.0002677489579529761,
+                0.01226293820984186
+              ]
+            ],
+            "component_sd": [
+              0.1278319898669452,
+              0.14048586195177085,
+              0.11834018514472291,
+              0.11073815155510706
+            ],
+            "released_working_covariance": [
+              [
+                0.09764917121464822,
+                -0.003981584730948932,
+                -0.020334831383829955,
+                -0.00529024316644683
+              ],
+              [
+                -0.00398158473094889,
+                0.13019309075764823,
+                -0.04060699424593754,
+                -0.09036632938676441
+              ],
+              [
+                -0.02033483138382994,
+                -0.04060699424593703,
+                0.0823124360453135,
+                2.214391453535186e-06
+              ],
+              [
+                -0.0052902431664467965,
+                -0.09036632938676475,
+                2.214391454005115e-06,
+                0.08386813844092197
+              ]
+            ],
+            "released_working_sd": [
+              0.3124886737381824,
+              0.3608227968929461,
+              0.28690143960132636,
+              0.2895999627778325
+            ],
+            "full_design_gram_condition_number": 1225.0173384549023
+          }
+        },
+        "five_stf_coefficients": {
+          "linear_lss": {
+            "component_covariance": [
+              [
+                0.0006818745187350138,
+                0.0001516983142590345,
+                4.361524100885755e-05,
+                4.628720913411216e-05,
+                -0.00020474027176058636
+              ],
+              [
+                0.00015169831425903456,
+                0.0009522787476239798,
+                8.170928935088297e-06,
+                3.487895441658184e-05,
+                -2.6914531211185554e-05
+              ],
+              [
+                4.361524100885752e-05,
+                8.170928935088248e-06,
+                0.000419106871970912,
+                -4.226487900297481e-06,
+                4.233295426327666e-06
+              ],
+              [
+                4.628720913411219e-05,
+                3.487895441658197e-05,
+                -4.22648790029743e-06,
+                0.0009528153231425766,
+                -9.428578651302726e-05
+              ],
+              [
+                -0.00020474027176058606,
+                -2.6914531211185432e-05,
+                4.233295426327693e-06,
+                -9.428578651302723e-05,
+                0.0010802591164620736
+              ]
+            ],
+            "component_sd": [
+              0.026112727140898434,
+              0.030859014041669897,
+              0.02047209984273504,
+              0.030867706800839233,
+              0.032867295545299643
+            ],
+            "released_working_covariance": [
+              [
+                0.0005028994553278331,
+                0.0001525349862566916,
+                2.263098247558726e-05,
+                -3.337664410478156e-05,
+                -0.0001590621571520564
+              ],
+              [
+                0.00015253498625669178,
+                0.000889898980195079,
+                2.9937377659843405e-05,
+                0.00016194408485661134,
+                2.6451831498141504e-05
+              ],
+              [
+                2.2630982475587283e-05,
+                2.993737765984338e-05,
+                0.00032405554715937544,
+                -2.204490669677389e-06,
+                6.290904641160078e-05
+              ],
+              [
+                -3.337664410478152e-05,
+                0.00016194408485661137,
+                -2.2044906696773754e-06,
+                0.0005139925043177574,
+                -2.5602401929166968e-05
+              ],
+              [
+                -0.0001590621571520563,
+                2.6451831498141504e-05,
+                6.29090464116008e-05,
+                -2.560240192916694e-05,
+                0.000752803336043905
+              ]
+            ],
+            "released_working_sd": [
+              0.022425419847303486,
+              0.029831174636528797,
+              0.018001542910522292,
+              0.02267140278672137,
+              0.027437261817533923
+            ],
+            "full_design_gram_condition_number": 1427.880730680983
+          },
+          "independent_diagonal250_benchmark": {
+            "component_covariance": [
+              [
+                7.956037338215323e-05,
+                2.6365130407689166e-05,
+                6.819266465742854e-06,
+                1.9123928861047703e-06,
+                -2.5146702610307147e-05
+              ],
+              [
+                2.6365130407689166e-05,
+                0.00015023911747195825,
+                5.008517574229995e-06,
+                2.876192702007522e-05,
+                6.270411830146558e-06
+              ],
+              [
+                6.819266465742852e-06,
+                5.008517574229994e-06,
+                4.904033823003696e-05,
+                -1.3457408202780842e-06,
+                1.0965096452425129e-05
+              ],
+              [
+                1.912392886104771e-06,
+                2.876192702007522e-05,
+                -1.3457408202780838e-06,
+                7.904796634778343e-05,
+                -8.420168790958563e-06
+              ],
+              [
+                -2.514670261030713e-05,
+                6.270411830146561e-06,
+                1.0965096452425126e-05,
+                -8.420168790958572e-06,
+                0.00012481910717920323
+              ]
+            ],
+            "component_sd": [
+              0.008919662178701233,
+              0.012257206756515052,
+              0.0070028807093964526,
+              0.008890892325733308,
+              0.011172247185736773
+            ],
+            "released_working_covariance": [
+              [
+                0.0005028994553278331,
+                0.0001525349862566916,
+                2.263098247558726e-05,
+                -3.337664410478156e-05,
+                -0.0001590621571520564
+              ],
+              [
+                0.00015253498625669178,
+                0.000889898980195079,
+                2.9937377659843405e-05,
+                0.00016194408485661134,
+                2.6451831498141504e-05
+              ],
+              [
+                2.2630982475587283e-05,
+                2.993737765984338e-05,
+                0.00032405554715937544,
+                -2.204490669677389e-06,
+                6.290904641160078e-05
+              ],
+              [
+                -3.337664410478152e-05,
+                0.00016194408485661137,
+                -2.2044906696773754e-06,
+                0.0005139925043177574,
+                -2.5602401929166968e-05
+              ],
+              [
+                -0.0001590621571520563,
+                2.6451831498141504e-05,
+                6.29090464116008e-05,
+                -2.560240192916694e-05,
+                0.000752803336043905
+              ]
+            ],
+            "released_working_sd": [
+              0.022425419847303486,
+              0.029831174636528797,
+              0.018001542910522292,
+              0.02267140278672137,
+              0.027437261817533923
+            ],
+            "full_design_gram_condition_number": 1427.880730680983
+          }
+        }
+      }
+    }
+  },
+  "kcut_component_relative_frobenius_difference": 0.055948880046697534,
+  "component_npz": {
+    "path": "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/CAMB_LINEAR_PV_COMPONENT.npz",
+    "sha256": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30"
+  },
+  "elapsed_seconds": 5.348748389005777
+}

@@ -1,0 +1,299 @@
+{
+  "purpose": "synthetic conditional calibration; no actual catalogue significance",
+  "seed": 20261203,
+  "trials_per_case": 30000,
+  "thread_limit": 1,
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "elapsed_seconds": 1.2110442380071618,
+  "known_covariance_cases": [
+    {
+      "name": "rho_zero_exact",
+      "dimension": 20,
+      "rho": 0.0,
+      "true_K_spectral_norm": 0.0,
+      "true_S_minimum_eigenvalue": 1.5802228345702194,
+      "calibration": "exact_at_this_null",
+      "maximum_q_minus_true_mahalanobis": 6.394884621840902e-14,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 1532,
+          "trials": 30000,
+          "estimated_size": 0.05106666666666667,
+          "size_ci95_clopper_pearson": [
+            0.04860256880449304,
+            0.0536181500674221
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 306,
+          "trials": 30000,
+          "estimated_size": 0.0102,
+          "size_ci95_clopper_pearson": [
+            0.009093958040946105,
+            0.011402369121688492
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ]
+    },
+    {
+      "name": "proportional_least_favorable_exact",
+      "dimension": 20,
+      "rho": 0.6,
+      "true_K_spectral_norm": 0.6,
+      "true_S_minimum_eigenvalue": 5.180000000000003,
+      "calibration": "exact_at_this_null",
+      "maximum_q_minus_true_mahalanobis": 3.197442310920451e-14,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 1537,
+          "trials": 30000,
+          "estimated_size": 0.05123333333333333,
+          "size_ci95_clopper_pearson": [
+            0.04876537681000342,
+            0.05378864177809629
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 305,
+          "trials": 30000,
+          "estimated_size": 0.010166666666666666,
+          "size_ci95_clopper_pearson": [
+            0.009062468602482028,
+            0.0113672013774323
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ]
+    },
+    {
+      "name": "noncommuting_negative_identity",
+      "dimension": 20,
+      "rho": 0.6,
+      "true_K_spectral_norm": 0.6,
+      "true_S_minimum_eigenvalue": 2.4030343649531436,
+      "calibration": "conservative_bound",
+      "maximum_q_minus_true_mahalanobis": -0.032493668644184126,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 1245,
+          "trials": 30000,
+          "estimated_size": 0.0415,
+          "size_ci95_clopper_pearson": [
+            0.03927095692596062,
+            0.04381837161922313
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 228,
+          "trials": 30000,
+          "estimated_size": 0.0076,
+          "size_ci95_clopper_pearson": [
+            0.006648515354945594,
+            0.008648607746914507
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ]
+    },
+    {
+      "name": "noncommuting_rank_one",
+      "dimension": 20,
+      "rho": 0.6,
+      "true_K_spectral_norm": 0.5999999999999998,
+      "true_S_minimum_eigenvalue": 1.5237691467456675,
+      "calibration": "conservative_bound",
+      "maximum_q_minus_true_mahalanobis": -1.3233009010139396,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 5,
+          "trials": 30000,
+          "estimated_size": 0.00016666666666666666,
+          "size_ci95_clopper_pearson": [
+            5.411835661733019e-05,
+            0.0003889011773851189
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 0,
+          "trials": 30000,
+          "estimated_size": 0.0,
+          "size_ci95_clopper_pearson": [
+            0.0,
+            0.00012295508887385758
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ]
+    },
+    {
+      "name": "noncommuting_full_rank_rotated",
+      "dimension": 20,
+      "rho": 0.6,
+      "true_K_spectral_norm": 0.6,
+      "true_S_minimum_eigenvalue": 1.3599407889712158,
+      "calibration": "conservative_bound",
+      "maximum_q_minus_true_mahalanobis": -1.4324309696117772,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 7,
+          "trials": 30000,
+          "estimated_size": 0.00023333333333333333,
+          "size_ci95_clopper_pearson": [
+            9.381708304980697e-05,
+            0.00048069637222780155
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 0,
+          "trials": 30000,
+          "estimated_size": 0.0,
+          "size_ci95_clopper_pearson": [
+            0.0,
+            0.00012295508887385758
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ]
+    },
+    {
+      "name": "noncommuting_positive_identity",
+      "dimension": 20,
+      "rho": 0.6,
+      "true_K_spectral_norm": 0.6,
+      "true_S_minimum_eigenvalue": 0.7243310778534121,
+      "calibration": "conservative_bound",
+      "maximum_q_minus_true_mahalanobis": -2.8438388386711937,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 0,
+          "trials": 30000,
+          "estimated_size": 0.0,
+          "size_ci95_clopper_pearson": [
+            0.0,
+            0.00012295508887385758
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 0,
+          "trials": 30000,
+          "estimated_size": 0.0,
+          "size_ci95_clopper_pearson": [
+            0.0,
+            0.00012295508887385758
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ]
+    }
+  ],
+  "wishart_cases": [
+    {
+      "name": "known_mean",
+      "dimension": 3,
+      "n_simulations": 13,
+      "covariance_df": 12,
+      "mean_variance_inflation": 1.0,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 1517,
+          "trials": 30000,
+          "estimated_size": 0.05056666666666667,
+          "size_ci95_clopper_pearson": [
+            0.048114189129511244,
+            0.05310663063461558
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 311,
+          "trials": 30000,
+          "estimated_size": 0.010366666666666666,
+          "size_ci95_clopper_pearson": [
+            0.009251451448864308,
+            0.011578161845160886
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ],
+      "naive_chi2_size_at_0p05": 0.15503333333333333
+    },
+    {
+      "name": "estimated_independent_mean",
+      "dimension": 3,
+      "n_simulations": 13,
+      "covariance_df": 12,
+      "mean_variance_inflation": 1.0769230769230769,
+      "size": [
+        {
+          "nominal_alpha": 0.05,
+          "rejections": 1528,
+          "trials": 30000,
+          "estimated_size": 0.05093333333333333,
+          "size_ci95_clopper_pearson": [
+            0.04847232770294696,
+            0.05348175140088331
+          ],
+          "gross_overrejection_cut_count": 1647,
+          "gross_overrejection_alarm": false
+        },
+        {
+          "nominal_alpha": 0.01,
+          "rejections": 311,
+          "trials": 30000,
+          "estimated_size": 0.010366666666666666,
+          "size_ci95_clopper_pearson": [
+            0.009251451448864308,
+            0.011578161845160886
+          ],
+          "gross_overrejection_cut_count": 368,
+          "gross_overrejection_alarm": false
+        }
+      ],
+      "naive_chi2_size_at_0p05": 0.17693333333333333
+    }
+  ],
+  "analytic_invalid_reference_actual_sizes_at_nominal_0p05": {
+    "estimated_variance_nu2_then_chi2_1": 0.1890624114684613,
+    "profile_likelihood_variance_0p8_to_3p2_then_chi2_1": 0.1171388994969426,
+    "select_w_equal_d_in_20D_then_chi2_1": 0.9999666906858335,
+    "hartlap_p20_nu30_then_chi2_20": 0.1332735708982483
+  },
+  "scope": "Finite stated null cases validate implementation; the analytic domination proof supplies uniformity."
+}

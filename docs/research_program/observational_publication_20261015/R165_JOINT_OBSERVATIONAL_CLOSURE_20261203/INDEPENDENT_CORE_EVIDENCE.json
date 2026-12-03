@@ -1,0 +1,52 @@
+{
+  "review_date_utc": "2026-12-03",
+  "scope": "R165 four original core modules, read-only independent C9 review",
+  "provenance_tool_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Process started with PID 3675189 (shell: /bin/bash)\nInitial output:\n{\n  \"scripts/r165/calibrated_stats.py\": \"c4e0860768ea9aa74c2362709e8df1fd2b517b53b8fd0e805985533d3033b8f9\",\n  \"scripts/r165/run_calibration_mc.py\": \"a0c04b48a4fe8c881eded5a53a53000590bea3f0f52f9d68d94858cde2c214df\",\n  \"scripts/r165/pantheon_cross.py\": \"c72178752d15dec8b3fb51b5083a7c56ae600f5ed8453011a15ae6d09dcdf360\",\n  \"scripts/r165/radio_cross.py\": \"90d1b2ccd8111cbb0fb0942a2f006c252509e8975d454e56cd0ca94e5db2ebe1\",\n  \"scripts/r165/planck_cross.py\": \"adc650fc323bd87dfc9a898c8a8cfcb77c85baa502a3d593a187631a02db93f2\",\n  \"tests/r165/test_calibrated_stats.py\": \"db55f085619379e3cf8096f76a383eee788bf74c60346a4f1381c1fb6532e73d\",\n  \"tests/r165/test_cross_data.py\": \"b06ed908be278eb5a40e3011989cf7fae15642d011e1776d053bac31466223f6\",\n  \"docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/THEORY_AND_CONTRACT.md\": \"551f8781b252c59c4be796140b5d52c257c62f36e85203209067397d31d1fc51\",\n  \"docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/PANTHEON.json\": \"1687aae7c8ee94b073ba658cf583d3d44d1cc066c440697ffd38679aacde452d\",\n  \"docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO.json\": \"907d44409030e83f3b40c6d9709914cb7625dc6a5e4d4e4f70f0a4a240e46fd5\",\n  \"docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/PLANCK.json\": \"7ef07c517e77e69a82e429b5b1ccabb995f2b11351b87c27b57fefce9f497566\"\n}\n87:   X=np.column_stack((X,d[\"X_dipole\"]));v=np.r_[v,np.full(3,.05**2)]\n90:   e=s.m_b_corr_err_VPEC.to_numpy()\n91:   if covariance_policy==\"subtract_published_error_column_diagonal\":Cov-=np.diag(e*e)\n92:   elif covariance_policy==\"subtract_published_error_column_shared_CID\":Cov-=np.outer(e,e)*(s.CID.to_numpy()[:,None]==s.CID.to_numpy()[None,:])\n99:   models[f\"scaled_{name}\"]=(t,np.column_stack((X,t)),np.r_[v,amp_sigma**2])\n100:   models[f\"fixed_{name}_stf\"]=(t,np.column_stack((X,d[\"D_stf\"])),np.r_[v,np.full(5,stf_sigma**2)])\n113:  YY=proj(Y);TT=proj(np.column_stack(list(T.values())))\n130:            (\"bulk_nuisance\",dict(extra_bulk=True)),(\"subtract_published_error_column_diagonal\",dict(covariance_policy=\"subtract_published_error_column_diagonal\")),\n131:            (\"subtract_published_error_column_shared_CID\",dict(covariance_policy=\"subtract_published_error_column_shared_CID\"))]\n147:  baseline[\"covariance_sensitivity_caveat\"]=\"Subtracting diagonal or CID-shared quoted m_b_corr_err_VPEC is a hypothetical error-column operation; the column can include redshift measurement error (e.g.2005eu). This is not the privately provided reduced covariance used by Stiskalek et al. and not a calibrated physical cross-covariance.\"\ncovariance_sensitivity_caveat \"Subtracting diagonal or CID-shared quoted VPEC is an explicitly assumed alternative, not the privately provided reduced covariance used by Stiskalek et al. and not a calibrated physical cross-covariance.\"\n\n✅ Process 3675189 has finished execution"
+      },
+      {
+        "type": "text",
+        "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "test_tool_result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Process started with PID 3667934 (shell: /bin/bash)\nInitial output:\n.......................                                                  [100%]\n23 passed in 1.70s\n\n✅ Process 3667934 has finished execution"
+        },
+        {
+          "type": "text",
+          "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "radio_independent_tool_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "[Reading 24 new lines (total: 24 lines)]\n\n{\n  \"assertion_tested\": \"actual radio same-row injectivity and independent QR baseline/one heldout block\",\n  \"seconds\": 5.818153783999151,\n  \"results\": {\n    \"bright_compact_isolated_outercontrolled\": {\n      \"n\": 26047,\n      \"all_four_row_indices_unique\": true,\n      \"contrast_formula_maxerror\": 0.0,\n      \"saved_xyz_vs_independent_QR_maxerror\": 1.7694179454963432e-16,\n      \"heldout_first_block_id\": 40,\n      \"heldout_prediction_QR_vs_subtracted_gram_maxerror\": 2.2898349882893854e-16,\n      \"independent_primary_z\": 0.018297659989026265\n    },\n    \"verybright_compact_isolated_outercontrolled\": {\n      \"n\": 11099,\n      \"all_four_row_indices_unique\": true,\n      \"contrast_formula_maxerror\": 0.0,\n      \"saved_xyz_vs_independent_QR_maxerror\": 9.8879238130678e-17,\n      \"heldout_first_block_id\": 40,\n      \"heldout_prediction_QR_vs_subtracted_gram_maxerror\": 1.1796119636642288e-16,\n      \"independent_primary_z\": 0.01584852694303645\n    }\n  }\n}\n✅ Process completed with exit code 0 (runtime: 7.65s)"
+      },
+      {
+        "type": "text",
+        "text": "\n[executed on device: cosmosapjw (edd1b263-56a0-4391-8a2a-677dd00eabf5)]"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "radio_independent_command": "cd /home/cosmosapjw/Dropbox/bianchi/htt_base && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python - <<'PY'\nimport numpy as np,json,healpy as hp,time\nfrom pathlib import Path\nfrom scripts.r165 import radio_cross as r\nstart=time.monotonic();d=r.prepare();out={};saved=json.loads(Path('docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO.json').read_text())\nfor variant in ['bright_compact_isolated_outercontrolled','verybright_compact_isolated_outercontrolled']:\n k=r.get_selection(d,10,variant);X=r.matrix(d,k,'outer');Y=d['Y'][k];coef=np.linalg.lstsq(X,Y,rcond=None)[0]\n old=next(a for a in saved['analyses'] if a['variant']==variant and a['radius_arcsec']==10 and a['block_nside']==4)\n g=hp.vec2pix(4,*d['vec'][k].T);b=np.unique(g)[0];tr=g!=b;te=~tr\n qr=np.linalg.lstsq(X[tr],Y[tr],rcond=None)[0];sub=np.linalg.solve(X.T@X-X[te].T@X[te],X.T@Y-X[te].T@Y[te]);idx=np.column_stack((np.flatnonzero(k),*[d['idx'][key][k] for key in ['low','high','nvss']]))\n out[variant]={'n':int(k.sum()),'all_four_row_indices_unique':bool(all(len(np.unique(idx[:,j]))==len(idx) for j in range(4))),'contrast_formula_maxerror':float(np.max(abs(r.spectral_contrast(d['flux'][k])-Y[:,2]))),'saved_xyz_vs_independent_QR_maxerror':float(np.max(abs(coef[1:4]-np.array([row['xyz'] for row in old['rows']]).T))),'heldout_first_block_id':int(b),'heldout_prediction_QR_vs_subtracted_gram_maxerror':float(np.max(abs(X[te]@qr-X[te]@sub))),'independent_primary_z':float(coef[3,2])}\nprint(json.dumps({'assertion_tested':'actual radio same-row injectivity and independent QR baseline/one heldout block','seconds':time.monotonic()-start,'results':out},indent=2),flush=True)\nPY",
+  "pantheon_audit_script": "independent_pantheon_audit.py",
+  "pantheon_audit_results": "independent_pantheon_audit_results.json"
+}

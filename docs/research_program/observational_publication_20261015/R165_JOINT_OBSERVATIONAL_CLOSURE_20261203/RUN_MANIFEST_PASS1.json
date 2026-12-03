@@ -1,0 +1,274 @@
+{
+  "schema": "htt.r165.execution_receipt/1",
+  "started_utc": "2026-12-03T11:51:15.328062+00:00",
+  "root": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+  "source_commit_before_run": "2da8f5a1879fa1eda58fc5e281150c936abd879f",
+  "branch": "research/r162-frg-observable-closure-20261202",
+  "tracked_dirty_before": [
+    " M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/ACQUISITION_STATUS.json",
+    " M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/MERGED.json",
+    " D legacy/research_supplements_20261123/COMPONENT_INDEX.json",
+    " D legacy/research_supplements_20261123/CONSOLIDATION_DECISIONS.md",
+    " D legacy/research_supplements_20261123/COVERAGE.json",
+    " D legacy/research_supplements_20261123/EXACT_HELPER_PROVENANCE.json",
+    " D legacy/research_supplements_20261123/FILE_CATALOGUE.json.gz",
+    " D legacy/research_supplements_20261123/README.md",
+    " D legacy/research_supplements_20261123/legacy_exact_helpers.py",
+    " D legacy/research_supplements_20261123/research_primitives.py",
+    " D legacy/research_supplements_20261123/response_primitives.py",
+    " M scripts/r100/source_intake.py",
+    " M scripts/r102/acquire_commander_pair.py",
+    " M scripts/r105/commander_ensemble.py",
+    " M tests/obsstat/test_r102_acquire_commander.py"
+  ],
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "python_executable": "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "external_camb_interpreter": "/usr/bin/python3",
+  "bootstrap_draws": 20000,
+  "ordinary_thread_limit": 1,
+  "camb_component_thread_limit": 2,
+  "input_policy": "existing local data and reductions only; no downloads",
+  "source_hashes": {
+    "scripts/r165/run_calibration_mc.py": "a0c04b48a4fe8c881eded5a53a53000590bea3f0f52f9d68d94858cde2c214df",
+    "scripts/r165/planck_cross.py": "adc650fc323bd87dfc9a898c8a8cfcb77c85baa502a3d593a187631a02db93f2",
+    "scripts/r165/calibrated_stats.py": "c4e0860768ea9aa74c2362709e8df1fd2b517b53b8fd0e805985533d3033b8f9",
+    "scripts/r165/run_all.py": "0e79c91b6262e3b302213def1e755bcedf40389df1f42137cbb75b434d22f56c",
+    "scripts/r165/sdss_parent_cross.py": "9d3f604f8088e1613bf266b3394c0595b4230509ca22e7c50fb13be5a7031e04",
+    "scripts/r165/linear_pv_component.py": "f03aff3dc10374cbf738088aaa895e78b06a9dc974610f34563a7ab3ddea1ad1",
+    "scripts/r165/radio_cross.py": "90d1b2ccd8111cbb0fb0942a2f006c252509e8975d454e56cd0ca94e5db2ebe1",
+    "scripts/r165/source_audit.py": "0ab6ab5da2baca63aeee2fe1bdc2dcb42b146c7f90d20a3ee3f07b036d1f311b",
+    "scripts/r165/pantheon_cross.py": "c72178752d15dec8b3fb51b5083a7c56ae600f5ed8453011a15ae6d09dcdf360",
+    "tests/r165/test_sdss_parent_cross.py": "d4bd5eedf811f47db6377d52fad1c0a00e2549261965ce616ed4aecebdbcf1b0",
+    "tests/r165/test_calibrated_stats.py": "db55f085619379e3cf8096f76a383eee788bf74c60346a4f1381c1fb6532e73d",
+    "tests/r165/test_linear_pv_component.py": "d6f6a82f90021d81ae60dd4c106d36a5646db8f384828e7fed5a032991d4233c",
+    "tests/r165/test_cross_data.py": "b06ed908be278eb5a40e3011989cf7fae15642d011e1776d053bac31466223f6",
+    "scripts/cf4_release.py": "ec0b140e8e84898c0d0ea44b4a17795d98e7d88197429ad5d3a4fa88c4f04d59",
+    "scripts/r108/radio_racs_dipole.py": "18f2f4088bb2a086b444d80100709bfb7b3fda65319e4493e41082015c911080",
+    "scripts/r156/component_reduction.py": "8b0a226cc2030b85a1eadc29b42d2c7ec538eefa42781a2cea6821b25fbeaa1b",
+    "scripts/r157/sdss_mocks.py": "a3006186b32b8433777df8454e03f918ea171288c2ee28a09a8eac4f9e366134",
+    "scripts/r157/cf4_input.py": "e1fd086ddd1120458526c0d23bb3ffa63d043826e1c3cec18b664a03b1c131ac",
+    "scripts/r161/cross_covariance.py": "3b05484b05e6cda6981d0e9158e91892b0c2e05ace36a265a972b1979e2fc8c5",
+    "scripts/r161/pantheon_inputs.py": "c43997ae477aa4c2832e708a108ac678c9c54daa6ca3392fda5b5facd09c326a",
+    "scripts/r161/gaussian_response.py": "33e87fdd729741fc806c06653bf3bba1982c01c23f2ba588fe00e9fdd3ab7cf9",
+    "scripts/r162/pantheon_flow.py": "87006946de86f6c772775cb1bd922771aa96968bc1a26066a333a3f97313635b",
+    "scripts/r163/pantheon_window_optics.py": "bf05acf37b9bb146ef39aedae49734a940d8bf9424d68793fbf0963e8bdf75a0",
+    "scripts/r164/cf4_gp_w1tf_manticore.py": "3aa9873f3d8860c80aeb1681c9d81733bbf99b7d02631b1821ea402f86e5280b"
+  },
+  "jobs": [
+    {
+      "name": "calibration",
+      "command": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r165.run_calibration_mc",
+        "--trials",
+        "30000",
+        "--seed",
+        "20261203",
+        "--output",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/CALIBRATION.json"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:51:15.369217+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 2.2211696220037993,
+      "stdout": "run_logs/calibration.stdout.log",
+      "stderr": "run_logs/calibration.stderr.log",
+      "stdout_sha256": "4d7f4dc3c633aae6a2df0f64fa2ca8aba5e1991403a6764be77b45f9adb1fdfd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pantheon",
+      "command": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r165.pantheon_cross",
+        "--output",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/PANTHEON.json"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:51:17.590946+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 6.909394635003991,
+      "stdout": "run_logs/pantheon.stdout.log",
+      "stderr": "run_logs/pantheon.stderr.log",
+      "stdout_sha256": "ced188afb84824cc9c7a0705bbf91e0f43e45e5d574b81bfef2ecdc7f15a13f1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "radio",
+      "command": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r165.radio_cross",
+        "--draws",
+        "20000",
+        "--output",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/RADIO.json"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:51:24.500852+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 23.87274826200155,
+      "stdout": "run_logs/radio.stdout.log",
+      "stderr": "run_logs/radio.stderr.log",
+      "stdout_sha256": "17fc870af43047f79a76b4d7386c7ed888bd4ca0cc5b38dfef11feda5e0f9646",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "planck",
+      "command": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r165.planck_cross",
+        "--output",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/PLANCK.json"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:51:48.374144+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.10644846298964694,
+      "stdout": "run_logs/planck.stdout.log",
+      "stderr": "run_logs/planck.stderr.log",
+      "stdout_sha256": "e037f9a3d1570029fb8a0f8d66be59d7aabecbcd0986a13b8813879b65e514eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sdss_parent",
+      "command": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r165.sdss_parent_cross",
+        "--output",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/SDSS_PARENT.json"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:51:48.481079+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 3.3024115590087604,
+      "stdout": "run_logs/sdss_parent.stdout.log",
+      "stderr": "run_logs/sdss_parent.stderr.log",
+      "stdout_sha256": "9ff75ed2e801ff3dc3dbd826e40a088b34ba085c29e85386941aa0dd9d525c67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "source_audit",
+      "command": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "scripts.r165.source_audit",
+        "--output",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/PANTHEON_SOURCE_AUDIT.json"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:51:51.784409+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 3.198927250006818,
+      "stdout": "run_logs/source_audit.stdout.log",
+      "stderr": "run_logs/source_audit.stderr.log",
+      "stdout_sha256": "27c04d0af13330949205a02849add22d27507c3d2e7f41c7701562d85bdceca9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "camb_component",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "scripts.r165.linear_pv_component",
+        "--repo",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+        "--output-base",
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/docs/research_program/observational_publication_20261015/R165_JOINT_OBSERVATIONAL_CLOSURE_20261203/CAMB_LINEAR_PV_COMPONENT"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:51:54.984028+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 6.463457689009374,
+      "stdout": "run_logs/camb_component.stdout.log",
+      "stderr": "run_logs/camb_component.stderr.log",
+      "stdout_sha256": "4b64815f1c2c610eb9f343a41f0c9cdc39c0b5d0e7c5462a733358e3fd120daa",
+      "stderr_sha256": "d959bb629ebc9c693b63b1cd8a3c8ba413f0ba5c078f1c10a34487b83b0bf840"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/r165"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base",
+      "started_utc": "2026-12-03T11:52:01.448118+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 3.0915814059990225,
+      "stdout": "run_logs/tests.stdout.log",
+      "stderr": "run_logs/tests.stderr.log",
+      "stdout_sha256": "ecc85ca0d1f837260e4978c8a376bcd2f0c2643cd8b432b895f4bb0e3eeee6f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "artifacts": {
+    "CALIBRATION.json": {
+      "sha256": "a7564952bf3964ecabfb268ef78fcc3eb516622637f9a038c2e9d645ae2fd02f",
+      "bytes": 8989
+    },
+    "CAMB_LINEAR_PV_COMPONENT.json": {
+      "sha256": "b57dd58377cda98fd04c8cf2b9ceccc11c9038f4f03599ed82db484014be0b47",
+      "bytes": 32553
+    },
+    "CAMB_LINEAR_PV_COMPONENT.npz": {
+      "sha256": "5068d3c84e513c6b2a994c94545643c4a43bf00e8eb2b0c75f0c0f80a78f9a30",
+      "bytes": 3767460
+    },
+    "LITERATURE_EQUIVALENCE_CHECK.json": {
+      "sha256": "335a56f0e948a6d2f848378941be7f663056574cce089f042984db58a4c317d6",
+      "bytes": 531
+    },
+    "LITERATURE_SOURCES.json": {
+      "sha256": "ebc05db03ae14f790187f362bd5c8eec6891e4d7a5eb76d9ec7996b27a607e1d",
+      "bytes": 14976
+    },
+    "PANTHEON.json": {
+      "sha256": "e6225ce582fa25ee380eb434c02e128b3d83b45c3b8bab00f9e6869ff4558888",
+      "bytes": 51320
+    },
+    "PANTHEON_SOURCE_AUDIT.json": {
+      "sha256": "321ae65f35df2f1755f25e0eef86f3f574622dcdccd5f2d418dfcfdcc50b9dea",
+      "bytes": 690546
+    },
+    "PLANCK.json": {
+      "sha256": "7ef07c517e77e69a82e429b5b1ccabb995f2b11351b87c27b57fefce9f497566",
+      "bytes": 61659
+    },
+    "RADIO.json": {
+      "sha256": "c92c1cd805873581c669f38c8d3fa0918285f24a9bc8df54aa1b4299d2989c5d",
+      "bytes": 558360
+    },
+    "SDSS_PARENT.json": {
+      "sha256": "e70326c0f3e57ff99f4c8cd926fbee9a383d53ef33ad1599450447a370613713",
+      "bytes": 49634
+    }
+  },
+  "source_unchanged_during_run": true,
+  "status": "EXECUTED_AND_TESTED",
+  "finished_utc": "2026-12-03T11:52:04.553546+00:00",
+  "preexisting_dirty_preserved": {
+    "docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/ACQUISITION_STATUS.json": true,
+    "docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/MERGED.json": true,
+    "legacy/research_supplements_20261123/COMPONENT_INDEX.json": true,
+    "legacy/research_supplements_20261123/CONSOLIDATION_DECISIONS.md": true,
+    "legacy/research_supplements_20261123/COVERAGE.json": true,
+    "legacy/research_supplements_20261123/EXACT_HELPER_PROVENANCE.json": true,
+    "legacy/research_supplements_20261123/FILE_CATALOGUE.json.gz": true,
+    "legacy/research_supplements_20261123/README.md": true,
+    "legacy/research_supplements_20261123/legacy_exact_helpers.py": true,
+    "legacy/research_supplements_20261123/research_primitives.py": true,
+    "legacy/research_supplements_20261123/response_primitives.py": true,
+    "scripts/r100/source_intake.py": true,
+    "scripts/r102/acquire_commander_pair.py": true,
+    "scripts/r105/commander_ensemble.py": true,
+    "tests/obsstat/test_r102_acquire_commander.py": true
+  }
+}
