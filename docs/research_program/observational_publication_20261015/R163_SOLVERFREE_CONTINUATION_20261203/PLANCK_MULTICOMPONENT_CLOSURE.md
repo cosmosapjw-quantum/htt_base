@@ -20,14 +20,14 @@ Transfer-conditional evaluation of the R155 regular Bianchi quadrupole tensor bo
 | `commander` | 265/301 | 141/151 | 3.648 | 6.916 | 6.511 |
 | `smica` | 258/301 | 140/151 | 3.643 | 7.160 | 6.940 |
 
-## Kernel-Cut (`lmax = 256` vs `512`) & Direct Cut-Sky Pixel OLS (`J1` Step 3)
+## Kernel-Cut (`lmax = 256` vs `512`, `iter = 3`) & Direct Cut-Sky Pixel OLS (`J1` Step 3)
 
-| Component | `f_sky` | Pixel OLS vs `L2` Max |Δ| (μK) | `‖Σ₀‖₉₅` Shift (OLS vs `L2`) | Masked `256` vs `512` Max |Δ| (μK) | Inpainted `256` vs `512` Max |Δ| (μK) |
+| Component | `f_sky` | Pixel OLS vs `L2` Max |Δ| (μK) | `‖Σ₀‖₉₅` Shift (OLS vs `L2`) | Masked `iter=3` `256` vs `512` Max |Δ| (μK) | Inpainted `iter=3` `256` vs `512` Max |Δ| (μK) |
 |---|---:|---:|---:|---:|---:|
-| `commander` | 0.7794 | 7.2831e-14 | +0.0000% | 0.000e+00 | 3.844e-06 |
-| `smica` | 0.7794 | 7.9048e-14 | +0.0000% | 0.000e+00 | 3.855e-06 |
+| `commander` | 0.7794 | 7.2831e-14 | +0.0000% | 3.583e-06 | 3.844e-06 |
+| `smica` | 0.7794 | 7.9048e-14 | +0.0000% | 3.661e-06 | 3.855e-06 |
 
 ## Physical Scope
 
-- Maximum temperature `‖Σ₀‖₉₅` spread across Commander, SMICA, and conditional NILC/SEVEM is `0.53%` (well below the 10% sensitivity threshold).
+- Maximum temperature `‖Σ₀‖₉₅` deviation from Commander across SMICA and conditional NILC/SEVEM is `0.53%` (full peak-to-peak spread across all six bundles: `0.56%`, well below the 10% sensitivity threshold).
 - Both Commander and SMICA exhibit unremarkable temperature quadrupole and bandlimit-drift ranks, while seven-view joint ranks remain driven by the non-zero FFP10 polarization bank mean (`B5` mean `χ²₅ > 10³`).

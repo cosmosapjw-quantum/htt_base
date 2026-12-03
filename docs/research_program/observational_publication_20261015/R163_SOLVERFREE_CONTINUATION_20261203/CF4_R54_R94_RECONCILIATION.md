@@ -12,13 +12,13 @@ Historical R54–R94 directories remain unmodified on disk as provenance archive
 | ID | Quantity | Legacy VizieR (`35,970`) | Canonical Post-EDD (`35,932`) | Authoritative Artifact |
 |---|---|---|---|---|
 | `CF4-REP-01` | Selected CF4 group cohort (0.01 <= z_CMB <= 0.10) | 35,970 groups (SDSS FP sign inverted; 56% redshifts low by ~z/4) | 35932 groups (release edd_20261201, scripts/cf4_release.py) | `R158_CF4_EDD_RELEASE_20261201/CORE/CF4_P1_RESULTS.json` |
-| `CF4-REP-02` | P1 unanchored log-STF > 0.05 exceedance mass (any window, DirectCal nominal) | 0.313 (q_app > 0.05 working mass: 0.603) | 0.028809 (q_app > 0.05 working mass: 0.018) | `R158_CF4_EDD_RELEASE_20261201/CORE/CF4_P1_RESULTS.json` |
+| `CF4-REP-02` | P1 unanchored log-STF > 0.05 exceedance mass (any window, DirectCal nominal) | 0.313 (q_app > 0.05 working mass: 0.603) | 0.028809 (q_app > 0.05 working mass: 0.018066) | `R158_CF4_EDD_RELEASE_20261201/CORE/CF4_P1_RESULTS.json` |
 | `CF4-REP-03` | P1 CMB-anchored minimum apparent/regular-envelope score (95% flat tensor prior) | 459.0 (baseline) / 277.3 (FP excluded) | 656.98 (baseline, worst-case integrated K_L: 656.86) / 191.83 (FP excluded) | `R162_FRG_OBSERVABLE_CLOSURE_20261202/EDD_P1_SELECTION.json; R163/PANTHEON_WINDOW_OPTICS.json` |
 | `CF4-REP-04` | H03 36D inner-to-outer predictive chi^2 (dof 18): measurement-only vs R5 correlated | 154.4 (measurement-only) / 12.0 (R5 correlated) | 60.58 (measurement-only) / 13.62 (R5 correlated) | `R158_CF4_EDD_RELEASE_20261201/CORE/CF4_P1_RESULTS.json` |
 | `CF4-REP-05` | 2MPP_redshift-subtracted STF20 / dipole12 chi^2 (matched subsample CORAS covariance) | 51.6 / 32.3 (full-sample CORAS cov, VizieR) | 36.01 / 20.40 (all 21,185 groups); TF dipole12 = 34.32; |b|>30 STF20 = 43.29 | `R160_AUDIT_REVIEW_20261201/VERIFY.json` |
 | `CF4-REP-06` | Minimum standardized measurement-map cross-correlation norm rho reaching 95% chi^2_20 cut | Not computed on VizieR | rho = 0.161818 (conditional on A + B - X - X^T) | `R162_FRG_OBSERVABLE_CLOSURE_20261202/CF4_CORRELATION_THRESHOLDS.json` |
 | `CF4-REP-07` | 12D bulk + directional-H dipole joint fit chi^2 (calibrated) | 25.4 (both, dof 6) / 62.8 (bulk only, dof 9) | 4.55 (both, dof 6) / 38.48 (bulk only, dof 9) | `R158_CF4_EDD_RELEASE_20261201/JOINT/CF4_BULK_HDIPOLE_JOINT.json` |
-| `CF4-REP-08` | PHY-07 varying-radius design rank (vs fixed-radius rank 9) | 12 (bulk-H axis correlation -0.84) | 12 (bulk-H axis correlation -0.84; structural geometry preserved) | `R158_CF4_EDD_RELEASE_20261201/ROUTES/PHY01_PHY07.json` |
+| `CF4-REP-08` | PHY-07 varying-radius design rank & calibrated bulk-H axis correlation diagonal | 12 (calibrated bulk-H ICRS diag corr: [-0.9115, -0.9123, -0.9057]) | 12 (calibrated bulk-H ICRS diag corr: [-0.9105, -0.9137, -0.9020]; structural geometry preserved) | `R158_CF4_EDD_RELEASE_20261201/ROUTES/PHY01_PHY07.json; R158_CF4_EDD_RELEASE_20261201/JOINT/CF4_BULK_HDIPOLE_JOINT.json` |
 
 ## Directory-Level Disposition (`R54`–`R94`)
 

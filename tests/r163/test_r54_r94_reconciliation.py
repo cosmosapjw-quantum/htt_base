@@ -23,6 +23,13 @@ def test_r54_r94_reconciliation_and_quarantine():
     assert sum(data["reconciliation_counts"].values()) == 39
     assert all(d["exists_on_disk"] for d in data["r54_to_r94_directories"])
     assert len(data["canonical_edd_replacements"]) == 8
+    by_fid = {r["family_id"]: r for r in data["canonical_edd_replacements"]}
+    rep8 = by_fid["CF4-REP-08"]
+    assert "-0.84" not in rep8["legacy_vizier_value"]
+    assert "-0.84" not in rep8["canonical_edd_value"]
+    assert "-0.9105" in rep8["canonical_edd_value"]
+    assert "CF4_BULK_HDIPOLE_JOINT.json" in rep8["canonical_source"]
+    assert "0.018066" in by_fid["CF4-REP-02"]["canonical_edd_value"]
 
     ms = data["manuscript_quarantine_audit"]
     assert ms["manuscript_tex_count"] == 13

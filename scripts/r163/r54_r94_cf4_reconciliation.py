@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROGRAM = ROOT / "docs/research_program/observational_publication_20261015"
 MANUSCRIPT_DIR = ROOT / "docs/manuscript"
+R156_DIR = PROGRAM / "R156_LOCAL_R155_EXECUTION_20261201"
 R158_DIR = PROGRAM / "R158_CF4_EDD_RELEASE_20261201"
 R159_DIR = PROGRAM / "R159_CF4_OPEN_PROBLEMS_20261201"
 R160_DIR = PROGRAM / "R160_AUDIT_REVIEW_20261201"
@@ -31,6 +32,7 @@ def sha256_file(path: Path) -> str:
 def extract_canonical_edd_replacements() -> list[dict]:
     c_p1 = json.loads((R158_DIR / "CORE/CF4_P1_RESULTS.json").read_text())
     c_joint = json.loads((R158_DIR / "JOINT/CF4_BULK_HDIPOLE_JOINT.json").read_text())
+    c_joint_viz = json.loads((R156_DIR / "J5/CF4_BULK_HDIPOLE_JOINT.json").read_text())
     c_phy = json.loads((R158_DIR / "ROUTES/PHY01_PHY07.json").read_text())
     v_160 = json.loads((R160_DIR / "VERIFY.json").read_text())
     t_162 = json.loads((R162_DIR / "CF4_CORRELATION_THRESHOLDS.json").read_text())
@@ -39,6 +41,7 @@ def extract_canonical_edd_replacements() -> list[dict]:
 
     # Exact post-EDD numbers pulled directly from canonical JSON artifacts
     p1_any_log_stf = c_p1["P1"]["log_STF_gt_0p05_slices"]["DirectCal_minus_SNIa"]["nominal"][4]
+    p1_q_app_any = c_p1["P1"]["q_app_tail"]["0.05"]["any"]
     p1_base_q_min = e_162["variants"]["base"]["smallest_score_all_draws_windows_p95_flat_tensor"]
     p1_nofp_q_min = e_162["variants"]["without_method_FP"]["smallest_score_all_draws_windows_p95_flat_tensor"]
     p1_worst_base = p_163["part_a_s03_window_optics"]["edd_p1_reassessment_worst_case_kernel"][
@@ -57,6 +60,13 @@ def extract_canonical_edd_replacements() -> list[dict]:
     wcal = c_joint["results"]["working_plus_calibration"]
     joint_both = wcal["MBH_bulk_plus_expansion_dipole"]["chi2"]
     joint_bulk = wcal["MB_bulk"]["chi2"]
+    edd_corr_diag = [
+        wcal["MBH_bulk_plus_expansion_dipole"]["corr_bulk_h_icrs"][i][i] for i in range(3)
+    ]
+    viz_wcal = c_joint_viz["results"]["working_plus_calibration"]
+    viz_corr_diag = [
+        viz_wcal["MBH_bulk_plus_expansion_dipole"]["corr_bulk_h_icrs"][i][i] for i in range(3)
+    ]
     phy07_rank = c_phy["PHY07"]["windows"][0]["rank12"]["rank"]
 
     return [
@@ -72,7 +82,7 @@ def extract_canonical_edd_replacements() -> list[dict]:
             "family_id": "CF4-REP-02",
             "quantity": "P1 unanchored log-STF > 0.05 exceedance mass (any window, DirectCal nominal)",
             "legacy_vizier_value": "0.313 (q_app > 0.05 working mass: 0.603)",
-            "canonical_edd_value": f"{p1_any_log_stf:.6f} (q_app > 0.05 working mass: 0.018)",
+            "canonical_edd_value": f"{p1_any_log_stf:.6f} (q_app > 0.05 working mass: {p1_q_app_any:.6f})",
             "canonical_source": "R158_CF4_EDD_RELEASE_20261201/CORE/CF4_P1_RESULTS.json",
             "papers": ["P1"],
         },
@@ -124,10 +134,19 @@ def extract_canonical_edd_replacements() -> list[dict]:
         },
         {
             "family_id": "CF4-REP-08",
-            "quantity": "PHY-07 varying-radius design rank (vs fixed-radius rank 9)",
-            "legacy_vizier_value": "12 (bulk-H axis correlation -0.84)",
-            "canonical_edd_value": f"{phy07_rank} (bulk-H axis correlation -0.84; structural geometry preserved)",
-            "canonical_source": "R158_CF4_EDD_RELEASE_20261201/ROUTES/PHY01_PHY07.json",
+            "quantity": "PHY-07 varying-radius design rank & calibrated bulk-H axis correlation diagonal",
+            "legacy_vizier_value": (
+                f"12 (calibrated bulk-H ICRS diag corr: "
+                f"[{', '.join(f'{x:.4f}' for x in viz_corr_diag)}])"
+            ),
+            "canonical_edd_value": (
+                f"{phy07_rank} (calibrated bulk-H ICRS diag corr: "
+                f"[{', '.join(f'{x:.4f}' for x in edd_corr_diag)}]; structural geometry preserved)"
+            ),
+            "canonical_source": (
+                "R158_CF4_EDD_RELEASE_20261201/ROUTES/PHY01_PHY07.json; "
+                "R158_CF4_EDD_RELEASE_20261201/JOINT/CF4_BULK_HDIPOLE_JOINT.json"
+            ),
             "papers": ["P3", "P6"],
         },
     ]

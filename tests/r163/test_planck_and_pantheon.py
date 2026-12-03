@@ -59,12 +59,14 @@ def test_planck_multicomponent_closure_artifact():
     assert data["schema"] == "htt.r163.planck-multicomponent-closure/1"
     assert set(data["bandlimit_drift_15d"]) == {"commander", "smica"}
     assert len(data["component_bundles"]) == 6
-    # Cross-map temperature 95% shear norm spread must be well below 10%
+    # Cross-map temperature 95% shear norm deviation and full spread must be well below 10%
     assert data["max_abs_cross_map_T_shear95_rel"] < 0.05
+    assert data["max_full_spread_T_shear95_rel"] < 0.05
     for comp in ("commander", "smica"):
         k = data["kernel_cut_and_pixel_ols"][comp]
         assert abs(k["shear_norm_95_rel_diff_ols_vs_L2"]) < 0.02
-        assert k["masked_pseudo_256_vs_512_max_abs_uK"] < 1e-6
+        assert 0.0 < k["masked_iter3_256_vs_512_max_abs_uK"] < 1e-4
+        assert 0.0 < k["inpainted_iter3_256_vs_512_max_abs_uK"] < 1e-4
 
 
 def test_pantheon_window_optics_artifact():
@@ -85,9 +87,18 @@ def test_pantheon_window_optics_artifact():
     for sw_key in ("sigma_phys_0.10_mag", "sigma_phys_0.50_mag"):
         sw = pb["prior_sweeps"][sw_key]
         assert sw["M0_isotropy_survey_zp"]["delta_log_pred_vs_M0"]["cv5_cid_sum"] == 0.0
+        # M6_vgrad_400mpch must use the dimensionless velocity_profile(r, 400) scale (not / r_mpch)
+        assert sw["M6_vgrad_400mpch"]["delta_log_pred_vs_M0"]["cv5_cid_sum"] < -1.5
         for mname, entry in sw.items():
             assert math.isfinite(entry["cv5_cid_sum_log_predictive"])
             assert entry["cv5_cid_mean_chi2_per_dof"] > 0.0
+
+    # Verify M6 design scaling matches D_stf * velocity_profile(r_mpch, 400.0) directly
+    if pwo.PANTHEON_LOCAL_DAT.is_file() and pwo.PANTHEON_LOCAL_COV.is_file():
+        loaded = pwo.load_pantheon_local()
+        r_mpch = pwo.C_KMS / 100.0 * pwo.comoving(loaded["z_hd"])
+        want_vgrad = loaded["D_stf"] * pwo.velocity_profile(r_mpch, 400.0)[:, None]
+        np.testing.assert_allclose(loaded["D_vgrad"], want_vgrad, rtol=1e-12, atol=1e-12)
 
     pc = data["part_c_3d_field_scale_separation"]
     assert len(pc["shells"]) == 5

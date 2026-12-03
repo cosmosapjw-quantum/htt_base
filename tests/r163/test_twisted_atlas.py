@@ -58,6 +58,42 @@ def test_fast_cpp_marginal_parity_mirror_and_general():
             np.testing.assert_array_equal(got[1]["template"], want_ref[1]["template"])
 
 
+def test_fast_cpp_marginal_scalar_tail_zero_data_and_thread_cap():
+    pars = (2, np.array([0.0, 0.0, 230.0, 100.0, 80.0, 40.0]), 0.1, np.arange(48) % 4 != 3, 2.0, 5)
+    ref = lt.Likelihood(*pars)
+    fast = FastCachedLikelihood(*pars, max_threads=16)
+    assert fast.max_threads == 8
+
+    rng = np.random.default_rng(12345)
+    alm0 = lt._synalm(rng, np.array([0.0, 0.0, 1.0, 1.0, 1.0, 1.0])) * 1e-5
+    mirror_alms = [alm0, lt.mirror(alm0, 5)]
+    delta = np.linspace(0.0, 3.0, 11)
+
+    # Select (psi, theta) equatorial rings with 8 azimuthal samples and slice to R=5,7
+    # so a single ring exercises both the AVX2 4-wide vector loop and the scalar tail.
+    base_ang = lt.orientations(2, 3)
+    eq_rings = []
+    for psi_val in np.unique(base_ang[:, 0])[:2]:
+        sub = base_ang[base_ang[:, 0] == psi_val]
+        for th_val in np.unique(sub[:, 1]):
+            ring = sub[sub[:, 1] == th_val]
+            if len(ring) >= 8:
+                eq_rings.append(ring)
+                break
+    assert len(eq_rings) == 2
+    for r_odd in (5, 7):
+        ang_odd = np.vstack([ring[:r_odd] for ring in eq_rings])
+        data = ref.simulate(rng, 3)
+        data[:, 0] = 0.0  # exercises all b <= 0 branch
+        want = ref.marginal(mirror_alms, ang_odd, data, delta, 3)
+        got = fast.marginal(mirror_alms, ang_odd, data, delta, 3)
+        np.testing.assert_allclose(got[0], want[0], atol=2e-12, rtol=1e-13)
+        np.testing.assert_allclose(got[2], want[2], atol=1e-12, rtol=1e-13)
+        np.testing.assert_allclose(got[1]["delta_chi2"], want[1]["delta_chi2"], atol=1e-12, rtol=1e-13)
+        np.testing.assert_array_equal(got[1]["orientation"], want[1]["orientation"])
+        np.testing.assert_array_equal(got[1]["template"], want[1]["template"])
+
+
 def test_r163_twisted_campaign_complete_and_archived_preserved():
     if not SUMMARY_JSON.is_file():
         pytest.skip("TWISTED_FULL_CAMPAIGN.json not generated yet")

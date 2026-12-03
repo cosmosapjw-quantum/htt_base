@@ -6,6 +6,7 @@ import concurrent.futures
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -61,6 +62,114 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+_FLOAT_RE = re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+
+
+def _extract_last_float(line: str) -> float:
+    matches = _FLOAT_RE.findall(line)
+    if not matches:
+        raise ValueError(f"no float found in line: {line!r}")
+    return float(matches[-1])
+
+
+def validate_script_output(volume: str, script_name: str, stdout_lines: list[str]) -> tuple[bool, str]:
+    """Programmatically verify numeric residual bounds and pass tokens for Volumes VIII, IX, and X."""
+    if not stdout_lines:
+        return False, "empty stdout"
+    if any(ln.strip().endswith("FAIL") or "ASSERTIONERROR" in ln.upper() for ln in stdout_lines):
+        return False, "explicit FAIL or AssertionError in stdout"
+    if volume == "X":
+        ok = "PASS" in stdout_lines[-1]
+        return ok, "volume X PASS marker verified" if ok else f"missing PASS in {stdout_lines[-1]!r}"
+
+    if script_name == "check_boost.py":
+        b_lines = [ln for ln in stdout_lines if "beta=0.0025" in ln and "max|exact-firstorder|" in ln]
+        l_lines = [ln for ln in stdout_lines if "l=5 -> l'=6" in ln and "expected -5" in ln]
+        if not b_lines or not l_lines:
+            return False, "missing expected boost/ladder summary lines"
+        m_err = re.search(r"max\|exact-firstorder\|\s*=\s*([0-9eE.+-]+)", b_lines[-1])
+        m_rat = re.search(r"ratio[^=]*=\s*([-+]?\d+(?:\.\d+)?)", l_lines[-1])
+        if not m_err or not m_rat:
+            return False, "could not parse boost residual or ladder ratio"
+        err = float(m_err.group(1))
+        rat = float(m_rat.group(1))
+        ok = err < 1e-4 and abs(rat - (-5.0)) < 1e-6
+        return ok, f"beta=0.0025 err={err:.3e}, ladder={rat:.6f}"
+
+    if script_name == "check_tilt.py":
+        m = re.search(r"max\|exact-pred\|\s*=\s*([0-9eE.+-]+)", stdout_lines[-1])
+        if not m:
+            return False, f"could not parse tilt residual in {stdout_lines[-1]!r}"
+        err = float(m.group(1))
+        return err < 1e-5, f"tilt max|exact-pred|={err:.3e}"
+
+    if script_name == "check_onf_identities.py":
+        omega_ok = any("omega (must vanish): 0.0" in ln for ln in stdout_lines)
+        v_lines = [ln for ln in stdout_lines if "photon  V" in ln]
+        if not omega_ok or not v_lines:
+            return False, "missing omega=0.0 or photon V residual line"
+        res = abs(_extract_last_float(v_lines[-1]))
+        return res < 1e-15, f"omega=0.0, photon V res={res:.3e}"
+
+    if script_name == "fit_onf_evolution.py":
+        # Verify the complete-basis e0(sig_ab) and e0(q_a) fits hit < 1e-25 residual
+        res_vals = []
+        for ln in stdout_lines:
+            m = re.search(r"max residual:\s*([0-9eE.+-]+)", ln)
+            if m:
+                res_vals.append(float(m.group(1)))
+        if len(res_vals) < 4:
+            return False, f"expected >=4 residual lines, got {len(res_vals)}"
+        sig_res, q_res = res_vals[-2], res_vals[-1]
+        ok = sig_res < 1e-25 and q_res < 1e-25
+        return ok, f"e0(sig) res={sig_res:.3e}, e0(q) res={q_res:.3e}"
+
+    if script_name == "check_generic_evolution.py":
+        sign_lines = [ln for ln in stdout_lines if "best signs s1, s2 = 1 1" in ln and "residual:" in ln]
+        if not sign_lines:
+            return False, "missing best signs s1, s2 = 1 1 residual line"
+        m = re.search(r"residual:\s*([0-9eE.+-]+)", sign_lines[-1])
+        if not m:
+            return False, "could not parse generic evolution residual"
+        res = float(m.group(1))
+        return res < 1e-25, f"generic evolution s1=s2=1 res={res:.3e}"
+
+    if script_name == "check_spatial_jacobi.py":
+        j_lines = [ln for ln in stdout_lines if "spatial Jacobi constraint" in ln]
+        s_lines = [ln for ln in stdout_lines if "screen transport" in ln]
+        if not j_lines or not s_lines:
+            return False, "missing Jacobi or screen transport line"
+        rj = abs(_extract_last_float(j_lines[-1]))
+        rs = abs(_extract_last_float(s_lines[-1]))
+        ok = rj < 1e-25 and rs < 1e-35
+        return ok, f"jacobi={rj:.3e}, screen={rs:.3e}"
+
+    if script_name == "check_screen_rotation.py":
+        r_lines = [ln for ln in stdout_lines if "screen rotation" in ln]
+        if not r_lines:
+            return False, "missing screen rotation line"
+        res = abs(_extract_last_float(r_lines[-1]))
+        return res < 1e-35, f"screen rotation res={res:.3e}"
+
+    if script_name == "check_pstf_hierarchy.py":
+        m_lines = [ln for ln in stdout_lines if "max relative mismatch" in ln]
+        if len(m_lines) < 5:
+            return False, f"expected >=5 PSTF mismatch lines, got {len(m_lines)}"
+        vals = [abs(_extract_last_float(ln)) for ln in m_lines]
+        mx = max(vals)
+        return mx < 1e-12, f"PSTF max relative mismatch={mx:.3e} ({len(vals)} terms)"
+
+    if script_name == "check_factor_sparsity.py":
+        j_lines = [ln for ln in stdout_lines if "central-difference JVP" in ln and "relative error" in ln]
+        if len(j_lines) < 4:
+            return False, f"expected >=4 JVP lines, got {len(j_lines)}"
+        vals = [abs(_extract_last_float(ln)) for ln in j_lines]
+        mx = max(vals)
+        return mx < 1e-11, f"JVP max relative error={mx:.3e} ({len(vals)} scales)"
+
+    return False, f"unrecognized script {script_name}"
+
+
 def run_one(volume: str, checks_dir: Path, script_name: str) -> dict:
     script_path = checks_dir / script_name
     env = dict(os.environ)
@@ -84,13 +193,8 @@ def run_one(volume: str, checks_dir: Path, script_name: str) -> dict:
     elapsed = time.perf_counter() - t0
     stdout_lines = [ln.rstrip() for ln in proc.stdout.splitlines() if ln.strip()]
     last_line = stdout_lines[-1] if stdout_lines else ""
-    explicit_fail = any(
-        ln.strip().endswith("FAIL") or "ASSERTIONERROR" in ln.upper()
-        for ln in stdout_lines
-    )
-    passed = (proc.returncode == 0) and (not explicit_fail)
-    if volume == "X":
-        passed = passed and ("PASS" in last_line)
+    val_ok, val_note = validate_script_output(volume, script_name, stdout_lines)
+    passed = (proc.returncode == 0) and val_ok
 
     return {
         "volume": volume,
@@ -98,6 +202,7 @@ def run_one(volume: str, checks_dir: Path, script_name: str) -> dict:
         "sha256": sha256_file(script_path),
         "return_code": proc.returncode,
         "passed": passed,
+        "validation_note": val_note,
         "wall_seconds": round(elapsed, 3),
         "last_line": last_line,
         "stdout_tail": stdout_lines[-12:],

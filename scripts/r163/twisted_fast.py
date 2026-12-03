@@ -138,12 +138,28 @@ def _compile_or_load() -> tuple[ctypes.CDLL, dict]:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     src_bytes = CPP_SOURCE.encode("utf-8")
     src_sha = hashlib.sha256(src_bytes).hexdigest()
-    so_path = CACHE_DIR / f"libtwisted_marginal_avx2_{src_sha[:16]}.so"
+    so_libmvec = CACHE_DIR / f"libtwisted_marginal_avx2_libmvec_{src_sha[:16]}.so"
+    so_scalar = CACHE_DIR / f"libtwisted_marginal_avx2_scalar_{src_sha[:16]}.so"
     src_path = CACHE_DIR / f"twisted_marginal_avx2_{src_sha[:16]}.cpp"
 
-    compiler_desc = "g++ -O3 -march=native -fno-math-errno -std=c++17 -fopenmp -DHTT_USE_LIBMVEC -lmvec"
-    if not so_path.is_file():
-        src_path.write_bytes(src_bytes)
+    desc_libmvec = "g++ -O3 -march=native -fno-math-errno -std=c++17 -fopenmp -DHTT_USE_LIBMVEC -lmvec"
+    desc_scalar = "g++ -O3 -march=native -fno-math-errno -std=c++17 -fopenmp"
+
+    if so_libmvec.is_file():
+        so_path = so_libmvec
+        compiler_desc = desc_libmvec
+    elif so_scalar.is_file():
+        so_path = so_scalar
+        compiler_desc = desc_scalar
+    else:
+        if not src_path.is_file():
+            with tempfile.NamedTemporaryFile(dir=CACHE_DIR, suffix=".cpp", delete=False) as stmp:
+                tmp_src = Path(stmp.name)
+                stmp.write(src_bytes)
+            try:
+                os.replace(tmp_src, src_path)
+            finally:
+                tmp_src.unlink(missing_ok=True)
         with tempfile.NamedTemporaryFile(dir=CACHE_DIR, suffix=".so", delete=False) as tmp:
             tmp_so = Path(tmp.name)
         try:
@@ -164,8 +180,12 @@ def _compile_or_load() -> tuple[ctypes.CDLL, dict]:
                 "-lm",
             ]
             proc = subprocess.run(cmd, capture_output=True, text=True)
-            if proc.returncode != 0:
-                compiler_desc = "g++ -O3 -march=native -fno-math-errno -std=c++17 -fopenmp"
+            if proc.returncode == 0:
+                so_path = so_libmvec
+                compiler_desc = desc_libmvec
+            else:
+                so_path = so_scalar
+                compiler_desc = desc_scalar
                 cmd_fallback = [
                     "g++",
                     "-O3",
@@ -279,6 +299,10 @@ class FastCachedLikelihood(CachedLikelihood):
             gram_mirror = np.ascontiguousarray(
                 gram * np.outer(signs, signs), dtype=np.float64
             )
+            best_chi2_1 = np.zeros(nd, dtype=np.float64)
+            best_delta_1 = np.zeros(nd, dtype=np.float64)
+            best_orient_1 = np.zeros(nd, dtype=np.int64)
+            best_tmpl_1 = np.zeros(nd, dtype=np.int64)
             offset = 0
             for rows, x in self._rotations(alms[0], angles, cut):
                 rows_i64 = np.ascontiguousarray(rows, dtype=np.int64)
@@ -316,13 +340,19 @@ class FastCachedLikelihood(CachedLikelihood):
                     delta.ctypes.data_as(c_f64_p),
                     delta2half.ctypes.data_as(c_f64_p),
                     log_sum.ctypes.data_as(c_f64_p),
-                    best_chi2.ctypes.data_as(c_f64_p),
-                    best_delta.ctypes.data_as(c_f64_p),
-                    best_orient.ctypes.data_as(c_i64_p),
-                    best_tmpl.ctypes.data_as(c_i64_p),
+                    best_chi2_1.ctypes.data_as(c_f64_p),
+                    best_delta_1.ctypes.data_as(c_f64_p),
+                    best_orient_1.ctypes.data_as(c_i64_p),
+                    best_tmpl_1.ctypes.data_as(c_i64_p),
                     nthreads,
                 )
                 offset = stop
+            # Merge k=1 strictly after k=0 so exact delta_chi2 ties keep k=0 identically to lowl_template.py
+            take_1 = best_chi2_1 > best_chi2
+            best_chi2[take_1] = best_chi2_1[take_1]
+            best_delta[take_1] = best_delta_1[take_1]
+            best_orient[take_1] = best_orient_1[take_1]
+            best_tmpl[take_1] = best_tmpl_1[take_1]
         else:
             for k, alm in enumerate(alms):
                 offset = 0

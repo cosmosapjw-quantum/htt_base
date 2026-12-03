@@ -210,10 +210,10 @@ def direct_cutsky_quadrupole(map_path: Path, mask_path: Path, map_field: str = "
             -np.sqrt(2.0) * a22.imag,
         ]) / resp_t
 
-    alm_256 = hp.map2alm(masked_map, lmax=256, iter=0, pol=False)
-    alm_512 = hp.map2alm(masked_map, lmax=512, iter=0, pol=False)
-    q_pseudo_256 = _extract_l2_real(alm_256, 256)
-    q_pseudo_512 = _extract_l2_real(alm_512, 512)
+    alm_256 = hp.map2alm(masked_map, lmax=256, iter=3, pol=False)
+    alm_512 = hp.map2alm(masked_map, lmax=512, iter=3, pol=False)
+    q_masked_iter3_256 = _extract_l2_real(alm_256, 256)
+    q_masked_iter3_512 = _extract_l2_real(alm_512, 512)
 
     # Also test iter=3 map2alm at lmax=256 vs lmax=512 on the inpainted map (no sharp mask edge)
     inp_q_256 = None
@@ -236,9 +236,9 @@ def direct_cutsky_quadrupole(map_path: Path, mask_path: Path, map_field: str = "
         "response_l2": resp_t,
         "pixel_space_cutsky_ols_uK": q_pixel_ols.tolist(),
         "pixel_space_norm_uK": float(np.linalg.norm(q_pixel_ols)),
-        "masked_pseudo_lmax256_uK": q_pseudo_256.tolist(),
-        "masked_pseudo_lmax512_uK": q_pseudo_512.tolist(),
-        "masked_pseudo_256_vs_512_max_abs_uK": float(np.max(np.abs(q_pseudo_512 - q_pseudo_256))),
+        "masked_iter3_lmax256_uK": q_masked_iter3_256.tolist(),
+        "masked_iter3_lmax512_uK": q_masked_iter3_512.tolist(),
+        "masked_iter3_256_vs_512_max_abs_uK": float(np.max(np.abs(q_masked_iter3_512 - q_masked_iter3_256))),
         "inpainted_iter3_lmax256_uK": inp_q_256.tolist() if inp_q_256 is not None else None,
         "inpainted_iter3_lmax512_uK": inp_q_512.tolist() if inp_q_512 is not None else None,
         "inpainted_iter3_256_vs_512_max_abs_uK": (
@@ -296,6 +296,10 @@ def run_closure(j1_dir: Path, data_dir: Path, transfer_path: Path) -> dict:
 
     # Summary cross-map consistency metric (R155 J1 overturn criterion: > 10% move across maps/kernels)
     cmd_s95 = bundles["commander_l2"]["estimates"]["T"]["shear_norm_upper_limit"]["p95"]["flat_tensor_prior"]
+    s95_vals = [
+        v["estimates"]["T"]["shear_norm_upper_limit"]["p95"]["flat_tensor_prior"]
+        for v in bundles.values()
+    ]
     cross_map_rel = {
         k: float((v["estimates"]["T"]["shear_norm_upper_limit"]["p95"]["flat_tensor_prior"] - cmd_s95) / cmd_s95)
         for k, v in bundles.items()
@@ -306,14 +310,15 @@ def run_closure(j1_dir: Path, data_dir: Path, transfer_path: Path) -> dict:
         "source_scope": (
             "Transfer-conditional Planck PR3 multi-component low-ell quadrupole limits, "
             "three-treatment FFP10 null ranks, paired L=2..6 bandlimit drift, and lmax=256/512 "
-            "plus direct pixel-space cut-sky quadrupole stability. Polarization blocks remain "
-            "conditional on FFP10 simulation-bank mean treatment; no cosmological polarization "
-            "detection or Bianchi family identification is claimed."
+            "iterative quadrature plus direct pixel-space cut-sky quadrupole stability. Polarization "
+            "blocks remain conditional on FFP10 simulation-bank mean treatment; no cosmological "
+            "polarization detection or Bianchi family identification is claimed."
         ),
         "bandlimit_drift_15d": drift,
         "component_bundles": bundles,
         "cross_map_T_shear95_rel_vs_commander": cross_map_rel,
         "max_abs_cross_map_T_shear95_rel": float(max(abs(v) for v in cross_map_rel.values())),
+        "max_full_spread_T_shear95_rel": float((max(s95_vals) - min(s95_vals)) / cmd_s95),
         "kernel_cut_and_pixel_ols": kernel_cut,
     }
 
@@ -365,9 +370,9 @@ def render_markdown(res: dict) -> str:
 
     lines += [
         "",
-        "## Kernel-Cut (`lmax = 256` vs `512`) & Direct Cut-Sky Pixel OLS (`J1` Step 3)",
+        "## Kernel-Cut (`lmax = 256` vs `512`, `iter = 3`) & Direct Cut-Sky Pixel OLS (`J1` Step 3)",
         "",
-        "| Component | `f_sky` | Pixel OLS vs `L2` Max |Δ| (μK) | `‖Σ₀‖₉₅` Shift (OLS vs `L2`) | Masked `256` vs `512` Max |Δ| (μK) | Inpainted `256` vs `512` Max |Δ| (μK) |",
+        "| Component | `f_sky` | Pixel OLS vs `L2` Max |Δ| (μK) | `‖Σ₀‖₉₅` Shift (OLS vs `L2`) | Masked `iter=3` `256` vs `512` Max |Δ| (μK) | Inpainted `iter=3` `256` vs `512` Max |Δ| (μK) |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for comp, k in res["kernel_cut_and_pixel_ols"].items():
@@ -379,15 +384,17 @@ def render_markdown(res: dict) -> str:
         lines.append(
             f"| `{comp}` | {k['f_sky']:.4f} | {k['pixel_ols_vs_archived_L2_max_abs_uK']:.4e} "
             f"| {100.0 * k['shear_norm_95_rel_diff_ols_vs_L2']:+.4f}% "
-            f"| {k['masked_pseudo_256_vs_512_max_abs_uK']:.3e} | {inp_diff} |"
+            f"| {k['masked_iter3_256_vs_512_max_abs_uK']:.3e} | {inp_diff} |"
         )
 
     lines += [
         "",
         "## Physical Scope",
         "",
-        f"- Maximum temperature `‖Σ₀‖₉₅` spread across Commander, SMICA, and conditional NILC/SEVEM "
-        f"is `{100.0 * res['max_abs_cross_map_T_shear95_rel']:.2f}%` (well below the 10% sensitivity threshold).",
+        f"- Maximum temperature `‖Σ₀‖₉₅` deviation from Commander across SMICA and conditional NILC/SEVEM "
+        f"is `{100.0 * res['max_abs_cross_map_T_shear95_rel']:.2f}%` "
+        f"(full peak-to-peak spread across all six bundles: `{100.0 * res['max_full_spread_T_shear95_rel']:.2f}%`, "
+        "well below the 10% sensitivity threshold).",
         "- Both Commander and SMICA exhibit unremarkable temperature quadrupole and bandlimit-drift ranks, "
         "while seven-view joint ranks remain driven by the non-zero FFP10 polarization bank mean (`B5` mean `χ²₅ > 10³`).",
         "",

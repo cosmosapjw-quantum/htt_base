@@ -9,7 +9,7 @@ Across `z ∈ [0.01, 0.10]`, the R155 regular homogeneous distance kernel `|K_L(
 
 ## 2. Pantheon+ CID-Disjoint Held-Out Model Competition (`H04/H05`, `PHY-07`)
 
-Exact Schur-complement Gaussian conditional log predictive density on Pantheon+ (`411` rows, `349` distinct CIDs, full `STAT+SYS` covariance). Shared cross-shell CIDs (`[]`) are removed from the shell split so every train/test pair is 100% CID-disjoint.
+Exact Schur-complement Gaussian conditional log predictive density on Pantheon+ (`411` rows, `349` distinct CIDs, full `STAT+SYS` covariance). Shared cross-shell CIDs (`[]`) are removed from the shell split so every train/test pair is 100% CID-disjoint. The dimensionless released-flow amplitude in `M2_released_flow` and `M5_flow_plus_const_stf2` uses prior width `max(1.0, σ_phys)` (`O(1)` around unit flow calibration), so `M2_released_flow` is identical across the `0.10` and `0.50 mag` sweeps.
 
 ### Prior Width `σ_phys = 0.10 mag` (`Δ log p_pred` vs `M0_isotropy_survey_zp`)
 
@@ -21,7 +21,7 @@ Exact Schur-complement Gaussian conditional log predictive density on Pantheon+ 
 | `M3_const_stf2` | 21 | -0.927 | -2.435 | -3.500 | -2.199 | 0.9194 |
 | `M4_radial_stf2_phy07` | 26 | -4.621 | -4.173 | -7.285 | -5.901 | 0.9248 |
 | `M5_flow_plus_const_stf2` | 22 | -0.864 | -2.709 | -4.019 | -2.863 | 0.9199 |
-| `M6_vgrad_400mpch` | 21 | -0.001 | -0.009 | -0.002 | +0.001 | 0.9225 |
+| `M6_vgrad_400mpch` | 21 | -0.651 | -2.151 | -3.144 | -2.070 | 0.9189 |
 
 ### Prior Width `σ_phys = 0.50 mag` (`Δ log p_pred` vs `M0_isotropy_survey_zp`)
 
@@ -33,7 +33,7 @@ Exact Schur-complement Gaussian conditional log predictive density on Pantheon+ 
 | `M3_const_stf2` | 21 | -1.020 | -2.601 | -4.959 | -2.532 | 0.9201 |
 | `M4_radial_stf2_phy07` | 26 | -6.737 | -4.633 | -9.915 | -6.884 | 0.9267 |
 | `M5_flow_plus_const_stf2` | 22 | -0.951 | -2.878 | -5.499 | -3.213 | 0.9207 |
-| `M6_vgrad_400mpch` | 21 | -0.022 | -0.190 | -0.067 | -0.019 | 0.9205 |
+| `M6_vgrad_400mpch` | 21 | -0.730 | -2.333 | -4.836 | -2.461 | 0.9197 |
 
 ## 3. 3D Velocity Reconstruction Shell Scale Separation (`CF4++`, `2MPP`, `2MRS`)
 

@@ -153,9 +153,10 @@ def part_a_window_integrated_optics(
         },
         "drift_kernel_range_0p01_to_0p10": [float(kd_grid.min()), float(kd_grid.max())],
         "scope": (
-            "Applies to the regular homogeneous shear distance kernel K_L(z) from R155 REGULAR_OPTICS.json. "
-            "Because |K_L(z)| varies only within [1.000718, 1.002409] over z in [0.01, 0.10], window integration "
-            "changes the regular-sector envelope by at most 0.17% under any nonnegative redshift weighting."
+            f"Applies to the regular homogeneous shear distance kernel K_L(z) from R155 REGULAR_OPTICS.json. "
+            f"Because |K_L(z)| varies only within [{kl_min:.6f}, {kl_max:.6f}] over z in [0.01, 0.10], "
+            f"window integration changes the regular-sector envelope by at most {100.0 * dist_free_max_rel:.4f}% "
+            f"under any nonnegative redshift weighting."
         ),
     }
 
@@ -210,7 +211,9 @@ def load_pantheon_local(dat_path: Path = PANTHEON_LOCAL_DAT, cov_path: Path = PA
     # Scale dipole columns to ~O(1) so prior width in mag is physically interpretable (100 km/s ~ 0.015 mag at z=0.05)
     X_dipole_scaled = X_dipole * 0.05
     r_mpch = C_KMS / 100.0 * comoving(z_hd)
-    vgrad_factor = (5.0 / np.log(10.0)) * velocity_profile(r_mpch, 400.0) / np.maximum(r_mpch, 1.0)
+    # velocity_profile(r, R) = (1 - a)*exp(-a) is already the dimensionless delta_mu ~ v_r/r profile
+    # matching scripts/r162/pantheon_flow.py (same magnitude scale as D_stf).
+    vgrad_factor = velocity_profile(r_mpch, 400.0)
     D_rad = D_stf * ((z_hd - z_hd.mean()) / 0.025)[:, None]
     D_vgrad = D_stf * vgrad_factor[:, None]
 
@@ -575,7 +578,9 @@ def render_markdown(res: dict) -> str:
         f"Exact Schur-complement Gaussian conditional log predictive density on Pantheon+ (`{pb['sample']['n_rows']}` rows, "
         f"`{pb['sample']['n_distinct_cids']}` distinct CIDs, full `STAT+SYS` covariance). Shared cross-shell CIDs "
         f"(`{pb['sample']['shared_shell_cids_excluded']}`) are removed from the shell split so every train/test pair "
-        f"is 100% CID-disjoint.",
+        f"is 100% CID-disjoint. The dimensionless released-flow amplitude in `M2_released_flow` and "
+        f"`M5_flow_plus_const_stf2` uses prior width `max(1.0, σ_phys)` (`O(1)` around unit flow calibration), "
+        f"so `M2_released_flow` is identical across the `0.10` and `0.50 mag` sweeps.",
         "",
         "### Prior Width `σ_phys = 0.10 mag` (`Δ log p_pred` vs `M0_isotropy_survey_zp`)",
         "",

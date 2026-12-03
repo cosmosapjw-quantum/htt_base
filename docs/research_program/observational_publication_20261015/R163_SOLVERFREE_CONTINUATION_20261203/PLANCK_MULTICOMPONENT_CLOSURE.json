@@ -1,6 +1,6 @@
 {
   "schema": "htt.r163.planck-multicomponent-closure/1",
-  "source_scope": "Transfer-conditional Planck PR3 multi-component low-ell quadrupole limits, three-treatment FFP10 null ranks, paired L=2..6 bandlimit drift, and lmax=256/512 plus direct pixel-space cut-sky quadrupole stability. Polarization blocks remain conditional on FFP10 simulation-bank mean treatment; no cosmological polarization detection or Bianchi family identification is claimed.",
+  "source_scope": "Transfer-conditional Planck PR3 multi-component low-ell quadrupole limits, three-treatment FFP10 null ranks, paired L=2..6 bandlimit drift, and lmax=256/512 iterative quadrature plus direct pixel-space cut-sky quadrupole stability. Polarization blocks remain conditional on FFP10 simulation-bank mean treatment; no cosmological polarization detection or Bianchi family identification is claimed.",
   "bandlimit_drift_15d": {
     "commander": {
       "component": "COMMANDER",
@@ -2030,6 +2030,7 @@
     "sevem_cond_smica": -0.005334358781095735
   },
   "max_abs_cross_map_T_shear95_rel": 0.005334358781095735,
+  "max_full_spread_T_shear95_rel": 0.005606965316269573,
   "kernel_cut_and_pixel_ols": {
     "commander": {
       "map_file": "COM_CMB_IQU-commander_2048_R3.00_full.fits",
@@ -2046,21 +2047,21 @@
         21.160644839664695
       ],
       "pixel_space_norm_uK": 30.473086355678525,
-      "masked_pseudo_lmax256_uK": [
-        9.744946796799773,
-        -6.169589124530278,
-        -11.953101434706904,
-        -5.532307704929824,
-        13.229277881452843
+      "masked_iter3_lmax256_uK": [
+        9.744943911738053,
+        -6.169588182617777,
+        -11.953100992394964,
+        -5.532307783062134,
+        13.22927770778049
       ],
-      "masked_pseudo_lmax512_uK": [
-        9.744946796799773,
-        -6.169589124530278,
-        -11.953101434706904,
-        -5.532307704929824,
-        13.229277881452843
+      "masked_iter3_lmax512_uK": [
+        9.744947495121115,
+        -6.169588160063286,
+        -11.953101033809027,
+        -5.532307808334841,
+        13.229277719672073
       ],
-      "masked_pseudo_256_vs_512_max_abs_uK": 0.0,
+      "masked_iter3_256_vs_512_max_abs_uK": 3.5833830622777896e-06,
       "inpainted_iter3_lmax256_uK": [
         13.994938878561106,
         -4.00445845701655,
@@ -2104,21 +2105,21 @@
         21.075014573377565
       ],
       "pixel_space_norm_uK": 30.688931221599855,
-      "masked_pseudo_lmax256_uK": [
-        8.821720287423062,
-        -5.7056619851876755,
-        -13.012003308659391,
-        -6.328958285034609,
-        13.225568038044592
+      "masked_iter3_lmax256_uK": [
+        8.821717123280377,
+        -5.705661030957357,
+        -13.012002840978909,
+        -6.328958357383188,
+        13.22556785836347
       ],
-      "masked_pseudo_lmax512_uK": [
-        8.821720287423062,
-        -5.7056619851876755,
-        -13.012003308659391,
-        -6.328958285034609,
-        13.225568038044592
+      "masked_iter3_lmax512_uK": [
+        8.821720784591033,
+        -5.705661009380045,
+        -13.012002884673144,
+        -6.328958380966694,
+        13.22556786878859
       ],
-      "masked_pseudo_256_vs_512_max_abs_uK": 0.0,
+      "masked_iter3_256_vs_512_max_abs_uK": 3.6613106555449804e-06,
       "inpainted_iter3_lmax256_uK": [
         10.002242159965187,
         -3.9299366966588556,

@@ -145,7 +145,7 @@ def science_dag_summary() -> dict:
         "canonical_next": pe["canonical_next"],
         "canonical_state_counts": pe["canonical_state_counts"],
         "nodes_receiving_r162_evidence": pe["nodes_receiving_round_evidence"],
-        "dag_original_count": len(dag.get("original_nodes", pe.get("nodes", []))) if isinstance(dag, dict) else None,
+        "dag_original_count": dag["count_original_science"],
     }
 
 

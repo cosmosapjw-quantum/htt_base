@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts.r163 import verify_dossiers_viii_x as vd
+
 ROOT = Path(__file__).resolve().parents[2]
 DOSSIER_DIR = ROOT / "docs/solver_free_research_20261014/sources/dossier"
 VERIF_JSON = (
@@ -66,3 +68,25 @@ def test_dossier_viii_x_verification_receipt_hashes():
         assert p.is_file()
         assert hashlib.sha256(p.read_bytes()).hexdigest() == chk["sha256"]
         assert chk["passed"] is True
+        assert chk.get("validation_note")
+
+
+def test_validate_script_output_catches_corrupted_residuals():
+    ok, _ = vd.validate_script_output(
+        "VIII",
+        "check_tilt.py",
+        ["|dbeta|=4.15e-04  max|exact-pred| = 5.607e-06   max|pred| = 6.390e-03"],
+    )
+    assert ok is True
+    bad, _ = vd.validate_script_output(
+        "VIII",
+        "check_tilt.py",
+        ["|dbeta|=4.15e-04  max|exact-pred| = 5.607e-02   max|pred| = 6.390e-03"],
+    )
+    assert bad is False
+    bad_ix, _ = vd.validate_script_output(
+        "IX",
+        "check_screen_rotation.py",
+        ["screen rotation omega_s = -Omega.e + n:ee - tr(n)/2 : 1.0e-03"],
+    )
+    assert bad_ix is False

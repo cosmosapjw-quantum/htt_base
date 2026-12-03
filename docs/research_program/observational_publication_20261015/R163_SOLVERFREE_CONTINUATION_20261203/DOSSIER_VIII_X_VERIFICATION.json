@@ -4,7 +4,7 @@
   "total_scripts": 16,
   "passed_scripts": 16,
   "all_passed": true,
-  "total_wall_seconds": 87.095,
+  "total_wall_seconds": 80.114,
   "tex_sources": {
     "volume_VIII.tex": {
       "bytes": 60221,
@@ -40,7 +40,8 @@
       "sha256": "e9345ff5c8c75372adfc3ef440c2491eea07f6f100e6469cd45ba32f1e65a314",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 1.712,
+      "validation_note": "beta=0.0025 err=3.785e-05, ladder=-5.000000",
+      "wall_seconds": 1.315,
       "last_line": "l=5 -> l'=6: ratio (xi.grad Y)/(phi Y) = -5.000000+0.000000j  expected -5",
       "stdout_tail": [
         "beta=0.01  max|exact-firstorder| = 6.148e-04  (should scale as beta^2)  max|first-order part| = 4.038e-02",
@@ -61,7 +62,8 @@
       "sha256": "31506928817b3d1268fd282350ea7b7202d9876bc53b48c2eed50e47f34e23d8",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 1.855,
+      "validation_note": "tilt max|exact-pred|=5.607e-06",
+      "wall_seconds": 1.042,
       "last_line": "|dbeta|=4.15e-04  max|exact-pred| = 5.607e-06   max|pred| = 6.390e-03",
       "stdout_tail": [
         "|dbeta|=1.66e-03  max|exact-pred| = 8.952e-05   max|pred| = 2.555e-02",
@@ -76,7 +78,8 @@
       "sha256": "3a478ad8277f6375a068126edd72346283dce02ab6048f5285d6d77f971aa4a7",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 12.784,
+      "validation_note": "omega=0.0, photon V res=3.850e-18",
+      "wall_seconds": 12.04,
       "last_line": "photon  V = -sig e+(sig:ee)e - a+(a.e)e - e x n e - ud+(ud.e)e -Omega x e : 3.85e-18",
       "stdout_tail": [
         "omega (must vanish): 0.0  n symmetric: 0.0",
@@ -98,7 +101,8 @@
       "sha256": "c1e45ed2e1f7f200e079acc0d8285d0b6638f149ddb79abac4da33e64722d602",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 87.093,
+      "validation_note": "e0(sig) res=9.390e-28, e0(q) res=2.770e-27",
+      "wall_seconds": 80.111,
       "last_line": "   max residual: 2.77e-27  (lhs scale 0.0209 )",
       "stdout_tail": [
         "e0(a_a): terms [H a, sig.a, eps Om a, e_b sig_ba, ud_b sig_ba, e_a H, ud_a H]",
@@ -122,7 +126,8 @@
       "sha256": "6a7f9738b387ad9240e73cd56b33dca6cc1765535a6aad65d255f08285ebbba7",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 2.248,
+      "validation_note": "generic evolution s1=s2=1 res=1.320e-27",
+      "wall_seconds": 1.89,
       "last_line": "     best signs s1, s2 = 1 1  residual: 1.32e-27  (scale 0.0164 )",
       "stdout_tail": [
         "(1) generic Jacobi evolution of g^d_{ab}       : 1.61e-27",
@@ -141,7 +146,8 @@
       "sha256": "1efb957d751454bab5c9dbfc02413cddbb3cba402716480b1ce06635d9b00fb7",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 5.899,
+      "validation_note": "jacobi=1.980e-27, screen=3.730e-41",
+      "wall_seconds": 4.947,
       "last_line": "screen transport d b = g x b (b^0 removed mod k) : 3.73e-41",
       "stdout_tail": [
         "spatial Jacobi constraint (e_b-2a_b)n^ba + eps^abc e_b a_c : 1.98e-27",
@@ -156,7 +162,8 @@
       "sha256": "9266222377a3bfedc59cc35bc0bd7d75d85108e703805e9940bce0a6217d7b4e",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 0.154,
+      "validation_note": "screen rotation res=5.020e-42",
+      "wall_seconds": 0.12,
       "last_line": "screen rotation omega_s = -Omega.e + n:ee - tr(n)/2 : 5.02e-42",
       "stdout_tail": [
         "screen rotation omega_s = -Omega.e + n:ee - tr(n)/2 : 5.02e-42"
@@ -169,7 +176,8 @@
       "sha256": "0fa4cee04fb461a6c7506346d653dba4ffa0b359cda53a97904a05235b29d568",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 1.453,
+      "validation_note": "PSTF max relative mismatch=2.660e-14 (10 terms)",
+      "wall_seconds": 0.708,
       "last_line": "n l-1      max relative mismatch 3.64e-15",
       "stdout_tail": [
         "shear l+2  max relative mismatch 9.03e-15",
@@ -191,7 +199,8 @@
       "sha256": "c83ec2caa393858f54ba225512c367a07b5cb4e55e6d25fcd0b084fa9bc29fb8",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 4.476,
+      "validation_note": "JVP max relative error=2.300e-13 (4 scales)",
+      "wall_seconds": 3.007,
       "last_line": "central-difference JVP, s =   1e+03: relative error 2.3e-13",
       "stdout_tail": [
         "  max nonzeros per row  sigma :   6   (bound 15)",
@@ -215,7 +224,8 @@
       "sha256": "388477cf15623da999c1bad77e32ab2ca403f3305b99cc3bbecacac94b944a1c",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 0.557,
+      "validation_note": "volume X PASS marker verified",
+      "wall_seconds": 0.263,
       "last_line": "C1 PASS",
       "stdout_tail": [
         "(a) G_A by quadrature vs RKTE (4.46), l=0..4: max rel err 2.61e-14",
@@ -232,7 +242,8 @@
       "sha256": "1485904b9916af5cf71d61cd22e47eec958893aabf7c063e7747cd13a572c1fd",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 8.898,
+      "validation_note": "volume X PASS marker verified",
+      "wall_seconds": 7.084,
       "last_line": "C2 PASS",
       "stdout_tail": [
         "T1 orthonormality |s|<=3                         3.95e-14",
@@ -253,7 +264,8 @@
       "sha256": "82e5962521d2d420e365c5d2473caf3fbd3438b869b2dc07264cbf7b27032029",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 0.277,
+      "validation_note": "volume X PASS marker verified",
+      "wall_seconds": 0.157,
       "last_line": "C3 PASS",
       "stdout_tail": [
         "(a) boosted rank<=2 moments vs Lambda T Lambda^T: 6.96e-15",
@@ -271,7 +283,8 @@
       "sha256": "15c8a94c45407e43e836b2252fc386d67d3aa083be8a1cf267dc0efc47f76e99",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 1.476,
+      "validation_note": "volume X PASS marker verified",
+      "wall_seconds": 0.951,
       "last_line": "C4 PASS",
       "stdout_tail": [
         "(a) Thm 4.2 closed form and integer multipliers z^{2l}      9.327e-13",
@@ -293,7 +306,8 @@
       "sha256": "0c49ed1cc89f295d80cbe24bc52a400b84a36466101f0c5f81cea0579e496012",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 7.139,
+      "validation_note": "volume X PASS marker verified",
+      "wall_seconds": 6.299,
       "last_line": "C5 PASS",
       "stdout_tail": [
         "V: fitted off-diagonal rate (pred. pi/2a)            1.546e+00  1.571e+00",
@@ -314,7 +328,8 @@
       "sha256": "dbb39d3d25a172f4fc31a34649f618abf9378c030960a7768fc1c39188d2125d",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 5.102,
+      "validation_note": "volume X PASS marker verified",
+      "wall_seconds": 4.16,
       "last_line": "C6 PASS",
       "stdout_tail": [
         "(a) off-rank content of A_lm (rel)                                 2.235e-11",
@@ -336,7 +351,8 @@
       "sha256": "fb2e58d6620f7f557003230b8d054aae036da76a00360dcac190675ffdc420d5",
       "return_code": 0,
       "passed": true,
-      "wall_seconds": 1.841,
+      "validation_note": "volume X PASS marker verified",
+      "wall_seconds": 1.419,
       "last_line": "C7 PASS",
       "stdout_tail": [
         "(a) j=20 eps=0.02: odd L, odd M content                                    2.035e-16  1.104e-16",

@@ -21,6 +21,7 @@ def test_reorganization_ledger_schema_and_buckets():
     assert data["execution_policy"]["max_cpu_cores"] == 8
     assert data["science_dag"]["node_count"] == 60
     assert data["science_dag"]["edge_count"] == 129
+    assert data["science_dag"]["dag_original_count"] == 42
     assert data["science_dag"]["canonical_state_changes"] == 0
     assert data["science_dag"]["canonical_next"] == "SQ-CF4"
     assert data["pr_backlog"]["total_prs"] == 291
