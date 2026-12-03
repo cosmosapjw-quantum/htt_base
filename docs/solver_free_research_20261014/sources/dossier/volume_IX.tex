@@ -1,0 +1,1092 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\boldsymbol e}
+\newcommand{\bg}{\boldsymbol g}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\ud}{\dot u}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\stf}[1]{\langle #1}
+\title{BASS Research Dossier IX\\[4pt]
+\large Fully nonlinear inhomogeneous Einstein--Boltzmann dynamics in the normal\\
+orthonormal frame: PSTF hierarchy, Bianchi $\Delta$-form and the route to implementation}
+\author{BASS research round R163}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This volume sets up the theory for evolving inhomogeneous departures from a Bianchi
+background without truncating in perturbation order, in the 1+3 covariant
+orthonormal-frame formalism with projected symmetric trace-free (PSTF) angular moments.
+Section~\ref{ix:sec:meaning} fixes what ``fully nonlinear'' means here: the exact
+difference equation between an inhomogeneous solution and a homogeneous reference, solved
+without expansion. Sections~\ref{ix:sec:frame} and~\ref{ix:sec:grav} give the complete
+normal-frame system (vorticity-free normal congruence, arbitrary lapse, arbitrary triad
+rotation) in the conventions of Volumes I and II; every equation was checked numerically on a
+generic inhomogeneous metric. Section~\ref{ix:sec:photons} gives the photon geodesic flow, the
+rigid co-rotation of direction and polarization screen, the transport equation for energy
+moments, and the fully nonlinear PSTF hierarchy with all coupling coefficients, which were
+also checked numerically and which reproduce the conservation laws exactly at $L=0,1$.
+Section~\ref{ix:sec:delta} shows that, with prescribed lapse and triad rotation, the geometric
+and free-radiation part of the system is a polynomial of degree two, so that the departure
+$\Delta$ from a Bianchi solution obeys $\partial_t\Delta=\bar N[\cJ\Delta+\cQ(\Delta,\Delta)]$
+exactly; perturbation theory at any order is Picard iteration of this one equation.
+Section~\ref{ix:sec:gauge} adds constant-mean-curvature slicing, for which the lapse obeys
+$-D^2N+VN=\bar N\bar V$, and Section~\ref{ix:sec:reduce} uses it to close the tilted-perturbation
+items of Volume VIII and to reframe its E6 transverse question. Sections~\ref{ix:sec:data}
+to~\ref{ix:sec:obs} cover initial data, well-posedness status, domains by Bianchi type,
+numerical architecture with cost estimates, and observables by exact ray tracing.
+Section~\ref{ix:sec:verify} gives the verification design and Section~\ref{ix:sec:gates} the
+gate table.
+\end{abstract}
+
+\tableofcontents
+
+\section*{Scope, conventions and status markers}
+\addcontentsline{toc}{section}{Scope, conventions and status markers}
+
+Each result carries one marker. \st{D}: derived in this volume; the check that supports it is
+named next to it. \st{R}: taken from the cited literature or an earlier volume and not
+re-derived here. \st{R*}: literature recalled but not re-checked in round R163; it may not
+serve as a premise until checked. \st{I}: argued here, not proven or checked; a test is named.
+\st{A}: an estimate or design assumption. \st{O}: open.
+
+Conventions follow Volume I, (1.1)--(1.7), and Volume II, (2.25)--(2.27). The signature is
+$(-,+,+,+)$. Frame indices $\alpha,\beta,\dots\in\{1,2,3\}$ are raised and lowered with
+$\delta_{\alpha\beta}$; repeated frame indices are summed. Angle brackets denote the symmetric
+trace-free part of the enclosed indices, round brackets the symmetrization
+$X_{(\alpha\beta)}=\tfrac12(X_{\alpha\beta}+X_{\beta\alpha})$, and $A_L$ is the multi-index
+$a_1\cdots a_L$. Bold $\ee$ is the photon direction; plain $e_\alpha$ is a frame vector field. We use geometrized units with $\kappa_G=8\pi G/c^4=1$ in the field
+equations; Volume I's $\kappa_G$ is restored by $(\mu,q,p,\pi)\to\kappa_G(\mu,q,p,\pi)$ wherever
+matter sources geometry. Then $H,\sigma,a,n,\ud,\Omega$ have dimension $L^{-1}$ and $\mu,p,q,\pi$
+have dimension $L^{-2}$. The symbol $\sigma^2$ means $\tfrac12\sigma_{\alpha\beta}\sigma_{\alpha\beta}$.
+
+The commutation functions follow Volume I and (C) of Volume VIII:
+$[e_\alpha,e_\beta]=(a_\alpha\delta_{\beta\gamma}-a_\beta\delta_{\alpha\gamma}
++\epsilon_{\alpha\beta\delta}n_{\delta\gamma})e_\gamma$, $n=n^T$. The triad rotation $\Omega$
+is that of Volume II, (2.25)--(2.26): the direction flow contains $W\ee=\Omega\times\ee$.
+The R163 check scripts use the opposite sign, $\Omega_{\rm chk}=-\Omega$; every equation below
+is written with the dossier sign and was converted from the scripts by that map.
+
+Check scripts are cited by file name; they live in
+\path{research/r163_fully_nonlinear_1p3/theory/checks/} of the BASS repository and run with
+\texttt{mpmath} at 40 digits (finite-difference step $10^{-6}$, fourth order) or
+\texttt{numpy}/\texttt{scipy} in double precision. The test spacetime has lapse
+$N=1+0.15\sin(x+0.3y)+0.05\cos(0.7t-z)$, zero shift, and a triad $E_\alpha{}^i(t,x,y,z)$ with
+all nine components varying in all four coordinates; its matter content is whatever the
+Einstein tensor dictates, so the checks test identities, not a model.
+
+%======================================================================
+\section{What ``fully nonlinear'' means here}
+\label{ix:sec:meaning}
+
+Let $U$ be the state on a slice (frame, kinematic and commutation variables, matter variables,
+photon moments) and let $\bar U$ be a spatially homogeneous Bianchi solution of the same
+equations, the background of Volumes I and II. Linear theory evolves
+$\Delta=U-\bar U$ with the derivative of the evolution map at $\bar U$; $n$-th order theory
+expands $\Delta=\sum_{m\le n}\epsilon^m\Delta_m$ and drops $O(\epsilon^{n+1})$. In this volume
+\emph{fully nonlinear} means that $\Delta$ is evolved by the exact difference equation, with
+every product of perturbations kept and no expansion parameter. Section~\ref{ix:sec:delta}
+shows that the exact difference equation has a short closed form, so ``all orders'' costs one
+bilinear evaluation per step.
+
+Two kinds of truncation remain and are not perturbative: the discretization of space, time,
+direction and energy (multipole order $L_{\max}$, direction grid, spatial resolution), each with a
+convergence indicator; and the tracked physical approximations already registered in the
+contract (for example the recombination history). Neither is an expansion in $\Delta$.
+
+%======================================================================
+\section{The normal orthonormal frame}
+\label{ix:sec:frame}
+
+Let $\{t={\rm const}\}$ be a foliation with unit normal $e_0=n$, lapse $N$ and zero shift, so
+$e_0=N^{-1}\partial_t$. The spatial triad $e_\alpha=E_\alpha{}^i\partial_i$ is orthonormal and
+tangent to the slices. The normal congruence is hypersurface orthogonal, so its vorticity
+vanishes, $\omega=0$. The frame is fixed by three gauge source functions: the lapse $N$, the
+shift (zero here) and the triad rotation $\Omega_\alpha$.
+
+\begin{definition}[commutators]
+\begin{align}
+[e_0,e_\alpha]&=\ud_\alpha e_0-\big(H\delta_{\alpha\beta}+\sigma_{\alpha\beta}
++\epsilon_{\alpha\beta\gamma}\Omega_\gamma\big)e_\beta ,\label{ix:eq:c0}\\
+[e_\alpha,e_\beta]&=\big(a_\alpha\delta_{\beta\gamma}-a_\beta\delta_{\alpha\gamma}
++\epsilon_{\alpha\beta\delta}n_{\delta\gamma}\big)e_\gamma .\label{ix:eq:cs}
+\end{align}
+\end{definition}
+Here $K_{\alpha\beta}=g(\nabla_{e_\alpha}n,e_\beta)=H\delta_{\alpha\beta}+\sigma_{\alpha\beta}$ is the
+extrinsic curvature as in Volume I (1.1), and $\ud_\alpha$ is the acceleration of the normal
+observers.
+
+\begin{proposition}\label{ix:prop:frame}
+(i) $\ud_\alpha=e_\alpha(\ln N)$. (ii) With zero shift,
+\begin{equation}
+\partial_tE_\alpha{}^i=-N\big(H\delta_{\alpha\beta}+\sigma_{\alpha\beta}
++\epsilon_{\alpha\beta\gamma}\Omega_\gamma\big)E_\beta{}^i .\label{ix:eq:Edot}
+\end{equation}
+(iii) The frame components of a Fermi-propagated spatial vector $X$ obey
+$e_0(X_\alpha)=(\Omega\times X)_\alpha$; $\Omega=0$ if and only if the triad is Fermi propagated.
+\st{D}
+\end{proposition}
+\begin{proof}
+(i) and (ii): expand $[N^{-1}\partial_t,E_\alpha{}^i\partial_i]$ and compare with
+(\ref{ix:eq:c0}); (i) is also checked numerically (\texttt{check\_onf\_identities.py},
+residual $1.7\times10^{-27}$). (iii): $\nabla_{e_0}e_\beta=[e_0,e_\beta]+\nabla_{e_\beta}e_0$ and
+$\nabla_{e_\beta}e_0=K_{\beta\gamma}e_\gamma$ give the spatial part
+$\nabla_{e_0}e_\beta|_\perp=-\epsilon_{\beta\gamma\delta}\Omega_\delta e_\gamma$; Fermi
+propagation of $X=X_\beta e_\beta$ requires the spatial part of $\nabla_{e_0}X$ to vanish, which
+gives $e_0(X_\gamma)=\epsilon_{\gamma\delta\beta}\Omega_\delta X_\beta$.
+\end{proof}
+
+The sign of $\Omega$ agrees with Volume II: the direction flow (\ref{ix:eq:V}) below contains
+$\Omega\times\ee$, as (2.25) of Volume II does with $W=[\Omega\times]$, and the momentum density
+in (\ref{ix:eq:mom}) contains $+\Omega\times q$, the apparent rotation of a Fermi-propagated
+vector.
+
+%======================================================================
+\section{Gravitational sector}
+\label{ix:sec:grav}
+
+Matter enters through its normal-frame projections $\mu=T(n,n)$, $q_\alpha=-T(n,e_\alpha)$,
+$p=\tfrac13T_{\alpha\alpha}$, $\pi_{\alpha\beta}=T_{\stf{\alpha\beta\rangle}}$, with the cosmological
+constant included as $\mu_\Lambda=\Lambda$, $p_\Lambda=-\Lambda$. Define
+\begin{equation}
+b_{\alpha\beta}=2n_{\alpha\gamma}n_{\gamma\beta}-(\tr n)\,n_{\alpha\beta},\qquad
+{}^3\!R=2(2e_\alpha-3a_\alpha)a_\alpha-\tfrac12\tr b,\label{ix:eq:R3}
+\end{equation}
+\begin{equation}
+{}^3\!S_{\alpha\beta}=e_{\stf{\alpha}}(a_{\beta\rangle})+b_{\stf{\alpha\beta\rangle}}
+-\epsilon_{\gamma\delta\stf{\alpha}}(e_\gamma-2a_\gamma)\,n_{\beta\rangle\delta}.\label{ix:eq:S3}
+\end{equation}
+In the homogeneous limit ${}^3\!R=-6a^2-\tr n^2+\tfrac12(\tr n)^2$, Volume I (1.6).
+
+\begin{proposition}[constraints]\label{ix:prop:constraints}
+On every slice,
+\begin{align}
+0&=3H^2-\sigma^2-\mu+\tfrac12\,{}^3\!R ,\label{ix:eq:gauss}\\
+0&=(e_\beta-3a_\beta)\sigma_{\beta\alpha}-\epsilon_{\alpha\beta\gamma}n_{\beta\delta}\sigma_{\delta\gamma}
+-2e_\alpha(H)+q_\alpha ,\label{ix:eq:codazzi}\\
+0&=(e_\beta-2a_\beta)n_{\beta\alpha}+\epsilon_{\alpha\beta\gamma}e_\beta(a_\gamma) ,\label{ix:eq:jacobi}\\
+0&=e_\alpha(E_\beta{}^i)-e_\beta(E_\alpha{}^i)
+-\big(a_\alpha\delta_{\beta\gamma}-a_\beta\delta_{\alpha\gamma}+\epsilon_{\alpha\beta\delta}n_{\delta\gamma}\big)E_\gamma{}^i .
+\label{ix:eq:comm}
+\end{align}
+\st{D}: (\ref{ix:eq:gauss}) residual $2\times10^{-37}$, (\ref{ix:eq:codazzi}) $\le2\times10^{-36}$
+(\texttt{check\_onf\_identities.py}); (\ref{ix:eq:jacobi}) $2\times10^{-27}$
+(\texttt{check\_spatial\_jacobi.py}); (\ref{ix:eq:comm}) is the definition (\ref{ix:eq:cs}) in
+coordinates.
+\end{proposition}
+
+In the homogeneous limit (\ref{ix:eq:codazzi}) reads $(C_{n,a}\sigma)_\alpha=-q_\alpha$, where
+\[
+(C_{n,a}X)_\alpha=-3X_{\alpha\beta}a_\beta-\epsilon_{\alpha\beta\gamma}n_{\beta\delta}X_{\delta\gamma}
+\]
+is the operator of Volume I (1.7).
+
+\begin{proposition}[evolution]\label{ix:prop:evol}
+With $e_0=N^{-1}\partial_t$,
+\begin{align}
+e_0(H)&=-H^2-\tfrac23\sigma^2+\tfrac13(e_\alpha+\ud_\alpha-2a_\alpha)\ud_\alpha-\tfrac16(\mu+3p),
+\label{ix:eq:ray}\\
+e_0(\sigma_{\alpha\beta})&=-3H\sigma_{\alpha\beta}+(e_{\stf{\alpha}}+\ud_{\stf{\alpha}}+a_{\stf{\alpha}})\ud_{\beta\rangle}
+-{}^3\!S_{\alpha\beta}+\pi_{\alpha\beta}\nonumber\\
+&\quad+2\epsilon_{\gamma\delta\stf{\alpha}}\Omega_\gamma\sigma_{\beta\rangle\delta}
++\epsilon_{\gamma\delta\stf{\alpha}}\ud_\gamma n_{\beta\rangle\delta},\label{ix:eq:shear}\\
+e_0(a_\alpha)&=-(H\delta_{\alpha\beta}+\sigma_{\alpha\beta})a_\beta+(\Omega\times a)_\alpha
+-(e_\alpha+\ud_\alpha)H\nonumber\\
+&\quad+\tfrac12(e_\beta+\ud_\beta)\sigma_{\alpha\beta}
++\tfrac12\epsilon_{\alpha\beta\gamma}(e_\beta+\ud_\beta)\Omega_\gamma ,\label{ix:eq:a}\\
+e_0(n_{\alpha\beta})&=-Hn_{\alpha\beta}+2\sigma_{\gamma(\alpha}n_{\beta)\gamma}
+-\epsilon_{\gamma\delta(\alpha}(e_\gamma+\ud_\gamma)\sigma_{\beta)\delta}
+-2\epsilon_{\gamma\delta(\alpha}n_{\beta)\gamma}\Omega_\delta\nonumber\\
+&\quad+(e_{(\alpha}+\ud_{(\alpha})\Omega_{\beta)}-\delta_{\alpha\beta}(e_\gamma+\ud_\gamma)\Omega_\gamma ,
+\label{ix:eq:n}\\
+e_0(\mu)&=-3H(\mu+p)-(e_\alpha+2\ud_\alpha-2a_\alpha)q_\alpha-\sigma_{\alpha\beta}\pi_{\alpha\beta},
+\label{ix:eq:energy}\\
+e_0(q_\alpha)&=-4Hq_\alpha-\sigma_{\alpha\beta}q_\beta+(\Omega\times q)_\alpha-(\mu+p)\ud_\alpha-e_\alpha(p)\nonumber\\
+&\quad-(e_\beta+\ud_\beta-3a_\beta)\pi_{\beta\alpha}+\epsilon_{\alpha\beta\gamma}n_{\beta\delta}\pi_{\delta\gamma}.
+\label{ix:eq:mom}
+\end{align}
+The last two equations hold for the total matter, and for each non-interacting component.
+\end{proposition}
+\begin{proof}[Checks]
+All six were checked on the test spacetime, with frame derivatives by fourth-order finite
+differences at 40 digits: (\ref{ix:eq:ray}) $6\times10^{-37}$, (\ref{ix:eq:energy})
+$4\times10^{-25}$ (\texttt{check\_onf\_identities.py}); (\ref{ix:eq:shear}) and (\ref{ix:eq:mom})
+by an over-determined least-squares identification over a basis of all admissible terms, which
+returned the integer coefficients shown with residuals $9\times10^{-28}$ and $3\times10^{-27}$
+(\texttt{fit\_onf\_evolution.py}); (\ref{ix:eq:a}) $4\times10^{-28}$ and (\ref{ix:eq:n})
+$1.3\times10^{-27}$, both also derived from the Jacobi identity below
+(\texttt{check\_generic\_evolution.py}). \st{D}
+\end{proof}
+
+The combination in (\ref{ix:eq:ray}) is a Laplacian of the lapse:
+\begin{equation}
+(e_\alpha+\ud_\alpha-2a_\alpha)\ud_\alpha=N^{-1}D_\alpha D_\alpha N,\qquad
+D_\alpha D_\alpha N:=(e_\alpha-2a_\alpha)e_\alpha N ,\label{ix:eq:lap}
+\end{equation}
+since $\ud=e(\ln N)$ and the spatial divergence of a frame vector field is
+$D_\alpha v_\alpha=(e_\alpha-2a_\alpha)v_\alpha$. Likewise
+$(e_{\stf{\alpha}}+\ud_{\stf{\alpha}})\ud_{\beta\rangle}=N^{-1}e_{\stf{\alpha}}e_{\beta\rangle}N$.
+
+\paragraph{Index form for code generation.}
+For a code generator it is convenient to evolve the structure functions $\gamma^d{}_{ab}$
+defined by $[e_a,e_b]=\gamma^d{}_{ab}e_d$ ($a,b,d\in\{0,1,2,3\}$) directly. The Jacobi identity
+gives, for spatial $a,b,d$,
+\begin{equation}
+e_0(\gamma^d{}_{ab})=-e_a(\gamma^d{}_{b0})-e_b(\gamma^d{}_{0a})
+-\gamma^f{}_{ab}\gamma^d{}_{0f}-\gamma^f{}_{b0}\gamma^d{}_{af}-\gamma^f{}_{0a}\gamma^d{}_{bf},
+\label{ix:eq:jacobi4}
+\end{equation}
+checked to $1.6\times10^{-27}$ (\texttt{check\_generic\_evolution.py}); (\ref{ix:eq:a}) and
+(\ref{ix:eq:n}) are its projections onto $a_\alpha=\tfrac12\gamma^\beta{}_{\alpha\beta}$ and
+$n_{\alpha\beta}$, checked to $5\times10^{-37}$. The same script checks the Ricci form of the
+evolution of $K_{\alpha\beta}=\Gamma^0{}_{\alpha\beta}$ ($1.3\times10^{-41}$). \st{D}
+
+%======================================================================
+\section{Matter}
+\label{ix:sec:matter}
+
+\subsection{Components and exchange}
+The total projections are sums over components $s$: photons $\gamma$, massless neutrinos $\nu$,
+baryons $b$, cold dark matter $c$, and $\Lambda$. Each component obeys (\ref{ix:eq:energy}) and
+(\ref{ix:eq:mom}) with an exchange source $(G^0_s,G_{s,\alpha})$ added on the right,
+$\sum_sG_s=0$. Only Thomson scattering exchanges energy and momentum between photons and
+baryons; its $L=0,1$ moments give $G_\gamma=-G_b$ (Section~\ref{ix:sec:thomson}).
+
+\subsection{Tilted perfect fluids}
+A perfect fluid with rest-frame density $\rho$, pressure $P$ and four-velocity
+$u=\Gamma(n+\vv)$, $\Gamma=(1-v^2)^{-1/2}$, has
+\begin{equation}
+\mu=\Gamma^2(\rho+P)-P,\quad q_\alpha=\Gamma^2(\rho+P)v_\alpha,\quad
+p=P+\tfrac13\Gamma^2(\rho+P)v^2,\quad \pi_{\alpha\beta}=\Gamma^2(\rho+P)v_{\stf{\alpha}}v_{\beta\rangle}.
+\label{ix:eq:fluid}
+\end{equation}
+The conserved number current $N^a=n_{\rm r}u^a$ gives, with $\mathcal D=\Gamma n_{\rm r}$,
+\begin{equation}
+e_0(\mathcal D)=-3H\mathcal D-(e_\alpha+\ud_\alpha-2a_\alpha)(\mathcal Dv_\alpha). \label{ix:eq:number}
+\end{equation}
+\st{I}: (\ref{ix:eq:number}) follows from $\nabla_aw^a=D_\alpha w_\alpha+\ud_\alpha w_\alpha$ for a
+spatial vector $w$ and (\ref{ix:eq:lap}); it has no script of its own (test VN11 checks it at
+run time). A component is evolved in the variables $(\mathcal D,\mu_s,q_s)$; the primitive
+variables $(\rho,P,\vv)$ follow pointwise. For dust, $\vv=q/\mu$, $\rho=\mu(1-v^2)$ and
+$\pi_{\alpha\beta}=q_{\stf{\alpha}}q_{\beta\rangle}/\mu$ are rational; for $P=w\rho$ the recovery is a
+quadratic equation; for a tabulated equation of state it is a scalar root find. The tilt
+enters without truncation in $v$.
+
+Cold dark matter as a dust fluid is single-stream: the fluid description ends at shell
+crossing, which the solver must detect (divergence of $\nabla\cdot\vv$ or of $\mu$) and report as
+a failure, not smooth over \st{I}. Multi-stream dark matter needs the Vlasov equation; its
+massive geodesic flow in the normal frame is not derived here \st{O}. Massive neutrinos are in
+the same position \st{O}.
+
+%======================================================================
+\section{Photons}
+\label{ix:sec:photons}
+
+\subsection{Geodesic flow and screen co-rotation}
+Write the photon four-momentum as $k=E(e_0+e_\alpha\ee_\alpha)$ with the unit direction
+$\ee$, $\ee\cdot\ee=1$, and let $\lambda$ be an affine parameter.
+
+\begin{proposition}[geodesic flow]\label{ix:prop:flow}
+\begin{equation}
+\frac{\dd E}{\dd\lambda}=E^2R(\ee),\qquad \frac{\dd\ee}{\dd\lambda}=E\,V(\ee),\qquad
+R=-H-\sigma\!:\!\ee\ee-\ud\cdot\ee,\qquad V=\bg\times\ee ,\label{ix:eq:RV}
+\end{equation}
+\begin{equation}
+\bg(\ee)=\Omega+(a+\ud)\times\ee+n\ee-\tfrac12(\tr n)\ee-\ee\times\sigma\ee ,\label{ix:eq:g}
+\end{equation}
+so that
+\begin{equation}
+V=-\sigma\ee+(\sigma\!:\!\ee\ee)\ee-a+(a\cdot\ee)\ee-\ud+(\ud\cdot\ee)\ee-\ee\times n\ee+\Omega\times\ee .
+\label{ix:eq:V}
+\end{equation}
+A screen vector $\bb$ ($\bb\cdot\ee=0$), parallel propagated and reduced modulo $k$, has frame
+components obeying $\dd\bb/\dd\lambda=E\,\bg\times\bb$. The direction and the screen therefore
+co-rotate rigidly with angular velocity $E\bg$, and the screen rotation rate is
+\begin{equation}
+\omega_s=\bg\cdot\ee=\Omega\cdot\ee+n\!:\!\ee\ee-\tfrac12\tr n .\label{ix:eq:omegas}
+\end{equation}
+\st{D}. Checks: $R$ and $V$ in \texttt{check\_onf\_identities.py} ($4\times10^{-18}$, the
+finite-difference floor of the connection); $V=\bg\times\ee$ and $\dd\bb=\bg\times\bb$ in
+\texttt{check\_spatial\_jacobi.py} ($6\times10^{-42}$ and $4\times10^{-41}$);
+(\ref{ix:eq:omegas}) in \texttt{check\_screen\_rotation.py} ($5\times10^{-42}$).
+\end{proposition}
+
+With $N=1$, $\ud=0$ and homogeneous coefficients this is Volume II (2.25)--(2.26) term by term.
+In coordinate time the characteristics of phase space are
+\begin{equation}
+\frac{\dd x^i}{\dd t}=N \ee_\alpha E_\alpha{}^i,\qquad \frac{\dd\ee}{\dd t}=N\,V(\ee),\qquad
+\frac{\dd\ln E}{\dd t}=N\,R(\ee). \label{ix:eq:char}
+\end{equation}
+
+\subsection{Transport of the coherency and of its energy moments}
+Let $F(x,E,\ee)$ be the Hermitian coherency tangent to the screen and $G=[\bg\times]$. Dividing
+the Boltzmann equation $k^a\partial_af+\dot k\cdot\partial_kf=C$ by $E$ gives
+\begin{equation}
+(e_0+\ee_\alpha e_\alpha)F+ER\,\partial_EF+V\cdot\nabla_SF=GF+FG^T+C[F],\label{ix:eq:boltz}
+\end{equation}
+which is Volume II (2.27) with the streaming term $\ee_\alpha e_\alpha$ added and $R$, $V$, $G$
+generalized. The energy moments $F_k=\alpha_0\int E^{k-1}F\,\dd E$ obey, after integration by
+parts in $E$,
+\begin{equation}
+(e_0+\ee_\alpha e_\alpha)F_k-kRF_k+V\cdot\nabla_SF_k=GF_k+F_kG^T+C_k[F_k].\label{ix:eq:Fk}
+\end{equation}
+For Thomson scattering, elastic and energy independent in the electron rest frame, $C_k$ is a
+functional of $F_k$ alone for every $k$, through the $D^k$ transformation of Volume II
+(2.40)--(2.44) \st{R}. The pair $k=3$ (number) and $k=4$ (energy) is evolved; beyond linear order
+their ratio carries the leading Compton-$y$-type spectral distortion, while a full spectrum
+needs the energy-resolved $F$ \st{I}.
+
+Write $F_k=\tfrac12I_kS+P_k$ with $S=\mathbf 1-\ee\ee^T$ the screen projector and $P_k$ the
+trace-free screen part. Because $V\cdot\nabla_SS=[G,S]$, the intensity separates:
+\begin{equation}
+(e_0+\ee_\alpha e_\alpha)I_k-kRI_k+V\cdot\nabla_SI_k=C^I_k,\qquad
+(e_0+\ee_\alpha e_\alpha)P_k-kRP_k+V\cdot\nabla_SP_k=[G,P_k]+C^P_k .\label{ix:eq:IP}
+\end{equation}
+\st{D}: algebra from (\ref{ix:eq:boltz}) and $V=\bg\times\ee$; $G$ is antisymmetric, so
+$GP+PG^T=[G,P]$.
+
+\subsection{The fully nonlinear PSTF hierarchy}
+Expand the intensity moment in STF tensors of the frame,
+$I_k(\ee)=\sum_{L\ge0}F_{A_L}\ee_{A_L}$ with $F_{A_L}$ symmetric and trace free; the
+normalization is fixed by $\int \ee_{\stf{A_L\rangle}}\ee_{\stf{B_L\rangle}}\dd\Omega=4\pi L!/(2L+1)!!\,
+\delta_{\stf{A_L\rangle}\stf{B_L\rangle}}$. Terms with a negative rank are absent.
+
+\begin{proposition}[PSTF hierarchy]\label{ix:prop:pstf}
+For every $L\ge0$ and every $k$,
+\begin{equation}
+\begin{aligned}
+e_0(F_{A_L})&+e_{\stf{a_L}}(F_{A_{L-1}\rangle})+\tfrac{L+1}{2L+3}\,e_b(F_{bA_L})=-kH\,F_{A_L}\\
+&-(k+L-2)\,\sigma_{\stf{a_La_{L-1}}}F_{A_{L-2}\rangle}
+-\tfrac{L(2k-3)}{2L+3}\,\sigma_{b\stf{a_L}}F_{A_{L-1}\rangle b}
+-\tfrac{(L+1)(L+2)(k-L-3)}{(2L+3)(2L+5)}\,\sigma_{bc}F_{bcA_L}\\
+&-(k+L-1)\,\ud_{\stf{a_L}}F_{A_{L-1}\rangle}-\tfrac{(L+1)(k-L-2)}{2L+3}\,\ud_bF_{bA_L}\\
+&-(L-1)\,a_{\stf{a_L}}F_{A_{L-1}\rangle}+\tfrac{(L+1)(L+2)}{2L+3}\,a_bF_{bA_L}\\
+&+(L-1)\,\epsilon_{cb\stf{a_L}}n_{a_{L-1}c}F_{A_{L-2}\rangle b}
++\tfrac{L(L+1)}{2L+3}\,\epsilon_{cb\stf{a_L}}n_{cd}F_{A_{L-1}\rangle bd}
++L\,\epsilon_{cb\stf{a_L}}\Omega_cF_{A_{L-1}\rangle b}+C_{A_L}.
+\end{aligned}\label{ix:eq:pstf}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The streaming term follows from $\ee_b\ee_{\stf{A_L\rangle}}=\ee_{\stf{bA_L\rangle}}+\tfrac{L}{2L+1}
+\delta_{b\stf{a_L}}\ee_{A_{L-1}\rangle}$. For the remaining terms write the rank-$l$ multipole as a
+harmonic polynomial $P(\ee)=F_{A_l}\ee_{A_l}$, apply $-kR\,P+V\cdot\nabla_SP$ with $R$ and $V$ from
+(\ref{ix:eq:RV})--(\ref{ix:eq:V}), and project onto harmonics of degree $l'$. Each geometric
+coefficient contributes only to $l'-l\in\{\pm2,0\}$ (shear), $\{\pm1\}$ (acceleration, $a$,
+$n$) and $\{0\}$ ($\Omega$, a rotation generator). The projections were evaluated on a
+Gauss--Legendre $64\times128$ sphere grid with random STF tensors (built as sums of powers of
+null vectors) and random $\sigma,\ud,a,n,\Omega$, for $l=1,\dots,5$ and $k=3,4$; every coefficient
+in (\ref{ix:eq:pstf}) is reproduced to a relative mismatch below $4\times10^{-14}$, including the
+vanishing ones (for example the $\ud$ coupling to $l-1$ at $k=l+1$), which were normalized by the
+size of the full operator (\texttt{check\_pstf\_hierarchy.py}). The $\Omega$ sign is the dossier
+sign, fixed by the check of Proposition~\ref{ix:prop:flow}. \st{D}
+\end{proof}
+
+\begin{proposition}[conservation at $L=0,1$]\label{ix:prop:consist}
+For a collisionless radiation component with $k=4$, set $\mu=4\pi F_\varnothing$,
+$q_\alpha=\tfrac{4\pi}3F_\alpha$, $\pi_{\alpha\beta}=\tfrac{8\pi}{15}F_{\alpha\beta}$ and $p=\mu/3$.
+Then the $L=0$ and $L=1$ equations of (\ref{ix:eq:pstf}) are exactly (\ref{ix:eq:energy}) and
+(\ref{ix:eq:mom}). \st{D}
+\end{proposition}
+\begin{proof}
+At $L=0$ the right side of (\ref{ix:eq:pstf}) is
+$-4HF_\varnothing-\tfrac2{15}\sigma_{bc}F_{bc}-\tfrac23\ud_bF_b+\tfrac23a_bF_b$ and the streaming term
+is $\tfrac13e_b(F_b)$; multiplying by $4\pi$ gives $-3H(\mu+p)-\sigma\!:\!\pi-(e_b+2\ud_b-2a_b)q_b$.
+At $L=1$ the right side is $-4HF_a-\sigma_{ab}F_b-4\ud_aF_\varnothing-\tfrac25\ud_bF_{ab}
++\tfrac65a_bF_{ab}+\tfrac25\epsilon_{cba}n_{cd}F_{bd}+\epsilon_{cba}\Omega_cF_b$ and the streaming term
+is $e_a(F_\varnothing)+\tfrac25e_b(F_{ab})$; multiplying by $4\pi/3$ gives every term of
+(\ref{ix:eq:mom}), with $\tfrac43\mu\ud_a=(\mu+p)\ud_a$, $\tfrac13e_a\mu=e_a(p)$,
+$\epsilon_{cba}n_{cd}\pi_{bd}=\epsilon_{a\beta\gamma}n_{\beta\delta}\pi_{\delta\gamma}$ and
+$\epsilon_{cba}\Omega_cq_b=(\Omega\times q)_a$.
+\end{proof}
+
+At $L=2$, $k=4$ the shear source is $-4\sigma_{ab}F_\varnothing$, that is
+$e_0\pi_{ab}\supset-\tfrac8{15}\mu\sigma_{ab}$, the familiar coupling of radiative anisotropic
+stress to shear. The same coefficients appear in the frame-free covariant moment equations of
+Ellis, Treciokas and Matravers and of Maartens, Gebbie and Ellis once $e_\alpha$ and the $a,n,\Omega$
+terms are absorbed into the spatial covariant derivative \st{R}; Proposition~\ref{ix:prop:pstf}
+does not rely on that comparison.
+
+Nothing in (\ref{ix:eq:pstf}) is linearized: every coefficient is the full local value of
+$\sigma,\ud,a,n,\Omega,H$, and every product with $F_{A_L}$ is kept. The only truncation is the
+multipole order $L_{\max}$, a discretization handled as in the contract (indicator $I_L$, with
+the free-streaming closure of the H family); $L_{\max}$ is chosen adaptively against the
+direction-grid family and has no fixed bound (Addendum~\ref{ix:sec:addA}).
+
+\subsection{Polarization}
+The direction-grid form (\ref{ix:eq:IP}) for $P_k$ is complete: its coefficients are those of
+Proposition~\ref{ix:prop:flow} \st{D}. The PSTF form needs the couplings of the electric and
+magnetic tensor multipoles $\mathcal E_{A_L}$, $\mathcal B_{A_L}$ (in the convention of Challinor,
+2000 \st{R*}) to $\sigma,\ud,a,n,\Omega$. They are not derived here \st{O}. The route is the same
+projection test as for Proposition~\ref{ix:prop:pstf}, with spin-2 harmonics and the operator
+$-kR+V\cdot\nabla_S-[G,\cdot\,]$; it is task R164-P1 of the roadmap. Until then the H family
+carries intensity in PSTF form and polarization on a direction grid.
+
+\subsection{Thomson scattering in the normal frame}
+\label{ix:sec:thomson}
+Let the baryons move with $\vv_b$ relative to $n$. The exact boosted Thomson operator of Volume
+II (2.40)--(2.44) and its polarized response of Volume VIII, Section 7, apply pointwise with the
+local $\kappa=n_e\sigma_T$ and $\vv_b(x)$ \st{R}. The velocity enters through $\Gamma_b$ and the
+encounter factor $D=\Gamma_b(1-\vv_b\cdot\ee)$, without expansion in $v_b$. In the rest frame
+the scattering source needs only the multipoles $L'\le2$; in the normal frame they are integrals
+of $F_k$ over the whole sphere (aberration), evaluated by quadrature on the direction grid (Q)
+or by the exact aberration kernels (H) \st{R}. The local free-electron fraction $x_e(x)$ belongs
+to \texttt{rec\_bianchi} and \texttt{rei\_bianchi}; in the nonlinear setting it depends on the
+local density and temperature, so the interface must accept cell-wise state \st{O}.
+
+%======================================================================
+\section{Polynomial structure and the $\Delta$-form}
+\label{ix:sec:delta}
+
+\begin{definition}
+The state is $U=(E_\alpha{}^i,H,\sigma_{\alpha\beta},a_\alpha,n_{\alpha\beta},\text{matter},F^{(k)}_{A_L})$ on a slice.
+The gauge source functions are the lapse $N$, the shift (zero) and the triad rotation $\Omega$.
+\end{definition}
+
+\begin{proposition}[degree two]\label{ix:prop:degree}
+Let $N$ and $\Omega$ be prescribed functions of $(t,x)$. Then (\ref{ix:eq:Edot}),
+(\ref{ix:eq:ray})--(\ref{ix:eq:n}), (\ref{ix:eq:energy})--(\ref{ix:eq:mom}) for collisionless
+radiation, and (\ref{ix:eq:pstf}) without collisions form a system
+\begin{equation}
+\partial_tU=N\,\cP(U,\partial_iU;\,t,x),\label{ix:eq:poly}
+\end{equation}
+in which $\cP$ is a polynomial of degree at most two in $(U,\partial_iU)$, with coefficients built
+from $\ln N$, its first two derivatives, $\Omega$ and $\partial\Omega$. The constraints
+(\ref{ix:eq:gauss})--(\ref{ix:eq:comm}) are polynomials of degree two in the same sense. \st{D}
+\end{proposition}
+\begin{proof}
+Every frame derivative is $e_\alpha=E_\alpha{}^i\partial_i$ and contributes one factor $E$. The
+acceleration $\ud_\alpha=E_\alpha{}^i\partial_i\ln N$ is linear in $E$; $e_\alpha(\ud_\beta)=E_\alpha{}^i
+(\partial_iE_\beta{}^j)\partial_j\ln N+E_\alpha{}^iE_\beta{}^j\partial_i\partial_j\ln N$ is quadratic. Inspection of
+(\ref{ix:eq:ray})--(\ref{ix:eq:mom}) and (\ref{ix:eq:pstf}) shows that every other term is a product
+of at most two factors from $\{E,\partial E,H,\sigma,a,n,\partial(H,\sigma,a,n),\mu,q,p,\pi,\partial(\mu,q,p,\pi),
+F,\partial F\}$; the direction $\ee$ is a coordinate of phase space, not a state variable.
+\end{proof}
+
+Collisions and fluids add algebraic but non-polynomial maps: the primitive recovery of
+Section~\ref{ix:sec:matter} and the factors $\Gamma_b$, $D$ of the Thomson operator. They are
+smooth functions of the state away from $v\to1$ and $\mu\to0$.
+
+\begin{proposition}[$\Delta$-form]\label{ix:prop:delta}
+Let $\bar U(t)$ be a Bianchi solution with frame $\bar E_\alpha{}^i$ (left-invariant fields
+$\bar e_\alpha$), lapse $\bar N(t)$ and triad rotation $\bar\Omega(t)$. Evolve $U=\bar U+\Delta$
+with the same gauge sources, $N=\bar N$, $\Omega=\bar\Omega$, and write the frame as
+$E_\alpha{}^i=(\delta_{\alpha\beta}+h_{\alpha\beta})\bar E_\beta{}^i$, so that $e_\alpha=(\delta+h)_{\alpha\beta}\bar e_\beta$.
+Then, exactly,
+\begin{equation}
+\partial_t\Delta=\bar N\big[\cJ_{\bar U}\Delta+\cQ(\Delta,\Delta)+\cR_{\bar U}(\Delta)\big],
+\label{ix:eq:delta}
+\end{equation}
+where $\cJ_{\bar U}=\partial\cP/\partial U|_{\bar U}$ is the linear perturbation operator, $\cQ$ is the
+quadratic part of $\cP$ (independent of $\bar U$), and $\cR_{\bar U}=O(|\Delta|^2)$ collects the
+Taylor remainder of the algebraic matter and collision maps, evaluated exactly. For geometry
+and collisionless radiation $\cR=0$. The frame perturbation obeys, with
+$M=H\mathbf 1+\sigma+[\Omega]$ and $[\Omega]_{\alpha\beta}=\epsilon_{\alpha\beta\gamma}\Omega_\gamma$,
+\begin{equation}
+\partial_th=-\bar N\big(\Delta M+[\bar M,h]+\Delta M\,h\big).\label{ix:eq:hdot}
+\end{equation}
+\st{D}
+\end{proposition}
+\begin{proof}
+A polynomial of degree two has $\cP(\bar U+\Delta)=\cP(\bar U)+\cJ_{\bar U}\Delta+\cQ(\Delta,\Delta)$
+with no further terms, and $\bar N\cP(\bar U)=\partial_t\bar U$. Background scalars have zero frame
+derivatives, $\bar e_\alpha(\bar X)=0$. For (\ref{ix:eq:hdot}) insert $E=(\mathbf 1+h)\bar E$ into
+(\ref{ix:eq:Edot}) for both $E$ and $\bar E$.
+\end{proof}
+
+\begin{corollary}[perturbation orders as Picard steps]\label{ix:cor:orders}
+With $\Delta=\sum_m\epsilon^m\Delta_m$, the order-$m$ equation is
+$\partial_t\Delta_m=\bar N[\cJ\Delta_m+\sum_{i+j=m}\cQ(\Delta_i,\Delta_j)+\cR_m]$. Second-order
+Einstein--Boltzmann codes solve $m=2$ \st{R}; Picard iteration
+$\Delta^{(j+1)}=\mathcal L^{-1}[\cQ(\Delta^{(j)},\Delta^{(j)})+\cR(\Delta^{(j)})]$, with $\mathcal L$ the
+linear evolution, reproduces all orders and converges on an interval where the contraction
+factor $C\sup|\Delta|\,(t_1-t_0)$ is below one \st{I} (an energy estimate for the PDE system is
+needed for a proof \st{O}). Direct time stepping of (\ref{ix:eq:delta}) is the same solution.
+\end{corollary}
+
+Hubble normalization. The code works in e-fold time and Hubble-normalized variables. Dividing
+by the local, inhomogeneous $H$ makes the system rational (the scale-invariant variables of
+Uggla, van Elst, Wainwright and Ellis \st{R}). Dividing by the background $\bar H(t)$ keeps it
+polynomial, because $\bar H$ is a prescribed function of time. On constant-mean-curvature slices
+(Section~\ref{ix:sec:gauge}) the two normalizations coincide. \st{D}
+
+Spectral form. In the exact bases of Volume VIII the operator $\cJ_{\bar U}$ acts within
+representation blocks (the representation substitution of Volume VIII, Section 2), and $\cQ$ couples
+blocks through products of matrix coefficients: Clebsch--Gordan series on SU(2), convolution in
+the semidirect families, discrete sums on compact quotients \st{I}. In practice $\cQ$ is evaluated
+pointwise in position space (pseudo-spectral or finite differences), which costs one bilinear
+product per variable pair per step.
+
+%======================================================================
+\section{Slicing, triad rotation and coordinates}
+\label{ix:sec:gauge}
+
+\begin{proposition}[gauge content]\label{ix:prop:gauge}
+The quantities $H,\sigma,a,n,\ud,\Omega,\mu,q,p,\pi$ and $F_{A_L}$ are frame components of geometric
+objects fixed by the slicing and the triad field. Spatial coordinates, and the shift, enter
+only through $E_\alpha{}^i$. \st{D}
+\end{proposition}
+\begin{proof}
+The definitions (\ref{ix:eq:c0})--(\ref{ix:eq:cs}) and the matter projections involve only the
+vector fields $e_0,e_\alpha$, not their coordinate components.
+\end{proof}
+
+A choice of spatial coordinates therefore cannot make any source of the photon equations grow;
+with zero shift it affects only the conditioning of $E$, monitored by the indicator
+$I_E=\mathrm{cond}(E)/\mathrm{cond}(\bar E)$.
+
+\subsection{Fixed background lapse}
+With $N=\bar N(t)$ the acceleration vanishes and the normal congruence is geodesic: a
+synchronous-type slicing. It keeps Proposition~\ref{ix:prop:degree} with constant coefficients and
+is the simplest exactly quadratic system. Its slicing is not adapted to the matter, and at
+subhorizon scales slicing-dependent variables grow relative to the gravitational potentials,
+by $\kappa^2$ in the scalar sector, as in Volume VIII, Section 5 \st{I}. It serves as the
+verification twin of the CMC system.
+
+\subsection{Constant-mean-curvature slicing}
+\begin{proposition}[CMC lapse]\label{ix:prop:cmc}
+If $H=\bar H(t)$ on every slice, the lapse satisfies
+\begin{equation}
+-D_\alpha D_\alpha N+V\,N=\bar N\bar V,\qquad
+V:=3H^2+2\sigma^2+\tfrac12(\mu+3p)=3\sigma^2+\tfrac32(\mu+p)-\tfrac12\,{}^3\!R ,\label{ix:eq:cmc}
+\end{equation}
+with $\bar N,\bar V$ the background values; the cosmological constant cancels in $\mu+p$. \st{D}
+\end{proposition}
+\begin{proof}
+Insert $\ud=e(\ln N)$ and (\ref{ix:eq:lap}) into (\ref{ix:eq:ray}), set
+$e_0(H)=N^{-1}\dd\bar H/\dd t$ and multiply by $-3N$. The background form of (\ref{ix:eq:ray}) gives
+$-3\,\dd\bar H/\dd t=\bar N\bar V$. The second expression for $V$ uses (\ref{ix:eq:gauss}).
+\end{proof}
+
+\emph{Invertibility.} On a compact domain, $V\ge0$ with $V\not\equiv0$ makes $-D^2+V$ invertible
+(maximum principle) \st{R}. For the backgrounds, Volume I (1.6) gives
+${}^3\!\bar R=-6\bar a^2-\tr\bar n^2+\tfrac12(\tr\bar n)^2$, which is non-positive for every type
+except IX (for $n=\nu\mathbf 1$ it equals $\tfrac32\nu^2$); with $\mu+p\ge0$, $\bar V\ge0$ away from IX.
+The solver monitors $I_{\rm CMC}=\min V/\max V$ and the condition number of the discrete operator,
+and falls back to the fixed lapse for a step where invertibility fails \st{I}.
+
+\emph{Power counting.} Linearizing, $(-D^2+\bar V)\Delta N=-\bar N\Delta V$. For a departure of
+wavenumber $\kappa\gg\bar V^{1/2}$, $\Delta N\simeq-\bar N\Delta V/\kappa^2$ and $|\ud|\simeq|\Delta V|/\kappa$:
+the lapse perturbation is suppressed by $\kappa^{-2}$ and the acceleration by $\kappa^{-1}$ \st{I}.
+The CMC slicing behaves at subhorizon scales like a Newtonian slicing, and the frame
+quantities stay of the order of the potentials.
+
+\emph{Residual freedom.} On a compact domain with $V>0$ the CMC slice of given mean curvature is
+unique \st{R*}; no time gauge remains. With zero shift the remaining freedom is the initial triad
+orientation and the initial spatial coordinates.
+
+\emph{Homogeneity.} $\bar H$ depends on $t$ alone for every Bianchi background, tilted or not, so
+the CMC slicing of the perturbed spacetime reduces to the homogeneous slicing of the background
+\st{D}. On CMC slices the local and background Hubble normalizations coincide
+(Section~\ref{ix:sec:delta}). With the elliptic lapse, $N\cP(U)$ in (\ref{ix:eq:poly}) becomes cubic
+in $(U,\Delta N)$.
+
+\subsection{Triad rotation and shift}
+We take $\Omega=\bar\Omega(t)$, the rotation of the background frame of Volume I (zero for class A
+backgrounds in a diagonal $n$-frame). Then (\ref{ix:eq:hdot}) shows that the antisymmetric part of
+$h$ changes only through $[\bar M,h]$ and $\Delta M\,h$. A state-dependent triad (for example shear
+eigenframes) would make the system non-polynomial and is not used \st{I}. The shift is zero; a
+shift added later (for example minimal distortion) changes only (\ref{ix:eq:Edot}), by a Lie
+derivative term, because the field equations are coordinate free \st{I}.
+
+%======================================================================
+\section{Reductions and the open items of Volume VIII}
+\label{ix:sec:reduce}
+
+\begin{proposition}[homogeneous reduction]\label{ix:prop:homog}
+If $E=\bar E$ and all scalars and multipoles are spatially constant on one slice, then
+$\Delta\equiv0$ for all time, and (\ref{ix:eq:gauss})--(\ref{ix:eq:codazzi}),
+(\ref{ix:eq:ray})--(\ref{ix:eq:mom}) and (\ref{ix:eq:RV})--(\ref{ix:eq:Fk}) reduce to Volume I
+(1.1)--(1.7) and Volume II (2.25)--(2.27). The spatial Jacobi constraint (\ref{ix:eq:jacobi})
+reduces to $na=0$. \st{D}
+\end{proposition}
+\begin{proof}
+Frame derivatives of constants vanish, and $\Delta=0$ is a fixed point of (\ref{ix:eq:delta})
+because every term there vanishes at $\Delta=0$. The commutator constraint holds for a
+left-invariant frame by the definition of the structure constants; (\ref{ix:eq:jacobi}) becomes
+$-2a_\beta n_{\beta\alpha}=0$.
+\end{proof}
+
+\emph{Linear reduction.} Setting $\cQ=\cR=0$ in (\ref{ix:eq:delta}) gives linear theory on the
+Bianchi background in normal-frame variables and the chosen slicing. It carries the physics of
+R160 (D2--D6) and Volume VIII in another gauge and other variables; the dictionary is the
+linearized change of slicing and frame, task NL4, not written here \st{O}.
+
+\subsection{Tilted backgrounds (Volume VIII, Section 9)}
+\begin{enumerate}
+\item \emph{Linearized equations with $\bar q\ne0$ on the homogeneous slicing.} They are
+$\cJ_{\bar U}$ at a tilted Bianchi solution, obtained by differentiating the polynomial
+(\ref{ix:eq:poly}) and the matter maps of Section~\ref{ix:sec:matter}. Nothing remains to be derived
+by hand: a symbolic generator produces them from the same source as the nonlinear right-hand
+side, and VN4 checks them \st{D} (structure).
+\item \emph{A gauge on that slicing.} CMC slicing (Proposition~\ref{ix:prop:cmc}) is homogeneous
+for every tilted background, leaves no time gauge on compact domains with $V>0$, and its
+pure-gauge test is VN8 \st{D} for (\ref{ix:eq:cmc}), \st{I} for uniqueness.
+\item \emph{Constraint-satisfying initial data.} Section~\ref{ix:sec:data}.
+\end{enumerate}
+The theory gate of FBC tasks H6.1 and Q9.1 can therefore be re-scoped to ``linearize the
+generated right-hand side about a tilted background in CMC slicing'' (Roadmap proposal P1).
+
+\subsection{The E6 transverse sector}
+In Volume VIII the sources are formed in the synchronous metric gauge and moved to the N frame;
+at $O(\Sigma)$ scalar, vector and tensor parts mix, and a transverse frame velocity might be
+needed (VT9 decides). In the present formulation the variables are coordinate free
+(Proposition~\ref{ix:prop:gauge}), the frame is the normal frame of the chosen slicing so no frame
+velocity occurs, and in CMC slicing the lapse perturbation is $O(\Delta V/\kappa^2)$. The
+rearrangement of Volume VIII, Section 5, and its transverse part do not arise when the photons
+are evolved with (\ref{ix:eq:pstf}) in CMC slicing \st{I}. The test that replaces VT9 for this route
+is VN8: the observed sky must not change under a change of initial triad orientation, of
+spatial coordinates, or of slicing (CMC against fixed lapse). The transverse item of H4.1 stays
+open for the synchronous route of the FBC families.
+
+\subsection{High multipoles in IX and VIII}
+Not closed here. The nonlinear route gives an independent check of the sum over
+representation blocks, at the multipoles that both the block sum and the spatial resolution
+reach, by ray tracing through an evolved spacetime (Section~\ref{ix:sec:obs}). The banded covariance of the plane-wave
+dictionary remains open \st{O}.
+
+%======================================================================
+\section{Initial data and constraint propagation}
+\label{ix:sec:data}
+
+The constraints are (\ref{ix:eq:gauss})--(\ref{ix:eq:comm}), plus (\ref{ix:eq:cmc}) in CMC slicing.
+In exact arithmetic the evolution preserves them, by the contracted Bianchi identities and the
+Jacobi identity \st{R}. Numerically they are indicators, and multiples of them may be added to the
+evolution equations as damping terms; the coefficients are not chosen here \st{O}.
+
+For small departures the linearized constraints about $\bar U$ are the normal-frame form of the
+Volume VIII initial-data problem (task X2.1) \st{I}. For finite departures, on a CMC slice the
+momentum constraint decouples from the Hamiltonian constraint in the conformal method, and the
+Hamiltonian constraint becomes the Lichnerowicz equation for a conformal factor \st{R*}. Its
+orthonormal-frame form (rescaling of the triad by the conformal factor, with the induced change
+of $a$ and $n$) is not written here \st{O}. A practical route for cosmological amplitudes: draw
+the free data (transverse-traceless part of $\sigma$, density and velocity potentials, photon
+multipoles) from the primordial covariance of Volume VIII, Section 4; solve the linearized
+constraints; then Newton-iterate the nonlinear constraints from that guess \st{I}.
+
+%======================================================================
+\section{Well-posedness status}
+\label{ix:sec:wellposed}
+
+A first-order symmetric hyperbolic form of the 1+3 orthonormal-frame Einstein--fluid equations
+exists for suitable gauge source functions and constraint additions (van Elst and Ellis)
+\st{R}. The scale-invariant orthonormal-frame equations have been evolved numerically without
+symmetry (Garfinkle) \st{R}. CMC slicing with an elliptic lapse and a hyperbolic remainder is
+locally well posed in a related metric formulation (Andersson and Moncrief) \st{R*}, and the
+Einstein--Vlasov Cauchy problem is locally well posed (Choquet-Bruhat) \st{R*}.
+
+The kinetic coupling does not touch the principal part. The coefficients $R$, $V$ and $\bg$ are
+algebraic in $(H,\sigma,a,n,\ud,\Omega)$; the gravitational equations contain $(\mu,q,p,\pi)$
+undifferentiated; and with a prescribed lapse $\ud$ is algebraic in $E$. The principal symbol is block diagonal, so the
+coupled system is symmetric hyperbolic exactly when its gravitational block is \st{I}. With CMC
+slicing $\ud=e(\ln N)$ is one derivative smoother than the state, through the elliptic solve
+\st{I}. A proof for the combination used here is open \st{O}; the operational gate is VN5.
+
+%======================================================================
+\section{Domains by Bianchi type}
+\label{ix:sec:domains}
+
+Compact quotients by a lattice of the Bianchi group exist for I (tori), II (nilmanifolds),
+VI$_0$ and VII$_0$ (torus bundles over the circle) and IX ($S^3$, lens spaces, prism manifolds)
+(Koike, Tanimoto and Hosoya) \st{R}. With the Bianchi group they do not exist for VIII or for class
+B (III, IV, V, VI$_h$, VII$_h$) (Koike, Tanimoto and Hosoya; Ashtekar and Samuel) \st{R}. Class B
+metrics compactify only when the isometry group is larger, and compact V and VII$_h$ models are
+exactly isotropic (Barrow and Kodama) \st{R}.
+
+For I, II, VI$_0$, VII$_0$ and IX the domain is a twisted-periodic fundamental domain; the
+observer's last-scattering sphere must fit inside it (side at least $2\chi_*$) unless multiple
+images are intended. For VIII and class B the domain is a causal window: a bounded region that
+contains the domain of dependence of the observer's past light cone down to the initial slice,
+with boundary data from the homogeneous or linear solution (exact modes of Volume VIII). All
+characteristic speeds are at most one (light cone for gravity and photons, sound speed below one
+for fluids), so boundary errors cannot reach the observer's past cone when the window is wide
+enough \st{I}; this relies on the hyperbolicity of Section~\ref{ix:sec:wellposed}.
+
+%======================================================================
+\section{Numerical architecture}
+\label{ix:sec:numerics}
+
+\paragraph{Variables per cell.} $E$ (9), $\sigma$ (5), $a$ (3), $n$ (6), and $H$ or, in CMC slicing,
+$N$ (1); baryons $(\mathcal D,\mu_b,q_b)$ (5); dark matter as dust $(\mu_c,q_c)$ (4); photon
+intensities $I_3,I_4$ to $L_{\max}$, $2(L_{\max}+1)^2$; polarization, about $2(L_{\max}+1)^2$;
+massless neutrinos $(L_{\max}+1)^2$.
+
+\paragraph{Discretization} \st{A}. Space: finite differences of order four to six in
+left-invariant coordinates with twisted-periodic boundaries; pseudo-spectral for I on $T^3$.
+Products are pointwise, so $\cQ$ costs $O(N_{\rm cells})$ per variable pair. Directions: the H
+family with free-streaming closure, or the Q family on a sphere grid (Gauss--Legendre in
+$\cos\theta$ times uniform $\phi$, or HEALPix) with semi-Lagrangian advection along $V=\bg\times\ee$.
+Time: implicit--explicit additive Runge--Kutta (the BASS IMEX core), Thomson implicit (stiff
+before recombination), transport explicit, step bounded by the light-crossing time of a cell;
+VigilODE paths as in Addendum~\ref{ix:sec:addA}. Code generation: one symbolic
+source for $\cP$, $\cJ$ and $\cQ$, with the R163 check scripts ported to double precision as unit
+tests (VN1).
+
+\paragraph{Memory and resolution scaling} \st{A}. One stored state needs
+\begin{equation}
+M=N_{\rm cells}\,n_{\rm var}\times8\ {\rm B},\qquad
+n_{\rm var}\approx33+5(L_{\max}+1)^2 ,\label{ix:eq:mem}
+\end{equation}
+counting the geometric and fluid variables, $I_3$, $I_4$, polarization and massless neutrinos (in
+the Q family $(L_{\max}+1)^2$ becomes the number of directions). Time integration keeps a
+method-dependent number of such copies. A cell size $\Delta x$ resolves wavenumbers up to
+$k\approx\pi/(c_{\rm res}\Delta x)$ with $c_{\rm res}$ cells per resolved wavelength; at the
+last-scattering distance $\chi_*\approx14$ Gpc this corresponds to multipoles $\ell\approx k\chi_*$, and a
+domain that contains the last-scattering sphere has a side of at least $2\chi_*$. Neither $L_{\max}$
+nor the sky multipole is bounded in the design: $L_{\max}$ follows the adaptive rule of
+Addendum~\ref{ix:sec:addA}, the sky multipole follows the spatial resolution through $I_{\rm grid}$,
+and a run whose estimate (\ref{ix:eq:mem}) exceeds the declared memory budget stops before
+allocation and reports, rather than lowering $L_{\max}$ or the resolution. The target hardware is
+a CPU (Addendum~\ref{ix:sec:addA}); high multipoles remain reachable through the linear families
+plus Picard corrections (Corollary~\ref{ix:cor:orders}) wherever direct evolution is too large.
+
+%======================================================================
+\section{Observables}
+\label{ix:sec:obs}
+
+\paragraph{Exact ray tracing.} From the observer event, past-directed null geodesics are traced
+with (\ref{ix:eq:char}) through the evolved slices (interpolated in space and time). Along a ray,
+(\ref{ix:eq:IP}) for the intensity is an ordinary differential equation. Writing the Thomson term as
+$C^I_k=-\kappa_DI_k+S_k$ with the effective opacity $\kappa_D$ of Volume II and using
+$NR=\dd\ln E/\dd t$ along the ray,
+\begin{equation}
+I_k(\mathrm{obs})=\int\Big(\frac{E_{\rm obs}}{E}\Big)^k e^{-\tau}\,N S_k\,\dd t
++\Big(\frac{E_{\rm obs}}{E_{\rm in}}\Big)^k e^{-\tau_{\rm in}}I_k(\mathrm{in}),\qquad
+\tau(t)=\int_t^{t_{\rm obs}}N\kappa_D\,\dd t' . \label{ix:eq:los}
+\end{equation}
+\st{D} for the integral form given (\ref{ix:eq:IP}); \st{R} for the Thomson split. The source $S_k$
+needs only the electron-rest-frame multipoles $L'\le2$ of the local solution. The observed sky
+therefore carries no multipole truncation; truncation enters only through $S_k$ (indicator $I_L$
+on the local hierarchy) \st{I}. Polarization is transported along the ray by $[G,P]$, that is, by
+the co-rotating screen of Proposition~\ref{ix:prop:flow}.
+
+\paragraph{The observer.} The exact boost from $n$ to the observer's four-velocity (aberration
+and Doppler) is that of Volume VII and task X5.2 \st{R}.
+
+\paragraph{Statistics.} An ensemble of realizations, with free data drawn from the Volume VIII
+covariance, gives estimates of $C_\ell^{XY}$ and of the non-Gaussian statistics. For small
+departures the second Picard step reproduces the one-loop corrections of second-order codes,
+which gives a cross-check against published second-order results \st{I}.
+
+\paragraph{Where the nonlinear terms matter.} At recombination the departures are small, so
+$\cQ$ is small there; the large nonlinear effect on the CMB is late-time lensing \st{R}. The
+physics this formulation reaches is therefore tiered \st{I}: (T1) the sky at the multipoles the
+spatial resolution supports, and superhorizon departures from FLRW on Bianchi backgrounds, including the HTT statistic
+$x_C=\Sigma^2_{\rm std}-W^2_{\rm std}+\Omega_{\rm tilt}+\Omega_{k,\rm aniso}$ evaluated as local fields;
+(T2) strongly inhomogeneous models (G2 waves on Bianchi backgrounds, spikes, voids) at map
+level; (T3) error bounds for the linear FBC families, by measuring the neglected $\cQ$ terms; (T4)
+late-time lensing and integrated effects by ray tracing through a late-time metric, which needs a
+structure-formation model and is a scope decision.
+
+%======================================================================
+\section{Verification design}
+\label{ix:sec:verify}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.9cm}p{4.0cm}p{4.7cm}p{4.6cm}@{}}
+\toprule
+id & test & pass & kill\\
+\midrule
+VN1 & generated $\cP$ against the R163 identities on the test spacetime & all residuals converge at the
+finite-difference order, $\le10^{-10}$ relative & any residual that does not converge\\
+VN2 & homogeneous recovery & $\Delta\equiv0$ bitwise; background against the BASS background
+solver $\le10^{-12}$ relative over ten e-folds & drift\\
+VN3 & polarized Gowdy $T^3$ (vacuum, G2) \st{R*} & convergence to the exact solution at scheme
+order; constraints converge & wrong order or constraint growth\\
+VN4 & linear limit: $\|\Delta_{\rm NL}(\epsilon)-\epsilon\Delta_{\rm lin}\|/\epsilon^2$ for
+$\epsilon=10^{-2}\dots10^{-5}$, $\Delta_{\rm lin}$ from the FBC solver after the gauge map & constant
+ratio; exactly zero with $\cQ$ off & exponent outside $2\pm0.05$\\
+VN5 & constraint propagation and stability & constraint norms converge with resolution; growth
+rate bounded and resolution independent & growth rate that increases under refinement (switch
+to F3)\\
+VN6 & Langlois--Vernizzi $\zeta_a$ at amplitude $0.1$ \st{R} & $\dot\zeta_a\to0$ as $(k/aH)^2$ on
+superhorizon scales & order-one drift\\
+VN7 & free streaming in Bianchi I with inhomogeneous initial $F$ & H converges in $L_{\max}$, Q in
+the grid, both to the exact characteristics; generated couplings equal
+\texttt{check\_pstf\_hierarchy.py} to $10^{-13}$ & coefficient mismatch\\
+VN8 & gauge invariance: initial triad rotation, coordinate relabeling, CMC against fixed lapse &
+observed sky invariant to discretization error & gauge-dependent sky\\
+VN9 & H against Q & intensity agreement at the declared tolerance (polarization after R164-P1) &
+disagreement that does not converge\\
+VN10 & tight coupling & photon--baryon fluid matches an independent relativistic Euler solver on
+nonlinear sound waves & mismatch\\
+VN11 & run-time conservation & $L=0,1$ moments against (\ref{ix:eq:energy})--(\ref{ix:eq:mom}),
+number current (\ref{ix:eq:number}) & violation above round-off growth\\
+VN12 & CMC lapse & residual of (\ref{ix:eq:cmc}); $I_{\rm CMC}$; IX stress test & loss of
+invertibility without fallback\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ambiguity rule: when a convergence exponent or ratio lands between pass and kill, refine the
+parameter range once (finer $\epsilon$ grid, one more resolution level) before deciding.
+
+%======================================================================
+\section{Gate table}
+\label{ix:sec:gates}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.2cm}p{4.9cm}p{3.2cm}@{}}
+\toprule
+item & status & where\\
+\midrule
+normal-frame gravitational system & \st{D} & \S\ref{ix:sec:frame}, \S\ref{ix:sec:grav}\\
+tilted fluids, exchange & \st{D} maps; \st{I} number current (VN11) & \S\ref{ix:sec:matter}\\
+geodesic flow, screen co-rotation & \st{D} & \S\ref{ix:sec:photons}\\
+PSTF intensity hierarchy & \st{D} & Prop.~\ref{ix:prop:pstf}, \ref{ix:prop:consist}\\
+polarization & \st{D} direction grid; \st{O} PSTF E/B (R164-P1) & \S\ref{ix:sec:photons}\\
+Thomson in the normal frame & \st{R} (Vols II, VIII); \st{O} cell-wise $x_e$ & \S\ref{ix:sec:thomson}\\
+degree two and $\Delta$-form & \st{D} & \S\ref{ix:sec:delta}\\
+Picard convergence & \st{I}; proof \st{O} & Cor.~\ref{ix:cor:orders}\\
+CMC lapse & \st{D} equation; \st{I} invertibility; \st{R*} uniqueness & \S\ref{ix:sec:gauge}\\
+Vol VIII \S9 item 1 & \st{D} structure; generation NL4 & \S\ref{ix:sec:reduce}\\
+Vol VIII \S9 item 2 & \st{D}/\st{I} & \S\ref{ix:sec:reduce}\\
+Vol VIII \S9 item 3 & \st{R*}/\st{O} & \S\ref{ix:sec:data}\\
+E6 transverse sector & reframed \st{I}; VN8 decides & \S\ref{ix:sec:reduce}\\
+IX, VIII high $\ell$ & \st{O} (unchanged) & \S\ref{ix:sec:reduce}\\
+well-posedness & \st{R}/\st{R*}; proof \st{O}; VN5 & \S\ref{ix:sec:wellposed}\\
+domains by type & \st{R} & \S\ref{ix:sec:domains}\\
+architecture and cost & \st{A} & \S\ref{ix:sec:numerics}\\
+observables & \st{D} line of sight; \st{I} error control & \S\ref{ix:sec:obs}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+New indicators proposed for the contract: $I_E$ (frame conditioning), $I_{\rm CMC}$ (lapse
+operator), $I_{\rm Pic}$ (Picard contraction, when Picard iteration is used), $I_{\rm grid}$
+(spatial resolution) and $I_{\rm SC}$ (shell crossing of the dust fluid). The implementation
+milestones NL0--NL9 and the proposals to the Full Boltzmann contract are in
+\path{research/r163_fully_nonlinear_1p3/ROADMAP.md}.
+
+%======================================================================
+\section{Addendum A (R163b): CPU-only target, adaptive multipole order and VigilODE}
+\label{ix:sec:addA}
+
+The user decided on 2 December 2026 that (i) the solver targets CPUs only and needs classical
+optimization; (ii) the multipole order is decided later and adaptively, from the difference with
+the existing direction-grid solver, which uses no hierarchy, and no hard-coded bound on $\ell$ is
+imposed now; (iii) VigilODE, the user's own solver for stiff and oscillatory ODEs, is used actively
+in addition to IMEX. This addendum implements those decisions. Sections~\ref{ix:sec:photons},
+\ref{ix:sec:reduce}, \ref{ix:sec:numerics} and~\ref{ix:sec:obs} were edited only where they
+stated fixed multipole ranges or an accelerator target (A.7); no equation changed.
+
+\subsection*{A.1 Adaptive multipole order}
+The direction-grid (Q) family has no multipole truncation; its angular resolution $N_{\rm dir}$ is
+refined until its own sources converge (indicator $I_Q$). For the hierarchy (H) family define
+\begin{equation}
+I_{HQ}(L_{\max})=\max_{X}\frac{\|X_H(L_{\max})-X_Q\|}{\|X_Q\|},\label{ix:eq:IHQ}
+\end{equation}
+where $X$ runs over the quantities that reach observables: the electron-rest-frame Thomson
+sources ($L'\le2$), the normal-frame moments $L\le2$ that source gravity, and the sky
+(\ref{ix:eq:los}). Together with the tail indicator $I_L=\|F_{L_{\max}}\|/\|F_{\le L_{\max}}\|$ the rule is:
+start from a seed $L_{\max}$ (a run parameter, not a bound); raise $L_{\max}$ while $I_{HQ}>\tau_{HQ}$ or
+$I_L>\tau_L$; lower it, with hysteresis, when both fall below $\tau/\rho$. The comparison runs on
+calibration volumes or at a declared cadence, since running Q everywhere doubles the cost. The
+tolerances $\tau_{HQ},\tau_L,\rho$ are contract values still to be set. $L_{\max}$ may vary in time
+and by spatial block; at block interfaces the streaming term exchanges the common multipoles and
+treats missing ones as zero, which the indicators test \st{I}. Neither $L_{\max}$, nor $N_{\rm dir}$,
+nor the sky multipole has a hard-coded upper limit; resources act only through the fail-closed
+memory estimate (\ref{ix:eq:mem}) \st{A}.
+
+\subsection*{A.2 CPU layout and kernels}
+\begin{proposition}[factorized photon operator]\label{ix:prop:factor}
+In the complex spherical-harmonic basis $(L,m)$ of the frame, the collisionless right-hand side
+of (\ref{ix:eq:pstf}) in one cell is
+\begin{equation}
+\dot F=\sum_{c=1}^{21}g_c(x)\,C_cF+\sum_{\alpha=1}^{3}S_\alpha\big(E_\alpha{}^i\partial_iF\big),\label{ix:eq:factor}
+\end{equation}
+where $g_c$ runs over $H$ (1), $\sigma$ (5), $\ud$ (3), $a$ (3), $n$ (6) and $\Omega$ (3), and the
+matrices $C_c$, $S_\alpha$ do not depend on the cell. The couplings obey $\Delta L\in\{0,\pm2\}$ for
+shear, $\Delta L=\pm1$ for $\ud$, $a$, $n$ and $S_\alpha$, $\Delta L=0$ for $\Omega$ and $H$, and
+$|\Delta m|\le$ the tensor rank. With the shear basis
+$\{\mathrm{diag}(1,-1,0),\mathrm{diag}(1,1,-2)/\sqrt3,\text{off-diagonal unit pairs}\}$ and the
+symmetric unit basis for $n$, the number of nonzero entries per row is at most 6 for a shear
+component, 6 for a component of $n$, 4 for a component of $\ud$ or $a$ and for $S_1$, $S_2$ (2 for
+$S_3$), 2 for $\Omega$ and 1 for $H$, independently of $L_{\max}$. \st{D}:
+\texttt{check\_factor\_sparsity.py} finds no entry outside the selection rules and these maximal
+counts for all source multipoles up to the test range.
+\end{proposition}
+\begin{proof}
+Linearity in the geometric coefficients is visible in (\ref{ix:eq:pstf}). The allowed $\Delta L$ are
+those of Proposition~\ref{ix:prop:pstf}. For fixed $c$ the operators form a spherical tensor operator of
+rank at most two (rank one for $\ud,a,\Omega$ and for multiplication by $\ee_\alpha$), so by the
+Wigner--Eckart theorem a component changes $m$ only by the spherical indices $q$ it contains: two
+values ($\pm q$) for each basis element above, three for a diagonal element of $n$ ($q=0,\pm2$; its
+trace part gives the zero operator).
+\end{proof}
+
+The cost per cell is therefore $O((L_{\max}+1)^2)$ with a fixed constant: about a hundred
+nonzeros per row in total, that is a few hundred floating-point operations per stored moment
+against roughly 16--24 bytes of memory traffic, at or above the arithmetic-to-bandwidth balance of
+current desktop CPUs \st{A}; the layout is chosen to vectorize that
+arithmetic. Moments are stored structure-of-arrays, $F[L,m][\text{cell}]$, so that each nonzero
+entry of $C_c$ is one fused multiply--add over a contiguous run of cells,
+$Y[\cdot][\text{cells}]\mathrel{+}=C_c\,g_c[\text{cells}]\,F[\cdot][\text{cells}]$. One pass over a
+tile computes spatial derivatives, the pointwise products of $\cQ$, the photon operator and the
+collision terms, and writes the right-hand side once. Derivatives are finite differences of order
+four to six on tiles that keep state and halo in cache; FFTs are used only for the pseudo-spectral
+option on $T^3$. Threads work on tiles (work stealing), vector units across cells; tile sizes,
+thread counts and vector widths are measured at start-up, not hard-coded. The CMC lapse is solved by
+geometric multigrid on $(-D^2+\bar V)\Delta N=-\bar N\Delta V+\text{(nonlinear residual)}$, warm-started
+from the previous step; the residual of (\ref{ix:eq:cmc}) is its indicator. Arithmetic is float64
+throughout by default; any reduced-precision storage must pass the same tests. Snapshots for ray
+tracing are written at a cadence set by the convergence of (\ref{ix:eq:los}).
+
+\subsection*{A.3 Exact Jacobian--vector products}
+\begin{proposition}[exact JVP]\label{ix:prop:jvp}
+Let $\cP$ be the degree-two right-hand side of (\ref{ix:eq:poly}) (prescribed lapse, collisionless
+radiation). For every $s\ne0$,
+\begin{equation}
+D\cP(U)\,v=\frac{\cP(U+sv)-\cP(U-sv)}{2s}=\cJ_{\bar U}v+2\,\cQ_s(\Delta,v),\label{ix:eq:jvp}
+\end{equation}
+with $\cQ_s$ the symmetric bilinear form of $\cQ$. The central difference has no truncation error;
+$s$ only balances round-off. \st{D}; for the bilinear photon operator (\ref{ix:eq:factor}),
+\texttt{check\_factor\_sparsity.py} finds agreement with the analytic derivative to $2\times10^{-13}$
+for $s$ from $10^{-3}$ to $10^{3}$.
+\end{proposition}
+\begin{proof}
+For $\cP(U)=c+LU+\cQ(U,U)$ the terms even in $s$ cancel in the difference and there are no terms of
+degree three.
+\end{proof}
+With CMC slicing the system is cubic in $(U,\Delta N)$ and the central difference has an $O(s^2)$
+error, so the analytic derivative is used; the matter maps have closed-form derivatives (rational
+for dust) or are differentiated by complex step. A matrix-free implicit method therefore gets
+exact Jacobian information for two right-hand-side evaluations per Krylov iteration at most.
+
+\subsection*{A.4 Time integration: IMEX and VigilODE}
+\emph{IMEX baseline.} The BASS IMEX core (\path{_rustcore/src/ode/imex.rs}) with the pairs the
+contract allows (ARK3(2)4L[2]SA by default). R161 showed that an exact-collision Strang split has
+the transfer function $(z/2)\coth(z/2)$, a numerical viscosity $h/2$ when stiff, while IMEX pairs
+with equal abscissae keep the collisional slow manifold exactly (R161 Propositions 2 and 3)
+\st{R}. Exact-collision Strang splitting is therefore not a default anywhere, including inside
+VigilODE paths.
+
+\emph{VigilODE interface} (repository \path{cosmosapjw-quantum/vigilode}, commit \texttt{8d0c791})
+\st{R}. A problem is an \texttt{OdeProblem} with a right-hand side, an optional batched
+right-hand side, and either a dense Jacobian or a Jacobian--vector product (one of the two is
+required). The integrators include a protected matrix-free RODAS5P path with Krylov solvers
+(GMRES, LGMRES, GCRO-DR with recycling), BDF and Radau comparators, exponential-Rosenbrock
+candidates and parallel execution. Preconditioners are \texttt{None}, \texttt{Jacobi} or
+\texttt{Direct}; the last two need an explicit matrix. Outputs are stored at scheduled times. The
+project's own documentation treats active method switching as a research target, not a completed
+production capability.
+
+\emph{Roles} \st{A} unless marked.
+\begin{enumerate}\itemsep0pt
+\item[V1] Unsplit stiff integration of the semi-discrete system, G2 first and then 3+1:
+matrix-free RODAS5P with the exact JVP (\ref{ix:eq:jvp}) and recycling Krylov solvers. A physics
+block preconditioner (the per-cell Thomson and exchange block, invertible in closed form or by a
+small dense solve) needs a user-supplied preconditioner object in VigilODE (request VX1).
+Without it the Krylov count is governed by the spread of the stiff spectrum; when the stiff part is
+Thomson relaxation with a nearly uniform opacity the eigenvalues cluster and GMRES needs few
+iterations \st{I}, measured in VN13.
+\item[V2] Implicit stages inside IMEX where no closed form exists (exact boosted Thomson with the
+baryon velocity as an unknown; cell-wise recombination and reionization networks): the stage
+equation $Y-c\,f_I(Y)=y$ is solved per cell with VigilODE's linear algebra (small dense direct or
+Krylov).
+\item[V3] The background $\bar U(t)$ with dense output, which the $\Delta$-form needs at arbitrary
+times; oscillatory IX backgrounds (Mixmaster type) through VigilODE's protected paths only.
+\item[V4] Rays: each ray is a small system (position, direction, $\ln E$, $I_k$, $P_k$, optical
+depth), stiff where the opacity is large; rays are independent and run in parallel.
+\item[V5] Cross-integrator verification: the same semi-discrete system integrated by IMEX and by
+VigilODE must agree within the declared tolerance, and VigilODE's RODAS5P must reproduce the R161
+stiff-relaxation transfer $R(z)=1$ to tolerance over the whole range of $\nu h$, which an unsplit,
+stiffly accurate method is expected to do and an exact-collision Strang split cannot \st{I}.
+\end{enumerate}
+Production policy: BASS calls declared VigilODE paths, without runtime method switching, until
+VigilODE's own gates admit switching; every VigilODE result in a delivered product needs VN13.
+Requests to VigilODE (outside BASS): VX1 a user-supplied preconditioner alongside the three
+fixed kinds; VX2 streaming output (an observer callback or in-place state) for large states; VX3
+confirmation, or addition, of batched independent small problems (rays, cells) with per-problem
+step control.
+
+\subsection*{A.5 New verification rows}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.9cm}p{4.0cm}p{4.7cm}p{4.6cm}@{}}
+\toprule
+id & test & pass & kill\\
+\midrule
+VN13 & IMEX against VigilODE on the same semi-discrete G2 system; R161 stiff-relaxation transfer;
+same-error cost comparison & agreement within the declared tolerance; $R(z)$ within tolerance
+of one for all $\nu h$ & disagreement that does not shrink with tolerance; $R(z)$ off one at large
+$\nu h$\\
+VN14 & adaptive multipole order on calibration problems & $I_{HQ}$ decreases as $L_{\max}$ rises; the
+rule stops at the declared tolerance; memory overflow stops the run & non-monotone $I_{HQ}$ without
+explanation; any silent cap\\
+VN15 & exact JVP & (\ref{ix:eq:jvp}) independent of $s$ to round-off; analytic against complex step
+for matter maps & $s$-dependence above round-off\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{A.6 Status}
+Factorized operator, Proposition~\ref{ix:prop:factor}: \st{D}. Exact JVP,
+Proposition~\ref{ix:prop:jvp}: \st{D}. CPU layout and cost: \st{A}. Adaptive rule: \st{A}, tolerances
+open. VigilODE roles: \st{A}; clustering claim \st{I} (VN13). Interface facts: \st{R}
+(repository).
+
+\subsection*{A.7 Changes to earlier sections}
+Section~\ref{ix:sec:photons}: a pointer to A.1 after the PSTF hierarchy. Section~\ref{ix:sec:reduce}:
+``at moderate $\ell$'' replaced by the multipoles both methods reach. Section~\ref{ix:sec:numerics}:
+the time-integration sentence extended; the table of configurations for an 8 GB accelerator, with
+fixed $L_{\max}$ and fixed multipole reach, replaced by the scaling relation (\ref{ix:eq:mem}) and the
+fail-closed memory rule. Section~\ref{ix:sec:obs}: tier T1 reworded without a multipole range.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}\itemsep0pt
+\item BASS Research Dossiers I (Homogeneous geometry), II (Kinetic transport), VII (Observation),
+14 October 2026, and VIII (Linear perturbations on Bianchi backgrounds), 2 December 2026.
+\item BASS rounds R160, R161, R162 (\path{research/}), and the Full Boltzmann contract
+\path{docs/full-boltzmann-contract.json}.
+\item H.~van Elst and C.~Uggla, Class.\ Quantum Grav.\ 14 (1997) 2673.
+\item H.~van Elst and G.~F.~R.~Ellis, Phys.\ Rev.\ D 59 (1999) 024013.
+\item H.~van Elst, C.~Uggla and J.~Wainwright, Class.\ Quantum Grav.\ 19 (2002) 51.
+\item C.~Uggla, H.~van Elst, J.~Wainwright and G.~F.~R.~Ellis, Phys.\ Rev.\ D 68 (2003) 103502.
+\item D.~Garfinkle, Phys.\ Rev.\ Lett.\ 93 (2004) 161101.
+\item G.~F.~R.~Ellis, R.~Treciokas and D.~R.~Matravers, Ann.\ Phys.\ 150 (1983) 455 and 487.
+\item K.~S.~Thorne, Mon.\ Not.\ R.\ Astron.\ Soc.\ 194 (1981) 439.
+\item R.~Maartens, T.~Gebbie and G.~F.~R.~Ellis, Phys.\ Rev.\ D 59 (1999) 083506.
+\item T.~Gebbie and G.~F.~R.~Ellis, Ann.\ Phys.\ 282 (2000) 285.
+\item C.~G.~Tsagas, A.~Challinor and R.~Maartens, Phys.\ Rep.\ 465 (2008) 61.
+\item A.~Challinor, Class.\ Quantum Grav.\ 17 (2000) 871 \st{R*}.
+\item D.~Langlois and F.~Vernizzi, Phys.\ Rev.\ Lett.\ 95 (2005) 091303; Phys.\ Rev.\ D 72 (2005) 103501.
+\item C.~Y.~Cardall, E.~Endeve and A.~Mezzacappa, Phys.\ Rev.\ D 87 (2013) 103004.
+\item M.~Shibata, H.~Nagakura, Y.~Sekiguchi and S.~Yamada, Phys.\ Rev.\ D 89 (2014) 084073.
+\item G.~W.~Pettinari et al., SONG, arXiv:1302.0832.
+\item C.~Fidler et al., arXiv:1401.3296.
+\item Z.~Huang and F.~Vernizzi, CosmoLib2nd, arXiv:1212.3573.
+\item Late-time limits of second-order theory, arXiv:1409.2461.
+\item H.~J.~Macpherson, P.~D.~Lasky and D.~J.~Price, Phys.\ Rev.\ D 95 (2017) 064028.
+\item J.~B.~Mertens, J.~T.~Giblin and G.~D.~Starkman, Phys.\ Rev.\ D 93 (2016) 124059.
+\item E.~Bentivegna, Phys.\ Rev.\ D 95 (2017) 044046.
+\item A.~Ashtekar and J.~Samuel, Class.\ Quantum Grav.\ 8 (1991) 2191.
+\item T.~Koike, M.~Tanimoto and A.~Hosoya, J.\ Math.\ Phys.\ 35 (1994) 4855.
+\item J.~D.~Barrow and H.~Kodama, arXiv:gr-qc/0012075; H.~V.~Fagundes, arXiv:gr-qc/9805103.
+\item J.~W.~York, Phys.\ Rev.\ Lett.\ 82 (1999) 1350; G.~B.~Cook, Living Rev.\ Relativ.\ 3 (2000) 5 \st{R*}.
+\item L.~Andersson and V.~Moncrief, Ann.\ Henri Poincar\'e 4 (2003) 1 \st{R*}.
+\item Y.~Choquet-Bruhat, Ann.\ Inst.\ Fourier 21 (1971) 181 \st{R*}.
+\end{enumerate}
+
+\end{document}

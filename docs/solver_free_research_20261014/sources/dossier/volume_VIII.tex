@@ -1,0 +1,1046 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\Dop}{\mathfrak D}
+\newcommand{\Kop}{\mathcal K}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\boldsymbol e}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\nn}{\boldsymbol n}
+\newcommand{\bxi}{\boldsymbol\xi}
+\title{BASS Research Dossier VIII\\[4pt]
+\large Linear perturbations on Bianchi backgrounds: exact harmonic analysis,\\
+gauge-safe sources, moving electrons and the high-multipole sky}
+\author{BASS research round R162 (theory gates of the Full Boltzmann Completion plan)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This volume supplies the derivations that the Full Boltzmann Completion plan (R162)
+names as theory gates. It extends Volumes I, II and VII from the homogeneous
+problem to linear perturbations of every Bianchi background. Section~\ref{viii:sec:rep}
+shows that the frame derivative acts on mode coefficients through a unitary
+representation shifted by the class-B structure vector, so that perturbation
+equations written in frame derivatives hold verbatim for exact modes.
+Section~\ref{viii:sec:bases} constructs exact mode bases for all required families:
+a common semidirect-product model for I, II, VI$_0$, VII$_0$, IV, V, VI$_h$ and
+VII$_h$, the Peter--Weyl basis of SU(2) for IX, and the $K$-type basis of the universal
+cover of SL(2,$\R$) for VIII. Section~\ref{viii:sec:cov} gives the covariance of a
+homogeneous random field and the sky covariance in these bases.
+Sections~\ref{viii:sec:e6} and~\ref{viii:sec:moving} derive the explicit gauge
+terms of the synchronous sources on an anisotropic background brightness (E6) and
+the exact linear response of polarized Thomson scattering to the electron
+velocity, on untilted and tilted backgrounds; both results were checked numerically.
+Section~\ref{viii:sec:meansky} gives the mean sky at arbitrary multipole by exact
+characteristics. Sections~\ref{viii:sec:highl} and~\ref{viii:sec:qhighk} formulate the
+high-multipole projection and the characteristic (Volterra) form of the direction-grid
+solver at arbitrary wavenumber, and state which parts are complete and which remain
+open. Section~\ref{viii:sec:tilt} records the open linearization about tilted
+backgrounds, and Section~\ref{viii:sec:gates} maps every result to its plan task.
+\end{abstract}
+
+\tableofcontents
+
+\section*{Scope, conventions and status markers}
+\addcontentsline{toc}{section}{Scope, conventions and status markers}
+
+Each result carries one marker. \st{D}: derived in this volume; the check that
+supports it is named next to it. \st{R}: taken from the cited literature or an earlier
+volume and not re-derived here. \st{O}: open; a plan task gated on it stays closed.
+A tracked approximation is a truncation that carries an indicator and a fail-closed
+threshold in the contract (\texttt{docs/full-boltzmann-contract.json}).
+
+Conventions follow Volume I, equations (1.1)--(1.6), and Volume II, equations
+(2.25)--(2.44). The signature is $(-,+,+,+)$; $s=ct_n$ is normal proper length time and
+$\dot X=\dd X/\dd s$; $H$ and $\sigma_{ij}$ have dimension $L^{-1}$. The oriented
+orthonormal spatial triad $e_i$ has
+\begin{equation}
+[e_i,e_j]=C^k{}_{ij}e_k,\qquad
+C^k{}_{ij}=\epsilon_{ij\ell}N^{\ell k}+a_i\delta^k_j-a_j\delta^k_i,\qquad
+N=N^T,\quad Na=0 ,
+\tag{C}\label{viii:eq:C}
+\end{equation}
+which is also the convention of \path{geom::group::structure_constants} and
+\path{perturb::algebra::commutation_functions} in the code. Photon propagation
+directions are written $\ee$, energies $E$, the polarized coherency $F$ and its spin
+components $p_{\pm2}$; $F_k=\alpha_0\int E^{k-1}F\,\dd E$ is the $k$-th energy moment,
+with $k=4$ the energy carrier. The kernels $P^h$, $G^h$, $K^{\nabla,h}$ and $K^{J,h}$ are
+those of Volume II, (2.35)--(2.37). Thomson scattering uses $\kappa=n_e\sigma_T$ and the
+encounter factor $D=\gamma(1-\boldsymbol\beta\cdot\ee)$ of (2.40). The code works in e-fold
+time $\eta$ with $\dd\eta=H\,\dd s$ and with Hubble-normalized variables; every formula
+below converts by these two substitutions.
+
+Check scripts are cited by paths relative to the R162 package
+\path{research/r162_full_boltzmann_completion/} of the BASS repository.
+Earlier BASS rounds are cited as R160 (perturbed Lie sky; D1 frame derivative,
+D1.2 representation substitution, D1.3 covariance, D2--D6 perturbation equations) and
+R161 (V-E6 synchronous-gauge defect, V-E7 flat-symbol error scale).
+
+%======================================================================
+\section{Frames, Haar measure and the representation substitution}
+\label{viii:sec:rep}
+
+\subsection{Group, frame and modular character}
+
+A spatially homogeneous slice is the simply connected Lie group $G$ of the Bianchi
+algebra, with a metric that is invariant under left translations
+$L_h:g\mapsto hg$. Left translations are the isometries (the Killing fields generate
+them). The left-invariant vector fields, $(Xf)(g)=\frac{\dd}{\dd\tau}f(g\exp\tau X)|_{0}$,
+generate right translations and commute with every isometry. Fix a basis $X_\alpha$ of
+left-invariant fields once and for all. The orthonormal triad of the cosmological model
+is
+\begin{equation}
+e_i(s)=E_i{}^\alpha(s)\,X_\alpha ,
+\label{viii:eq:triad}
+\end{equation}
+where $E_i{}^\alpha(s)$ carries the expansion, the shear and the frame rotation of the
+background. Its frame components of the structure constants, $C^k{}_{ij}(s)$, follow
+(\ref{viii:eq:C}) at every $s$.
+
+Let $\dd g$ be a left Haar measure; it is proportional to the Riemannian volume of every
+left-invariant metric. The modular character $\Delta$ is defined by
+$\int f(gh)\,\dd g=\Delta(h)^{-1}\int f(g)\,\dd g$, and $\Delta(\exp\tau X)=e^{\tau\delta(X)}$
+with a linear form $\delta$ on the algebra.
+
+\begin{lemma}[\st{D}]\label{viii:lem:modular}
+$\delta(e_i)=-2a_i$. The group is unimodular exactly in class A.
+\end{lemma}
+\begin{proof}
+Differentiating the definition of $\Delta$ along $\exp(\tau e_i)$ gives
+$\int e_i(f)\,\dd g=-\delta(e_i)\int f\,\dd g$ for compactly supported $f$. By the divergence
+theorem and Volume I, (1.4), a vector field with constant frame components satisfies
+$D_jv^j=-2a_jv^j$, so $\int e_i(f)\,\dd V=-\int f\,D_j(e_i)^j\,\dd V=2a_i\int f\,\dd V$.
+\end{proof}
+
+\subsection{Fourier transform and frame operators}
+
+For a unitary representation $(\pi,\mathcal H_\pi)$ of $G$ define
+\begin{equation}
+\hat f(\pi)=\int_G f(g)\,\Delta(g)^{-1/2}\,\pi(g)^{*}\,\dd g ,
+\label{viii:eq:FT}
+\end{equation}
+an operator on $\mathcal H_\pi$. Write $\dd\pi(X)$ for the derived (anti-Hermitian)
+representation of the algebra.
+
+\begin{proposition}[\st{D}]\label{viii:prop:subst}
+For every left-invariant field $X$ and every $h\in G$,
+\begin{align}
+(Xf)^\wedge(\pi)&=\bigl(\dd\pi(X)-\tfrac12\delta(X)\bigr)\hat f(\pi),\label{viii:eq:Xhat}\\
+(L_hf)^\wedge(\pi)&=\Delta(h)^{-1/2}\,\hat f(\pi)\,\pi(h)^{*}.\label{viii:eq:Lhat}
+\end{align}
+In particular the triad acts on the left of $\hat f$ through the frame operators
+\begin{equation}
+\Dop_i(s)=E_i{}^\alpha(s)\,\dd\pi(X_\alpha)+a_i(s)\,\mathbb 1,\qquad
+[\Dop_i,\Dop_j]=C^k{}_{ij}\Dop_k ,
+\label{viii:eq:frameop}
+\end{equation}
+while isometries act on the right.
+\end{proposition}
+\begin{proof}
+Put $g=g'e^{-\tau X}$ in $\int f(ge^{\tau X})\Delta(g)^{-1/2}\pi(g)^*\dd g$. Then
+$\dd g=e^{-\tau\delta(X)}\dd g'$, $\Delta(g)^{-1/2}=e^{\tau\delta(X)/2}\Delta(g')^{-1/2}$ and
+$\pi(g)^*=\pi(e^{\tau X})\pi(g')^*$; differentiating at $\tau=0$ gives
+(\ref{viii:eq:Xhat}). Left invariance of $\dd g$ gives (\ref{viii:eq:Lhat}). With
+Lemma~\ref{viii:lem:modular}, $-\frac12\delta(e_i)=a_i$. The commutator follows from
+$[\dd\pi(X),\dd\pi(Y)]=\dd\pi([X,Y])$ and $C^k{}_{ij}a_k=\epsilon_{ij\ell}(Na)^\ell=0$.
+\end{proof}
+
+\begin{proposition}[representation substitution, \st{D}]\label{viii:prop:verbatim}
+Let a linear system for perturbation fields $Y$ have coefficients that are constant on
+each slice (background quantities) and contain spatial derivatives only as words in the
+triad derivatives $e_i$, applied in the written order. Under (\ref{viii:eq:FT}) it becomes
+the same system for $\hat Y(\pi)$ with every $e_i$ replaced by $\Dop_i$ acting on the
+left, in the same order. The equations of R160 D2--D6 have this form (they never reorder
+two derivatives, R160 D1.2) and therefore hold verbatim for exact modes.
+\end{proposition}
+\begin{proof}
+Apply (\ref{viii:eq:Xhat}) word by word; the coefficients are constant on $G$ and commute
+with the transform. The right action (\ref{viii:eq:Lhat}) commutes with the left action, so
+the system decouples into one copy per vector of $\mathcal H_\pi^*$ (the isometry index).
+\end{proof}
+
+\begin{remark}\label{viii:rem:lap}
+The flat symbol of R160 replaces $\dd\pi(X_\alpha)$ by $ik_\alpha$ with a constant
+covector, which drops the commutator in (\ref{viii:eq:frameop}). Its relative error is
+of order $|C|/|\kappa|$ (R161 V-E7); Section~\ref{viii:sec:flatlimit} makes this precise
+for the exact bases. The Laplacian of a scalar,
+$\Delta_{\mathrm{LB}}=\sum_ie_ie_i-2a^ie_i$ (from Volume I, (1.4)), becomes
+\begin{equation}
+-\widehat{\Delta_{\mathrm{LB}}}=\sum_i d_i^{\dagger}d_i+|a|^2,\qquad
+d_i=E_i{}^\alpha\,\dd\pi(X_\alpha),
+\label{viii:eq:lap}
+\end{equation}
+which is manifestly self-adjoint and bounded below by $|a|^2$. In class B the bound is the
+spectral gap of the open families (for Bianchi V it is the curvature scale $a^2$).
+\end{remark}
+
+%======================================================================
+\section{Exact mode bases for every required family}
+\label{viii:sec:bases}
+
+\subsection{The semidirect families}\label{viii:sec:semidirect}
+
+\begin{lemma}[\st{D}]\label{viii:lem:ideal}
+Every Bianchi algebra other than VIII and IX contains a two-dimensional abelian ideal
+$\mathfrak n$ that contains the derived algebra. Choose a unit $X_0\perp\mathfrak n$ and an
+orthonormal basis $X_1,X_2$ of $\mathfrak n$ (at a reference time), and define the real
+$2\times2$ matrix $M$ by $[X_0,X_k]=\sum_lM_{lk}X_l$. Then $G\cong\R^2\rtimes_M\R$ with
+\begin{equation}
+(y,t)\cdot(y',t')=(y+e^{tM}y',\,t+t'),\qquad
+X_0=\partial_t,\quad X_k=\sum_j(e^{tM})_{jk}\partial_{y_j},
+\label{viii:eq:semi}
+\end{equation}
+left Haar measure $e^{-t\tr M}\dd^2y\,\dd t$, $\delta(X_0)=-\tr M$, $\delta(X_k)=0$, and
+structure vector $a(X_0)=\tfrac12\tr M$.
+\end{lemma}
+\begin{proof}
+In the canonical frames of Volume I the ideal is $\mathrm{span}(e_2,e_3)$ when $n_1=0$
+(types VI$_0$, VII$_0$ and all class-B types, where $Na=0$ forces $n_1=0$ for
+$a=(a,0,0)$), and $\mathrm{span}(e_1,e_2)$ for type II with $N=\mathrm{diag}(n_1,0,0)$.
+Inserting (\ref{viii:eq:C}) gives $M$ (Table~\ref{viii:tab:M}). The group law integrates the
+algebra because $\mathfrak n$ is abelian; the fields in (\ref{viii:eq:semi}) are the
+generators of right translations and satisfy $[X_0,X_k]=M_{lk}X_l$. A left translation by
+$(z,\tau)$ has Jacobian $\det e^{\tau M}=e^{\tau\tr M}$, which fixes the Haar density; the
+modular form follows from Lemma~\ref{viii:lem:modular} or directly.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lllp{4.6cm}@{}}
+\toprule
+type & data in canonical frame & $X_0$; $\mathfrak n$ & $M$ (rows, columns in $\mathfrak n$)\\
+\midrule
+I & $N=0$, $a=0$ & any & $0$\\
+II & $N=\mathrm{diag}(n_1,0,0)$, $a=0$ & $e_3$; $e_1,e_2$ & $\begin{pmatrix}0&-n_1\\0&0\end{pmatrix}$\\
+VI$_0$, VII$_0$ & $N=\mathrm{diag}(0,n_2,n_3)$, $a=0$ & $e_1$; $e_2,e_3$ & $\begin{pmatrix}0&-n_2\\n_3&0\end{pmatrix}$\\
+IV, V, VI$_h$, VII$_h$, III & $N=\mathrm{diag}(0,n_2,n_3)$, $a=(a,0,0)$ & $e_1$; $e_2,e_3$ & $\begin{pmatrix}a&-n_2\\n_3&a\end{pmatrix}$\\
+\bottomrule
+\end{tabular}
+\caption{Semidirect data. VII$_0$: $n_2n_3>0$; VI$_0$: $n_2n_3<0$; IV: one of $n_2,n_3$
+zero; V: $n_2=n_3=0$; VI$_h$ and III: $n_2n_3<0$; VII$_h$: $n_2n_3>0$. The eigenvalues of
+$M$ are $a\pm\sqrt{-n_2n_3}$.}
+\label{viii:tab:M}
+\end{table}
+
+\begin{proposition}[the $p$-picture, \st{D}]\label{viii:prop:ppic}
+Set $c_M=\tfrac12\tr M$ and
+$\tilde u(p,t)=\int\dd^2y\,e^{-ip\cdot y}\,e^{-c_Mt}f(y,t)$, $p\in\R^2$. Then
+\begin{enumerate}
+\item[(i)] $\|f\|^2_{L^2(G)}=\int\frac{\dd^2p}{(2\pi)^2}\int\dd t\,|\tilde u(p,t)|^2$;
+\item[(ii)] $(X_0f)^\sim=(\partial_t+c_M)\tilde u$ and $(X_kf)^\sim=i\,q_k(t,p)\,\tilde u$
+with $q(t,p)=e^{tM^T}p$;
+\item[(iii)] $(L_{(z,\tau)}f)^\sim(p,t)=e^{-ip\cdot z}\,e^{c_M\tau}\,
+\tilde u(e^{\tau M^T}p,\,t-\tau)$, a unitary map;
+\item[(iv)] $-\widehat{\Delta_{\mathrm{LB}}}$ acts at fixed $p$ as the one-dimensional operator
+\begin{equation}
+-\Delta_p=\sum_i d_i^\dagger d_i+|a|^2,\qquad
+d_i=E_i{}^0\partial_t+i\sum_kE_i{}^k\,q_k(t,p),
+\label{viii:eq:Deltap}
+\end{equation}
+which reduces for the reference triad ($E=\mathbb 1$) to
+$-\partial_t^2+c_M^2+|e^{tM^T}p|^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is Parseval in $y$ with the weight $e^{-t\tr M}=e^{-2c_Mt}$ absorbed. (ii): differentiate
+under the integral; the weight produces the shift $c_M$, which equals $a(X_0)$ as required
+by Proposition~\ref{viii:prop:subst}. (iii): $L_{(z,\tau)}f(y,t)=f(e^{-\tau M}(y-z),t-\tau)$;
+substitute and use $\det e^{\tau M^T}=e^{2c_M\tau}$. (iv): insert (ii) into
+(\ref{viii:eq:lap}).
+\end{proof}
+
+The $p$-picture is a complete, exact model of $L^2(G)$ for all eight semidirect
+families. The fibre over each $p$ is $L^2(\R_t)$: this is the infinite-dimensional
+representation space whose truncation is tracked by $I_{\mathrm{rep}}$
+(Section~\ref{viii:sec:irep}). Translations in $y$ are diagonal; a translation in $t$
+moves $p$ along the orbit $e^{\tau M^T}p$ and shifts $t$, which is the Mackey structure:
+the irreducible representations are labelled by the orbits of $\tau\mapsto e^{\tau M^T}p$
+and, where the orbit has a nontrivial stabilizer, by a character of it.
+
+\begin{proposition}[orbit and spectral types, \st{D}]\label{viii:prop:spectra}
+For the reference triad, the fibre operator $-\Delta_p=-\partial_t^2+c_M^2+W_p(t)$,
+$W_p(t)=|e^{tM^T}p|^2$, has the following structure ($p$ off a set of measure zero).
+\begin{center}
+\begin{tabular}{@{}llp{6.6cm}@{}}
+\toprule
+type & $W_p(t)$ & spectrum of $-\Delta_p$ and representation content\\
+\midrule
+I & $|p|^2$ & absolutely continuous; $e^{ik_tt}$ gives plane waves\\
+II & $p_1^2+(p_2-n_1p_1t)^2$ & oscillator: $|n_1p_1|(2n+1)+p_1^2$, $n\in\mathbb N$ (Schr\"odinger representation with central character $p_1$; Landau levels)\\
+VII$_0$ & periodic, period $\pi/\sqrt{n_2n_3}$ & band spectrum (Hill operator); the Floquet parameter labels the irreducible components (the orbit circle has stabilizer $\Z$); $n_2=n_3$: $W_p=|p|^2$, flat\\
+VI$_0$ & $A e^{2\lambda t}+Be^{-2\lambda t}+C$ & $\lambda=\sqrt{-n_2n_3}$; $A,B>0$: confining, pure point spectrum\\
+V & $e^{2at}|p|^2$ & absolutely continuous on $[a^2,\infty)$; eigenfunctions $K_{i\nu}(|p|e^{at}/|a|)$, eigenvalue $a^2(1+\nu^2)$ (hyperbolic space)\\
+IV & $e^{2at}\bigl(p_2^2+(p_3-n_2tp_2)^2\bigr)$ & ($n_3=0$; $n_2=0$ is analogous) absolutely continuous on $[a^2,\infty)$\\
+VI$_h$ & $Ae^{2(a+\lambda)t}+Be^{2(a-\lambda)t}+Ce^{2at}$ & $\lambda>|a|$: confining, pure point; $\lambda<|a|$: continuous on $[a^2,\infty)$; III ($\lambda=|a|$): continuous above $a^2+\lim W_p$\\
+VII$_h$ & $e^{2at}\times$(periodic) & absolutely continuous on $[a^2,\infty)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $A,B,C$ are quadratic forms in $p$ determined by the eigenvectors of $M^T$.
+\end{proposition}
+\begin{proof}
+$W_p$ follows from $e^{tM^T}$ in each case (Jordan form). The spectral statements are
+standard Sturm--Liouville results: a potential tending to $+\infty$ at both ends gives a
+pure point spectrum; a potential with a finite limit at one end gives an absolutely
+continuous part above that limit; a periodic potential gives bands (Floquet theory) \st{R:
+Reed and Simon, vol.\ IV, XIII.16}. For V, $-\partial_t^2+p^2e^{2at}$ is the modified Bessel
+operator in $z=|p|e^{at}/|a|$.
+\end{proof}
+
+The table records a physical point that the flat symbol misses: in VI$_0$ and in VI$_h$ with
+$|h|<1$ the modes are discrete along the $t$-direction, and in II they are Landau levels.
+
+\subsection{Bianchi IX: SU(2)}\label{viii:sec:IX}
+
+For $N=\mathrm{diag}(n_1,n_2,n_3)$ with $n_a>0$ and $a=0$, put
+$c_1=\sqrt{n_2n_3}$, $c_2=\sqrt{n_3n_1}$, $c_3=\sqrt{n_1n_2}$ and $e_a=c_aL_a$ (reference
+triad) with $[L_1,L_2]=L_3$ and cyclic. Then (\ref{viii:eq:C}) holds because
+$c_ic_j/c_k=n_k$ for $(ijk)$ cyclic. $L_a$ is realized by $X_a=-\tfrac i2\sigma_a$ on
+$G=\mathrm{SU}(2)$.
+
+\begin{proposition}[\st{D}; Peter--Weyl \st{R}]\label{viii:prop:IX}
+With normalized Haar measure, $\hat f(j)=\int f(g)\pi_j(g)^*\dd g$,
+$f(g)=\sum_j(2j+1)\tr[\hat f(j)\pi_j(g)]$ and $\|f\|^2=\sum_j(2j+1)\|\hat f(j)\|_{HS}^2$,
+$j\in\{0,\tfrac12,1,\dots\}$; the physical volume is $16\pi^2/(c_1c_2c_3)$. The frame
+operators are the $(2j+1)$-dimensional matrices
+\begin{equation}
+\Dop_a=-i\,E_a{}^b c_b\,J_b^{(j)},\qquad
+-\widehat{\Delta_{\mathrm{LB}}}=\sum_a\Bigl(\sum_bE_a{}^bc_bJ_b^{(j)}\Bigr)^2 ,
+\end{equation}
+with Hermitian spin matrices $[J_1,J_2]=iJ_3$. For the reference triad the Laplacian is the
+asymmetric-top Hamiltonian $\sum_ac_a^2J_a^2$; in the isotropic case $c_a=n$ its eigenvalues
+are $n^2j(j+1)=\ell(\ell+2)/R^2$ with $\ell=2j$ and radius $R=2/n$, in agreement with
+Volume I, (1.6): ${}^{(3)}R=\tfrac32n^2=6/R^2$.
+\end{proposition}
+\begin{proof}
+$\dd\pi_j(L_a)=-iJ_a$ satisfies $[\dd\pi_j(L_1),\dd\pi_j(L_2)]=-[J_1,J_2]=-iJ_3=\dd\pi_j(L_3)$.
+The metric with orthonormal $L_a$ is the round three-sphere of radius 2 (volume
+$16\pi^2$); scaling by $c_a$ gives the stated volume. Half-integer $j$ are present
+because the slice is the simply connected group.
+\end{proof}
+
+\subsection{Bianchi VIII: the universal cover of SL(2,$\R$)}\label{viii:sec:VIII}
+
+Take $N=\mathrm{diag}(n_1,n_2,n_3)$ with $n_1<0<n_2,n_3$ and $a=0$. With
+$c_1=\sqrt{n_2n_3}$, $c_2=\sqrt{|n_3n_1|}$, $c_3=\sqrt{|n_1n_2|}$ and $e_a=c_aL_a$,
+(\ref{viii:eq:C}) gives
+\begin{equation}
+[L_1,L_2]=L_3,\qquad[L_2,L_3]=-L_1,\qquad[L_3,L_1]=L_2 ,
+\end{equation}
+which is $\mathfrak{sl}(2,\R)\cong\mathfrak{so}(2,1)$ with $L_1$ the compact generator.
+The slice is the simply connected group $\widetilde{\mathrm{SL}}(2,\R)$, in which the
+compact rotation subgroup is replaced by its universal cover $\tilde K\cong\R$.
+
+\begin{proposition}[$K$-type model, \st{D}]\label{viii:prop:VIII}
+In an irreducible unitary representation, let $\dd\pi(L_1)|m\rangle=im|m\rangle$ with
+$m\in\tau+\Z$ (fixed $\tau\in[0,1)$ labels the central character of the cover). Put
+$E_\pm=L_2\pm iL_3$. Then $\dd\pi(E_-)|m\rangle=\alpha_m|m+1\rangle$,
+$\dd\pi(E_+)|m+1\rangle=-\overline{\alpha_m}|m\rangle$, the Casimir
+$\Omega=-L_1^2+L_2^2+L_3^2$ takes a value $\lambda$, and
+\begin{equation}
+|\alpha_m|^2=m(m+1)-\lambda .
+\end{equation}
+Unitarity ($|\alpha_m|^2\ge0$ on the $K$-spectrum) gives the series: principal,
+$\lambda=-\tfrac14-\nu^2$, $|\alpha_m|^2=(m+\tfrac12)^2+\nu^2$, all $m\in\tau+\Z$;
+complementary, $\lambda=-\tfrac14+\varsigma^2$ with $\varsigma<\min_m|m+\tfrac12|$;
+discrete (lowest or highest weight), $|\alpha_{m_0-1}|=0$, $\lambda=m_0(m_0-1)$. The frame
+operators are $\Dop_a=E_a{}^bc_b\,\dd\pi(L_b)$; for the reference triad with $c_2=c_3$ the
+Laplacian is diagonal, $-\widehat{\Delta_{\mathrm{LB}}}|m\rangle=
+\bigl(c_1^2m^2+c_2^2(m^2-\lambda)\bigr)|m\rangle$, and $c_2\neq c_3$ couples $m$ to $m\pm2$.
+\end{proposition}
+\begin{proof}
+$[L_1,E_\pm]=\mp iE_\pm$, so $E_\mp$ raises or lowers $m$ by one. Anti-Hermiticity of
+$\dd\pi(L_a)$ gives $\dd\pi(E_+)^\dagger=-\dd\pi(E_-)$, hence the adjoint relation of the
+coefficients. From $E_+E_-=L_2^2+L_3^2+iL_1$ one finds
+$(L_2^2+L_3^2)|m\rangle=(m-|\alpha_m|^2)|m\rangle$, and with $-L_1^2|m\rangle=m^2|m\rangle$ the
+Casimir value gives $|\alpha_m|^2$. The Laplacian follows from
+$-\sum_ac_a^2\dd\pi(L_a)^2$ and $L_2^2-L_3^2=\tfrac12(E_+^2+E_-^2)$.
+\end{proof}
+
+\paragraph{Plancherel measure \st{R; normalization to be verified in code}.}
+For $\widetilde{\mathrm{SL}}(2,\R)$ the regular representation contains the principal series
+with density proportional to $\nu\sinh(2\pi\nu)/(\cosh2\pi\nu+\cos2\pi\tau)$ in
+$\dd\nu\,\dd\tau$ and the discrete series with density proportional to $|m_0-\tfrac12|$
+[L.~Puk\'anszky, Math.\ Ann.\ 156 (1964) 96--143]. The density reproduces the two SL(2,$\R$)
+cases, $\nu\tanh\pi\nu$ at $\tau=0$ and $\nu\coth\pi\nu$ at $\tau=\tfrac12$. Task B1.4 must
+fix the overall constants by the sum rule of Section~\ref{viii:sec:sumrule} before any
+covariance is reported.
+
+\subsection{Flat-symbol limit and its defect}\label{viii:sec:flatlimit}
+
+\begin{proposition}[\st{D}]\label{viii:prop:flat}
+Consider modes whose fibre content near the observer is concentrated at frame wavenumber
+$|\kappa|\gg|C|$ (semidirect families: $p$ and the local $t$-frequency $k_t$; IX and VIII:
+$K$-types with $|m|\sim|\kappa|/c$). (a) Local defect: the exact operators obey
+$[\Dop_i,\Dop_j]=C^k{}_{ij}\Dop_k$, so any commuting symbol $i\kappa_i$ violates the constraint
+identities of R160 D3 at relative order $|C|/|\kappa|$; in IX and VIII the ladder coefficients
+$\sqrt{(j\mp m)(j\pm m+1)}$ and $\alpha_m$ approach the constant symbol with relative corrections
+$O(1/j)=O(|C|/|\kappa|)$. (b) Global defect: across a region of size $r$ about the observer the exact
+frame components of a mode drift, in the semidirect families as $q(t,p)=e^{tM^T}p$, by a relative
+amount $O(|C|r)$, which a symbol frozen at the observer misses.
+\end{proposition}
+\begin{proof}
+(a) The commutator identity is (\ref{viii:eq:frameop}); a word of length two in commuting symbols
+differs from the exact word by the commutator, of relative size $|C|/|\kappa|$. For SU(2),
+$J_\pm|jm\rangle$ have the stated coefficients, which equal $j$ up to $O(1)$ for $|m|\ll j$; VIII is the
+same with $|\alpha_m|^2=(m+\tfrac12)^2+\nu^2$. (b) $e^{tM^T}=\mathbb 1+tM^T+O(t^2|M|^2)$ and
+$|M|=O(|C|)$.
+\end{proof}
+
+Part (a) is the theory behind row XFS1: at fixed observer neighbourhood the guarded flat
+symbol and the exact basis agree to $O(|C|/|\kappa|)$, and the measured difference must fall in
+proportion when $|\kappa|$ is raised; this is the scale measured in R161 V-E7. Part (b) is the
+curvature part of the ray remainder $\Delta$ of Section~\ref{viii:sec:highl}; over the observed
+volume it is $O(|C|r_*)$ and is handled there with its own indicator.
+
+%======================================================================
+\section{Homogeneous random fields and the sky covariance}
+\label{viii:sec:cov}
+
+\subsection{Covariance operators}
+
+A real Gaussian field $\phi$ on $G$ is statistically homogeneous when its law is invariant
+under every isometry $L_h$. Its covariance operator $C$ then commutes with every $L_h$.
+
+\begin{proposition}[\st{D}]\label{viii:prop:homcov}
+(a) Semidirect families, $p$-picture:
+\begin{equation}
+\bigl\langle\tilde u(p,t)\,\tilde u(p',t')^*\bigr\rangle=(2\pi)^2\delta^2(p-p')\,K_p(t,t'),
+\qquad K_{e^{\tau M^T}p}(t-\tau,t'-\tau)=K_p(t,t') ,
+\label{viii:eq:Kp}
+\end{equation}
+so $K$ is fixed by its values on one section of the orbits. For $C=P(-\Delta_{\mathrm{LB}})$,
+$K_p=P(-\Delta_p)$ by functional calculus of the fibre operator (\ref{viii:eq:Deltap}).
+(b) Bianchi IX: $\langle\hat\phi(j)_{ab}\overline{\hat\phi(j')_{cd}}\rangle
+=\delta_{jj'}(2j+1)^{-1}\hat C(j)_{ac}\delta_{bd}$ with $\hat C(j)=P(-\widehat{\Delta_{\mathrm{LB}}}(j))$:
+the covariance acts on the dynamical (left) index only, and the isometry index is white.
+(c) Bianchi VIII: the same statement as (b) with the $K$-type model and the Plancherel
+measure of Section~\ref{viii:sec:VIII}.
+\end{proposition}
+\begin{proof}
+(a) Translation invariance in $y$ gives the delta function. Apply
+Proposition~\ref{viii:prop:ppic}(iii) to both factors, use
+$\delta^2(e^{\tau M^T}(p-p'))=e^{-2c_M\tau}\delta^2(p-p')$ and cancel $e^{2c_M\tau}$. A function
+of $-\Delta_{\mathrm{LB}}$ commutes with isometries, and $-\Delta_{\mathrm{LB}}$ is diagonal in
+$p$ with fibre $-\Delta_p$. (b) By (\ref{viii:eq:Lhat}) an isometry multiplies $\hat\phi(j)$ on
+the right by the unitary $\pi_j(h)^*$; invariance for all $h$ and Schur's lemma force the
+right index to be white; the normalization follows from
+$\phi(g)=\sum_j(2j+1)\tr[\hat\phi(j)\pi_j(g)]$.
+\end{proof}
+
+\subsection{Primordial prescription}\label{viii:sec:primordial}
+
+The initial perturbation (the curvature-like field of the initial data, Volume I, Section 1.3,
+and plan task X2.1) is taken as a homogeneous Gaussian field with covariance
+$P_\zeta(-\Delta_{\mathrm{LB}}(s_{\mathrm{in}}))$, the Laplacian of the initial slice. In FLRW and
+Bianchi I this is the usual $P_\zeta(k^2)$. \st{O}: the choice is a modelling input, not a
+consequence of the Boltzmann problem (an anisotropic early phase may imprint a different
+operator); the product must record the operator and the slice in its provenance.
+
+\subsection{Sky covariance}
+
+Let the observed perturbation in direction $\nn$ be a linear functional of the fields along
+the past ray $\Gamma(s;\nn)\in G$ of the observer at the identity,
+\begin{equation}
+\delta J(\nn)=\sum_A\int\dd s\;w_A(s,\nn)\,(\mathcal O_A\phi_A)\bigl(\Gamma(s;\nn),s\bigr),
+\end{equation}
+where $\mathcal O_A$ is a word in frame derivatives and $\phi_A$ evolves linearly from the initial
+field, $\hat\phi_A(\pi;s)=U_A(\pi;s)\hat\zeta(\pi)$ (left action, Proposition~\ref{viii:prop:verbatim}).
+
+\begin{proposition}[\st{D}]\label{viii:prop:skycov}
+(a) Semidirect families: with $(y_\Gamma,t_\Gamma)=\Gamma(s;\nn)$ and
+\begin{equation}
+r_{\ell m}(p,t_0)=\int\dd^2n\,\overline{Y_{\ell m}(\nn)}\sum_A\int\dd s\,w_A(s,\nn)\,
+e^{c_Mt_\Gamma}e^{ip\cdot y_\Gamma}\bigl[\tilde{\mathcal O}_A\tilde U_A(p;s)\,\delta_{t_0}\bigr](t_\Gamma),
+\end{equation}
+one has $a_{\ell m}=\int\frac{\dd^2p}{(2\pi)^2}\int\dd t_0\,r_{\ell m}(p,t_0)\tilde\zeta(p,t_0)$ and
+\begin{equation}
+C_{\ell m,\ell'm'}=\int\frac{\dd^2p}{(2\pi)^2}\iint\dd t_0\,\dd t_0'\;
+r_{\ell m}(p,t_0)\,K_p(t_0,t_0')\,\overline{r_{\ell'm'}(p,t_0')} .
+\label{viii:eq:Cppic}
+\end{equation}
+(b) Bianchi IX (and VIII with its Plancherel measure $\mu$ in place of $2j+1$):
+\begin{equation}
+\begin{gathered}
+C_{\ell m,\ell'm'}=\sum_j(2j+1)\,\tr\bigl[W_{\ell m}(j)\,\hat C(j)\,W_{\ell'm'}(j)^\dagger\bigr],\\
+W_{\ell m}(j)=\int\dd^2n\,\overline{Y_{\ell m}(\nn)}\sum_A\int\dd s\,w_A\,
+\pi_j\bigl(\Gamma(s;\nn)\bigr)\hat{\mathcal O}_AU_A(j;s).
+\end{gathered}
+\label{viii:eq:CIX}
+\end{equation}
+This is R160 D1.3 with every ingredient explicit.
+\end{proposition}
+\begin{proof}
+Insert the inverse transforms,
+$f(y,t)=e^{c_Mt}\int(2\pi)^{-2}\dd^2p\,e^{ip\cdot y}\tilde u(p,t)$ and $f(g)=\sum_j(2j+1)\tr[\hat f(j)\pi_j(g)]$, use cyclicity of the trace, and contract with
+Proposition~\ref{viii:prop:homcov}.
+\end{proof}
+
+\subsection{Sum rules that fix every normalization (SCI18)}\label{viii:sec:sumrule}
+
+\begin{proposition}[\st{D}; heat-kernel expansion \st{R}]\label{viii:prop:sumrule}
+For every family the heat-kernel diagonal computed in the mode basis,
+\begin{equation}
+h_\epsilon=\int\dd\mu(\pi)\,\tr\,e^{\epsilon\widehat{\Delta_{\mathrm{LB}}}(\pi)}\quad
+\Bigl(\text{$p$-picture: }\int\tfrac{\dd^2p}{(2\pi)^2}\,
+\bigl[e^{\epsilon\Delta_p}\bigr](0,0)\Bigr),
+\end{equation}
+must equal $(4\pi\epsilon)^{-3/2}\bigl(1+\tfrac16{}^{(3)}\!R\,\epsilon+O(\epsilon^2)\bigr)$ with
+${}^{(3)}R$ from Volume I, (1.6) [Minakshisundaram--Pleijel]. In Bianchi I and FLRW the
+$p$-picture with a Fourier transform in $t$ is identical to $\int\dd^3k/(2\pi)^3$, so the
+exact basis reproduces the flat-symbol results to roundoff.
+\end{proposition}
+The leading term fixes the Plancherel constant (needed for VIII); the curvature term tests
+the shape of the measure and the shift $c_M$. These identities are the content of row SCI18.
+
+\subsection{Representation-space truncation and $I_{\mathrm{rep}}$}\label{viii:sec:irep}
+
+In the $p$-picture the fibre $L^2(\R_t)$ is discretized on a finite window. Two facts make
+this controllable. First, causality: the observed sky depends on the fields only inside the
+causal past of the observer's past light cone back to the initial slice, which occupies a
+bounded $t$-window $[t_-,t_+]$; an absorbing layer outside the window changes nothing
+inside the domain of dependence. Second, inside the window the fibre functions are smooth
+and are expanded in a spectral basis of $-\Delta_p$ (or a polynomial basis).
+
+\begin{definition}[\st{D}]
+$I_{\mathrm{rep}}$ is the largest, over the retained modes, of the share of the response norm
+$\|r_{\ell m}(p,\cdot)\|^2$ carried by the last retained basis block, plus the flux through the
+window boundary normalized by the same norm. For IX and VIII, where every block is finite,
+$I_{\mathrm{rep}}$ is the share of the covariance carried by the largest retained $j$ (IX) or
+$|m|$-band (VIII).
+\end{definition}
+
+%======================================================================
+\section{Gauge-safe sources on an anisotropic background brightness (E6)}
+\label{viii:sec:e6}
+
+\subsection{The boost generator on spin components}
+
+Let frame $B$ move with small velocity $\vv$ relative to frame $A$. For the energy moment
+$F_k$ write $\varphi=\vv\cdot\ee$ and $\bxi=\nabla_{S^2}\varphi=\vv-(\vv\cdot\ee)\ee$.
+
+\begin{proposition}[\st{D}; numerical check]\label{viii:prop:boost}
+To first order in $\vv$, $F_k^{(B)}=(1+\Kop^{(k)}_{\vv})F_k^{(A)}$ with
+\begin{equation}
+\Kop^{(k)}_{\vv}\,p_h=\xi^AD^{(h)}_A\,p_h-k\,\varphi\,p_h ,
+\label{viii:eq:K}
+\end{equation}
+where $D^{(h)}_A$ is the spin-covariant derivative of Volume II, (2.33). There is no rotation
+term: the screen basis is carried by Levi-Civita transport. In harmonic components
+($\varphi=\sum_M\varphi_{1M}Y_{1M}$),
+\begin{equation}
+\bigl(\Kop^{(k)}_{\vv}\bigr)^h_{\ell m,\ell'm'}=\sum_M\varphi_{1M}
+\Bigl[K^{\nabla,h}-k\,G^h\Bigr]_{\ell m,1M,\ell'm'},
+\label{viii:eq:Kharm}
+\end{equation}
+and the bracket equals $G^h$ times $-\ell'-k$ for $\ell=\ell'+1$, $1-k$ for $\ell=\ell'$
+(present only for $h\neq0$), and $\ell'+1-k$ for $\ell=\ell'-1$.
+\end{proposition}
+\begin{proof}
+Volume II, (2.40): $E_u=DE$ and $\ee_u=k/D-u$, so to first order the rest direction is
+$\ee-\bxi$ and $D^k=1-k\varphi$. The occupation is invariant, hence $F_k^{(B)}(\ee_u)=D^kF_k^{(A)}(\ee)$.
+For the polarization, (2.41) maps a screen vector $b$ to $b+(\vv\cdot b)(\nn+\ee)$, whose
+rest-frame spatial part is $b+(\vv\cdot b)\ee$; on the unit sphere this is the Levi-Civita
+transport of $b$ along the displacement $-\bxi$ (because $b\cdot\bxi=b\cdot\vv$), so the spin
+components change only through $\xi^AD^{(h)}_A$. For the harmonic form apply the spin
+Laplacian to $\varphi\,{}_hY_{\ell'm'}$: with
+$D^AD_A\,{}_hY_{\ell m}=-[\ell(\ell+1)-h^2]{}_hY_{\ell m}$ and $D^AD_A\varphi=-2\varphi$,
+$\nabla\varphi\cdot D\,p=\tfrac12[D^2(\varphi p)-\varphi D^2p-pD^2\varphi]$ gives
+$\tfrac12[2+\ell'(\ell'+1)-\ell(\ell+1)]$ times the multiplication kernel; the $h^2$ terms
+cancel, as noted under Volume II, (2.36).
+Check (\path{theory/checks/check_boost.py}): the factors $-\ell'$ and $\ell'+1$ of the
+gradient part were reproduced by quadrature for $\ell'=2,3,5$ to $10^{-6}$.
+\end{proof}
+
+\subsection{Time shift and frame velocity}
+
+Let the synchronous (CDM) slicing have time function $T_c$ and a reference slicing $T_N$,
+with $T_N=T_c+\xi^0$, both with unit background lapse. To first order the CDM observers move
+relative to the normal observers of $T_N$ with $\vv_c=D\xi^0$ (spatial gradient); a transverse
+frame velocity $\vv_\perp$ may be added if the reference frame is chosen so.
+
+\begin{proposition}[\st{D}]\label{viii:prop:gauge}
+At equal coordinate label,
+\begin{equation}
+\delta F_{k,c}=\delta F_{k,N}+G_t+G_v,\qquad
+G_t=\xi^0\,\partial_sF_k^{\mathrm{bg}}\big|_{\ee},\qquad
+G_v=\Kop^{(k)}_{\vv_c}F_k^{\mathrm{bg}} ,
+\label{viii:eq:Gt}
+\end{equation}
+where $\partial_sF_k^{\mathrm{bg}}|_{\ee}$ is the full background right-hand side at fixed frame
+direction (redshift, direction flow, screen rotation and collisions; Volume II, (2.27)).
+R161 V-E6 writes $G_t=-\xi^0\partial_\eta J_{\mathrm{bg}}$, which is (\ref{viii:eq:Gt}) with the
+opposite sign convention for $\xi^0$. If the engine variable is a normalized brightness
+$a^4F_4$ with the background scale factor, $\partial_s$ acts on the normalized background
+quantity and the normalization is common to both sides.
+\end{proposition}
+\begin{proof}
+The event with $T_c=s$ has $T_N=s+\xi^0$, so $F_{k,N}$ there is $F_{k,N}(s)+\xi^0\partial_s
+F_k^{\mathrm{bg}}$. With $T_N=T_c+\xi^0$ and unit lapse, the unit normals satisfy
+$u_c=n_N+D\xi^0$ to first order (differentiate $-\nabla T_c=-\nabla T_N+\nabla\xi^0$ and
+normalize), so the CDM brightness is the boost of the normal brightness by $\vv_c$
+(Proposition~\ref{viii:prop:boost}).
+\end{proof}
+
+\subsection{Collision terms acting on the gauge terms}
+
+\begin{proposition}[collision covariance, \st{D}]\label{viii:prop:collcov}
+The collision term of $F_k$ has weight $k-1$: $C^{(B)}=(1+\Kop^{(k-1)}_{\vv})C^{(A)}$, where
+$\Kop^{(k-1)}=\Kop^{(k)}+\varphi$. For electrons at rest in frame $A$ and the background
+operator $C_0=\kappa(S-1)$,
+\begin{equation}
+C_0\bigl[\Kop^{(k)}_{\vv}F\bigr]=\delta C_{\vv}[F]+\Kop^{(k-1)}_{\vv}C_0[F],
+\label{viii:eq:collG}
+\end{equation}
+with $\delta C_{\vv}$ the moving-electron response of Proposition~\ref{viii:prop:moving}. Hence the
+collision part of the operator acting on $G_v$ is the response to the frame velocity plus the
+boost of the background collision term, and the N-frame equation carries the electron
+velocity relative to the normal observers, $\vv_b+\vv_c$.
+\end{proposition}
+\begin{proof}
+From (2.44) the gain carries $D^{1-k}$ and the loss $-\kappa DF_k=-\kappa D^{1-k}(D^kF_k)$, so the
+collision field transforms like $F_k$ with $k\to k-1$. Equation (\ref{viii:eq:collG}) is the
+identity $[S,\Kop^{(k)}]+\varphi(1-S)=(S-1)\Kop^{(k)}-\Kop^{(k-1)}(S-1)$, which uses only
+$\Kop^{(k-1)}-\Kop^{(k)}=\varphi$.
+\end{proof}
+
+\subsection{Rearranged line of sight}
+
+Let $\mathcal L_0$ be the background transport operator of the mode (free streaming
+$i\kappa_i e^i$, redshift, direction flow and screen rotation) and $S_c$ the synchronous
+source (metric and matter terms of R160 D4--D6 together with $\delta C$). Define
+\begin{equation}
+S_N=S_c+(C_0-\mathcal L_0)(G_t+G_v).
+\label{viii:eq:SN}
+\end{equation}
+
+\begin{proposition}[\st{D}; transverse sector \st{O}]\label{viii:prop:rearranged}
+$\delta F_{k,N}$ obeys $\mathcal L_0\delta F_{k,N}=C_0\delta F_{k,N}+S_N$, and the observed
+synchronous brightness is
+\begin{equation}
+\delta F_{k,c}(\mathrm{obs})=\int\dd s\,e^{-\tau(s)}\,S_N(s)\big|_{\text{ray}}
++G_t(\mathrm{obs})+G_v(\mathrm{obs}),
+\label{viii:eq:rearr}
+\end{equation}
+the initial boundary term being suppressed by $e^{-\tau(s_{\mathrm{in}})}$. With the longitudinal
+condition $\xi^0=Z_{kk}/\kappa^2$ (Hubble units; R161 V-E6), every scalar-sector term of $S_N$ is
+built from N-frame quantities of order $g$ and has no $\kappa^2$ growth; the $\kappa^2$ terms of
+$S_c$ cancel algebraically against those of $-\mathcal L_0G_v$, of which the leading one is
+$-i\kappa_ie^i\,\Kop^{(k)}_{i\boldsymbol\kappa\xi^0}F_k^{\mathrm{bg}}
+=\kappa^2\xi^0(\hat{\boldsymbol\kappa}\cdot\ee)\,\Kop^{(k)}_{\hat{\boldsymbol\kappa}}F_k^{\mathrm{bg}}$.
+The implementation forms $S_N$ term by term from the gauge-transformed N-frame variables, so
+the cancellation is exact and never numerical.
+\end{proposition}
+\begin{proof}
+Insert $\delta F_{k,c}=\delta F_{k,N}+G$ into the synchronous equation and move
+$(C_0-\mathcal L_0)G$ to the source. The solution along the ray gives (\ref{viii:eq:rearr}).
+The order-$g$ statement holds for every N-frame quantity whose gauge map involves only
+$\xi^0$ and its gradient. At $O(\Sigma)$ the scalar, vector and tensor parts of the
+synchronous metric mix (R161 V-E6), and a transverse part of the frame velocity may be needed
+to keep the vector sector of order $g$; that bound is not proven here \st{O}. The pure-gauge
+test VT9 (add a synchronous pure-gauge solution; the observed sky must not change) decides it
+numerically at strong shear.
+\end{proof}
+
+The observer terms in (\ref{viii:eq:rearr}) are physical: they are the aberration and Doppler
+shift of the anisotropic mean sky by the observer's velocity relative to the normal frame and
+the time shift at the observer. They are finite ($|\vv|\sim10^{-3}$) and the exact observer
+boost of task X5.2 evaluates them without linearization when required.
+
+%======================================================================
+\section{Moving electrons: exact linear response of polarized Thomson scattering}
+\label{viii:sec:moving}
+
+\subsection{Untilted background}
+
+\begin{proposition}[\st{D}; numerical check]\label{viii:prop:moving}
+For electrons with velocity $\vv$ relative to the frame and any background brightness, the
+collision term of $F_k$ is, to first order in $\vv$,
+\begin{equation}
+C_k[F;\vv]=\kappa(S-1)F+\delta C_{\vv}[F],\qquad
+\delta C_{\vv}[F]=\kappa\Bigl\{\bigl[S,\Kop^{(k)}_{\vv}\bigr]+(\vv\cdot\ee)(1-S)\Bigr\}F ,
+\label{viii:eq:moving}
+\end{equation}
+with $S$ the rest-frame polarized Thomson redistribution (Volume II, (2.42) at $\vv=0$) and
+$\Kop^{(k)}$ of Proposition~\ref{viii:prop:boost}. For an isotropic unpolarized background it
+reduces to $k\kappa(\vv\cdot\ee)F_0$, the familiar Doppler source.
+\end{proposition}
+\begin{proof}
+The lab collision term is $D^{1-k}$ times the rest-frame term at the rest direction, and the
+rest-frame brightness is $D^kF$ at the aberrated direction (Volume II, (2.42)--(2.44)). To
+first order, $C_k=(1-\Kop^{(k-1)}_{\vv})\,\kappa(S-1)\,(1+\Kop^{(k)}_{\vv})F$; expanding and
+using $\Kop^{(k-1)}-\Kop^{(k)}=\varphi$ gives (\ref{viii:eq:moving}). For isotropic $F_0$,
+$SF_0=F_0$, $S\Kop F_0=0$ (the dipole is not scattered) and $\Kop F_0=-k\varphi F_0$.
+Check (\path{theory/checks/check_boost.py}): against the exact boosted operator with an
+anisotropic unpolarized background ($\ell\le3$), the residual is $6.1\times10^{-4}$,
+$1.5\times10^{-4}$, $3.8\times10^{-5}$ at $|\vv|=10^{-2},5\times10^{-3},2.5\times10^{-3}$, i.e.\
+quadratic, while the first-order part falls linearly.
+\end{proof}
+
+The harmonic form follows from (\ref{viii:eq:Kharm}): $S\Kop F$ involves the background
+multipoles $\ell'\le3$, $\Kop SF$ produces $\ell\le3$, and $(\vv\cdot\ee)(1-S)F$ couples every
+multipole of $F$ to $\ell\pm1$ (and $\ell$ for $h\neq0$). An anisotropic background therefore
+feeds the velocity response into all multipoles; this is the term that the H hierarchy needs in
+task H4.2 and that R161 left open (AP-T9).
+
+\subsection{Tilted background}
+
+\begin{proposition}[\st{D}; numerical check]\label{viii:prop:tiltlin}
+Let the electrons have finite four-velocity $U$ (velocity $\boldsymbol\beta$) and vary it by
+$\delta U\perp U$. Let $\mathfrak B_U$ be the exact boost of Volume II, (2.40)--(2.41), mapping
+$F_k$ to the rest-frame brightness $D^kF_k$ at the rest direction (with the screen map $J_e$),
+and $\mathfrak B_U^{-1}$ its inverse on the weight-$(k-1)$ collision field. Then
+\begin{equation}
+C_k[F;U+\delta U]-C_k[F;U]=\mathfrak B_U^{-1}\,\kappa\Bigl\{\bigl[S,\Kop^{(k)}_{\delta u'}\bigr]
++(\delta u'\cdot\ee')(1-S)\Bigr\}\,\mathfrak B_UF+O(\delta U^2),
+\label{viii:eq:tiltlin}
+\end{equation}
+where $\delta u'$ are the rest-frame spatial components of $\delta U$. No Thomas--Wigner
+rotation term appears.
+\end{proposition}
+\begin{proof}
+$C_k[F;U]=\mathfrak B_U^{-1}C_{\mathrm{rest}}\mathfrak B_UF$. The boost to $U+\delta U$ equals a
+rotation $\mathcal R$ composed with the small boost by $\delta u'$ composed with $\mathfrak B_U$.
+The rest-frame Thomson operator commutes with rotations, so $\mathcal R$ cancels, and
+Proposition~\ref{viii:prop:moving} applied in the rest frame gives the bracket. Check
+(\path{theory/checks/check_tilt.py}): at $\boldsymbol\beta=(0.25,-0.10,0.30)$, $|\boldsymbol\beta|=0.40$,
+the residual against finite differences of the exact operator is $9.0\times10^{-5}$,
+$2.2\times10^{-5}$, $5.6\times10^{-6}$ at $|\delta\boldsymbol\beta|=1.7,0.83,0.42\times10^{-3}$, i.e.\
+quadratic.
+\end{proof}
+
+Equation (\ref{viii:eq:tiltlin}) is exact in the background velocity, as the contract requires
+(no expansion of the moving-electron kernel in the background tilt), and supplies the
+collision part of the tilted perturbation sector (Section~\ref{viii:sec:tilt}).
+
+%======================================================================
+\section{The mean sky at arbitrary multipole by exact characteristics}
+\label{viii:sec:meansky}
+
+\begin{proposition}[\st{D}]\label{viii:prop:meansky}
+Integrate Volume II, (2.27), against $\alpha_0E^{k-1}\dd E$:
+$(\partial_s-kR+V\cdot\nabla_{S^2})F_k=GF_k+F_kG^T+C_{n,k}$, with $R=-H-\sigma:\ee\ee$ and $V$, $G$
+from (2.25)--(2.26). Let $\ee(s)$ be the past characteristic of the observed propagation
+direction $\ee_0$ ($\dot\ee=V$, $\ee(s_0)=\ee_0$), $O(s_0,s)$ the screen transport ($O'=GO$), and
+write the collision term as $C_{n,k}=-\kappa DF_k+\Gamma_k$ with the gain $\Gamma_k$ of (2.44). Then
+\begin{multline}
+F_k(s_0,\ee_0)=O(s_0,s_i)F_k\bigl(s_i,\ee(s_i)\bigr)O(s_0,s_i)^T\,e^{\int_{s_i}^{s_0}(kR-\kappa D)\dd u}\\
++\int_{s_i}^{s_0}\dd s\;O(s_0,s)\,\Gamma_k\bigl(s,\ee(s)\bigr)\,O(s_0,s)^T\,
+e^{\int_{s}^{s_0}(kR-\kappa D)\dd u},
+\label{viii:eq:meansky}
+\end{multline}
+where $R$ and $D$ are evaluated along the characteristic. The gain at time $s$ depends on the
+radiation only through the rest-frame tensor $M_{u,k}(s)$ of (2.43), nine real numbers.
+\end{proposition}
+\begin{proof}
+$\int E^{k-1}RE\partial_EF\,\dd E=-kRF_k$ by parts (Volume II, below (2.38)). Along the
+characteristic, $\tilde F=O^{-1}F_kO^{-T}$ obeys $\dot{\tilde F}=(kR-\kappa D)\tilde F+O^{-1}\Gamma_kO^{-T}$;
+integrate. The rank statement is (2.44).
+\end{proof}
+
+Consequences for task X5.3. (i) The observed mean sky at any multipole is a pointwise
+evaluation: for each pixel direction one integrates the ray ODE (direction, screen transport,
+$\int kR$, optical depth) and the gain integral; nothing in (\ref{viii:eq:meansky}) is
+band-limited. (ii) The solver (H or Q) enters only through $M_{u,k}(s)$, a quadrupole-order
+quantity that both families resolve, and through the start data at $s_i$. Choosing $s_i$ in
+the opaque era makes the first term smaller than $e^{-\tau(s_i)}$ times the brightness; the
+indicator is that ratio. (iii) The observer boost of task X5.2 is applied pointwise to the map.
+(iv) Checks: Bianchi I free streaming reproduces $T(\ee)=T_i/\chi(\ee)$ of (2.28), and the
+witness \texttt{homogeneous\_sky} rays must agree pixel by pixel. (v) The map $\ee_0\mapsto\ee(s)$ is
+smooth, so rays may be integrated on a coarser grid and interpolated under error control
+(row NUM6); the spherical-harmonic transform to $\ell_{\max}$ then converges with the pixel
+resolution.
+
+%======================================================================
+\section{The high-multipole projection}
+\label{viii:sec:highl}
+
+The sky covariance (\ref{viii:eq:Cppic})--(\ref{viii:eq:CIX}) needs, for every mode, the
+projection of a function of the observed direction onto $Y_{\ell m}$ up to $\ell_{\max}=2500$.
+Direct quadrature costs of order $\ell_{\max}^2$ directions per mode and time step and is
+excluded by PERF2. This section derives the exact structure that replaces it and states the
+tracked truncations.
+
+\subsection{Ray geometry in canonical coordinates}
+
+Use canonical coordinates $X\in\R^3$ at the observer, $g=\exp(X^\alpha X_\alpha)$. The past ray of the
+observed line-of-sight direction $\nn=-\ee_0$ obeys
+\begin{equation}
+\frac{\dd X}{\dd s}=-\frac{\mathrm{ad}_X}{1-e^{-\mathrm{ad}_X}}\,\varepsilon(s),\qquad
+\varepsilon^\alpha(s)=e^i(s)E_i{}^\alpha(s),\qquad X(s_0)=0,
+\label{viii:eq:rayX}
+\end{equation}
+because $g^{-1}\dot g=\frac{1-e^{-\mathrm{ad}_X}}{\mathrm{ad}_X}\dot X$ for $g=\exp X$, and the photon
+moves along $+\ee$ in forward time. Decompose
+\begin{equation}
+X(s;\nn)=\mathcal A(s)\,\nn+\Delta(s;\nn),\qquad
+\mathcal A(s)=\frac{3}{4\pi}\int X(s;\nn)\,\nn^T\dd^2n ,
+\label{viii:eq:Adecomp}
+\end{equation}
+so that $\Delta$ has no dipole part. In FLRW, $\mathcal A=r(s)\mathbb 1$ and $\Delta=0$.
+
+\begin{proposition}[\st{D}]\label{viii:prop:Delta}
+(a) Bianchi I: with comoving metric $g_{\alpha\beta}(s)$, orthonormal at the observer
+($g_{\alpha\beta}(s_0)=\delta_{\alpha\beta}$, so $\hat P=-\nn$), and conserved covariant momentum
+$P_\alpha$,
+\[
+X^\alpha(s)=-\int_s^{s_0}\frac{g^{\alpha\beta}P_\beta}{\sqrt{g^{\gamma\delta}P_\gamma P_\delta}}\,\dd s' .
+\]
+It is homogeneous of degree zero in $P$ but not linear in $\nn$; writing
+$g^{-1}=\bar a^{-2}(\mathbb 1+\epsilon)$ with $\tr\epsilon=0$,
+\begin{equation}
+\Delta(s;\nn)=-\int_s^{s_0}\frac{\dd s'}{\bar a}\Bigl[(\mathbb 1+\epsilon)\hat P
+\bigl(1-\tfrac12\hat P^T\epsilon\hat P+\tfrac38(\hat P^T\epsilon\hat P)^2-\dots\bigr)\Bigr]_{\ell\neq1},
+\label{viii:eq:DeltaI}
+\end{equation}
+so $|\Delta|=O(r\|\epsilon\|)$ with harmonic content of degree three and higher, falling
+geometrically with $\|\epsilon\|$.
+(b) General family: from (\ref{viii:eq:rayX}), $X=-\int\varepsilon\,\dd s'+\tfrac12\int[X,\varepsilon]\dd s'
++O(|C|^2|X|^3)$, so the curvature part of $\Delta$ is $O(|C|\,r^2)$, while the direction flow
+$V$ of (2.25) adds $O(r\,\|\sigma\|)$ through $e^i(s)$.
+\end{proposition}
+\begin{proof}
+(a) $\dd x^\alpha/\dd s=g^{\alpha\beta}P_\beta/E$ with $E=\sqrt{g^{\gamma\delta}P_\gamma P_\delta}$;
+expand $E^{-1}$ in $\epsilon$. The dipole projection of the bracket is absorbed in
+$\mathcal A$. (b) Expand $\mathrm{ad}_X/(1-e^{-\mathrm{ad}_X})=1+\tfrac12\mathrm{ad}_X+\dots$.
+\end{proof}
+
+The ray map itself is never approximated: (\ref{viii:eq:rayX}) is integrated numerically to
+roundoff for every direction of a coarse grid, and $\Delta$ is obtained by harmonic analysis
+of that smooth map (truncation tracked by $I_\Delta$ below).
+
+\subsection{Plane-wave dictionary near the observer}
+
+\begin{proposition}[\st{D} for I and the semidirect families]\label{viii:prop:dict}
+(a) Bianchi I: modes are exactly $e^{iK\cdot X}$. (b) Semidirect families: with the fibre Fourier
+transform $\hat u(p,k_t)=\int\dd t\,e^{-ik_tt}\tilde u(p,t)$ over the causal window of
+Section~\ref{viii:sec:irep}, the field near the observer is
+\begin{equation}
+f(y,t)=e^{c_Mt}\int\frac{\dd^2p\,\dd k_t}{(2\pi)^3}\,e^{i(p\cdot y+k_tt)}\,\hat u(p,k_t),
+\end{equation}
+an exact plane-wave representation in the group coordinates $(y,t)$, which agree with $X$ to
+first order at the observer. The covariance in this dictionary is
+$\langle\hat u\,\hat u^*\rangle=(2\pi)^2\delta^2(p-p')\hat K_p(k_t,k_t')$, the fibre Fourier transform of
+$K_p$; for $|p|,|k_t|\gg|C|$ it is concentrated near $k_t=k_t'$, and the exact kernel is used, not
+its diagonal.
+\end{proposition}
+
+\begin{proposition}[exact Bessel factor with a controlled remainder, \st{D}]\label{viii:prop:bessel}
+For a dictionary wave $K$ and $w(s)=\mathcal A(s)^TK$,
+\begin{equation}
+e^{iK\cdot X(s;\nn)}=\Bigl[4\pi\sum_{\ell m}i^\ell j_\ell(|w|)\,\overline{Y_{\ell m}(\hat w)}\,Y_{\ell m}(\nn)\Bigr]\;
+e^{iR(s;\nn)},\qquad R=K\cdot\Delta(s;\nn),
+\end{equation}
+and for every $Q\ge1$
+\begin{equation}
+\Bigl|e^{iR}-\sum_{q<Q}\frac{(iR)^q}{q!}\Bigr|\le\frac{\|R\|_\infty^Q}{Q!}.
+\label{viii:eq:taylor}
+\end{equation}
+If $\Delta(s;\cdot)$ has harmonic degree at most $L_\Delta$ (after its own truncation), the retained
+part has degree at most $(Q-1)L_\Delta$, and the projection onto $Y_{\ell m}$ is a finite Gaunt sum
+over spherical Bessel functions of the exact argument $|w|$.
+\end{proposition}
+\begin{proof}
+$K\cdot\mathcal A\nn=w\cdot\nn$ is a plane wave in $\nn$ (Rayleigh expansion). The bound is the
+Taylor remainder of the exponential on the real line. Products of spherical harmonics of
+degrees $L_1,L_2$ have degree at most $L_1+L_2$.
+\end{proof}
+
+The size of the remainder is $\|R\|_\infty\approx|K|\,\|\Delta\|$: of order $\ell\,\|\epsilon\|$ for
+shear and $\ell\,|C|\,r_*$ for curvature. It is small whenever the anisotropy and curvature that
+the data allow are small, and the bound (\ref{viii:eq:taylor}) tells the code how many terms it
+needs. Its indicator is $I_\Delta=\|R\|_\infty^Q/Q!$ relative to the retained projection.
+
+\subsection{Source factor, wave frame and covariance}
+
+The line-of-sight source at $(s,\Gamma(s;\nn))$ depends on the local direction $\ee(s;\nn)$, a smooth
+function of $\nn$, through low multipoles of the mode in the local frame, through the anisotropic
+redshift factor $\exp\int kR$ and through the screen transport. Write this smooth factor as
+$g(K,s,\nn)=\sum_{LM}g_{LM}(K,s)Y_{LM}(\nn)$, truncated at $L\le L_{\mathrm{src}}$ with indicator $I_{\mathrm{src}}$
+(share of the factor's power at the top degree).
+
+\begin{proposition}[\st{D}]\label{viii:prop:frame}
+Rotate to the wave frame $R_K$ with $R_K\hat z=\hat w(s_*)$ at the visibility peak. Then the
+projection has the form
+\begin{equation}
+T_{\ell m}(K)=\sum_{|\mu|\le\mu_{\max}}D^\ell_{m\mu}(R_K)^*\,t_{\ell\mu}(K),
+\end{equation}
+where $t_{\ell\mu}$ is the projection computed in the wave frame. In FLRW $t_{\ell\mu}\propto\delta_{\mu0}$;
+in general the azimuthal content is bounded by $|\mu|\lesssim\ell\,\theta_w+L_{\mathrm{src}}+(Q-1)L_\Delta$,
+with $\theta_w$ the largest angle between $\hat w(s)$ and $\hat w(s_*)$ over the visibility windows.
+For a statistically homogeneous field with covariance diagonal in $K$ (Bianchi I) or banded in
+$k_t$ (semidirect families),
+\begin{equation}
+C_{\ell m,\ell'm'}=\sum_{LM}A^{LM}_{\ell\ell'}\,(-1)^{m'}\,
+\mathcal C^{LM}_{\ell m\,\ell'\,-m'}
+\end{equation}
+(Clebsch--Gordan coefficients $\mathcal C$; the bipolar convention of Hajian and Souradeep),
+where the bipolar coefficients $A^{LM}_{\ell\ell'}$ are obtained by expanding the wave-frame products
+$t_{\ell\mu}\overline{t_{\ell'\mu'}}$ in Wigner functions of $R_K$ to degree $L_{\hat k}$ and integrating
+over $R_K$ with $\int\dd R\,D^{\ell*}_{m\mu}D^{\ell'}_{m'\mu'}D^{L}_{M\nu}$, which is $8\pi^2$ times a
+product of two $3j$ symbols.
+\end{proposition}
+\begin{proof}
+Rotation covariance of $Y_{\ell m}$ under $R_K$; the azimuthal bound follows from the small
+rotation between $\hat w(s)$ and $\hat w(s_*)$ ($D^\ell_{\mu0}$ of an angle $\theta$ is negligible for
+$|\mu|\gg\ell\theta$) and from the degrees of the factors. The integral over the wave direction
+is an integral over SO(3) with the azimuth about $\hat w$ factored out, and the product of three
+Wigner functions integrates to the product of two $3j$ symbols.
+\end{proof}
+
+The four truncations, each tracked, are: $L_{\mathrm{src}}$ ($I_{\mathrm{src}}$), $Q$ and $L_\Delta$
+($I_\Delta$), $\mu_{\max}$ ($I_\mu$, share of response power at $|\mu|=\mu_{\max}$), and the
+wave-direction degree $L_{\hat k}$ ($I_{\hat k}$), plus the bipolar degree $L_{\max}$ ($I_L$). In FLRW all
+are at their minimum and the result is the standard line of sight of task H5.1 identically.
+
+\paragraph{Cost model \st{D}.} Per wavenumber shell and time step the transfer costs
+$\ell_{\max}\,\mu_{\max}\,(L_{\mathrm{src}}+(Q-1)L_\Delta)^2$ Gaunt operations on $L_{\hat k}^2$ wave directions,
+and the assembly costs $\ell_{\max}(2L_{\max}+1)\mu_{\max}^2L_{\hat k}^2$ per shell. With anisotropy
+measured by $\epsilon$ (shear) and $|C|r_*$ (curvature), $\mu_{\max}$, $L_{\hat k}$ and $Q$ grow like
+$1+\ell_{\max}\epsilon+\ell_{\max}|C|r_*$, so the cost relative to FLRW grows like the fourth power of that
+factor. This is the input of the PERF2 projection (tasks X9.0 and X9.2).
+
+\subsection{Status}
+
+\st{D}: Bianchi I complete (exact dictionary, Bessel factor of exact argument, rigorous remainder
+bound, wave-frame covariance). Semidirect families: the formulation is exact
+(Proposition~\ref{viii:prop:dict}) and the same projection applies; \st{O}: a quantitative bound on the
+bandwidth of $\hat K_p(k_t,k_t')$ in terms of $|C|/|k_t|$, needed to size the assembly. Bianchi IX and
+VIII: \st{O}. Their exact modes are representation blocks whose dimension grows like $j^2$ with
+$j\sim\ell R_{\mathrm{curv}}/r_*$, so a block-by-block sum is out of reach at $\ell=2500$ for weakly
+curved models; a plane-wave dictionary on the observer ball (canonical coordinates, valid while
+$r_*$ is below the injectivity radius) reduces it to the form above, but the banded covariance of
+that dictionary has not been derived. Until it is, the anisotropic covariance of IX and VIII stops
+at the multipole where the block sum is affordable, and the product says so.
+
+%======================================================================
+\section{The direction-grid family at arbitrary wavenumber: characteristic form}
+\label{viii:sec:qhighk}
+
+The discrete-ordinates Q-perturbation engine of task Q7 is band-limited by free streaming. Task
+B2.1 needs one representation for the whole history that reaches every wavenumber; a change of
+representation at a time or opacity threshold would be an era switch (contract AP-F5).
+
+\begin{proposition}[\st{D}]\label{viii:prop:volterra}
+For one exact mode, write the Q-perturbation equation for the energy moment $F_k$ as
+\begin{equation}
+\bigl(\partial_s-kR+V\cdot\nabla_{S^2}+\Dop(\ee)\bigr)\delta F
+=G\delta F+\delta FG^T-\kappa D\,\delta F+\Gamma_k[\delta M]+\sum_Ab_A(s,\ee)\,Y_A(s),
+\label{viii:eq:qpert}
+\end{equation}
+with $\Dop(\ee)=e^i\Dop_i$ the frame operator along the photon direction, $\delta M$ the perturbation of
+the nine-component rest-frame tensor, $Y$ the finite vector of metric and matter perturbations
+(R160 D3--D6, including the electron velocity through Proposition~\ref{viii:prop:moving}) and $b_A$
+known functions of low degree in $\ee$ built from the background brightness. Along the background
+characteristic,
+\begin{equation}
+\delta F(s,\ee)=\int_{s_{\mathrm{in}}}^{s}\dd s'\;\mathcal P(s,s';\ee)\Bigl[\Gamma_k[\delta M](s',\ee(s'))
++\sum_Ab_A(s',\ee(s'))Y_A(s')\Bigr]+\bigl(\text{initial term}\times e^{-\tau}\bigr),
+\end{equation}
+where $\mathcal P$ combines the screen transport, $e^{\int(kR-\kappa D)}$ and the free-streaming
+propagator generated by $\Dop(\ee)$. Taking the moments that define $\delta M$ and adding the ordinary
+differential equations of $Y$ gives a closed Volterra integro-differential system of the second
+kind for $(\delta M,Y)$:
+\begin{equation}
+\dot Y=A(s)Y+B(s)\,\delta M,\qquad
+\delta M(s)=\int_{s_{\mathrm{in}}}^{s}\mathcal K(s,s')\,\bigl[\delta M(s'),Y(s')\bigr]\dd s'+\delta M_{\mathrm{in}}(s).
+\label{viii:eq:volterra}
+\end{equation}
+For Bianchi I the free-streaming propagator is $e^{-iK\cdot(X(s)-X(s'))}$ along the characteristic, so
+the direction integrals in $\mathcal K$ are exactly the Bessel--Gaunt sums of
+Proposition~\ref{viii:prop:bessel} with argument $|\mathcal A(s,s')^TK|$ and remainder bound
+(\ref{viii:eq:taylor}). For the semidirect families in the $p$-picture, $\Dop(\ee)$ is first order in $t$
+and the propagator is explicit by characteristics in $(t,s)$:
+$\dd t/\dd s=e^0$, with phase $-\int e^kq_k(t,p)\dd s$ and weight $e^{-c_M\int e^0}$.
+\end{proposition}
+\begin{proof}
+(\ref{viii:eq:qpert}) is the linearization of (2.27) integrated over energy, with the collision gain
+written through $M_{u,k}$ (2.43)--(2.44) and its first-order variation. Every term on the right other
+than $\Gamma_k[\delta M]$ is a known function of $\ee$ times a component of $Y$. The characteristic solution
+follows as in Proposition~\ref{viii:prop:meansky}; the moment of the solution is linear in $(\delta M,Y)$
+on $[s_{\mathrm{in}},s]$.
+\end{proof}
+
+The system holds at every time with the same unknowns, so there is no switch. In the opaque era
+$\mathcal K$ concentrates near $s'=s$ with rate $\kappa D$; an implicit collocation in $s$ (the
+local part treated implicitly, the history by quadrature) is stiffly stable and does not change the
+equations. Inside $k\le k_Q$ the solution must agree with the discrete-ordinates engine (row XM1);
+above it, with H (XM1) and, through the line of sight, with the covariance (XC1). The status follows
+Section~\ref{viii:sec:highl}: \st{D} for Bianchi I and the semidirect formulation, \st{O} for the
+efficient high-$k$ kernels of IX and VIII.
+
+%======================================================================
+\section{Perturbations about tilted backgrounds}
+\label{viii:sec:tilt}
+
+Available: the representation substitution holds for any homogeneous background
+(Proposition~\ref{viii:prop:verbatim}); the moving-electron response is exact in the background tilt
+(Proposition~\ref{viii:prop:tiltlin}); the gauge terms of Section~\ref{viii:sec:e6} apply with the background
+time derivative of the tilted brightness. \st{O}: (1) the linearized constraint and evolution equations
+with a background momentum density $q\neq0$ (R160 D3 assumed untilted matter), written on the
+homogeneous slicing, which the mode decomposition requires; (2) a gauge on that slicing (the CDM-comoving
+synchronous slicing is not homogeneous when CDM is tilted) with its residual freedom and the
+corresponding pure-gauge test; (3) constraint-satisfying initial data for these variables (extension
+of task X2.1). Tasks H6.1 and Q9.1 stay closed until (1)--(3) are written.
+
+%======================================================================
+\section{Gate table}
+\label{viii:sec:gates}
+
+\begin{center}
+\begin{tabular}{@{}p{1.9cm}p{5.0cm}p{4.3cm}p{2.9cm}@{}}
+\toprule
+plan task & content & status & where\\
+\midrule
+B0.1 & exact-basis framework, sum rules & \st{D} & \S\ref{viii:sec:rep}, \S\ref{viii:sec:cov}\\
+B1.1 & VII$_0$ and VI$_0$ & \st{D} & \S\ref{viii:sec:semidirect}\\
+B1.2 & IX on SU(2) & \st{D} & \S\ref{viii:sec:IX}\\
+B1.3 & II (Heisenberg) & \st{D} & \S\ref{viii:sec:semidirect}\\
+B1.4 & VIII & \st{D}; Plancherel \st{R} & \S\ref{viii:sec:VIII}, \S\ref{viii:sec:sumrule}\\
+B1.5 & IV, V, VI$_h$, VII$_h$ & \st{D} & \S\ref{viii:sec:semidirect}\\
+H4.1 & E6 gauge-safe sources & \st{D}; transverse sector \st{O} (VT9 decides) & \S\ref{viii:sec:e6}\\
+H4.2 & polarized moving electrons, anisotropic background & \st{D} & \S\ref{viii:sec:moving}\\
+X5.3 & mean sky to $\ell_{\max}$ & \st{D} & \S\ref{viii:sec:meansky}\\
+H5.3, Q8.2 & high-$\ell$ projection & \st{D} I and semidirect formulation; \st{O} bandwidth bound; \st{O} IX, VIII & \S\ref{viii:sec:highl}\\
+B2.1 & Q characteristic form & \st{D} I and semidirect; \st{O} IX, VIII & \S\ref{viii:sec:qhighk}\\
+H6.1, Q9.1 & tilted perturbations & \st{O}; collision part \st{D} & \S\ref{viii:sec:tilt}, \S\ref{viii:sec:moving}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+New tracked truncations introduced here, for the contract: $I_\Delta$ (ray-remainder expansion,
+Proposition~\ref{viii:prop:bessel}) and $I_{\mathrm{src}}$ (source-factor degree); $I_{\mathrm{rep}}$,
+$I_\mu$, $I_{\hat k}$ and $I_L$ are those already registered.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}\itemsep0pt
+\item BASS Research Dossiers I (Homogeneous geometry), II (Kinetic transport) and VII (Observation), 14 October 2026.
+\item BASS rounds R160 (\path{research/r160_cloud_perturbed_lie_sky}) and R161 (\path{research/r161_cloud_approxfree_dual/THEORY.md}).
+\item G.~F.~R.~Ellis and M.~A.~H.~MacCallum, Commun.\ Math.\ Phys.\ 12 (1969) 108.
+\item G.~W.~Mackey, Ann.\ Math.\ 55 (1952) 101 (induced representations).
+\item M.~Duflo and C.~C.~Moore, J.\ Funct.\ Anal.\ 21 (1976) 209 (non-unimodular Plancherel).
+\item L.~Puk\'anszky, Math.\ Ann.\ 156 (1964) 96 (Plancherel formula for the universal cover of SL(2,$\R$)).
+\item M.~Reed and B.~Simon, Methods of Modern Mathematical Physics IV (1978).
+\item S.~Minakshisundaram and \AA.~Pleijel, Canad.\ J.\ Math.\ 1 (1949) 242.
+\item A.~Challinor and F.~van Leeuwen, Phys.\ Rev.\ D 65 (2002) 103001 (kinematic aberration and Doppler kernels).
+\item A.~Pontzen and A.~Challinor, MNRAS 380 (2007) 1387; A.~Pontzen, Phys.\ Rev.\ D 79 (2009) 103518 (Bianchi CMB).
+\item A.~Hajian and T.~Souradeep, Astrophys.\ J.\ 597 (2003) L5 (bipolar spherical harmonics).
+\end{enumerate}
+
+\end{document}

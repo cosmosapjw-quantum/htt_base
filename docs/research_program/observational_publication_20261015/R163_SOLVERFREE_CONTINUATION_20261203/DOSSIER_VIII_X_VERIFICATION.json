@@ -1,0 +1,359 @@
+{
+  "schema": "htt.r163.dossier-viii-x-verification/1",
+  "max_workers": 8,
+  "total_scripts": 16,
+  "passed_scripts": 16,
+  "all_passed": true,
+  "total_wall_seconds": 87.095,
+  "tex_sources": {
+    "volume_VIII.tex": {
+      "bytes": 60221,
+      "sha256": "2771e39de9c65bfef6a268e1f4c76e12a91e60ee2984c70f04408f035d2997de"
+    },
+    "volume_IX.tex": {
+      "bytes": 68737,
+      "sha256": "a7c9bde6ccff5a956291562271da2199e7e4d7a2202e6f9d85bef7e6a31db04e"
+    },
+    "volume_IX_R164.tex": {
+      "bytes": 71109,
+      "sha256": "d96c82e9e0379bee89a854c03254f5febdf6a7319726c454821ba43c717ed658"
+    },
+    "volume_X.tex": {
+      "bytes": 49235,
+      "sha256": "960ad45c5c981f6ea1a341ec4e8a941108300a03b68016868df0f03690a2c0d3"
+    }
+  },
+  "readme_sources": {
+    "volume_IX_checks/README.md": {
+      "bytes": 2185,
+      "sha256": "84ceeefa32f80505dbe5ffc4d8bbad5819e2c6d5347c5e64f0fdd29b8e009b23"
+    },
+    "volume_X_checks/README.md": {
+      "bytes": 3323,
+      "sha256": "ad98e7b3c39d82a24beb50b310154d5dd41f0545d483b775225ccf6517ac8998"
+    }
+  },
+  "checks": [
+    {
+      "volume": "VIII",
+      "script": "volume_VIII_checks/check_boost.py",
+      "sha256": "e9345ff5c8c75372adfc3ef440c2491eea07f6f100e6469cd45ba32f1e65a314",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 1.712,
+      "last_line": "l=5 -> l'=6: ratio (xi.grad Y)/(phi Y) = -5.000000+0.000000j  expected -5",
+      "stdout_tail": [
+        "beta=0.01  max|exact-firstorder| = 6.148e-04  (should scale as beta^2)  max|first-order part| = 4.038e-02",
+        "beta=0.005  max|exact-firstorder| = 1.522e-04  (should scale as beta^2)  max|first-order part| = 2.019e-02",
+        "beta=0.0025  max|exact-firstorder| = 3.785e-05  (should scale as beta^2)  max|first-order part| = 1.010e-02",
+        "l=2 -> l'=1: ratio (xi.grad Y)/(phi Y) = 3.000000+0.000000j  expected 3",
+        "l=2 -> l'=3: ratio (xi.grad Y)/(phi Y) = -2.000000+0.000000j  expected -2",
+        "l=3 -> l'=2: ratio (xi.grad Y)/(phi Y) = 4.000000+0.000000j  expected 4",
+        "l=3 -> l'=4: ratio (xi.grad Y)/(phi Y) = -3.000000+0.000000j  expected -3",
+        "l=5 -> l'=4: ratio (xi.grad Y)/(phi Y) = 6.000000-0.000000j  expected 6",
+        "l=5 -> l'=6: ratio (xi.grad Y)/(phi Y) = -5.000000+0.000000j  expected -5"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "VIII",
+      "script": "volume_VIII_checks/check_tilt.py",
+      "sha256": "31506928817b3d1268fd282350ea7b7202d9876bc53b48c2eed50e47f34e23d8",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 1.855,
+      "last_line": "|dbeta|=4.15e-04  max|exact-pred| = 5.607e-06   max|pred| = 6.390e-03",
+      "stdout_tail": [
+        "|dbeta|=1.66e-03  max|exact-pred| = 8.952e-05   max|pred| = 2.555e-02",
+        "|dbeta|=8.31e-04  max|exact-pred| = 2.241e-05   max|pred| = 1.278e-02",
+        "|dbeta|=4.15e-04  max|exact-pred| = 5.607e-06   max|pred| = 6.390e-03"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "IX",
+      "script": "volume_IX_checks/check_onf_identities.py",
+      "sha256": "3a478ad8277f6375a068126edd72346283dce02ab6048f5285d6d77f971aa4a7",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 12.784,
+      "last_line": "photon  V = -sig e+(sig:ee)e - a+(a.e)e - e x n e - ud+(ud.e)e -Omega x e : 3.85e-18",
+      "stdout_tail": [
+        "omega (must vanish): 0.0  n symmetric: 0.0",
+        "Gauss     3H^2 = sigma^2 + mu - R3/2          : -2.05e-37",
+        "Codazzi[0] (e_b-3a_b)sig^b_a - eps_abc n^b_d sig^dc - 2e_a H + q_a : -1.52e-36",
+        "Codazzi[1] (e_b-3a_b)sig^b_a - eps_abc n^b_d sig^dc - 2e_a H + q_a : 6.61e-37",
+        "Codazzi[2] (e_b-3a_b)sig^b_a - eps_abc n^b_d sig^dc - 2e_a H + q_a : 6.32e-38",
+        "Raychaudhuri e0(H) = -H^2-(2/3)sig^2+(1/3)(e_a+ud_a-2a_a)ud^a-(mu+3p)/6 : 5.58e-37",
+        "energy  e0(mu) = -3H(mu+p) - (e_a+2ud_a-2a_a)q^a - sig:pi : 3.8e-25",
+        "lapse   ud_a = e_a(ln N)                         : 1.7e-27",
+        "photon  R = -H - sig:ee - ud.e                   : 2.95e-18",
+        "photon  V = -sig e+(sig:ee)e - a+(a.e)e - e x n e - ud+(ud.e)e -Omega x e : 3.85e-18"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "IX",
+      "script": "volume_IX_checks/fit_onf_evolution.py",
+      "sha256": "c1e45ed2e1f7f200e079acc0d8285d0b6638f149ddb79abac4da33e64722d602",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 87.093,
+      "last_line": "   max residual: 2.77e-27  (lhs scale 0.0209 )",
+      "stdout_tail": [
+        "e0(a_a): terms [H a, sig.a, eps Om a, e_b sig_ba, ud_b sig_ba, e_a H, ud_a H]",
+        "   coefficients: Ha=4.9290145, sig a=1.6244255, Om x a=-3.8823318, div sig=0.66027533, ud.sig=0.50135073, eH=-1.4059204, udH=-0.22729915",
+        "   max residual: 0.00138  (lhs scale 0.0116 )",
+        "e0(n_ab): terms [H n, sig n+n sig, rot, curl sig sym, ud x sig sym, trn sig, delta sig:n]",
+        "   coefficients: Hn=-0.21129784, 2sym(sig n)=-1.1833644, rot=-0.018728576, curl sig=-0.22492798, ud x sig=0.18638859, trn sig=-2.6502869, delta sig:n=3.6178098",
+        "   max residual: 0.0188  (lhs scale 0.0429 )",
+        "e0(sig_ab): terms",
+        "   coefficients: H sig=-3.0, e<a ud b>=1.0, ud ud=1.0, a ud=1.0, pi=1.0, e<a a b>=-1.0, b<ab>=-1.0, curl n=1.0, eps a n=-2.0, eps Om sig=-2.0, eps ud n=1.0, sig sig=-2.382232e-25",
+        "   max residual: 9.39e-28  (lhs scale 0.0518 )",
+        "e0(q_a): terms",
+        "   coefficients: Hq=-4.0, sig q=-1.0, Om x q=-1.0, (mu+p)ud=-1.0, e_a p=-1.0, div pi=-1.0, ud.pi=-1.0, a.pi=3.0, eps n pi=1.0",
+        "   max residual: 2.77e-27  (lhs scale 0.0209 )"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "IX",
+      "script": "volume_IX_checks/check_generic_evolution.py",
+      "sha256": "6a7f9738b387ad9240e73cd56b33dca6cc1765535a6aad65d255f08285ebbba7",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 2.248,
+      "last_line": "     best signs s1, s2 = 1 1  residual: 1.32e-27  (scale 0.0164 )",
+      "stdout_tail": [
+        "(1) generic Jacobi evolution of g^d_{ab}       : 1.61e-27",
+        "    K_ab = Gamma^0_{ab} equals H delta + sigma   : 0.0",
+        "(2) generic Ricci evolution of K_ab              : 1.29e-41",
+        "(3a) e0(a_a) = -(H d_ab + sig_ab) a_b - (Om x a)_a - (e_a+ud_a)H + (1/2)(e_b+ud_b)sig_ab - (1/2)eps_abc(e_b+ud_b)Om_c : 4.38e-28",
+        "(3b) e0(n) from the linear map of e0(g) and e0(a): 5.4e-37",
+        "(3c) e0(n_ab) = -H n + 2 sig_(a^c n_b)c - eps_cd(a (e_c+ud_c) sig_b)d + 2 s1 eps_cd(a n_b)c Om_d + s2[-(e_(a+ud_(a)Om_b) + delta (e_c+ud_c)Om_c]",
+        "     best signs s1, s2 = 1 1  residual: 1.32e-27  (scale 0.0164 )"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "IX",
+      "script": "volume_IX_checks/check_spatial_jacobi.py",
+      "sha256": "1efb957d751454bab5c9dbfc02413cddbb3cba402716480b1ce06635d9b00fb7",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 5.899,
+      "last_line": "screen transport d b = g x b (b^0 removed mod k) : 3.73e-41",
+      "stdout_tail": [
+        "spatial Jacobi constraint (e_b-2a_b)n^ba + eps^abc e_b a_c : 1.98e-27",
+        "direction flow V = g x e                         : 5.74e-42",
+        "screen transport d b = g x b (b^0 removed mod k) : 3.73e-41"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "IX",
+      "script": "volume_IX_checks/check_screen_rotation.py",
+      "sha256": "9266222377a3bfedc59cc35bc0bd7d75d85108e703805e9940bce0a6217d7b4e",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 0.154,
+      "last_line": "screen rotation omega_s = -Omega.e + n:ee - tr(n)/2 : 5.02e-42",
+      "stdout_tail": [
+        "screen rotation omega_s = -Omega.e + n:ee - tr(n)/2 : 5.02e-42"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "IX",
+      "script": "volume_IX_checks/check_pstf_hierarchy.py",
+      "sha256": "0fa4cee04fb461a6c7506346d653dba4ffa0b359cda53a97904a05235b29d568",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 1.453,
+      "last_line": "n l-1      max relative mismatch 3.64e-15",
+      "stdout_tail": [
+        "shear l+2  max relative mismatch 9.03e-15",
+        "shear l    max relative mismatch 2.66e-14",
+        "accel l+1  max relative mismatch 7.65e-15",
+        "accel l-1  max relative mismatch 1.86e-15",
+        "a l+1      max relative mismatch 1.56e-14",
+        "a l-1      max relative mismatch 6.04e-15",
+        "n l+1      max relative mismatch 4.64e-16",
+        "Om l       max relative mismatch 5.41e-15",
+        "shear l-2  max relative mismatch 3.22e-16",
+        "n l-1      max relative mismatch 3.64e-15"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "IX",
+      "script": "volume_IX_checks/check_factor_sparsity.py",
+      "sha256": "c83ec2caa393858f54ba225512c367a07b5cb4e55e6d25fcd0b084fa9bc29fb8",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 4.476,
+      "last_line": "central-difference JVP, s =   1e+03: relative error 2.3e-13",
+      "stdout_tail": [
+        "  max nonzeros per row  sigma :   6   (bound 15)",
+        "  max nonzeros per row  udot  :   4   (bound 6)",
+        "  max nonzeros per row  a     :   4   (bound 6)",
+        "  max nonzeros per row  n     :   6   (bound 10)",
+        "  max nonzeros per row  Omega :   2   (bound 3)",
+        "  max nonzeros per row  S_1    :   4   (bound 6)",
+        "  max nonzeros per row  S_2    :   4   (bound 6)",
+        "  max nonzeros per row  S_3    :   2   (bound 6)",
+        "central-difference JVP, s =   1e-03: relative error 1.3e-13",
+        "central-difference JVP, s =   1e-01: relative error 9.1e-16",
+        "central-difference JVP, s =   1e+01: relative error 2.6e-15",
+        "central-difference JVP, s =   1e+03: relative error 2.3e-13"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "X",
+      "script": "volume_X_checks/check_rkte_moment_transport.py",
+      "sha256": "388477cf15623da999c1bad77e32ab2ca403f3305b99cc3bbecacac94b944a1c",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 0.557,
+      "last_line": "C1 PASS",
+      "stdout_tail": [
+        "(a) G_A by quadrature vs RKTE (4.46), l=0..4: max rel err 2.61e-14",
+        "(a) conservative form with div xi = 2a.n + 3 sigma_nn (4.44): 2.74e-14",
+        "(b) Koszul drift -Gamma(e,e) vs -(a-(a.e)e) - e x (n e): 5.55e-16",
+        "(b) Volume IX V = RKTE xi + Omega x e + connection drift: 8.88e-16",
+        "C1 PASS"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "X",
+      "script": "volume_X_checks/check_spin_weighted_recoupling.py",
+      "sha256": "1485904b9916af5cf71d61cd22e47eec958893aabf7c063e7747cd13a572c1fd",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 8.898,
+      "last_line": "C2 PASS",
+      "stdout_tail": [
+        "T1 orthonormality |s|<=3                         3.95e-14",
+        "T2 Bochner K=j(j+1)-s^2                          7.82e-13",
+        "T3 axial streaming (4.34)                        3.76e-14",
+        "T4 gradient recoupling (4.36)                    3.45e-13",
+        "T5 V = grad phi + e x grad psi (pointwise)       1.78e-15",
+        "T5 (i) band |j-j'|<=2 of V.D - i s omega_s       9.00e-14",
+        "T5 (ii) Omega part j-diagonal                    9.95e-14",
+        "T5 (iii) isotropic n gives i s nu/2              1.37e-14",
+        "C2 PASS"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "X",
+      "script": "volume_X_checks/check_observer_boost.py",
+      "sha256": "82e5962521d2d420e365c5d2473caf3fbd3438b869b2dc07264cbf7b27032029",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 0.277,
+      "last_line": "C3 PASS",
+      "stdout_tail": [
+        "(a) boosted rank<=2 moments vs Lambda T Lambda^T: 6.96e-15",
+        "(b) l= 10: amp(l+1)=7.333e-03 amp(l+2)=2.870e-05 v-exponents 1.000, 2.000",
+        "(b) l= 20: amp(l+1)=1.229e-02 amp(l+2)=7.861e-05 v-exponents 1.000, 2.000",
+        "(b) l= 40: amp(l+1)=2.227e-02 amp(l+2)=2.535e-04 v-exponents 0.999, 1.999",
+        "(b) amp(l+1) / [v (l+1)(l+4)/(2l+1)] - 1, max over l: 2.09e-04",
+        "C3 PASS"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "X",
+      "script": "volume_X_checks/check_positive_filters.py",
+      "sha256": "15c8a94c45407e43e836b2252fc386d67d3aa083be8a1cf267dc0efc47f76e99",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 1.476,
+      "last_line": "C4 PASS",
+      "stdout_tail": [
+        "(a) Thm 4.2 closed form and integer multipliers z^{2l}      9.327e-13",
+        "(a) min of integer-J kernel (must be > 0)                   0.000e+00",
+        "(b) lambda_0 - 1                                            1.036e-13",
+        "(b) lambda_J outside [0,1]                                  0.000e+00",
+        "(b) lambda_J for J > 2 j0                                   3.640e-15",
+        "(c) hard truncation min/max (negative expected)            -1.208e-01",
+        "(c) Fejer-filtered min (must be >= 0)                       0.000e+00",
+        "(c) Abel-Poisson-filtered min (must be >= 0)                0.000e+00",
+        "(c) tail bound violation (must be 0)                        0.000e+00",
+        "C4 PASS"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "X",
+      "script": "volume_X_checks/check_semidirect_bandwidth.py",
+      "sha256": "0c49ed1cc89f295d80cbe24bc52a400b84a36466101f0c5f81cea0579e496012",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 7.139,
+      "last_line": "C5 PASS",
+      "stdout_tail": [
+        "V: fitted off-diagonal rate (pred. pi/2a)            1.546e+00  1.571e+00",
+        "V: r(Delta=10) with W vs window only                 1.725e-05  4.974e-09",
+        "V: rate at mean k = 12, 30                           1.539e+00  1.548e+00",
+        "PSD: min eig, hard band 2,4,8 steps (rel)            -8.995e-02  -1.035e-01  -7.509e-02",
+        "PSD: min eig, Schur taper (rel)                      4.780e-04",
+        "VII_h: sideband peaks at Delta = 2wm, m=1..4         1.742e-01  3.298e-02  6.802e-03  1.400e-03",
+        "VII_h: between-sideband troughs m=1..3               4.011e-02  8.659e-03  1.557e-03",
+        "rate_ok True unif_ok True psd_ok True side_ok True",
+        "C5 PASS"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "X",
+      "script": "volume_X_checks/check_su2_sky_projection.py",
+      "sha256": "dbb39d3d25a172f4fc31a34649f618abf9378c030960a7768fc1c39188d2125d",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 5.102,
+      "last_line": "C6 PASS",
+      "stdout_tail": [
+        "(a) off-rank content of A_lm (rel)                                 2.235e-11",
+        "(a) |c_jl| independent of m (rel spread)                           2.491e-12",
+        "(b) |c_jl| / |sin^l chi C^(l+1)_(2j-l)(cos chi)| spread over theta 4.452e-14",
+        "(c) Wigner-Eckart consistency of tr(T T T^dag)                     4.321e-15",
+        "(c) |R| vs sqrt((2l+1)(2L+1)) |6j|                                 6.554e-16",
+        "(d) band |l-l'|=1: eps=0.02, 0.04, ratio                           1.195e-02  2.344e-02  1.960e+00",
+        "(d) band |l-l'|=2: eps=0.02, 0.04, ratio                           2.559e-03  5.021e-03  1.962e+00",
+        "(d) band |l-l'|=3: eps=0.02, 0.04, ratio                           1.222e-05  4.708e-05  3.851e+00",
+        "(d) band |l-l'|=4: eps=0.02, 0.04, ratio                           2.760e-05  1.061e-04  3.845e+00",
+        "C6 PASS"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "volume": "X",
+      "script": "volume_X_checks/check_ix_block_spectrum.py",
+      "sha256": "fb2e58d6620f7f557003230b8d054aae036da76a00360dcac190675ffdc420d5",
+      "return_code": 0,
+      "passed": true,
+      "wall_seconds": 1.841,
+      "last_line": "C7 PASS",
+      "stdout_tail": [
+        "(a) j=20 eps=0.02: odd L, odd M content                                    2.035e-16  1.104e-16",
+        "(a) j=20: rank 2, 4, 6 content at eps=0.01                                 1.533e-02  1.668e-04  1.725e-06",
+        "(a) j=20: doubling eps multiplies rank 2, 4, 6 by                          1.981e+00  3.922e+00  7.768e+00",
+        "(b) rank-2/rank-0 of exp(-i tau sqrt H), tau j = 20, eps=0.005: j=10,20,40 5.401e-02  5.290e-02  5.230e-02",
+        "(b) same at eps=0.01                                                       1.082e-01  1.060e-01  1.048e-01",
+        "(c) symbols: Q from <H>, P-representation of H                             8.527e-13",
+        "(c) Berezin-Lieb ordering violation (must be <= 0)                         0.000e+00",
+        "(c) relative width at s j^2 = 1: j=5,10,20,40                              1.151e-01  4.952e-02  2.301e-02  1.110e-02",
+        "(d) max |N - Weyl| for j=10,20,40,80 (O(1) expected)                       3.460e-01  2.455e-01  2.575e-01  2.112e-01",
+        "(d) argmax of smoothed level density vs c_2^2 = 1.6                        1.538e+00  1.570e+00  1.570e+00  1.568e+00",
+        "okA True okB True okC True okD True",
+        "C7 PASS"
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "scope": "Independent execution of all 16 standalone symbolic/numerical verification scripts for Dossier Volumes VIII (linear Bianchi perturbations & moving-electron Thomson response), IX (fully nonlinear 1+3 orthonormal-frame PSTF hierarchy), and X (RKTE generalized harmonics, observer boost rank mixing, positivity-preserving SO(3) filters, class-B semidirect bandwidth and Schur taper positivity, and Bianchi IX single-rank sky projection / 6j banded covariance / Berezin-Lieb bounds). Validates mathematical identities and observation-first operator structure; does not constitute live BASS Boltzmann solver execution or observational Bianchi family identification."
+}

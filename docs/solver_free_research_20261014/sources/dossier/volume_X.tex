@@ -1,0 +1,735 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\boldsymbol e}
+\newcommand{\ud}{\dot u}
+\newcommand{\ethb}{\bar\eth}
+\newcommand{\stf}[1]{\langle #1}
+\newcommand{\SLt}{\widetilde{\mathrm{SL}}(2,\R)}
+\title{BASS Research Dossier X\\[4pt]
+\large Generalized harmonics for the 1+3 PSTF tetrad hierarchy, and\\
+observation-first routes for class B, VIII and IX}
+\author{BASS research round R164}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We replace the spherical-harmonic language of Volumes VIII and IX by the generalized
+harmonics of the RKTE report, Chapter~4. The angular coefficients become tensors of the
+observer's rest space, typed by isotropy weight and carrying a multiplicity index; two-point
+objects become matrix-unit kernels; collision and detector operators become block-diagonal
+multipliers. Seven scripts check the identities BASS needs. In the normal frame the direction
+drift of Volume IX is the RKTE angular drift plus the frame connection. The polarization
+hierarchy for arbitrary nonlinear kinematics follows from the connection-compatible recoupling
+theorem: it couples $|j-j'|\le2$ and carries a screen-rotation term $-is\omega_s$. A change of
+observer acts by an explicit rank-mixing map that transforms the stress tensor covariantly.
+Positive filters with known multipliers make truncation positivity preserving. The second part
+connects this representation with Filtered Relational Geometry (FRG) and builds workarounds for
+the open items of Volumes VIII and IX. For class B we correct the compactness facts, route every
+observable through the observer's domain of dependence, and show that the windowed fibre
+covariance of the semidirect $p$-picture decays off the diagonal at the rate $\pi/(2|a|)$ set by a
+strip of analyticity, independent of wavenumber. For IX the sky projection has a single
+multipole rank per representation block, the covariance is banded with $6j$ coefficients, and
+each block is an asymmetric top whose trace has rigorous two-sided Berezin--Lieb bounds and
+whose spectrum follows a Weyl law with genus-one level curves. For VIII we correct Volume IX:
+compact quotients with fundamental group inside the Bianchi group exist; below the injectivity
+radius the observation factors through the universal cover.
+\end{abstract}
+
+\tableofcontents
+
+\section*{Scope, conventions and status markers}
+\addcontentsline{toc}{section}{Scope, conventions and status markers}
+
+Markers as in Volume IX. \st{D}: derived here, with the supporting check named. \st{R}: from the
+cited literature or an earlier volume, read in this round. \st{R*}: recalled, not re-read in R164;
+it may not serve as a premise until checked. \st{I}: argued, not proven; a test is named.
+\st{A}: estimate or design assumption. \st{O}: open.
+
+Conventions are those of Volume IX: signature $(-,+,+,+)$, normal frame $e_0=n$ with spatial triad
+$e_\alpha$, kinematic quantities $H,\sigma,\ud$ of the normal congruence, frame data $a,n$ (structure
+of the triad) and $\Omega$ (triad rotation), photon direction $\ee$, energy moments
+$F_k=\alpha_0\int E^{k-1}F\,\dd E$, intensity $I_k$ and trace-free screen part $P_k$, drift
+$V=\boldsymbol g\times\ee$, screen rotation $\omega_s=\boldsymbol g\cdot\ee$. We write
+$\dd\omega=\dd\Omega/(4\pi)$ for the probability measure on the sphere.
+
+Sources. The RKTE report (``Relativistic kinetic theory with internal degrees of freedom'',
+research report, 2 December 2026), Chapter~4 and Sections~3.4, 4.9 and 4.10; equation numbers
+(4.x) below refer to it. FRG Volume~I (``Filtered Relational Geometry: Foundations, Coherent
+Realization, and Observation-Preserving Connections'', 30 November 2026) and Volume~II
+(``Stratified Normal Realization, Collision Degeneration, and Witnessed Dynamics'', 2 December
+2026); theorem numbers (II.1, XVI.3, \dots) refer to them. Both reports are the user's working
+documents; results imported from them carry \st{R} with the report's own status.
+
+Checks C1--C7 are in \path{research/r164_generalized_harmonics_frg/theory/checks/}; each prints its
+residuals and ends with PASS or FAIL. The README there lists results and run times.
+
+\section{Summary}
+\label{x:sec:summary}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{6.2cm}p{1.4cm}p{6.6cm}@{}}
+\toprule
+result & status & evidence\\
+\midrule
+Volume IX drift $=$ RKTE drift $+$ frame connection (Prop.~\ref{x:prop:drift}) & \st{D} & C1: $9\times10^{-16}$\\
+All-rank raw-moment transport (Prop.~\ref{x:prop:raw}) & \st{D} & C1: $2.7\times10^{-14}$, $\ell\le4$\\
+Polarization drift in weight $\pm2$, $|j-j'|\le2$, $-is\omega_s$ (Prop.~\ref{x:prop:pol}) & \st{D} & C2: $\le7.9\times10^{-13}$\\
+Observer change and rank mixing (Prop.~\ref{x:prop:boost}) & \st{D} & C3: $6.8\times10^{-15}$; $2.1\times10^{-4}$ at second order in $v$\\
+Positive band-limited filters (Prop.~\ref{x:prop:filters}) & \st{D} & C4: filtered minima $\ge0$; hard cut $-12\%$\\
+Goal-oriented truncation identity (Prop.~\ref{x:prop:goal}) & \st{D} & FRG (239); estimator \st{A}\\
+Class B: observation through the domain of dependence (Prop.~\ref{x:prop:dod}) & \st{R*}/\st{I} & geometric uniqueness; VN22\\
+Semidirect bandwidth rate $\pi/(2|a|)$ (Prop.~\ref{x:prop:band}) & \st{D}/\st{I} & C5: 1.546 against 1.571\\
+Positive banded assembly by Schur taper (Prop.~\ref{x:prop:schur}) & \st{D} & C5: $-9\times10^{-2}$ hard, $+4.8\times10^{-4}$ taper\\
+IX single-rank sky projection (Prop.~\ref{x:prop:ixproj}) & \st{D} & C6: $2\times10^{-11}$, $4.5\times10^{-14}$\\
+IX banded covariance with $6j$ symbols (Prop.~\ref{x:prop:ixcov}) & \st{D} & C6: $6.6\times10^{-16}$; bands $\propto\epsilon^{L/2}$\\
+IX block rank content and Berezin--Lieb bounds (Props.~\ref{x:prop:rank}, \ref{x:prop:bl}) & \st{D}/\st{I} & C7\\
+IX Weyl law, genus-one level curves, separatrix (Prop.~\ref{x:prop:weyl}) & \st{D}/\st{I} & C7: $|N-\text{Weyl}|\le0.35$\\
+VIII compact quotients inside the Bianchi group (Prop.~\ref{x:prop:viiicompact}) & \st{R} & Kodama 2002; corrects Vol.\ IX \S11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\part*{Part I. Generalized harmonics in the 1+3 normal frame}
+\addcontentsline{toc}{part}{Part I. Generalized harmonics in the 1+3 normal frame}
+
+\section{The observer sphere as a homogeneous bundle}
+\label{x:sec:sphere}
+
+\subsection{Weights and the isotypic decomposition}
+At an event, the normal observer $e_0$ sees photon directions $\ee$ on the unit sphere of its rest
+space $H_{e_0}$. As a homogeneous space the sphere is $S^2=\mathrm{Spin}(3)/\mathrm{Spin}(2)$. A
+component of the coherency matrix that changes by $e^{ir\psi}$ when the screen dyad is rotated by
+$\psi$ has \emph{right weight} $r$: the intensity and circular polarization have $r=0$, the linear
+coherencies $Q\pm iU$ have $r=\pm2$. Such a component is a section of a line bundle over $S^2$, and
+Peter--Weyl followed by the equivariance constraint gives (RKTE (4.1)) \st{R}
+\begin{equation}
+\mathcal H=\bigoplus_{j}V_j\otimes M_j,\qquad
+M_j=\bigoplus_{r\,:\,|r|\le j}\C_r .\label{x:eq:iso}
+\end{equation}
+For photons $M_j$ is spanned by $(I,V)$ for $j<2$ and by $(I,V,+2,-2)$ for $j\ge2$; the parity
+combinations of the two weight-$2$ copies are the $E$ and $B$ multiplicities. The rotation group
+acts on $V_j$ only. The construction uses the local frame rotations of one observer and needs no
+rotational isometry of spacetime.
+
+\subsection{Coefficients are tensors of the rest space}
+For integer $j$ let $T^{jm}_{A_j}$ be an orthonormal basis of rank-$j$ symmetric trace-free tensors in
+$H_{e_0}$. The coefficient (RKTE (4.2))
+\begin{equation}
+F_{j,A_j,\iota}=\sum_mT^{jm}_{A_j}\,\langle Y^{(r)}_{jm}e_\iota,F\rangle,\qquad \iota\in M_j ,\label{x:eq:coef}
+\end{equation}
+is a genuine spatial tensor carrying a multiplicity label. A change of triad $e'_\alpha=e_\beta
+R_{\beta\alpha}(x)$ acts on it as on any rank-$j$ tensor; the derivative along the frame includes the
+connection on every index (RKTE (4.41)). For $r\ne0$ the reconstruction on the sphere uses the
+weight-dependent intertwiners (analysis and synthesis sections, RKTE (4.18)--(4.20)), not
+contraction with $\ee^{A_j}$. For the scalar fibre the unnormalized coefficients $F_{A_L}$ of
+Volume IX, with $\int\ee_{\stf{A_L\rangle}}\ee_{\stf{B_L\rangle}}\dd\Omega=4\pi c_L\delta$, $c_L=L!/(2L+1)!!$,
+are related to the orthonormal ones by $F^{\rm ON}=\sqrt{c_L}\,F$ \st{D}.
+
+\subsection{Dictionary}
+The following replacements apply throughout the dossier; the physics is unchanged.
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.6cm}p{8.6cm}@{}}
+\toprule
+dossier object & generalized object (RKTE Chapter 4)\\
+\midrule
+$Y_{\ell m}(\ee)$, $\ee^{\stf{A_\ell\rangle}}$ (Vols VIII, IX) & analysis sections $Y_{J\alpha,A_J}$ and the adjoint pair (4.18)--(4.20)\\
+spin-weighted ${}_{\pm2}Y_{\ell m}$, $E/B$ & weight-$r$ sections $Y^{(r)}_{jm}$ with intertwiners; $E/B$ are multiplicity combinations\\
+$P_\ell(\ee\cdot\ee')$ and Funk--Hecke & matrix-unit kernels $K_{J\alpha\beta}(\ee,\ee')$ (Theorem~4.1); for $r\ne0$ the zonal
+element is $d^J_{rr}(\vartheta)=\cos^{2|r|}(\vartheta/2)P^{(0,2|r|)}_{J-|r|}(\cos\vartheta)$ with endpoint phases\\
+bipolar harmonics, Vol.\ VIII Prop.~7.4 & RKTE bipolar basis (4.27) and its PSTF projector form (4.28)\\
+Rayleigh expansion, Vol.\ VIII Prop.~7.3 & solid generating function (4.14)--(4.17), a positive Poisson kernel\\
+Thomson operator & intertwiner: block $\mathbf 1_{V_j}\otimes C_j$ on $M_j$ (4.8), (4.40); gain only for $j\le2$\\
+complex $(L,m)$ basis of Vol.\ IX Prop.~16.1 & $V_j\otimes M_j$ with the weight-$0$ line; polarization adds the weight-$\pm2$ lines\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four things change in practice. The coefficients carry an explicit tetrad law and an explicit
+observer law (Section~\ref{x:sec:boost}). Weight-dependent selection rules become visible: for
+$r\ne0$ multiplication by $\cos\vartheta$ has a diagonal element (Proposition~\ref{x:prop:pol}), and the
+IX covariance has odd bipolar offsets (Proposition~\ref{x:prop:ixcov}). Two-point objects have the
+matrix-unit form that Part II uses. Collisions act on the multiplicity spaces $M_j$, kinematics on
+$V_j$ through the frame, and the kinematic terms change $j$ by at most two.
+
+\section{The normal-frame hierarchy in generalized harmonics}
+\label{x:sec:hier}
+
+\subsection{The drift is RKTE's drift plus the frame connection}
+RKTE writes the angular drift of a massless particle, in the observer's clock and with the frame
+connection kept in the derivative of the coefficients, as (RKTE (4.43) with $v=1$)
+\begin{equation}
+\xi=-\ud-(\sigma+\omega)\ee+\ee\,(\ud\cdot\ee+\sigma\!:\!\ee\ee),\qquad
+\mathrm{div}_{S^2}\,\xi=2\,\ud\cdot\ee+3\,\sigma\!:\!\ee\ee .\label{x:eq:xi}
+\end{equation}
+Volume IX writes the components of $\ee$ in the triad, so the connection appears in the drift.
+
+\begin{proposition}[drift decomposition]\label{x:prop:drift}
+For the commutators
+\begin{equation*}
+[e_\alpha,e_\beta]=(a_\alpha\delta_{\beta\gamma}-a_\beta\delta_{\alpha\gamma}
++\epsilon_{\alpha\beta\delta}n_{\delta\gamma})e_\gamma ,
+\end{equation*}
+the Koszul connection gives the spatial geodesic drift
+$-\Gamma(\ee,\ee)=-(a-(a\cdot\ee)\ee)-\ee\times n\ee$, and the drift of Volume IX, eq.~(5.3), is
+\begin{equation}
+V=\xi\big|_{\omega=0}+\Omega\times\ee-\Gamma(\ee,\ee) .\label{x:eq:Vdec}
+\end{equation}
+\st{D}. C1(b): $4.4\times10^{-16}$ for the Koszul drift and $8.9\times10^{-16}$ for (\ref{x:eq:Vdec}).
+\end{proposition}
+The normal congruence has no vorticity, so RKTE's $\omega$ vanishes; the frame rotation $\Omega$ and the
+two connection terms are RKTE's $\Gamma_X$ of (4.55), written out.
+
+\begin{proposition}[all-rank raw moments]\label{x:prop:raw}
+Let $R_A=\int\ee_{A}F\,\dd\omega$ with $A=(i_1\dots i_\ell)$. The angular term of the moment equation is
+\begin{equation}
+G_A=\sum_{r=1}^{\ell}\big[\ud_{i_r}R_{A\setminus i_r}+(\sigma+\omega)_{i_rj}R_{j,A\setminus i_r}\big]
+-(\ell+2)\,\ud_jR_{jA}-(\ell+3)\,\sigma_{jk}R_{jkA}\label{x:eq:GA}
+\end{equation}
+(RKTE (4.46) with $v=1$). The frame terms of (\ref{x:eq:Vdec}) add a term with the slot structure of
+the acceleration but without an energy derivative ($-\Pi a$), the rotation generator ($\Omega$), and a
+rank-changing rotation ($-\ee\times n\ee$). \st{D}. C1(a) evaluates $G_A$ by quadrature of the
+advective form for random $\ud,\sigma,\omega$ and a non-polynomial $F$: $2.7\times10^{-14}$ for
+$\ell\le4$; the conservative form with (\ref{x:eq:xi}) agrees to $2.7\times10^{-14}$. The full
+coefficients of Volume IX (5.9) were checked in R163.
+\end{proposition}
+Raw moments are a simple form for code generation and verification (one term per slot); the
+STF form of Volume IX stays the production form because it stores $2\ell+1$ rather than
+$(\ell+1)(\ell+2)/2$ components per rank \st{A}. The energy weight $E^{k-1}$ turns the radial term
+into $-kRF_k$ after integration by parts, exactly as in Volume IX (5.7).
+
+\subsection{Polarization in the weight representation}
+\begin{proposition}[polarization drift]\label{x:prop:pol}
+Let $\mathcal P_s$, $s=\pm2$, be the weight components of $P_k$ in the canonical dyad
+$m=(e_\vartheta+ie_\varphi)/\sqrt2$ of the triad sphere, and $\eth$, $\ethb$ the spin-raising and
+lowering operators. Then Volume IX (5.8) is
+\begin{equation}
+(e_0+\ee_\alpha e_\alpha)\mathcal P_s-kR\,\mathcal P_s+V\!\cdot\!D\,\mathcal P_s-is\,\omega_s\mathcal P_s
+=C^P_{k,s},\label{x:eq:pol}
+\end{equation}
+with $D$ the canonical connection on the weight-$s$ line: the rigid co-rotation of Volume IX is
+Levi-Civita transport of the screen along $V$ plus rotation inside the screen at the rate $\omega_s$.
+Write $V=\nabla_S\phi+\ee\times\nabla_S\psi$ with
+\begin{equation}
+\phi=-(a+\ud)\cdot\ee-\tfrac12\sigma\!:\!\ee\ee,\qquad \psi=-\Omega\cdot\ee-\tfrac12n\!:\!\ee\ee .\label{x:eq:phipsi}
+\end{equation}
+Then $\nabla_S\phi\cdot D=\tfrac12(\eth\phi\,\ethb+\ethb\phi\,\eth)$ and
+$(\ee\times\nabla_S\psi)\cdot D=\tfrac i2(\eth\psi\,\ethb-\ethb\psi\,\eth)$ (RKTE (4.37)), and in the
+basis ${}_sY_{jm}$:
+\begin{enumerate}\itemsep0pt
+\item for each harmonic component of $\phi$ of degree $L$, the connection-compatible recoupling of
+RKTE (4.36) holds, $M_{\nabla\phi\cdot D}=\tfrac12(-KM_\phi+M_\phi K+L(L+1)M_\phi)$ with
+$K=\mathrm{diag}(j(j+1)-s^2)$;
+\item the operator in (\ref{x:eq:pol}) couples only $|j-j'|\le2$;
+\item the $\Omega$ part, $(\Omega\times\ee)\cdot D-is\,\Omega\cdot\ee$, is the rotation generator and
+preserves $j$;
+\item for isotropic $n=\nu\mathbf1$ the $n$ part is the constant $is\nu/2$, a rotation of the frame
+components of the polarization that the observer's projection undoes;
+\item for $s\ne0$ multiplication by $\cos\vartheta$ has the diagonal element $-sm/(j(j+1))$ (RKTE (4.34)),
+so acceleration and the $a$ term couple $E$ and $B$ at fixed $j$; the scalar parity rule does not
+apply.
+\end{enumerate}
+\st{D}. C2: orthonormality $4.0\times10^{-14}$; Bochner block $7.9\times10^{-13}$; axial streaming
+including the diagonal $3.8\times10^{-14}$; recoupling for $s=0,\pm2$, $L=1,2$, $3.5\times10^{-13}$; the
+decomposition (\ref{x:eq:phipsi}) pointwise $1.8\times10^{-15}$; band, $\Omega$ part and isotropic
+$n$ to $\le1.0\times10^{-13}$, all with random $\sigma,\ud,a,n,\Omega$.
+\end{proposition}
+The sign of the screen term is fixed by item 3: with $+is\omega_s$ the $\Omega$ part would mix $j$.
+Proposition~\ref{x:prop:pol} gives the full nonlinear polarization coupling table by code generation
+from (\ref{x:eq:pol}) and (\ref{x:eq:phipsi}); Volume IX stated only its intensity part in closed
+form.
+
+\subsection{Change of observer}
+\label{x:sec:boost}
+Generalized harmonics belong to an observer. A boost with velocity $v$ to another observer changes
+energy, direction and the count measure (RKTE Section~4.10.1).
+\begin{proposition}[observer change]\label{x:prop:boost}
+With $D(\ee)=\gamma(1-v\cdot\ee)$ and the aberrated direction
+$\ee'=(\ee+(\gamma-1)(\ee\cdot\hat v)\hat v-\gamma v)/D$, the energy moments transform as
+$F'_k(\ee')=D^kF_k(\ee)$ and $\dd\Omega'=\dd\Omega/D^2$. (i) The rank $\le2$ moments of $F_4$ form the
+stress tensor and transform as $\Lambda T\Lambda^T$. (ii) To first order in $v$, a pure Legendre mode
+$P_\ell$ along $\hat v$ feeds $P_{\ell+1}$ and $P_{\ell-1}$ with amplitudes
+\begin{equation}
+-v\,\frac{(\ell+1)(\ell+k)}{2\ell+1},\qquad v\,\frac{\ell(\ell+1-k)}{2\ell+1},\label{x:eq:mix}
+\end{equation}
+and rank $\ell\pm q$ at order $(v\ell)^q$. \st{D}. C3: (i) $6.8\times10^{-15}$ for $|v|$ up to $0.6$;
+(ii) exponents $1.000$ and $2.000$ in $v$, and (\ref{x:eq:mix}) with $k=4$ to $2.1\times10^{-4}$ at
+$v=10^{-3}$ (the second-order term).
+\end{proposition}
+\begin{proof}[Proof of (ii)]
+$F'_k(\mu')=D^k[1+\epsilon P_\ell(\mu)]$ with $\mu=\mu'+v(1-\mu'^2)+O(v^2)$ and $D^k=1-kv\mu'+O(v^2)$.
+Use $(1-\mu^2)P'_\ell=\ell(\ell+1)(P_{\ell-1}-P_{\ell+1})/(2\ell+1)$ and the recurrence for $\mu P_\ell$.
+\end{proof}
+The parameter of rank mixing is $v\ell$. For the Thomson term, which needs electron-rest-frame
+ranks $L'\le2$, a tilt $v\ll1$ requires only a few normal-frame ranks beyond two \st{I}. Every map
+between observers is explicit, so the hierarchy is relativistic in the strict sense: coefficients
+are tensors in the rest space of a stated observer, and changes of observer are Lorentz maps of the
+momentum, not Galilean shifts of the moments.
+
+\section{Positivity and the adaptive order}
+\label{x:sec:pos}
+
+\subsection{Truncated sums are not positive}
+A partial harmonic sum lacks the positive averaging representation (RKTE after Theorem~4.2). For a
+narrow positive beam $f=\exp(400(\mu-1))$ the hard truncation at $\ell\le12$ reaches $-12\%$ of its
+maximum (C4(c)). The H family therefore needs an admissibility check of its reconstructions and its
+closure.
+
+\begin{proposition}[positive filters]\label{x:prop:filters}
+(a) The integer-$J$ part of RKTE (4.22), $\tfrac12(p_z+p_{-z})$, is a positive class function on
+SO(3) with multipliers $z^{2\ell}$ on $S^2$ (Abel--Poisson). (b) For integer $j$ and $a_j\ge0$,
+$F=|\sum_{j\le j_0}a_j\chi_j|^2/\sum a_j^2$ is a positive class function with multipliers
+$\lambda_J=(2J+1)^{-1}\int F\chi_J\,\dd g$ that satisfy $\lambda_0=1$, $0\le\lambda_J\le1$, and
+$\lambda_J=0$ for $J>2j_0$: an exactly band-limited, positivity-preserving filter. (c) Averaging a
+positive semidefinite two-point kernel over simultaneous rotations with weight $F$ keeps it positive
+semidefinite and multiplies its total-$J$ bipolar coefficients by $\lambda_J$. \st{D}. (a), (b): C4,
+$\le9.3\times10^{-13}$, filtered narrow-beam reconstructions non-negative; (c) is a positive
+combination of positive kernels.
+\end{proposition}
+\begin{proof}
+(b) $F\ge0$ by construction; $\chi_j\chi_{j'}=\sum_{J=|j-j'|}^{j+j'}\chi_J$ gives a finite character
+sum with $J\le2j_0$; $\int\chi_J\,\dd g=\delta_{J0}$ gives $\lambda_0=1$; $|\chi_J|\le2J+1$ gives
+$\lambda_J\le1$; and $\int F\,U(g)\,\dd g=\sum_Jf_J\int\chi_JU\,\dd g=\sum_J\lambda_JP_J$.
+\end{proof}
+
+\subsection{Realizability of truncated moments}
+In an axisymmetric configuration the intensity is a positive measure, and the coherency a positive
+$2\times2$ matrix measure, on $\mu\in[-1,1]$. FRG Theorem~XII.1 (matrix Hausdorff) states that
+moments $M_0,\dots,M_{2d+1}$ are realizable exactly when $J_d+H_d\succeq0$ and $H_d-J_d\succeq0$
+(here $a=-1$, $b=1$), and FRG (186)--(187) give the exact interval $[L,U]$ of admissible next moments
+\st{R}. Applied to the hierarchy, a closure keeps the truncated moments realizable exactly when its
+value for the first omitted moment lies in $[L,U]$ \st{D}; the indicator $I_{\rm clos}$ is the
+distance of the closure value from the interval \st{I}. For non-axisymmetric data FRG
+Proposition~XII.2 (finite atomic witness) reduces realizability to a semidefinite feasibility
+problem \st{I}. The FLRW-derived free-streaming closure of the H family is not guaranteed to pass
+this test away from FLRW \st{I}; VN18 measures it.
+
+\subsection{Goal-oriented order}
+\begin{proposition}[truncation error of an output]\label{x:prop:goal}
+Let $A$ generate the untruncated hierarchy, $B$ the hierarchy truncated at $L_{\max}$, $W$ the
+restriction to ranks $\le L_{\max}$, and $E=WA-BW$ the defect, which is the coupling of the omitted
+ranks $L_{\max}+1,L_{\max}+2$ into the retained ones (the streaming term of Volume IX (5.9) at
+$L=L_{\max}$ and the shear, acceleration and $n$ terms that reach across the cut). For every
+linear output $C$, such as a line-of-sight coefficient or a Thomson source,
+\begin{equation}
+C\big[W\Phi_A(T,0)-\Phi_B(T,0)W\big]x_0=\int_0^TC\,\Phi_B(T,s)\,E(s)\,\Phi_A(s,0)x_0\,\dd s .\label{x:eq:goal}
+\end{equation}
+\st{D}: FRG (239) with $W$ constant; differentiate $\Phi_B(T,s)W\Phi_A(s,0)$ in $s$.
+\end{proposition}
+$C\Phi_B(T,s)$ is the adjoint of the truncated system, which is the line-of-sight weight propagated
+back. The indicator
+\begin{equation}
+I_{\rm goal}=\frac{\big|\int\lambda(s)\cdot E(s)\tilde x(s)\,\dd s\big|}{|C\tilde x(T)|},\qquad
+\lambda(s)=\Phi_B(T,s)^TC^T ,\label{x:eq:Igoal}
+\end{equation}
+evaluates (\ref{x:eq:goal}) with the H solution $\tilde x$ and an estimate of the omitted ranks (from
+the Q family or from one extra rank) \st{A}. Unlike $I_L$, it weights the cut by how much of it can
+still reach the output: it is small when the omitted ranks are large only where the adjoint has
+decayed.
+
+\emph{What a check certifies.} FRG Theorem~XVI.3 states that, for errors that are linear in a
+parameter $\theta$, a set of linear checks $H\theta$ controls an output difference $G\theta$ with a finite
+gain exactly when $\ker H\subseteq\ker G$, and the least gain is the norm of the induced map
+\st{R}. The comparison $I_{HQ}$ of Volume IX Addendum A sees every error in which H and Q differ;
+it cannot see errors that both families share (sources, ionization tables, background, gauge).
+Those directions are controlled by the FLRW comparison with CAMB (SCI11), the conservation laws,
+and the invariance test VN8 \st{D} as a statement of logic. This is the rationale of the adaptive
+multipole rule adopted for the Full Boltzmann contract (contract section 15).
+
+\part*{Part II. Observation-first routes for class B, VIII and IX}
+\addcontentsline{toc}{part}{Part II. Observation-first routes for class B, VIII and IX}
+
+\section{FRG vocabulary for the BASS observation problem}
+\label{x:sec:frg}
+
+FRG organizes three questions: which finite observations admit a common admissible witness, when
+a connection on observed objects lifts to realizations, and which defect controls a specified
+output when exact commutation fails. In BASS the objects are as follows \st{I}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.3cm}p{8.9cm}@{}}
+\toprule
+FRG construct & BASS object\\
+\midrule
+realization, admissible observation & solution of the reduced Einstein--Boltzmann system with its frame; sky maps and multipoles at the observer, fields on the observer's worldline\\
+behavioral quotient (Thm II.1) & initial data modulo agreement on the observer's domain of dependence (Prop.~\ref{x:prop:dod})\\
+common witness, compact completion (Thm II.1, II.2; Vol.\ II Prop.\ II.1) & a global solution realizing a compatible tower of window solutions\\
+derived inverse limit, $\varprojlim^1$ (Sec.\ VI) & obstruction to coherent gauge choices across windows\\
+protected output and kernel criterion (Thm XVI.3) & which indicators control which outputs (Section~\ref{x:sec:pos})\\
+two-direction defect composition (Thm XVI.1, eq.\ 239) & goal-oriented truncation error (Prop.~\ref{x:prop:goal})\\
+positive matrix moments (Sec.\ XII) & realizability of truncated moments; positive completion of covariances\\
+image sources and group words (Vol.\ II Sec.\ VIII.F) & covariance on a compact quotient by the method of images (Section~\ref{x:sec:viii})\\
+harmonics on regular strata, interface tests (RKTE 4.9) & the kernel criterion again: an outgoing moment is computable from retained moments exactly when its test is a retained combination on admissible differences\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row is worth stating once. RKTE Section~4.9 asks when an outgoing moment across an
+interface can be computed from retained incoming moments; the answer is that the pulled-back test
+must agree with a retained linear combination on all admissible differences. That is
+$\ker H\subseteq\ker G$ of FRG Theorem~XVI.3, with $H$ the retained moments and $G$ the outgoing one.
+Closure of the hierarchy at $L_{\max}$ fails this test in free streaming, which is why the defect
+of Proposition~\ref{x:prop:goal} is not zero.
+
+\section{Class B}
+\label{x:sec:classB}
+
+\subsection{Compactness, corrected}
+Kodama states for spatially compact, locally homogeneous models with fluid \st{R}: the types IV and
+VI$_h$ ($h\ne0,-1$) cannot be compactified; compact models with Bianchi III symmetry always have a
+symmetry larger than III (the $H^2\times\R$ geometry); compact V and VII$_h$ models are isotropic,
+quotients of $H^3$ without moduli (Mostow rigidity). An anisotropic class B model is therefore a
+local model: no compact completion carries the same local geometry, except III with extra
+symmetry. Volume IX Section~11 stated the class B part correctly; its statement on VIII is
+corrected in Section~\ref{x:sec:viii}.
+
+\subsection{Observation through the domain of dependence}
+\begin{proposition}[observational quotient]\label{x:prop:dod}
+Let $O$ be the observation event and $K_{\rm obs}=J^-(O)\cap\Sigma_{\rm in}$. For the reduced system with
+prescribed lapse, shift and triad rotation (the fixed-lapse twin of Volume IX), the solution in the
+domain of dependence $D(K_{\rm obs})$, and with it the sky at $O$ and every field on the observer's
+worldline before $O$, depends only on the data on $K_{\rm obs}$. Two data sets that agree on
+$K_{\rm obs}$ give the same observables. \st{R*}: geometric uniqueness of the Einstein--matter Cauchy
+problem and finite propagation speed of the kinetic part; \st{D} for the linear hyperbolic twin by
+the energy estimate.
+\end{proposition}
+In FRG terms the observational quotient of the data space is restriction to $K_{\rm obs}$, and the
+global class B extension is an unobservable witness: any constraint-satisfying extension gives the
+same sky \st{I}. The absence of compact quotients therefore does not touch any BASS observable; it
+touches only the interpretation of ensembles on the whole space.
+
+\emph{Slicing.} The CMC lapse solves an elliptic equation, so CMC solutions on two nested windows
+are not restrictions of one another; inside $D(K_{\rm obs})$ they foliate the same spacetime region in
+different ways and give the same observables (VN8). For the fixed-lapse twin, restriction maps the
+solutions on a larger window onto those on a smaller one, the tower is Mittag-Leffler, its
+$\varprojlim^1$ vanishes, and the solution on the union is the common witness \st{I} (FRG Section~VI
+with uniqueness). Window-to-window comparisons of fields therefore use the fixed-lapse twin; CMC is
+used inside one window \st{A}. Whether constraint-satisfying data on $K_{\rm obs}$ extend to global
+data with class B asymptotics is a gluing question (Corvino; Chru\'sciel and Delay)
+\st{R*}/\st{O}, needed only for ensembles.
+
+\subsection{Harmonic analysis without a Plancherel formula}
+The $p$-picture of Volume VIII (Proposition~2.2) is a complete model of $L^2(G)$ for all
+semidirect families, unimodular or not. A covariance defined by functional calculus,
+$C=P(-\Delta_{\rm LB})$, commutes with the isometries whatever the modular function, because
+$-\Delta_{\rm LB}$ is self-adjoint for the Riemannian volume, which is the left Haar measure \st{D}
+(Volume VIII Remark~1.4; essential self-adjointness on a complete manifold \st{R*}). The
+Duflo--Moore operator is not needed for covariances, and the observed covariance is the restriction
+of the kernel of $C$ to $K_{\rm obs}\times K_{\rm obs}$, computed exactly in the $p$-picture.
+
+\subsection{Bandwidth of the fibre covariance}
+Volume VIII Section~7 left open a quantitative bound on the bandwidth of $\hat K_p(k_t,k'_t)$, the
+windowed $t$-Fourier transform of the fibre covariance $K_p=P(-\Delta_p)$, with
+$-\Delta_p=-\partial_t^2+c_M^2+W_p(t)$ and $W_p(t)=|e^{tM^T}p|^2$ for the reference triad.
+
+\begin{proposition}[analytic strip and off-diagonal decay]\label{x:prop:band}
+Let $e^{tM^T}=e^{at}R(t)$ with $R$ orthogonal (types V, and VII$_h$ with $n_2=n_3$), so that
+$W_p=|p|^2e^{2at}$, and let $P(\lambda)=\lambda^{-3/2}$. (i) The leading Weyl symbol
+$\sigma(T,\xi)=P(\xi^2+c_M^2+|p|^2e^{2aT})$ is analytic in the strip $|\mathrm{Im}\,T|<\pi/(2|a|)$,
+uniformly in $\xi$; its singularities lie on $\mathrm{Im}\,T=\pm\pi/(2|a|)$. (ii) With an analytic
+window, the windowed covariance obeys, for every $\delta>0$ and away from the window's own width,
+\begin{equation}
+|\hat K_p(k,k')|\le C_\delta\,|\hat K_p(\bar k,\bar k)|\,e^{-(\pi/(2|a|)-\delta)|k-k'|},\qquad
+\bar k=\tfrac12(k+k') .\label{x:eq:band}
+\end{equation}
+(iii) The bandwidth at tolerance $\tau$ is $B(\tau)\approx(2|a|/\pi)\ln(1/\tau)$ plus the window width,
+independent of $\bar k$; the relative bandwidth $B/\bar k$ falls like $|a|/\bar k$, the form Volume VIII
+asked for. (i) \st{D}; (ii) \st{I} (Paley--Wiener applied to the exact symbol, whose analyticity in
+the same strip is assumed); (iii) follows. C5: fitted rate $1.546$ at $\bar k=20$, $1.539$ at $12$ and
+$1.548$ at $30$, against $\pi/2=1.571$ for $a=1$; with the curvature term the off-diagonal entry at
+$|k-k'|=10$ is $1.7\times10^{-5}$ of the diagonal, against $5.0\times10^{-9}$ for the window alone.
+\end{proposition}
+\begin{proof}[Proof of (i)]
+$\xi^2+c_M^2>0$, and $|p|^2e^{2a(T+i\tau)}$ has argument $2a\tau$. For $|2a\tau|<\pi$ the sum is not a
+non-positive real number, so $P$ is analytic there; at $2a\tau=\pm\pi$ the sum vanishes when
+$|p|^2e^{2aT}=\xi^2+c_M^2$.
+\end{proof}
+For VII$_h$ with $n_2\ne n_3$, $W_p=e^{2at}(A+B\cos2\omega t+C\sin2\omega t)$ with $\omega=\sqrt{n_2n_3}$,
+and $\hat K_p$ has sidebands at $k-k'=2\omega m$ that fall geometrically in $m$ \st{I}; C5 measures
+$0.174$, $0.033$, $0.0068$, $0.0014$ for $m=1,\dots,4$ ($a=0.25$, $n_2=2$, $n_3=0.5$), with troughs
+between them. For VI$_h$ the strip follows from the zeros of an exponential polynomial and is not
+computed here \st{O}. The bandwidth is set by the structure constants and by the window, not by the
+wavenumber; that is what sizes the assembly.
+
+\subsection{Positive banded assembly}
+\begin{proposition}[Schur taper]\label{x:prop:schur}
+Setting to zero the entries of a positive semidefinite matrix outside a band need not leave it
+positive semidefinite. Multiplying it entrywise by the Toeplitz matrix $\rho^{|i-j|}$, $0<\rho<1$,
+which is positive definite (its symbol is the Poisson kernel), keeps it positive semidefinite (Schur
+product theorem) \st{D}. C5 on the windowed Bianchi V covariance: hard bands of 2, 4 and 8 grid
+steps give smallest eigenvalues $-9.0\times10^{-2}$, $-1.0\times10^{-1}$, $-7.5\times10^{-2}$ of the norm;
+the taper with $\rho=e^{-\beta\,\delta k}$ gives $+4.8\times10^{-4}$.
+\end{proposition}
+FRG Section~XII.B gives the complementary rule for hard truncation: it is safe when the discarded
+part is smaller in norm than the smallest eigenvalue of the retained matrix \st{R}. We assemble
+banded covariances with a taper matched to the measured decay rate and report the taper's bias,
+which is known exactly \st{A}.
+
+\section{Bianchi IX}
+\label{x:sec:ix}
+
+\subsection{The sky projection has one multipole rank per block}
+On $S^3=\mathrm{SU}(2)$ the observer's rotations act by conjugation at the identity. Under
+them the Peter--Weyl blocks $\mathrm{End}(V_j)$ of $L^2(\mathrm{SU}(2))$ split as
+$\mathrm{End}(V_j)\cong\bigoplus_{\ell=0}^{2j}V_\ell$, so
+\begin{equation}
+L^2(S^3)=\bigoplus_\ell V_\ell\otimes M_\ell,\qquad M_\ell=\bigoplus_{2j\ge\ell}\C ,\label{x:eq:s3iso}
+\end{equation}
+which is (\ref{x:eq:iso}) with the representation label $j$ as the multiplicity index. The basis of
+$V_\ell$ inside $\mathrm{End}(V_j)$ is the set of normalized tensor operators $T^{(j)}_{\ell m}$,
+$\tr(T^\dagger T)=1$: these are the generalized harmonics of the IX problem.
+
+\begin{proposition}[single-rank projection]\label{x:prop:ixproj}
+For a radial ray map $\Gamma(\ee)=\exp(-i\theta\,\ee\cdot\sigma/2)$, at geodesic distance $\chi=\theta/2$ from
+the observer,
+\begin{equation}
+A_{\ell m}(j):=\int\overline{Y_{\ell m}(\ee)}\,D^j(R_{\ee}(\theta))\,\dd^2\ee=c_{j\ell}(\theta)\,T^{(j)}_{\ell,\pm m},\qquad
+|c_{j\ell}|\propto\big|\sin^\ell\chi\;C^{(\ell+1)}_{2j-\ell}(\cos\chi)\big| ,\label{x:eq:ixproj}
+\end{equation}
+and $c_{j\ell}=0$ for $\ell>2j$. The radial factor is the hyperspherical function of closed-FLRW codes
+with $\beta=2j+1$. A direction-dependent weight of degree $L_w$ in the line of sight (Doppler,
+anisotropic redshift) spreads the projection over ranks $|L-\ell|\le L_w$ with Gaunt coefficients.
+\st{D}: $\ee\mapsto D^j(R_{\ee}(\theta))$ is equivariant from $S^2$ to $\mathrm{End}(V_j)$; Schur's lemma and
+the one-dimensional fixed space of the stabilizer in $V_\ell$ fix the rank. C6: off-rank content
+$2.2\times10^{-11}$, $m$-independence of $|c_{j\ell}|$ $2.5\times10^{-12}$, radial factor $4.5\times10^{-14}$,
+for $j\le3$ including half-integers.
+\end{proposition}
+
+\subsection{The IX covariance is banded, with $6j$ coefficients}
+\begin{proposition}[banded covariance]\label{x:prop:ixcov}
+Let $\mathcal K_j$ be the block operator obtained from the covariance $\hat C(j)$ and the transfer
+operators on the dynamical index (Volume VIII (3.5)), with multipole components
+$\kappa_{LM}(j)=\tr(T^{(j)\dagger}_{LM}\mathcal K_j)$. For the radial ray map,
+\begin{equation}
+\begin{gathered}
+C_{\ell m,\ell'm'}=\sum_j(2j+1)\,c_{j\ell}\overline{c_{j\ell'}}\sum_{LM}\kappa_{LM}(j)\,
+\langle\ell m;LM|\ell'm'\rangle\,R(\ell,L,\ell';j),\\
+|R(\ell,L,\ell';j)|=\sqrt{(2\ell+1)(2L+1)}\,\Big|\begin{Bmatrix}\ell&L&\ell'\\ j&j&j\end{Bmatrix}\Big| .
+\end{gathered}\label{x:eq:ixcov}
+\end{equation}
+The bipolar offset obeys $|\ell-\ell'|\le L$, and the $6j$ symbol imposes no parity on $\ell+L+\ell'$:
+odd offsets occur, as they must, because an anisotropic left-invariant metric is not invariant
+under $g\mapsto g^{-1}$. \st{D}: Wigner--Eckart for the product of three tensor operators. C6: the
+reduced element agrees with the $6j$ form to $6.6\times10^{-16}$; with $\mathcal K_j=H_j^{-3/2}$ and
+$c=(1,1+\epsilon,1+2\epsilon)$ the bands $|\ell-\ell'|=1,2$ grow by $1.96$ and the bands $3,4$ by $3.85$
+when $\epsilon$ doubles (rank 2 is $O(\epsilon)$, rank 4 is $O(\epsilon^2)$).
+\end{proposition}
+The radial ray map is exact only for the round metric. For an anisotropic metric the rays are not
+one-parameter subgroups, and the remainder $\Delta$ of Volume VIII Proposition~7.3 applies
+with its Taylor bound; its contribution to the bandwidth grows like $\ell\epsilon$ \st{R} (Volume
+VIII), \st{I} here.
+
+\subsection{Rank content of the block}
+\begin{proposition}[even ranks and their decay]\label{x:prop:rank}
+For the reference triad the IX block of $-\Delta_{\rm LB}$ is $H_j=\sum_ac_a^2J_a^2$. Every function of
+$H_j$ contains only even ranks $L$ and even $M$ \st{D} (time reversal, under which a rank-$L$ tensor
+operator in $J$ has parity $(-1)^L$, and the dihedral symmetry of a diagonal metric). For
+$c=(1,1+\epsilon,1+2\epsilon)$ the rank-$L$ content of $H_j^{-3/2}$ scales as $\epsilon^{L/2}$ with a constant
+independent of $j$ \st{I}: write $H_j=\bar c^2J^2+Q_2$ with $Q_2$ of pure rank two and
+$\|Q_2\|/(\bar c^2j^2)=O(\epsilon)$, and expand. C7(a): odd ranks and odd $M$ below $3\times10^{-16}$; at
+$\epsilon=0.01$ the ranks 2, 4, 6 carry $1.53\times10^{-2}$, $1.63\times10^{-4}$, $1.60\times10^{-6}$ for $j=10$ and
+$1.53\times10^{-2}$, $1.67\times10^{-4}$, $1.73\times10^{-6}$ for $j=20$; doubling $\epsilon$ multiplies them by
+$1.98$, $3.92$, $7.77$. For a propagated block $e^{-i\tau\sqrt{H_j}}$ the rank-2 content depends on
+$\tau j\epsilon$: $0.054$, $0.053$, $0.052$ at $\tau j=20$, $\epsilon=0.005$, for $j=10,20,40$, and twice
+that at $\epsilon=0.01$ (C7(b)).
+\end{proposition}
+The second statement is the representation-theoretic form of the $\ell\epsilon$ growth of the
+dictionary bandwidth: $\tau j$ plays the part of $\ell$.
+
+\subsection{Cost}
+Per block the projection needs the radial functions $c_{j\ell}$ for $\ell\le\min(2j,\ell_{\rm out})$ on
+the line-of-sight grid and the few components $\kappa_{LM}(j)$ with $\epsilon^{L/2}$ above tolerance;
+the $(2j+1)^2$-dimensional matrices of Volume VIII Section~7 never appear \st{D} for the radial
+part. Both $c_{j\ell}$ and $\kappa_{LM}(j)$ are smooth in $j$ for $j\gg1$ and can be sampled and
+interpolated in $j$, as closed-FLRW codes do in $\beta$ \st{I}. The obstruction stated in Volume VIII,
+block dimensions growing like $j^2$, is removed for the radial part; the anisotropic ray remainder
+keeps the cost factor $(1+\ell\epsilon+\ell|C|r_*)^4$ of the Volume VIII cost model \st{R}.
+
+\subsection{Two-sided sum rule per block}
+\begin{proposition}[Berezin--Lieb bounds]\label{x:prop:bl}
+With spin coherent states $|\Omega\rangle$ and $\dd\mu=(2j+1)\dd\omega$, the lower and upper symbols of
+$H_j$ are
+\begin{equation}
+Q_j(x)=\sum_ac_a^2\big[j(j-\tfrac12)x_a^2+\tfrac j2\big],\qquad
+P_j(x)=\sum_ac_a^2\big[(j+1)(j+\tfrac32)x_a^2-\tfrac{j+1}2\big],\label{x:eq:symbols}
+\end{equation}
+and for every convex $f$
+\begin{equation}
+\int f(Q_j)\,\dd\mu\;\le\;\tr f(H_j)\;\le\;\int f(P_j)\,\dd\mu .\label{x:eq:bl}
+\end{equation}
+\st{R*} for (\ref{x:eq:bl}) (Berezin; Lieb); \st{D} for the symbols, C7(c): $Q_j=\langle\Omega|H_j|\Omega\rangle$
+and $\int P_j|\Omega\rangle\langle\Omega|\dd\mu=H_j$ to $8.5\times10^{-13}$.
+\end{proposition}
+With $f(x)=e^{-sx}$ the inequality brackets the heat-kernel block traces of the sum rule SCI18
+without diagonalization. At $sj^2=1$ the relative width of the bracket is $0.115$, $0.050$, $0.023$,
+$0.011$ for $j=5,10,20,40$: it falls like $1/j$, and the inequality held in every case tested
+(C7(c)). The sum over high blocks can therefore be bounded from both sides at $O(1)$ cost per block.
+
+\subsection{Weyl law, genus-one level curves and the separatrix}
+\begin{proposition}[semiclassical block spectrum]\label{x:prop:weyl}
+Let $h(x)=\sum_ac_a^2x_a^2$ on $S^2$, $c_1<c_2<c_3$, and $A(\lambda)$ the area of $\{h\le\lambda\}$.
+\begin{enumerate}\itemsep0pt
+\item For $\lambda\notin\{c_1^2,c_2^2,c_3^2\}$ the complexified level set
+$\{x^2+y^2+z^2=w^2,\ h=\lambda w^2\}$ is a smooth complete intersection of two quadrics in $\mathbb P^3$, a
+curve of genus one; at $\lambda=c_a^2$ it is nodal. \st{D}: the pencil
+$\mathrm{diag}(c_1^2-t,c_2^2-t,c_3^2-t,t-\lambda)$ has four distinct singular members exactly when
+$\lambda\notin\{c_a^2\}$.
+\item $h$ is a Morse function on $S^2$ with two minima, two saddles ($\pm$ the middle axis) and two
+maxima; the density $A'(\lambda)$ is an elliptic period with a logarithmic singularity at the saddle
+value $c_2^2$ \st{D}.
+\item $N_j(\lambda)=\#\{E\in\mathrm{spec}\,H_j:E/(j+\tfrac12)^2\le\lambda\}=(2j+1)A(\lambda)/(4\pi)+O(1)$ \st{I};
+C7(d): $\max|N_j-\text{Weyl}|=0.35$, $0.25$, $0.26$, $0.21$ for $j=10,20,40,80$; the smoothed level
+density peaks at $1.57$ for $c_2^2=1.6$, and near the stable axes the levels pair into tunnelling
+doublets.
+\end{enumerate}
+\end{proposition}
+The algebraic and topological content is the reason the semiclassical route works with explicit
+control: away from the separatrix the level curves are smooth elliptic curves and the Weyl law is
+accurate to $O(1)$ levels per block; the semiclassical error concentrates near the saddle value,
+which a computation can locate in advance from $c_2$ \st{I}. Combined with
+Proposition~\ref{x:prop:bl}, the normalization of the IX sums at high $j$ needs neither
+diagonalization nor a full block sum.
+
+\section{Bianchi VIII}
+\label{x:sec:viii}
+
+\subsection{Compact quotients exist inside the Bianchi group}
+\begin{proposition}[correction to Volume IX, Section 11]\label{x:prop:viiicompact}
+Let $\Gamma\subset\mathrm{PSL}(2,\R)$ be a cocompact Fuchsian group and $\tilde\Gamma$ its preimage in $\SLt$,
+the simply connected Bianchi VIII group. $\tilde\Gamma$ is discrete, acts freely by left translations,
+which are isometries of every left-invariant metric, and
+$\tilde\Gamma\backslash\SLt\cong\Gamma\backslash\mathrm{PSL}(2,\R)$ is compact (the unit tangent bundle of a
+hyperbolic surface or orbifold) \st{D}. Kodama states that the fundamental group of a compact $\SLt$
+model can be embedded in the smallest group VIII$_L$, correcting an earlier claim in the
+literature; with a fluid, general VIII$_L$ metrics are allowed, while in vacuum the momentum
+constraint forces $P_{13}=P_{23}=0$ and a larger invariance group \st{R}. Volume IX Section~11 said
+that such quotients do not exist for VIII; that is wrong and is corrected in Volume IX Addendum~B.
+\end{proposition}
+
+\subsection{Domain choice}
+A twisted-periodic domain on $\tilde\Gamma\backslash\SLt$ is possible, but its fundamental domain is a
+hyperbolic polygon (genus at least two) times a fibre interval, with non-abelian side pairings
+\st{D}. When the observer ball of radius $r_*$ lies below the injectivity radius, no image of the
+observer's past cone overlaps it, the observation factors through the universal cover, and the
+causal window on $\SLt$ gives the same observables \st{D}; in FRG terms the covering map is
+invisible to the observation \st{I}. For weakly curved VIII models the causal window therefore
+remains the practical domain \st{A}.
+
+\subsection{Covariance on a compact quotient}
+For $C=P(-\Delta_{\rm LB})$ the kernel on $\tilde\Gamma\backslash G$ is the sum over images,
+$K_\Gamma(x,y)=\sum_{\gamma\in\tilde\Gamma}K(x,\gamma y)$, when the sum converges \st{R*}. The topology signal
+is the sum over $\gamma\ne1$, at separations of at least twice the injectivity radius; the bookkeeping
+by group words, image points and visibility is that of FRG Volume~II Section~VIII.F \st{I}, and the
+Selberg trace formula relates the discrete spectrum to closed geodesics \st{R*}.
+
+\subsection{Banded covariance at high multipoles}
+VIII has no isotropic member, so Proposition~\ref{x:prop:ixproj} has no exact counterpart. Take
+canonical coordinates $X$ on the observer ball and a window $\chi$. The windowed covariance
+$\chi\,P(-\Delta_{\rm LB})\,\chi$ has the Weyl symbol $\chi^2P(g^{ij}\xi_i\xi_j)$, with $g^{ij}=g^{ij}(X)$,
+plus corrections of relative order $|C|/|\xi|$; it is analytic in $X$ in a complex neighbourhood fixed by the structure constants, and its dictionary
+kernel $\hat K(K,K')$ falls exponentially in $|K-K'|$ on the scale set by the window and by $|C|$
+\st{I}, by the argument of Proposition~\ref{x:prop:band} in three dimensions. With the degree count
+of Volume VIII Proposition~7.3 this bounds the bipolar degree of the sky covariance
+\st{I}. A three-dimensional numerical check is open \st{O}. The Plancherel constants remain a
+sum-rule task of Volume VIII \st{O}; the $K$-types of VIII are infinite, and the Berezin--Lieb route
+of Proposition~\ref{x:prop:bl} does not transfer directly \st{O}. The filters of
+Proposition~\ref{x:prop:filters} and the taper of Proposition~\ref{x:prop:schur} apply unchanged.
+
+\section{Status of the open items of Volumes VIII and IX}
+\label{x:sec:status}
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.2cm}p{3.3cm}p{6.7cm}@{}}
+\toprule
+item & before R164 & after R164\\
+\midrule
+IX high $\ell$ (blocks of size $j^2$) & \st{O} & radial part: single-rank projection and banded $6j$ covariance \st{D}; ray remainder \st{R}/\st{I}\\
+IX normalization (SCI18) & heat-kernel expansion \st{R} & two-sided Berezin--Lieb bounds \st{D}/\st{R*}; Weyl law \st{I}\\
+VIII high $\ell$ & \st{O} & analytic-symbol bandwidth \st{I}; 3D check \st{O}\\
+VIII domain & ``no compact quotient'' (wrong) & quotients inside VIII$_L$ exist \st{R}; causal window remains practical \st{A}\\
+semidirect bandwidth $\hat K_p$ & \st{O} & rate $\pi/(2|a|)$ for $W_p=|p|^2e^{2at}$ \st{D}/\st{I}; VII$_h$ sidebands \st{I}; VI$_h$ \st{O}\\
+class B globally & causal window \st{I} & observation through $K_{\rm obs}$ \st{R*}/\st{I}; compactness facts \st{R}; gluing \st{O}\\
+positivity of truncations & not addressed & positive filters \st{D}; realizability interval \st{R}/\st{D}; Schur taper \st{D}\\
+adaptive order & rule \st{A} (Vol.\ IX A.1) & goal-oriented identity \st{D}, estimator \st{A}; kernel-criterion rationale \st{D}\\
+polarization hierarchy & intensity in closed form & weight form with $-is\omega_s$, band $|\Delta j|\le2$ \st{D}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Verification design}
+\label{x:sec:verify}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.9cm}p{4.4cm}p{4.5cm}p{4.3cm}@{}}
+\toprule
+id & test & pass & kill\\
+\midrule
+VN16 & generated H and polarization operators against Props.~\ref{x:prop:raw}, \ref{x:prop:pol} (C1, C2 as unit tests) & every coefficient to round-off, band $|\Delta j|\le2$, sign of $-is\omega_s$ & any mismatch\\
+VN17 & observer change (C3) & $\Lambda T\Lambda^T$; amplitudes (\ref{x:eq:mix}) & mismatch beyond second order in $v$\\
+VN18 & positivity: filters, realizability interval & filtered reconstructions $\ge0$; closure inside $[L,U]$ or flagged & negative filtered values; unflagged closure outside\\
+VN19 & semidirect bandwidth (C5) & rate within 5\% of the strip, independent of $\bar k$; taper keeps positivity & rate depends on $\bar k$; slower decay\\
+VN20 & IX multipole route (C6, C7) & block sum by multipole operators equals the full sum for small $j$; Berezin--Lieb brackets hold; bands scale as $\epsilon^{L/2}$ & mismatch; bands not shrinking with $\epsilon$\\
+VN21 & goal-oriented order & $I_{\rm goal}$ predicts the output change under $L_{\max}\to L_{\max}+1$ within the contract factor & $I_{\rm goal}$ small while the output changes\\
+VN22 & window independence (class B, VIII) & doubling the window changes the sky below tolerance (fixed-lapse twin) & window dependence that does not fall with width\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Relation to earlier volumes}
+\label{x:sec:changes}
+Volume IX: Addendum~B corrects the VIII statement of Section~11 and points to
+Propositions~\ref{x:prop:drift}, \ref{x:prop:pol} and \ref{x:prop:goal}; no equation of Volume IX
+changes. Volume VIII: the open bandwidth item of Section~7 is answered for V and VII$_h$ with
+$n_2=n_3$ by Proposition~\ref{x:prop:band}; the IX item of Section~7 is answered for the radial part
+by Propositions~\ref{x:prop:ixproj} and \ref{x:prop:ixcov}. The Full Boltzmann contract adopts the
+adaptive multipole rule (contract section 15), whose rationale is Section~\ref{x:sec:pos}.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}\itemsep0pt
+\item BASS Research Dossiers I, II, VII (14 October 2026), VIII and IX (2 December 2026).
+\item Relativistic kinetic theory with internal degrees of freedom, research report, 2 December 2026
+(RKTE), Chapters 3 and 4.
+\item Filtered Relational Geometry, research reports: Volume~I, Foundations, coherent
+realization and observation-preserving connections (30 November 2026); Volume~II, Stratified
+normal realization, collision degeneration and witnessed dynamics (2 December 2026).
+\item H.~Kodama, Phase space of compact Bianchi models with fluid, arXiv:gr-qc/0109064.
+\item M.~Tanimoto, T.~Koike and A.~Hosoya, arXiv:gr-qc/9604056 and gr-qc/9705052.
+\item J.~D.~Barrow and H.~Kodama, arXiv:gr-qc/0012075 \st{R*}.
+\item F.~A.~Berezin, Math.\ USSR Izv.\ 6 (1972) 1117; E.~H.~Lieb, Commun.\ Math.\ Phys.\ 31 (1973) 327 \st{R*}.
+\item D.~A.~Varshalovich, A.~N.~Moskalev and V.~K.~Khersonskii, Quantum Theory of Angular Momentum
+(World Scientific, 1988) \st{R*}.
+\item J.~N.~Goldberg et al., J.\ Math.\ Phys.\ 8 (1967) 2155; E.~T.~Newman and R.~Penrose, J.\ Math.\
+Phys.\ 7 (1966) 863 \st{R*}.
+\item A.~Hajian and T.~Souradeep, Astrophys.\ J.\ 597 (2003) L5 \st{R*}.
+\item L.~F.~Abbott and R.~K.~Schaefer, Astrophys.\ J.\ 308 (1986) 546 \st{R*}.
+\item R.~E.~A.~C.~Paley and N.~Wiener, Fourier Transforms in the Complex Domain (AMS, 1934) \st{R*}.
+\item I.~Schur, J.\ Reine Angew.\ Math.\ 140 (1911) 1 \st{R*}.
+\item R.~Becker and R.~Rannacher, Acta Numer.\ 10 (2001) 1 \st{R*}.
+\item M.~Duflo and C.~C.~Moore, J.\ Funct.\ Anal.\ 21 (1976) 209; L.~Puk\'anszky, Math.\ Ann.\ 156 (1964) 96.
+\item P.~R.~Chernoff, J.\ Funct.\ Anal.\ 12 (1973) 401 \st{R*}.
+\item Y.~Choquet-Bruhat and R.~Geroch, Commun.\ Math.\ Phys.\ 14 (1969) 329 \st{R*}.
+\item J.~Corvino, Commun.\ Math.\ Phys.\ 214 (2000) 137; P.~T.~Chru\'sciel and E.~Delay, M\'em.\ Soc.\
+Math.\ Fr.\ 94 (2003) \st{R*}.
+\item A.~Selberg, J.\ Indian Math.\ Soc.\ 20 (1956) 47; W.~P.~Thurston, Three-Dimensional Geometry
+and Topology (Princeton, 1997) \st{R*}.
+\end{enumerate}
+
+\end{document}
