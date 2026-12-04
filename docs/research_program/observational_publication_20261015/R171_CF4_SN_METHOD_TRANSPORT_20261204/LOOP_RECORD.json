@@ -1,0 +1,258 @@
+{
+  "schema": "htt.r171.research_coding_loop/1",
+  "protocol": "physmath-research-loop built-in 1.0.0",
+  "unit": "R171_CF4_SN_METHOD_TRANSPORT",
+  "workflow_status": "complete_scoped",
+  "scientific_novelty": "not_established",
+  "physical_independent_joint_likelihood": "blocked_by_unknown_cross_calibration_and_source_covariance",
+  "observation_downloads": 0,
+  "base_commit": "9874d2b15f82ab663936173b66c8c92710de3ac9",
+  "stages": [
+    {
+      "id": "R1",
+      "name": "연구 위치·계약",
+      "status": "complete",
+      "evidence": [
+        "BASELINE.json",
+        "RESEARCH_REPORT_KO.md"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "근거·재사용",
+      "status": "complete",
+      "evidence": [
+        "LITERATURE_REVIEW.md",
+        "RESEARCH_REPORT_KO.md"
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "주장·전제 정렬",
+      "status": "complete",
+      "evidence": [
+        "THEORY_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "가설·표현 탐색",
+      "status": "complete",
+      "evidence": [
+        "RESEARCH_REPORT_KO.md"
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "구성적 유도",
+      "status": "complete",
+      "evidence": [
+        "THEORY_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "R6",
+      "name": "독립 검증",
+      "status": "complete",
+      "evidence": [
+        "WOLFRAM_CHECK_RECEIPT.json",
+        "INDEPENDENT_THEORY_CHECKS.json"
+      ]
+    },
+    {
+      "id": "R7",
+      "name": "판별 검증",
+      "status": "complete",
+      "evidence": [
+        "INDEPENDENT_THEORY_CHECKS.json",
+        "THEORY_CHECK_LOG.txt"
+      ]
+    },
+    {
+      "id": "R8",
+      "name": "결과 판정",
+      "status": "complete",
+      "evidence": [
+        "RESEARCH_REPORT_KO.md",
+        "LITERATURE_REVIEW.md"
+      ]
+    },
+    {
+      "id": "R9",
+      "name": "정식 결과·코딩 연결",
+      "status": "complete",
+      "evidence": [
+        "THEORY_CONTRACT.md",
+        "scripts/r171/transport.py"
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "종료·재개",
+      "status": "complete",
+      "evidence": [
+        "THEORY_CONTRACT.md",
+        "LOCAL_CODING_AGENT_PROMPT.md"
+      ]
+    },
+    {
+      "id": "C1",
+      "name": "목표·baseline",
+      "status": "complete",
+      "evidence": [
+        "BASELINE.json"
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "식–데이터–코드",
+      "status": "complete",
+      "evidence": [
+        "THEORY_CONTRACT.md",
+        "scripts/r171/run_joint.py"
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "수치 설계",
+      "status": "complete",
+      "evidence": [
+        "scripts/r171/transport.py",
+        "scripts/r171/followup.py"
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "실행 DAG·자원",
+      "status": "complete",
+      "evidence": [
+        "RUN_LOG.txt",
+        "FOLLOWUP_LOG.txt",
+        "UNCERTAINTY_LOG.txt"
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "구현",
+      "status": "complete",
+      "evidence": [
+        "scripts/r171/transport.py",
+        "scripts/r171/run_joint.py",
+        "scripts/r171/followup.py",
+        "scripts/r171/uncertainty.py"
+      ]
+    },
+    {
+      "id": "C6",
+      "name": "구현 검증",
+      "status": "complete",
+      "evidence": [
+        "TEST_LOG.txt",
+        "tests/r171/test_transport.py"
+      ]
+    },
+    {
+      "id": "C7",
+      "name": "과학 검증",
+      "status": "complete",
+      "evidence": [
+        "INDEPENDENT_THEORY_CHECKS.json",
+        "R171_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C8",
+      "name": "수치·재현성",
+      "status": "complete",
+      "evidence": [
+        "R171_FOLLOWUP_RESULTS.json",
+        "R171_UNCERTAINTY_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C9",
+      "name": "독립 검토",
+      "status": "complete",
+      "evidence": [
+        "INDEPENDENT_REVIEW.md"
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "판정·인계",
+      "status": "complete",
+      "evidence": [
+        "RESEARCH_REPORT_KO.md",
+        "LOCAL_CODING_AGENT_PROMPT.md"
+      ]
+    }
+  ],
+  "repair_cycles": [
+    {
+      "id": 1,
+      "issue": "Basis, provenance and reproducible theoretical checks",
+      "action": "Map unnormalised to Frobenius basis; preserve Wolfram output; make independent-check output explicit",
+      "evidence": [
+        "THEORY_CONTRACT.md",
+        "WOLFRAM_CHECK_RECEIPT.json",
+        "THEORY_CHECK_LOG.txt"
+      ]
+    },
+    {
+      "id": 2,
+      "issue": "Changing target populations and noncontiguous sky folds",
+      "action": "Fixed 170-row/140-CID intersection; true RA-quadrant/hemisphere evaluation; zCMB parent addback",
+      "evidence": [
+        "R171_FOLLOWUP_RESULTS.json",
+        "R171_UNCERTAINTY_RESULTS.json"
+      ]
+    },
+    {
+      "id": 3,
+      "issue": "Finite-amplitude linearization",
+      "action": "Nonlinear source and target endpoints; independently verified analytic Jacobian fit",
+      "evidence": [
+        "R171_FOLLOWUP_RESULTS.json",
+        "INDEPENDENT_REVIEW.md"
+      ]
+    },
+    {
+      "id": 4,
+      "issue": "Bridge correction generalization",
+      "action": "PGC/interleaved-sky predictive checks plus shrinkage and fixed-source target transport; correction rejected",
+      "evidence": [
+        "R171_RESULTS.json",
+        "R171_FOLLOWUP_RESULTS.json"
+      ]
+    },
+    {
+      "id": 5,
+      "issue": "Coefficient uncertainty, calibration and apparent negative-transfer inference",
+      "action": "4096 simulations per scenario; Gaussian score moments vs properly integrated predictive densities; 94D bounded-cell witness refit",
+      "evidence": [
+        "R171_FOLLOWUP_RESULTS.json",
+        "R171_UNCERTAINTY_RESULTS.json",
+        "INDEPENDENT_REVIEW.md"
+      ]
+    }
+  ],
+  "validation": {
+    "pytest": "12 passed in 2.02s",
+    "pytest_exit_code": 0,
+    "run_joint_exit_code": 0,
+    "followup_exit_code": 0,
+    "uncertainty_exit_code": 0,
+    "independent_theory_exit_code": 0,
+    "independent_review": "pass_scoped numerical; no decisive scientific novelty"
+  },
+  "author_reviewer": {
+    "author_role": "root sole production writer",
+    "reviewer_role": "r171_independent_audit read-only; independent raw-data recomputations",
+    "observed_model_identity": "not exposed in tool receipt"
+  },
+  "publication": {
+    "scope": "current research branch only",
+    "record": "Exact final commit/tree and verified remote ref are reported at closeout; this file does not claim its own future commit hash"
+  },
+  "decision": "Preserve a numerical research checkpoint; do not declare next paper ready. Next source-only raw-indicator calibration/selection experiment is in the copyable handoff."
+}

@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "capture_method": "Exact input and returned output preserved from this agent's existing tool-call transcript; no rerun performed.",
+    "tool_name": "mcp__codex_apps__wolfram_wolframlanguageevaluator",
+    "research_unit": "CF4–Pantheon+ independent low-redshift/STF symbolic check",
+    "observational_data_used": false,
+    "execution_timestamp": null,
+    "timestamp_note": "The tool result did not expose an execution timestamp; none is inferred."
+  },
+  "request": {
+    "code": "Clear[eps,H,r,z,c,b,q,sxx,syy,sxy,sxz,syz,nx,ny,nz]; S={{sxx,sxy,sxz},{sxy,syy,syz},{sxz,syz,-sxx-syy}}; n={nx,ny,nz}; contraction=Expand[n.S.n]; d=(c z-eps b)/(H+eps q); muShift=Normal[Series[5 Log[d/(c z/H)]/Log[10],{eps,0,1}]]; ident=Simplify[D[d,q]+D[d,b] r /. r->(c z-eps b)/(H+eps q)]; <|\"Trace\"->Tr[S],\"Contraction\"->contraction,\"MuLeading\"->muShift,\"FirstOrderDerivatives\"->{D[muShift,b],D[muShift,q]}|>",
+    "timeConstraint": 30
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Symbol::undefined2: Warning: Global symbols \"H, S, S, H, H, H, S\" are undefined.\nGeneral::messages: Messages were generated which may indicate errors.\n\nOut[1]= <|\"Trace\" -> 0, \"Contraction\" -> nx^2*sxx - nz^2*sxx + 2*nx*ny*sxy + 2*nx*nz*sxz + ny^2*syy - nz^2*syy + 2*ny*nz*syz, \"MuLeading\" -> (5*eps*(-(q/H) - b/(c*z)))/Log[10], \"FirstOrderDerivatives\" -> {(-5*eps)/(c*z*Log[10]), (-5*eps)/(H*Log[10])}|>"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "interpretation": {
+    "returned_exact_formal_results": [
+      "Trace of the specified STF matrix is zero.",
+      "Tensor contraction has the required factors of two on off-diagonal terms.",
+      "The first-order modulus shift is -5 epsilon [q/H + b/(c z)] / ln(10)."
+    ],
+    "warning_disposition": "Preserved verbatim. H and the tensor coefficients are formal symbolic variables. The returned expressions, rather than the absence of warnings, are the check evidence. This is a symbolic algebra calculation, not a proof of the cosmological model.",
+    "unused_expression": "The temporary variable ident was evaluated in the submitted code but was not returned or used as evidence."
+  },
+  "companion_numeric_identity": {
+    "script": "independent_checks.py",
+    "results": "INDEPENDENT_CHECKS.json",
+    "Omega_m": 0.3121,
+    "H0_km_s_Mpc": 70.0,
+    "c_km_s": 299792.458,
+    "seed": 171608,
+    "main_analysis_Omega_m_reported_by_root": 0.3,
+    "scope_note": "This synthetic numerical check intentionally has its own parameter identity. It validates algebraic/Doppler/linear-algebra contracts at Omega_m=0.3121; it is not a rerun of main-analysis data or a claim of byte-identical main-analysis predictions. The exact symbolic STF and first-order local identities do not depend on either Omega_m value."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "status": "synthetic numerical checks, not observations or scientific detection",
+  "seed": 171608,
+  "numpy": "2.5.4",
+  "omega_m": 0.3121,
+  "H0_kms_Mpc": 70.0,
+  "scope_note": "Generic identity checks at Omega_m=.3121, distinct from primary Omega_m=.3",
+  "Doppler_kernel": [
+    {
+      "z": 0.01,
+      "analytic_per_kms": -0.0003327705669084359,
+      "numeric_per_kms": -0.000332770566657814,
+      "relative_error": 7.531372192559616e-10,
+      "lowz_relative_error": 0.002384610805842291
+    },
+    {
+      "z": 0.03,
+      "analytic_per_kms": -0.00011036902154802014,
+      "numeric_per_kms": -0.00011036902125560744,
+      "relative_error": 2.649409247545975e-09,
+      "lowz_relative_error": 0.007420652762975655
+    },
+    {
+      "z": 0.1,
+      "analytic_per_kms": -3.2448486976868144e-05,
+      "numeric_per_kms": -3.244848691963398e-05,
+      "relative_error": 1.7638469573810767e-09,
+      "lowz_relative_error": 0.027980427672769537
+    }
+  ],
+  "local_STF_nonidentification": {
+    "combined_columns": 10,
+    "rank": 5,
+    "prediction_invariance_max_abs": 6.245004513516506e-17
+  },
+  "template_span_relative_residual": 1.059934764440042e-15,
+  "conditional_prediction": {
+    "covariance_min_eigenvalue": 0.039999999999999945,
+    "finite_prior_limit": [
+      {
+        "prior_variance": 100.0,
+        "mean_max_difference": 1.315967419757147e-05,
+        "cov_max_difference": 4.420252194964336e-07
+      },
+      {
+        "prior_variance": 10000.0,
+        "mean_max_difference": 1.3159947154228746e-07,
+        "cov_max_difference": 4.4203555191191235e-09
+      },
+      {
+        "prior_variance": 1000000.0,
+        "mean_max_difference": 1.3159947576113495e-09,
+        "cov_max_difference": 4.420357135881403e-11
+      }
+    ]
+  },
+  "copied_noise_template": {
+    "nominal_fixed_template_gain": 73.05451305200368,
+    "true_external_evidence": false
+  }
+}
