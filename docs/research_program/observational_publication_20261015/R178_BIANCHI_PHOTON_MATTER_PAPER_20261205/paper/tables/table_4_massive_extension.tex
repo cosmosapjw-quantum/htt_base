@@ -1,0 +1,27 @@
+\begin{table}[htb]
+\centering
+\caption{Quantitative verification of Theorem~\ref{thm:massive} and its constructive witnesses (from \texttt{MASSIVE\_HISTORY\_RESULTS.json}, verification units $c=\kappa=\ell_0=1$, $m=1$). Includes all-type massive kinematics across all 16 strata, direct 3D \texttt{DOP853} integration of 36 $V_4$-symmetric massive rays on the original signed VIII/IX coasting matrices, strictly positive three-shell collocation counterexamples on $A\in\{1,2,3\}$ for excluded branches $s=\pm 5/2$, and the exact coupled LRS Bianchi~$\mathrm{VII}_0$ positive massive Einstein--Vlasov realization at $s_*(D)=2$.}
+\label{tab:massive}
+\begin{tabular}{lc}
+\toprule
+Verification item / witness diagnostic & Measured value \\
+\midrule
+  All 16 strata: max Class-A $\tau$-shift drift difference & $8.88\times 10^{-16}$ \\
+  All 16 strata: max $m\to 0^+$ vs.\ R177 \texttt{scalar\_stream} diff & $4.44\times 10^{-16}$ \\
+  All 16 strata: max fixed-mass-shell inverse $(H,\sigma,a,N_0)$ error & $4.44\times 10^{-15}$ \\
+\midrule
+  3D ODE ($V_4$, 36 rays, $A\in[1,3]$): max VIII--IX momentum diff & $1.55\times 10^{-15}$ \\
+  3D ODE vs.\ 1D Stieltjes $L_{\mathrm{kin}}(A^2)$ max residual & $6.44\times 10^{-12}$ \\
+  3D ODE dynamic normal flux $\max|j(t)|$ ($V_4$ symmetry) & $0$ \\
+  3D ODE differential shell precession / $A^4 B_\perp:\pi$ span & $0.1083\ \mathrm{rad}$ / $6.081$ \\
+  Massless limit check $|L_{\mathrm{kin}}(A^2)-c_0|$ at $m=10^{-5}$ & $1.31\times 10^{-9}$ \\
+\midrule
+  Collocation VIII ($s=+5/2$, $A\in\{1,2,3\}$): on-grid / min off-grid & $1.78\times 10^{-14}$ / $0.4057$ \\
+  Collocation IX ($s=-5/2$, $A\in\{1,2,3\}$): on-grid / min off-grid & $4.55\times 10^{-13}$ / $28.80$ \\
+\midrule
+  LRS $\mathrm{VII}_0$ ($D=\operatorname{diag}(-2,1,1)$, $s_*=2$): $\max|\Ric_3|,\max|B_\perp|$ & $0$ / $0$ \\
+  LRS $\mathrm{VII}_0$ coupled Einstein--Vlasov: Gauss / Raychaudhuri resid & $7.46\times 10^{-14}$ / $3.52\times 10^{-14}$ \\
+  LRS $\mathrm{VII}_0$ anisotropic stress $\max|\pi|$ / precession angle & $9.50\times 10^{-14}$ / $0.6521\ \mathrm{rad}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

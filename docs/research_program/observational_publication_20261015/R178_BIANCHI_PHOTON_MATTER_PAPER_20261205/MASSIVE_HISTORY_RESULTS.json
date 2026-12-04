@@ -1,0 +1,376 @@
+{
+  "schema": "r178.massive_vlasov_finite_history.v1",
+  "rkte_source": {
+    "path": "/home/cosmosapjw/Dropbox/RKTE_GENERAL_RKT_HARMONIC_HANDOFF_20261110/GENERAL_RKT_MASS_SHELL_LIOUVILLE_20261110.md",
+    "sha256": "5bc7ca09220dd46a50abd11c8ca9c44e234cbb663bb1b767a2ac68e84fd14c4c",
+    "expected_sha256": "5bc7ca09220dd46a50abd11c8ca9c44e234cbb663bb1b767a2ac68e84fd14c4c",
+    "sha256_matches": true
+  },
+  "contract": {
+    "frame": "Identified synchronized hypersurface-orthogonal normal n = c^{-1} d/dt and time-Fermi spatial orthonormal triad (nabla_n e_i = 0, Omega_i = 0).",
+    "interval": "Connected nondegenerate interval I containing t0 with A(t0)=1, A(t)>0, H in C^0(I), and A nonconstant on I.",
+    "operator_data": "Either (O1) full homogeneous scalar test-photon generator on I x S^2 or (O2) full homogeneous fixed-mass-shell generator on I x (mc^2, inf) x S^2.",
+    "material_law": "Finite or countable mixture of separately collisionless homogeneous Vlasov species (m_alpha >= 0) given by nonnegative Borel measures nu_{0,alpha} on R^3 with finite total normal energy sum_alpha epsilon_alpha(t0) < inf, plus any sector with D : pi_other(t) = 0 on I.",
+    "theorem_conclusions": [
+      "Ambiguity between two Class-A traces forces sigma = 0 on I and N_r(t) = (D + s_r I)/A(t) with constant STF D and s_1 != s_2.",
+      "Despite differential radial-shell precession, A(t)^4 D : pi_kin(t) = L_kin(A(t)^2) extends to a bounded holomorphic function on {Re z > 0} with lim_{x->+inf} L_kin(x) = c0.",
+      "If D != 0 and A is nonconstant on I, Einstein shear balance L_kin(x) = C_r x on an open subinterval forces C_r = 0 by the Identity Theorem and boundedness, hence unique s_r = s_*(D) = -2 tr(D^3)/tr(D^2).",
+      "At s_r = s_*(D) for a shear-free (sigma = 0) Class-A history, L_kin(z) = 0 forces c0 = 0 and, by double Laplace-Stieltjes injectivity requiring only finite energy, forces the total dimensionless speed-shell Casimir measure d nu(lambda) = 0 identically on (0, inf)."
+    ],
+    "excluded_cases": [
+      "D = 0 (isotropic spatial Ricci; trace ambiguity unconstrained by shear equation)",
+      "Constant A(t) (H = 0 on I; single scale factor allows finite-point matching)",
+      "Collisional or interacting matter with D : pi_other != 0",
+      "Triaxial (d1 < d2 < d3) finite-interval existence at s = s_*(D) where B_perp(D) != 0",
+      "Spatial endpoints, optical Jacobi maps, polarization transport, and observational Bianchi type inference"
+    ]
+  },
+  "all_type_massive_kinematics": {
+    "strata_checked": 16,
+    "max_rest_locus_drift_norm": 0.0,
+    "max_class_a_tau_shift_drift_diff": 8.881784197001252e-16,
+    "max_cartesian_vs_sphere_dlnE_diff": 3.885780586188048e-16,
+    "max_cartesian_vs_sphere_dk_diff": 1.1102230246251565e-15,
+    "max_massless_limit_vs_r177_diff": 4.440892098500626e-16,
+    "max_fixed_mass_shell_inverse_error": 4.440892098500626e-15
+  },
+  "ode_vs_stieltjes_check": {
+    "scale_interval": [
+      1.0,
+      3.0
+    ],
+    "mass": 1.0,
+    "n_rays_integrated": 36,
+    "u_shells": [
+      0.4,
+      1.4,
+      4.0
+    ],
+    "shell_casimir_weights": [
+      0.373041496395229,
+      1.1772397311095597,
+      -0.21114854314096743
+    ],
+    "massless_c0_limit": 1.3391326843638214,
+    "max_VIII_vs_IX_momentum_diff": 1.5543122344752192e-15,
+    "max_ODE_vs_Stieltjes_abs_error": 6.443179323412096e-12,
+    "max_normal_flux_norm": 0.0,
+    "max_comoving_momentum_norm_error": 4.654054919228656e-13,
+    "max_D_casimir_error": 2.6622259952091554e-11,
+    "max_differential_shell_precession_radians": 0.10833840804086693,
+    "A4_D_colon_pi_start": 0.8916593309478138,
+    "A4_D_colon_pi_end": 0.3782212888955699,
+    "B_perp_diag": [
+      0.9523809523809508,
+      -4.761904761904763,
+      3.8095238095238093
+    ],
+    "A4_B_perp_colon_pi_range": [
+      4.311330164764746,
+      10.392456777206542
+    ],
+    "A4_B_perp_colon_pi_span": 6.081126612441796,
+    "energy_at_t0": 10.12213878144972,
+    "casimir_tv_norm": 1.7614297706457562,
+    "finite_energy_bound_D_op_times_energy": 30.36641634434916,
+    "mass_to_zero_limit_scan": {
+      "m=1": {
+        "mass": 1.0,
+        "max_abs_diff_from_massless_c0": 0.9609113954681285
+      },
+      "m=0.1": {
+        "mass": 0.1,
+        "max_abs_diff_from_massless_c0": 0.10014881772499606
+      },
+      "m=0.01": {
+        "mass": 0.01,
+        "max_abs_diff_from_massless_c0": 0.001309026912923894
+      },
+      "m=0.001": {
+        "mass": 0.001,
+        "max_abs_diff_from_massless_c0": 1.3134800994851759e-05
+      },
+      "m=1e-05": {
+        "mass": 1e-05,
+        "max_abs_diff_from_massless_c0": 1.3135255105822807e-09
+      }
+    },
+    "large_x_decay_check": {
+      "x=100": 0.09971288780394183,
+      "x=10000": 0.009532702278844127,
+      "x=1e+06": 0.0009527631791120427,
+      "x=1e+08": 9.527581008440293e-05
+    }
+  },
+  "collocation_counterexamples": {
+    "VIII_s_plus_5_over_2": {
+      "D0_diag": [
+        -3.0,
+        1.0,
+        2.0
+      ],
+      "s_wrong": 2.5,
+      "s_necessary": 2.5714285714285716,
+      "C_target": -1.0,
+      "mass": 1.0,
+      "scale_factors": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "u_shells": [
+        0.5,
+        2.0,
+        8.0
+      ],
+      "collocation_matrix_condition_number": 82.1227576965453,
+      "all_weights_strictly_positive": true,
+      "max_normal_flux_norm": 0.0,
+      "energy_at_t0": 73.1810977982422,
+      "casimir_tv_norm": 134.40978334555007,
+      "finite_energy_bound_D_op_times_energy": 219.54329339472662,
+      "tv_bound_satisfied": true,
+      "max_on_grid_abs_residual": 1.7763568394002505e-14,
+      "min_off_grid_abs_residual": 0.4056840895843443,
+      "shells": [
+        {
+          "u_shell": 0.5,
+          "casimir_weight_tilde_mu": -35.87796239382734,
+          "positive_number_weight": 23.918641595884893,
+          "axis_choice": "min_eigenvector",
+          "axis_eigenvalue_of_D0": -3.0
+        },
+        {
+          "u_shell": 2.0,
+          "casimir_weight_tilde_mu": 59.795280446656896,
+          "positive_number_weight": 14.948820111664224,
+          "axis_choice": "max_eigenvector",
+          "axis_eigenvalue_of_D0": 2.0
+        },
+        {
+          "u_shell": 8.0,
+          "casimir_weight_tilde_mu": -38.73654050506585,
+          "positive_number_weight": 1.6140225210444104,
+          "axis_choice": "min_eigenvector",
+          "axis_eigenvalue_of_D0": -3.0
+        }
+      ],
+      "evaluations": {
+        "1.00": {
+          "A": 1.0,
+          "on_collocation_grid": true,
+          "A4_D_colon_pi": -1.0000000000000178,
+          "stieltjes_L_kin": -1.0,
+          "required_C_A2": -1.0,
+          "abs_residual": 1.7763568394002505e-14,
+          "energy_density": 73.1810977982422
+        },
+        "1.50": {
+          "A": 1.5,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -1.5824518201946407,
+          "stieltjes_L_kin": -1.5824518201946347,
+          "required_C_A2": -2.25,
+          "abs_residual": 0.6675481798053593,
+          "energy_density": 17.447493293502085
+        },
+        "2.00": {
+          "A": 2.0,
+          "on_collocation_grid": true,
+          "A4_D_colon_pi": -4.000000000000007,
+          "stieltjes_L_kin": -4.0,
+          "required_C_A2": -4.0,
+          "abs_residual": 7.105427357601002e-15,
+          "energy_density": 6.556297613758055
+        },
+        "2.50": {
+          "A": 2.5,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -6.655684089584344,
+          "stieltjes_L_kin": -6.655684089584348,
+          "required_C_A2": -6.25,
+          "abs_residual": 0.4056840895843443,
+          "energy_density": 3.1326300196217742
+        },
+        "3.00": {
+          "A": 3.0,
+          "on_collocation_grid": true,
+          "A4_D_colon_pi": -9.000000000000009,
+          "stieltjes_L_kin": -9.0,
+          "required_C_A2": -9.0,
+          "abs_residual": 8.881784197001252e-15,
+          "energy_density": 1.7337612385514007
+        },
+        "4.00": {
+          "A": 4.0,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -12.355866293642723,
+          "stieltjes_L_kin": -12.35586629364272,
+          "required_C_A2": -16.0,
+          "abs_residual": 3.6441337063572767,
+          "energy_density": 0.69417398035499
+        },
+        "5.00": {
+          "A": 5.0,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -14.211101692534378,
+          "stieltjes_L_kin": -14.211101692534378,
+          "required_C_A2": -25.0,
+          "abs_residual": 10.788898307465622,
+          "energy_density": 0.3454691272258751
+        }
+      }
+    },
+    "IX_s_minus_5_over_2": {
+      "D0_diag": [
+        -3.0,
+        1.0,
+        2.0
+      ],
+      "s_wrong": -2.5,
+      "s_necessary": 2.5714285714285716,
+      "C_target": -71.0,
+      "mass": 1.0,
+      "scale_factors": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "u_shells": [
+        0.5,
+        2.0,
+        8.0
+      ],
+      "collocation_matrix_condition_number": 82.1227576965453,
+      "all_weights_strictly_positive": true,
+      "max_normal_flux_norm": 0.0,
+      "energy_at_t0": 5195.857943675195,
+      "casimir_tv_norm": 9543.094617534054,
+      "finite_energy_bound_D_op_times_energy": 15587.573831025586,
+      "tv_bound_satisfied": true,
+      "max_on_grid_abs_residual": 4.547473508864641e-13,
+      "min_off_grid_abs_residual": 28.803570360489687,
+      "shells": [
+        {
+          "u_shell": 0.5,
+          "casimir_weight_tilde_mu": -2547.3353299617406,
+          "positive_number_weight": 1698.2235533078272,
+          "axis_choice": "min_eigenvector",
+          "axis_eigenvalue_of_D0": -3.0
+        },
+        {
+          "u_shell": 2.0,
+          "casimir_weight_tilde_mu": 4245.464911712639,
+          "positive_number_weight": 1061.3662279281598,
+          "axis_choice": "max_eigenvector",
+          "axis_eigenvalue_of_D0": 2.0
+        },
+        {
+          "u_shell": 8.0,
+          "casimir_weight_tilde_mu": -2750.294375859675,
+          "positive_number_weight": 114.59559899415312,
+          "axis_choice": "min_eigenvector",
+          "axis_eigenvalue_of_D0": -3.0
+        }
+      ],
+      "evaluations": {
+        "1.00": {
+          "A": 1.0,
+          "on_collocation_grid": true,
+          "A4_D_colon_pi": -71.00000000000023,
+          "stieltjes_L_kin": -71.0,
+          "required_C_A2": -71.0,
+          "abs_residual": 2.2737367544323206e-13,
+          "energy_density": 5195.857943675195
+        },
+        "1.50": {
+          "A": 1.5,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -112.35407923381973,
+          "stieltjes_L_kin": -112.354079233819,
+          "required_C_A2": -159.75,
+          "abs_residual": 47.39592076618027,
+          "energy_density": 1238.7720238386478
+        },
+        "2.00": {
+          "A": 2.0,
+          "on_collocation_grid": true,
+          "A4_D_colon_pi": -283.99999999999955,
+          "stieltjes_L_kin": -284.0,
+          "required_C_A2": -284.0,
+          "abs_residual": 4.547473508864641e-13,
+          "energy_density": 465.49713057682186
+        },
+        "2.50": {
+          "A": 2.5,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -472.5535703604897,
+          "stieltjes_L_kin": -472.55357036048827,
+          "required_C_A2": -443.75,
+          "abs_residual": 28.803570360489687,
+          "energy_density": 222.4167313931459
+        },
+        "3.00": {
+          "A": 3.0,
+          "on_collocation_grid": true,
+          "A4_D_colon_pi": -639.0,
+          "stieltjes_L_kin": -639.0000000000005,
+          "required_C_A2": -639.0,
+          "abs_residual": 0.0,
+          "energy_density": 123.09704793714947
+        },
+        "4.00": {
+          "A": 4.0,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -877.2665068486332,
+          "stieltjes_L_kin": -877.2665068486333,
+          "required_C_A2": -1136.0,
+          "abs_residual": 258.7334931513668,
+          "energy_density": 49.286352605204286
+        },
+        "5.00": {
+          "A": 5.0,
+          "on_collocation_grid": false,
+          "A4_D_colon_pi": -1008.988220169941,
+          "stieltjes_L_kin": -1008.9882201699404,
+          "required_C_A2": -1775.0,
+          "abs_residual": 766.011779830059,
+          "energy_density": 24.528308033037124
+        }
+      }
+    }
+  },
+  "lrs_sharpness_realization": {
+    "D0_diag": [
+      -2.0,
+      1.0,
+      1.0
+    ],
+    "s_necessary": 2.0,
+    "Nbar_diag": [
+      0.0,
+      3.0,
+      3.0
+    ],
+    "bianchi_presentation": "Class A LRS VII_0 flat-space presentation (Ric_3 = 0)",
+    "max_spatial_ricci_abs": 0.0,
+    "max_B_perp_abs": 0.0,
+    "time_interval": [
+      1.0,
+      3.0
+    ],
+    "scale_interval": [
+      1.0,
+      2.303185478389767
+    ],
+    "n_rays_integrated": 16,
+    "all_weights_strictly_positive": true,
+    "max_gauss_constraint_residual": 7.460698725481052e-14,
+    "max_raychaudhuri_pressure_residual": 3.519406988061746e-14,
+    "max_anisotropic_stress_norm": 9.50004983224972e-14,
+    "max_codazzi_flux_residual": 3.408004478546426e-17,
+    "max_comoving_momentum_norm_error": 2.7844393457598926e-13,
+    "max_D_casimir_error": 1.7859121299867997e-12,
+    "max_differential_shell_precession_radians": 0.652140071893905
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "r178.execution_receipts.v1",
+  "client_date": "2026-12-05",
+  "branch": "research/r162-frg-observable-closure-20261202",
+  "baseline_head": "b0cad8307e0cd4855b43d9c0690da0f176fefe46",
+  "baseline_tree": "6b003977aadf9e756a1462629bf15aaf73b1b616",
+  "resource_envelope": "taskset -c 0-7; OPENBLAS/OMP/MKL/NUMEXPR=1; PYTHONDONTWRITEBYTECODE=1; .venv/bin/python -B; pytest -p no:cacheprovider; git -c pack.threads=8 push",
+  "commands": [
+    {
+      "step": "sage_editable_ninja_restore",
+      "command": "taskset -c 0-7 /usr/local/bin/sage -sh -c \"ninja -j 8 -C /home/cosmosapjw/opt/sage/build/sage-distro\"",
+      "exit_code": 0,
+      "result": "478/478 targets built; ninja -n reports no work to do; /usr/local/bin/sage -c probe exits 0 in 2.86s (SageMath 10.9, Singular 44100)."
+    },
+    {
+      "step": "unchanged_r177_cas_adjudicate",
+      "command": "taskset -c 0-7 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B .agent-harness/scripts/cas_gate.py run-adjudicate --contract docs/research_program/observational_publication_20261015/R177_ALL_BIANCHI_FRAME_FIVEVIEW_20261205/cas/CAS_CONTRACT.json --run-spec docs/research_program/observational_publication_20261015/R177_ALL_BIANCHI_FRAME_FIVEVIEW_20261205/cas/RUN_SPEC.json --out docs/research_program/observational_publication_20261015/R178_BIANCHI_PHOTON_MATTER_PAPER_20261205/cas/R177_CANONICAL_ADJUDICATION.json",
+      "exit_code": 0,
+      "result": "CAS_4AXIS_PASS (wolfram_xact, sympy, sage_singular, lean all PASS; exceptions_applied=[]; claim_promotion_cas_eligible=true; R177 and cas_gate.py untouched)."
+    },
+    {
+      "step": "massive_vlasov_finite_history",
+      "command": "taskset -c 0-7 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:htt/src:htt .venv/bin/python -B scripts/r178/massive_vlasov_history.py --output-json docs/research_program/observational_publication_20261015/R178_BIANCHI_PHOTON_MATTER_PAPER_20261205/MASSIVE_HISTORY_RESULTS.json --output-proof docs/research_program/observational_publication_20261015/R178_BIANCHI_PHOTON_MATTER_PAPER_20261205/MASSIVE_THEORY_PROOF.md",
+      "exit_code": 0,
+      "result": "All 16 strata <=4.4e-15; 36-ray V4 DOP853 vs 1D Stieltjes 6.44e-12 with j=0.0; 3-shell positive collocation on-grid <=4.55e-13 vs off-grid >=0.4057/28.80; LRS VII_0 Gauss 7.46e-14, Raychaudhuri 3.52e-14."
+    },
+    {
+      "step": "scoped_paper_build_and_audit",
+      "command": "taskset -c 0-7 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:htt/src:htt .venv/bin/python -B scripts/r178/build_paper.py",
+      "exit_code": 0,
+      "result": "18-page main.pdf built with returncode=0, 0 errors, 0 undefined refs/cites, 0 overfull hboxes (0.0pt), 0 hyperref warnings; all preservation checks passed."
+    },
+    {
+      "step": "scoped_pytest_suite_post_review",
+      "command": "taskset -c 0-7 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:htt/src:htt .venv/bin/python -B -m pytest -q -p no:cacheprovider tests/r178 tests/r177",
+      "exit_code": 0,
+      "result": "47 passed, 28 subtests passed in 2.12s (10 R178 tests + 37 R177 tests & 28 subtests)."
+    }
+  ],
+  "independent_review": {
+    "agent_type": "research (read-only fresh context)",
+    "conversation_id": "43e41e95-8e67-47d8-b0ae-6c59e1c47db1",
+    "closed_via_manage_subagents": true,
+    "findings_summary": "0 CRITICAL, 8 MAJOR, 5 MINOR, 4 NOTES; all 8 MAJOR, 5 MINOR, and 3 actionable NOTES resolved and re-verified in C9_INDEPENDENT_REVIEW.md."
+  }
+}
