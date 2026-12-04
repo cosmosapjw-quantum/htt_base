@@ -1,0 +1,24 @@
+\begin{table}[htb]
+\caption{Operator-cutoff failure, crossed $Q$-reference $\times$ $O$-ensemble sensitivity, and matched-footprint resolution versus support attribution (all using common SMICA $Q$ anchor). At $L_{\max}=12$, refining $N_{\rm side}=64\to 128$ at the fixed $N_{\rm side}=64$ sky footprint shifts $f_{\rm hid}$ by $-0.000860$, whereas enlarging the strict-mask support from $f_{\rm sky}=0.551697$ to $0.626129$ at fixed $N_{\rm side}=128$ shifts $f_{\rm hid}$ by $+0.312947$. Full-sky fits are retained solely as a source-defined complement.}\label{tab:operator_footprint}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+\multicolumn{7}{l}{\textit{Panel A: Crossed masked \texttt{N64} $Q$-reference ($L_Q$) $\times$ $O$-ensemble ($L_O$) hidden fractions and SMICA projector distances}} \\
+SMICA $Q$ & $O(L_5)$ & $O(L_8)$ & $O(L_{12})$ & $d(Q,Q_{L_5})$ & $d(Q,Q_{L_8})$ & $d(Q,Q_{L_{12}})$ \\
+\colrule
+$L_Q=5$ & 0.270183 & 0.168814 & 0.279738 & 0.000000 & 0.996986 & 0.871884 \\
+$L_Q=8$ & 0.519099 & 0.642708 & 0.484461 & 0.996986 & 0.000000 & 0.636216 \\
+$L_Q=12$ & 0.204152 & 0.163587 & 0.051745 & 0.871884 & 0.636216 & 0.000000 \\
+\colrule
+\multicolumn{7}{l}{\textit{Panel B: Pixel grid versus mask support across cutoffs $L_{\max}\in\{5,8,12\}$ and complements}} \\
+Path / support & $f_{\rm sky}$ (pix) & $L=5$ & $L=8$ & $L=12$ & $L_{12}\,S_{\rm tot}$ & Role \\
+\colrule
+Native N64 inters. & 0.5517 (27{,}117) & 0.270183 & 0.642708 & 0.051745 & 60.455 & Primary ($L=5$) \\
+N128 fixed N64 & 0.5517 (108{,}468) & 0.273040 & 0.637653 & 0.050885 & 59.208 & $\Delta_{\rm grid}=-0.000860$ \\
+Native N128 inters. & 0.6261 (123{,}102) & 0.279998 & 0.637042 & 0.363832 & 8.091 & $\Delta_{\rm supp}=+0.312947$ \\
+N64 Planck-common & 0.6670 (32{,}784) & 0.211493 & --- & --- & --- & Mask check \\
+Full-sky N64 & 1.0000 (49{,}152) & 0.424592 & --- & --- & --- & Complement \\
+Full-sky N128 & 1.0000 (196{,}608) & 0.424819 & 0.424818 & --- & --- & Complement \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

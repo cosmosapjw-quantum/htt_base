@@ -1,0 +1,498 @@
+\documentclass[aps,prd,reprint,onecolumn,11pt,tightenlines,nofootinbib,notitlepage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,array,bm,graphicx,booktabs,xcolor}
+\setlength{\emergencystretch}{4em}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\STF}{\mathrm{STF}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\begin{document}
+
+\title{Sharp contraction geometry and information loss in joint low-multipole CMB summaries}
+\author{Combined R32--R175 Methods Synthesis}\noaffiliation
+\date{December 5, 2026}
+
+\begin{abstract}
+Low-multipole angular observables in cosmology are frequently compressed into scalar amplitudes, preferred axes, or bilinear quadrupole--octupole contractions. This manuscript integrates the single-carrier symmetric trace-free (STF) contraction geometry of the preserved R32 study with the multi-carrier common-fibre extensions, reduced-summary identification bounds, reference-perturbation stability theory, conventional BipoSH/$L=5$ baseline comparison, and estimator-conditional five-product Planck/WMAP diagnostics established in R175. For a fixed nonzero real quadrupole $Q\in\STF_2(\mathbb{R}^3)$, the contraction $C_Q O = O:Q$ maps the seven-dimensional octupole space $\STF_3(\mathbb{R}^3)$ surjectively onto $\mathbb{R}^3$ with positive-definite Gram operator $M_Q = \frac{\|Q\|_F^2}{3}I + \frac{2}{5}Q^2$, leaving a four-dimensional invisible kernel $\ker C_Q$. Building on the retained R32 contraction ellipsoid and sharp chirality bound $|\chi(Q,O)|\le\frac{4\sqrt{2}}{135}\|Q\|_F^6\|O\|_F^3$, we prove that $m$ octupoles share prescribed contractions $v_a$ and Gram matrix $S_{ab}=O_a:O_b$ if and only if $E_{ab}=S_{ab}-v_a^{\mathsf T}M_Q^{-1}v_b$ is positive semidefinite with $\rank E\le 4$, and construct explicit counterexamples showing that pairwise feasibility does not imply joint realizability. When only individual contractions $v_a$ and norms $o_a$ are retained, classical polygon reachability inside $\ker C_Q$ yields the sharp deterministic identified interval $S_{\rm hid}\in[\mu-s_{\max}^2,\mu-s_{\min}^2]$, collapsed to an exact value by a single weighted mean-carrier norm $g=\|\sum_a w_a O_a\|_F^2$. We derive the exact noncommuting mixed operator $C_P L_Q = \frac{P:Q}{3}I + \frac{2}{3}QP - \frac{4}{15}PQ$, the sharp universal lift conditioning $\kappa_2(M_Q)\le 5/3$ (attained at eigenvalue ratio $(1,-1/5,-4/5)$), and the sharp reference-perturbation bound $|f_{\rm hid}(P)-f_{\rm hid}(Q)|\le \|P_P-P_Q\|_2$. Relative to conventional BipoSH and pointwise harmonic-product channels, $C_Q O$ is proportional to the $(2,3;L=1)$ channel via $\mathcal{P}_1[(Q:\hat n\hat n)(O:\hat n\hat n\hat n)] = \frac{6}{35}(O:Q)\cdot\hat n$, the mode $o=xyz$ in $Q$'s eigenframe lies in $\ker(L_1\oplus L_3)$, and the pointwise $L=5$ Cartan channel alone is algebraically injective in $O$ for every $Q\ne 0$. Applied conditionally to four Planck PR3 maps (SMICA, Commander, NILC, SEVEM) and WMAP9 ILC under a common coarse-pixel masked estimator, the primary $N_{\rm side}=64$, $L_{\max}=5$ intersection fit ($f_{\rm sky}=0.5517$) yields $f_{\rm hid}=0.2702$ ($S_{\rm tot}=4.3071\,\mu\mathrm{K}^2$, $83.81\%$ between-mission centroid scatter), collapsing the summary-only deterministic interval $[0.0328,0.9886]$. Cutoff robustness explicitly fails ($f_{\rm hid}=0.2702,\,0.6427,\,0.0517$ for $L_{\max}=5,8,12$), and matched-footprint $N_{\rm side}=128$ controls isolate pure grid refinement ($\Delta f_{\rm hid}=-0.0009$ at $L_{\max}=12$) from strict-mask support expansion ($\Delta f_{\rm hid}=+0.3129$). External priority for the STF-specific synthesis remains unresolved, decisive standalone cosmological significance is not established, and physical noise/foreground/calibration attribution remains \texttt{BLOCKED\_INPUT}.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Scientific Question and Nearest-Method Comparison}
+\label{sec:intro}
+%======================================================================
+
+Large-angle cosmic microwave background (CMB) and directional cosmographic observables carry more geometric structure than scalar angular power spectra $(C_2, C_3)$. A real quadrupole $Q\in\STF_2(\mathbb{R}^3)$ specifies five independent degrees of freedom (three orientation angles and two invariant amplitudes), while a real octupole $O\in\STF_3(\mathbb{R}^3)$ specifies seven. When several processed reconstructions $O_1,\dots,O_m$ of the same sky—or theoretical and observed carriers—are summarized through a single bilinear quadrupole contraction $v_a = O_a:Q$ and scalar norms $o_a=\|O_a\|_F$ (or through oriented-volume chirality coordinates constructed from $v_a$), four of the seven octupole dimensions per map are projected out.
+
+This manuscript addresses a narrow, exact methodological question:
+\begin{quote}
+\emph{Given a common nonzero STF quadrupole $Q$ and multiple rank-three STF carriers $O_1,\dots,O_m$, what exact joint information is discarded by the contraction $v_a=O_a:Q$, what is the sharp deterministic set of hidden scatters consistent with individual summaries $(v_a,o_a)$ alone, what minimal cross-carrier scalar closes that indeterminacy, and how sensitively does the resulting decomposition respond to changes in the reference quadrupole $Q$ and the masked harmonic estimation operator?}
+\end{quote}
+
+Framing the problem against the strongest existing methods avoids straw-man comparisons against power-spectrum-only analyses:
+\begin{enumerate}
+\item \emph{Minimum-variance harmonic estimation and lossless compression:} de Oliveira-Costa and Tegmark \cite{OliveiraCostaTegmark2006} formulated minimum-variance $a_{\ell m}$ estimation and lossless compression under anisotropic noise, masks, and foreground templates, explicitly treating low-$\ell$ quadrupole/octupole estimation. Full harmonic coefficients and full covariance propagation already preserve all seven octupole components.
+\item \emph{Joint low-$\ell$ posterior and end-to-end Bayesian pipelines:} Slosar and Seljak \cite{SlosarSeljak2004} propagated sky-cut and foreground uncertainty into joint $(Q,O)$ distributions for WMAP. Modern end-to-end Gibbs/Bayesian frameworks—including BeyondPlanck~XI \cite{Colombo2023} (Sec.~6.2, Fig.~26, and Eq.~(38) planar-octupole statistics) and Cosmoglobe~DR1~I \cite{Watts2023} (joint WMAP/Planck LFI processing with coupled gain, noise, and foreground sampling)—explicitly model cross-component and cross-mission correlations rather than treating released maps as independent skies.
+\item \emph{Multi-release morphology, multipole vectors, and power tensors:} Multipole-vector and area-vector comparisons across WMAP and Planck component-separation pipelines have been studied extensively \cite{Copi2004,Copi2015,Herold2026,Nofi2026I,Nofi2026II}, as have power-tensor, alignment-tensor, and entropy statistics across eight data releases \cite{Patel2025}. Gandhi \cite{Gandhi2026} (verified at publisher-abstract level only; full methodological details were not accessible during source audit) applies the power-tensor formalism to the BeyondPlanck ensemble and compares gain-correlated modes against Cosmoglobe and NPIPE. Consequently, comparing multiple CMB maps or propagating posterior ensembles is established literature rather than a new paradigm.
+\item \emph{Tensor invariant theory, chiral moments, and matrix/event completion:} Functional bases and the discriminant identity $t^3-6j^2=12\|Q\times Q^2\|_F^2$ for symmetric tensors are established results in continuum mechanics and representation theory \cite{Olive2014,Desmorat2022}. Chiral tensor pseudoscalars and moments arise broadly in physical data analysis \cite{Pisanty2026}. Bounded-rank positive semidefinite (PSD) Gram completion is classical convex/linear algebra \cite{LaurentVarvitsiotis2014}, and sharp probability/moment bounds over finite logical or marginal constraints follow the Boolean linear-programming lineage of Hailperin and Pr\'ekopa \cite{Hailperin1965,Prekopa1990,PrekopaGao2005}.
+\item \emph{Conventional BipoSH and Clebsch--Gordan couplings:} Complete off-diagonal harmonic covariance in the bipolar spherical harmonic (BipoSH) representation $A^{LM}_{\ell_1\ell_2}$ is standard in CMB isotropy analyses, e.g., Planck~2013~XXIII \cite{Planck2013XXIII} Sec.~5.7 Eq.~(34), alongside weighted modulation estimators in Eq.~(37). As shown rigorously in Sec.~\ref{sec:biposh}, the contraction $O:Q$ is proportional to the single-realization $(2,3;L=1)$ channel, whereas the conventional pointwise $L=5$ channel is already algebraically injective in $O$ for fixed $Q\ne 0$.
+\end{enumerate}
+
+The defensible methodological contribution of this combined R32--R175 synthesis is therefore strictly scoped: we retain the exact single-carrier R32 operator $M_Q$ and sharp chirality geometry (Sec.~\ref{sec:r32}), extend them to exact multi-carrier common-fibre realizability, counterexamples, and scatter decomposition (Sec.~\ref{sec:joint_fibre}), derive sharp deterministic summary-only bounds and one-scalar closure (Sec.~\ref{sec:summary_bounds}), prove exact noncommuting reference-perturbation bounds and repaired numerical implementations (Sec.~\ref{sec:stability}), establish the exact algebraic relationship to BipoSH and pointwise $L=5$ channels (Sec.~\ref{sec:biposh}), and demonstrate both the information decomposition and its explicit cut-sky operator sensitivity on five released Planck/WMAP maps (Sec.~\ref{sec:empirical}). Table~\ref{tab:claim_lineage} records the exact source-linked boundary separating established prior art, retained R32 results, new R175 extensions, and unresolved or \texttt{BLOCKED\_INPUT} claims. Throughout, external literature priority for the STF-specific synthesis is recorded as \texttt{unresolved}, decisive standalone cosmological or parity-violation significance is \texttt{not\_established}, and physical separation of noise, foregrounds, and calibration remains \texttt{BLOCKED\_INPUT}.
+
+\input{tables/claim_lineage_table.tex}
+
+%======================================================================
+\section{Conventions and Retained R32 Single-Carrier Contraction Geometry}
+\label{sec:r32}
+%======================================================================
+
+Let $Q\in\STF_2(\mathbb{R}^3)$ ($\dim=5$) and $O\in\STF_3(\mathbb{R}^3)$ ($\dim=7$) denote real symmetric trace-free Cartesian tensors in oriented Euclidean space $\mathbb{R}^3$. A colon contracts all paired trailing indices, $(O:Q)_i = \sum_{j,k=1}^3 O_{ijk}Q_{jk}$, and inner products and norms use the full ordered-index Frobenius convention so repeated off-diagonal components retain their combinatorial multiplicities:
+\begin{equation}
+\|Q\|_F^2 = Q:Q = \sum_i Q_{ii}^2 + 2\sum_{i<j} Q_{ij}^2,
+\qquad
+\|O\|_F^2 = O:O = \sum_i O_{iii}^2 + 3\sum_{i\ne j} O_{iij}^2 + 6 O_{123}^2.
+\label{eq:frob_norms}
+\end{equation}
+Write $t = Q:Q$, $j = \tr(Q^3)$, $o = \|O\|_F$, and define the linear contraction map $C_Q:\STF_3(\mathbb{R}^3)\to\mathbb{R}^3$ and oriented-volume pseudoscalar
+\begin{equation}
+C_Q O = O:Q = v,
+\qquad
+\chi(Q,O) = \det[v,\, Qv,\, Q^2 v].
+\label{eq:contraction_chi}
+\end{equation}
+When $Q$ and $O$ carry temperature units $\mu\mathrm{K}$ (or generic units $q$ and $u$), $v$ carries units $\mu\mathrm{K}^2$ ($qu$), $M_Q$ carries units $\mu\mathrm{K}^2$ ($q^2$), orthogonal projections $P_Q O, N_Q O$ retain units $\mu\mathrm{K}$ ($u$), and $\chi$ carries units $\mu\mathrm{K}^9$ ($q^6 u^3$). Under a common orthogonal transformation $R\in O(3)$, $v\mapsto Rv$ and $\chi\mapsto (\det R)\chi$, so $\chi$ is $SO(3)$-invariant and parity-odd. Whenever $Q=0$, the rank-3/4 subspace decomposition below is undefined and must be reported as unavailable rather than filled by an arbitrary pseudoinverse; likewise, any hidden-scatter ratio $f_{\rm hid}=S_{\rm hid}/S_{\rm tot}$ is undefined when $S_{\rm tot}=0$.
+
+The following four results are \textbf{retained verbatim in substance from the preserved original R32 manuscript} (\texttt{R32-01-QO-METHODS/report/main.tex}, SHA-256 \texttt{e7bf9e5b...}), reproduced here so that all R175 multi-carrier extensions rest on explicit, self-contained definitions.
+
+\begin{theorem}[Retained from R32: Attained contraction image and fibre]
+\label{thm:r32_image}
+For every nonzero $Q\in\STF_2(\mathbb{R}^3)$, define the symmetric positive-definite $3\times 3$ operator
+\begin{equation}
+M_Q = \frac{t}{3}I + \frac{2}{5}Q^2, \qquad t = \|Q\|_F^2 > 0.
+\label{eq:MQ_def}
+\end{equation}
+Under $C_Q$, the image of the sphere $\{O\in\STF_3(\mathbb{R}^3):\|O\|_F = o\}$ ($o\ge 0$) is the solid ellipsoid
+\begin{equation}
+\mathcal{E}_{Q,o} = \left\{ v\in\mathbb{R}^3 : v^{\mathsf T} M_Q^{-1} v \le o^2 \right\}.
+\label{eq:ellipsoid}
+\end{equation}
+With adjoint $L_Q = C_Q^*:\mathbb{R}^3\to\STF_3(\mathbb{R}^3)$ given explicitly by
+\begin{equation}
+(L_Q w)_{ijk} = \frac{w_i Q_{jk} + w_j Q_{ik} + w_k Q_{ij}}{3}
+  - \frac{2}{15}\bigl[\delta_{ij}(Qw)_k + \delta_{ik}(Qw)_j + \delta_{jk}(Qw)_i\bigr],
+\label{eq:LQ_def}
+\end{equation}
+one has $C_Q L_Q = M_Q$, $\dim\ker C_Q = 4$, and orthogonal projectors on $\STF_3(\mathbb{R}^3)$
+\begin{equation}
+P_Q = L_Q M_Q^{-1} C_Q, \qquad N_Q = I_{\STF_3} - P_Q.
+\label{eq:projectors}
+\end{equation}
+Every tensor in the fixed-norm fibre above $v\in\mathcal{E}_{Q,o}$ has the unique orthogonal decomposition
+\begin{equation}
+O = L_Q M_Q^{-1} v + K, \qquad K\in\ker C_Q, \qquad \|K\|_F^2 = o^2 - v^{\mathsf T} M_Q^{-1} v.
+\label{eq:single_fibre}
+\end{equation}
+For $o>0$, the fixed-norm fibre is a translated three-sphere $S^3$ in the interior of $\mathcal{E}_{Q,o}$, a singleton $\{L_Q M_Q^{-1}v\}$ on $\partial\mathcal{E}_{Q,o}$, and empty outside $\mathcal{E}_{Q,o}$. At $o=0$, the sole nonempty fibre is $\{0\}$. At $Q=0$, $C_0=0$ and the fixed-norm fibre above $0$ is a six-sphere $S^6$ for $o>0$.
+\end{theorem}
+
+\begin{proof}
+Taking any trace of the first term in Eq.~\eqref{eq:LQ_def} gives $\frac{2}{3}Qw$ because $\tr Q = 0$, while taking the same trace of the bracket gives $5Qw$; hence $L_Q w$ is symmetric and trace-free. Contracting $O\in\STF_3(\mathbb{R}^3)$ with Eq.~\eqref{eq:LQ_def} eliminates all Kronecker terms and yields $O:(L_Q w) = w\cdot (O:Q)$, verifying $L_Q = C_Q^*$. Contracting Eq.~\eqref{eq:LQ_def} with $Q_{jk}$ yields $C_Q L_Q w = \frac{t}{3}w + (\frac{2}{3}-\frac{4}{15})Q^2 w = M_Q w$. Because $M_Q\succeq \frac{t}{3}I\succ 0$, $C_Q$ is surjective, $\dim\ker C_Q = 7-3=4$, and $O_0 = L_Q M_Q^{-1}v$ is the unique minimum-norm lift of $v$. Orthogonality of $\operatorname{im}L_Q$ and $\ker C_Q$ yields $\|O_0+K\|_F^2 = v^{\mathsf T} M_Q^{-1} v + \|K\|_F^2$, establishing necessity of Eq.~\eqref{eq:ellipsoid} and sufficiency by assigning the residual norm $r = \sqrt{o^2 - v^{\mathsf T}M_Q^{-1}v}$ along any unit vector in $\ker C_Q$.
+\end{proof}
+
+\begin{theorem}[Retained from R32: Sharp fixed-shape and global chirality extrema]
+\label{thm:r32_chirality}
+Let $\lambda_1,\lambda_2,\lambda_3$ be the eigenvalues of $Q\in\STF_2(\mathbb{R}^3)$ and $V = \prod_{i<j}(\lambda_j-\lambda_i)$. For $Q\ne 0$,
+\begin{equation}
+\max_{\|O\|_F = o} |\chi(Q,O)| = \frac{|V|\sqrt{\det M_Q}}{3\sqrt{3}}\,o^3.
+\label{eq:fixed_shape_max}
+\end{equation}
+Over all real pairs $(Q,O)\in\STF_2(\mathbb{R}^3)\times\STF_3(\mathbb{R}^3)$,
+\begin{equation}
+|\chi(Q,O)| \le \frac{4\sqrt{2}}{135}\,\|Q\|_F^6 \|O\|_F^3.
+\label{eq:global_chi_bound}
+\end{equation}
+For simple spectrum ($V\ne 0$) and $o>0$, equality in Eq.~\eqref{eq:fixed_shape_max} holds precisely at the eight boundary lifts $O=L_Q M_Q^{-1}v$ with eigenframe components $v_i = \varepsilon_i o\sqrt{m_i/3}$ ($m_i = t/3 + 2\lambda_i^2/5$, $\varepsilon_i\in\{-1,1\}$), four attaining each sign. Nontrivial equality in Eq.~\eqref{eq:global_chi_bound} additionally requires $j=\tr(Q^3)=0$, i.e., spectrum $(-\sqrt{t/2},0,\sqrt{t/2})$ up to permutation. For nonzero $Q,O$, the dimensionless coordinate
+\begin{equation}
+\mathcal{C}(Q,O) = \frac{135\,\chi(Q,O)}{4\sqrt{2}\,t^3 o^3} \in [-1,1]
+\label{eq:dimless_C}
+\end{equation}
+satisfies $|\mathcal{C}|\le E(r) := \sqrt{(1-6r)(1+3r/40)}\le 1$, where $r = j^2/t^3\in[0,1/6]$.
+\end{theorem}
+
+\begin{proof}
+In a positively oriented eigenframe of $Q$, $\chi = V v_1 v_2 v_3$. Writing $y_i = v_i/\sqrt{m_i}$, Theorem~\ref{thm:r32_image} gives $\sum_i y_i^2\le o^2$, and the AM--GM inequality gives $|y_1 y_2 y_3|\le o^3/(3\sqrt{3})$ with equality iff $|y_i|=o/\sqrt{3}$ (forcing $K=0$ and the eight boundary lifts). From $\det(sI-Q) = s^3 - \frac{t}{2}s - \frac{j}{3}$, one obtains $V^2 = \frac{t^3}{2}-3j^2$ and $\det M_Q = \frac{64 t^3}{675} + \frac{8 j^2}{1125}$, so $V^2 \det M_Q = t^6(\frac{1}{2}-3r)(\frac{64}{675}+\frac{8r}{1125}) = \frac{32}{675}t^6(1-6r)(1+3r/40)$. Because $\frac{d}{dr}[(1-6r)(1+3r/40)] = -\frac{237+36r}{40} < 0$ on $[0,1/6]$, the global maximum occurs uniquely at $r=0$ ($j=0$), attained by the unit-norm witness $Q_*=\operatorname{diag}(-1/\sqrt{2},0,1/\sqrt{2})$, $w_*=(\sqrt{10}/4,1,\sqrt{10}/4)$, $O_*=L_{Q_*}w_*$ and its reflection.
+\end{proof}
+
+As noted in R32, the discriminant factor $V^2 = \frac{1}{2}(t^3 - 6j^2) = 6\|K\|_F^2$ coincides with the established covariant $K_{ijk} = \Sym_{ijk}[(Q^2)_{ia}\epsilon_{ajb}Q_{bk}]$ of Desmorat et~al.\ \cite{Desmorat2022} (Sec.~4, Remark~4.1), with $\chi(Q,O)=K:v^{\otimes 3}$, while Theorem~\ref{thm:r32_image} and Theorem~\ref{thm:r32_chirality} solve the norm-constrained contraction image and global extremization for $(Q,O)$. Figures~\ref{fig:r32_geometry} and~\ref{fig:r32_extremizer} reproduce the verified R32 geometry and unit-norm extremizer plots.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.96\linewidth]{figures/r32_geometry.pdf}
+\caption{Retained R32 single-carrier contraction geometry (from \texttt{R32-01-QO-METHODS/report/figures/geometry.pdf}). Left: normalized contraction ball $v^{\mathsf T}M_Q^{-1}v\le o^2$ and simple-spectrum extremizers. Right: sharp signed shape envelope $\pm E(r)$ as a function of $r=j^2/t^3\in[0,1/6]$, reaching $\pm 1$ at $r=0$ and vanishing at repeated eigenvalues ($r=1/6$). Coordinates are deterministic analytic quantities, not sample probabilities.}\label{fig:r32_geometry}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.96\linewidth]{figures/r32_extremizer.pdf}
+\caption{Retained R32 analytic extremizer pair $(Q_*, O_*)$ attaining $\mathcal{C}=+1$ and its mirror pair attaining $\mathcal{C}=-1$ (from \texttt{R32-01-QO-METHODS/report/figures/extremizer.pdf}). Both STF tensors have unit Frobenius norm in a common Euclidean frame.}\label{fig:r32_extremizer}
+\end{figure}
+
+\subsection{Retained R32 local optical response and scope boundary}
+\label{subsec:r32_optical}
+
+To preserve the complete physical context of R32 without conflating optical shear with CMB temperature quadrupoles, we briefly summarize R32's local magnitude response in metric signature $(-+++)$ for a smooth timelike congruence $u^a$ with expansion $H>0$, acceleration $A$, and shear $\sigma$ \cite{KristianSachs1966,Heinesen2021}. Setting $d=-A/(cH)$, $S=\sigma/H$, $q(\hat n)=d\cdot\hat n + S:\hat n\hat n$ with $1+q(\hat n)>0$, and $\kappa = 5/\ln 10$, the same-congruence local magnitude field $f_\mu(\hat n) = -\kappa\ln[1+q(\hat n)]$ has rank-three STF coefficient $O_{\mu,abc}=\frac{35}{2}\langle f_\mu n_{\langle a}n_b n_{c\rangle}\rangle$ satisfying:
+
+\begin{proposition}[Retained from R32: Local logarithmic magnitude octupole]
+\label{prop:r32_optical}
+If $\sup_{\hat n}|q(\hat n)|\le\varepsilon<1$, then
+\begin{equation}
+O_\mu = \kappa L_S d + R_3, \qquad \|R_3\|_F \le E_3(\varepsilon) := \sqrt{\frac{35}{2}}\,\frac{\kappa\varepsilon^3}{3(1-\varepsilon)},
+\label{eq:r32_optical}
+\end{equation}
+and for $S=0$, $O_\mu = -\frac{\kappa}{3}\STF(d^{\otimes 3})+R_{3,d}$ with $\|R_{3,d}\|_F \le \sqrt{35/2}\,\kappa|d|^5/[5(1-|d|^2)]$. Consequently, for $S\ne 0$, the least-squares vector $\widehat d_S(O_\mu)=\kappa^{-1}M_S^{-1}(O_\mu:S)$ and kernel residual $O_{\mu,\perp}=N_S O_\mu$ obey $\|O_{\mu,\perp}\|_F\le E_3(\varepsilon)$ and $|\widehat d_S(O_\mu)-d|\le E_3(\varepsilon)/[\kappa s_{\min}(L_S)]$.
+\end{proposition}
+
+\begin{corollary}[Retained from R32: Asymptotic optical extremizers and full-field inverse]
+\label{cor:r32_optical}
+Let $Q_\mu = -\kappa S + R_2$ denote the rank-two STF magnitude quadrupole (with $\|R_2\|_F \le \sqrt{15/2}\,\kappa\varepsilon^2/[2(1-\varepsilon)]$). Setting $d=aw_*$, $S=aQ_*$ for $0<a<(3/2+1/\sqrt{2})^{-1}$ yields $\lim_{a\downarrow 0}\mathcal{C}(Q_\mu,O_\mu)=+1$ (and $-1$ under reflection). Independently, the complete ideal field $f_\mu(\hat n)+b$ determines $(d,S)$ nonperturbatively via $r(\hat n) = \exp[-(f_\mu(\hat n)+b)/\kappa]/\langle\exp[-(f_\mu+b)/\kappa]\rangle$, $d_i=3\langle r n_i\rangle$, and $S_{ij}=\frac{15}{2}\langle r(n_i n_j-\delta_{ij}/3)\rangle$.
+\end{corollary}
+
+Table~\ref{tab:r32_optical} and Fig.~\ref{fig:r32_optical} reproduce the retained synthetic local-response verification for $d=a(1,2,3)/\sqrt{14}$, $S=a\operatorname{diag}(0.6,-0.2,-0.4)$, $0.002\le a\le 0.25$ ($\varepsilon=1.6a$, two-grid quadrature agreement $1.20\times 10^{-14}$\,mag). Boosted-observer transformations \cite{Maartens2024} and finite-redshift propagation are separate physical steps. Crucially for the remainder of this manuscript, \textbf{a CMB temperature quadrupole $Q$ is not equal to physical optical shear $S=\sigma/H$}; applying the optical interpretation to CMB maps would require an explicit radiation transfer relation, frame specification, and uncertainty law not assumed here.
+
+\input{tables/r32_optical_table.tex}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.94\linewidth]{figures/r32_optical.pdf}
+\caption{Retained R32 synthetic local magnitude octupole response (from \texttt{R32-01-QO-METHODS/report/figures/optical.pdf}). The leading acceleration--shear coupling $\kappa L_S d$ scales quadratically in amplitude $a$, whereas the pure-dipole limit scales cubically; all 45 saved quadrature remainders lie strictly inside $E_3(1.6a)$.}\label{fig:r32_optical}
+\end{figure}
+
+%======================================================================
+\section{Common-Fibre Joint Realization and Cross-Product Scatter Decomposition}
+\label{sec:joint_fibre}
+%======================================================================
+
+We now present the first \textbf{new R175 methodological extension}: passing from a single carrier $O$ to an ensemble of $m$ octupoles $O_1,\dots,O_m\in\STF_3(\mathbb{R}^3)$ evaluated against a \emph{single shared} nonzero reference quadrupole $Q\in\STF_2(\mathbb{R}^3)$. Using a common $Q$ is essential because changing $Q$ changes the four-dimensional kernel $\ker C_Q$; rotating each map independently to its own eigenframe would destroy relative sky geometry.
+
+\begin{theorem}[New in R175: Common-fibre multi-carrier realization]
+\label{thm:joint_realize}
+Fix a nonzero $Q\in\STF_2(\mathbb{R}^3)$, $m$ contraction vectors $v_1,\dots,v_m\in\mathbb{R}^3$, and a symmetric matrix $S\in\mathbb{R}^{m\times m}$. Define the visible contraction Gram matrix
+\begin{equation}
+B_{ab} := v_a^{\mathsf T} M_Q^{-1} v_b, \qquad E := S - B.
+\label{eq:B_and_E}
+\end{equation}
+There exist tensors $O_1,\dots,O_m\in\STF_3(\mathbb{R}^3)$ satisfying $C_Q O_a = v_a$ and $O_a:O_b = S_{ab}$ for all $a,b\in\{1,\dots,m\}$ if and only if
+\begin{equation}
+E \succeq 0 \qquad \text{and} \qquad \rank E \le 4.
+\label{eq:joint_condition}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:r32_image}, any $O_a$ with $C_Q O_a = v_a$ decomposes uniquely as $O_a = l_a + k_a$ with $l_a = L_Q M_Q^{-1} v_a \in \operatorname{im} L_Q$ and $k_a \in \ker C_Q$. Orthogonality of $\operatorname{im} L_Q$ and $\ker C_Q$ gives
+\begin{equation}
+O_a:O_b = l_a:l_b + k_a:k_b = v_a^{\mathsf T} M_Q^{-1} v_b + k_a:k_b = B_{ab} + k_a:k_b,
+\label{eq:gram_orthog}
+\end{equation}
+so $E_{ab} = k_a:k_b$ is the Gram matrix of $m$ vectors in the four-dimensional Euclidean space $\ker C_Q$, establishing $E\succeq 0$ and $\rank E\le 4$. Conversely, if Eq.~\eqref{eq:joint_condition} holds, spectral factorization gives $E = K^{\mathsf T} K$ for some $K\in\mathbb{R}^{4\times m}$. Choosing any orthonormal basis $\{e_1,e_2,e_3,e_4\}$ of $\ker C_Q$, interpreting the $a$-th column of $K$ as coordinates of $k_a = \sum_{\alpha=1}^4 K_{\alpha a} e_\alpha$, and setting $O_a = l_a + k_a$ constructively realizes all prescribed contractions and inner products.
+\end{proof}
+
+\begin{remark}[Generic mechanism versus STF specialization and tautology warning]
+\label{rem:tautology}
+The underlying Gram factorization $E=K^{\mathsf T}K$ is established linear algebra \cite{LaurentVarvitsiotis2014}, here specialized to the four-dimensional kernel of $C_Q$. The orthogonal freedom $K\mapsto U K$ ($U\in O(4)$) acts on $\ker C_Q$ and is \emph{not} in general a physical spatial rotation in $SO(3)$. Moreover, when $v_a=C_Q O_a$ and $S_{ab}=O_a:O_b$ are computed from already-known full octupoles $O_a$, satisfaction of Eq.~\eqref{eq:joint_condition} is an algebraic tautology (up to floating-point roundoff), \textbf{never} empirical evidence of physical consistency. Condition~\eqref{eq:joint_condition} is nontrivial precisely when testing whether \emph{partial or reduced summaries} $(v_a, S_{ab})$ admit a joint octupole realization.
+\end{remark}
+
+\begin{corollary}[New in R175: Sharp pairwise inner-product and distance intervals]
+\label{cor:pair_range}
+For two carriers with fixed $v_a, v_b\in\mathbb{R}^3$ and norms $o_a, o_b$ obeying $r_a^2 := o_a^2 - v_a^{\mathsf T} M_Q^{-1} v_a \ge 0$ and $r_b^2 := o_b^2 - v_b^{\mathsf T} M_Q^{-1} v_b \ge 0$, the exact attained ranges of their inner product and squared distance are
+\begin{align}
+O_a:O_b &\in \bigl[v_a^{\mathsf T} M_Q^{-1} v_b - r_a r_b,\; v_a^{\mathsf T} M_Q^{-1} v_b + r_a r_b\bigr], \label{eq:pair_inner}\\
+\|O_a - O_b\|_F^2 &\in \bigl[(v_a-v_b)^{\mathsf T} M_Q^{-1} (v_a-v_b) + (r_a - r_b)^2,\; (v_a-v_b)^{\mathsf T} M_Q^{-1} (v_a-v_b) + (r_a + r_b)^2\bigr]. \label{eq:pair_dist}
+\end{align}
+Endpoints are attained by parallel and antiparallel kernel vectors; every intermediate value is attained continuously because $\dim\ker C_Q = 4\ge 2$.
+\end{corollary}
+
+\subsection{Two explicit counterexamples: pairwise feasibility does not imply joint realizability}
+\label{subsec:counterexamples}
+
+Theorem~\ref{thm:joint_realize} strictly strengthens individual ellipsoid bounds $r_a^2\ge 0$ and pairwise bounds~\eqref{eq:pair_inner}:
+\begin{enumerate}
+\item \emph{Pairwise-feasible negative-eigenvalue witness ($m=3$):} Set $v_1=v_2=v_3=0$, $S_{aa}=1$, and $S_{ab}=-3/4$ for $a\ne b$. Every pair satisfies $|S_{ab}|=3/4 \le r_a r_b = 1$, so all three pairwise bounds hold. Yet $E=S$ has eigenvalues $(-1/2,\, 7/4,\, 7/4)$, violating $E\succeq 0$; no three tensors in $\ker C_Q$ (or even in $\mathbb{R}^7$) realize these summaries.
+\item \emph{PSD rank-5 witness ($m=5$):} Set $v_1=\dots=v_5=0$ and $S=I_5$. Because $I_5\succeq 0$ has rank $5\le 7$, five orthonormal octupoles exist in the full space $\STF_3(\mathbb{R}^3)$, and every subset of at most four maps is realizable inside $\ker C_Q$. Nevertheless, the joint five-map common-fibre condition fails because $\rank E = \rank I_5 = 5 > 4$.
+\end{enumerate}
+
+\subsection{Weighted scatter decomposition and nonzero-chirality counterfamily}
+\label{subsec:scatter_decomp}
+
+For fixed nonnegative weights $w_1,\dots,w_m$ with $\sum_{a=1}^m w_a = 1$, let $\bar O = \sum_a w_a O_a$ and $\bar v = \sum_a w_a v_a$. Applying the orthogonal splitting $O_a - \bar O = P_Q(O_a-\bar O) + N_Q(O_a-\bar O)$ gives the exact Pythagorean scatter decomposition
+\begin{equation}
+S_{\rm tot} := \sum_{a=1}^m w_a \|O_a - \bar O\|_F^2 = S_{\rm vis} + S_{\rm hid},
+\label{eq:scatter_split}
+\end{equation}
+where
+\begin{equation}
+S_{\rm vis} = \sum_{a=1}^m w_a (v_a - \bar v)^{\mathsf T} M_Q^{-1} (v_a - \bar v),
+\qquad
+S_{\rm hid} = \sum_{a=1}^m w_a \|N_Q(O_a - \bar O)\|_F^2,
+\label{eq:svis_shid}
+\end{equation}
+and, when $S_{\rm tot}>0$, the hidden scatter fraction is $f_{\rm hid} := S_{\rm hid}/S_{\rm tot}\in[0,1]$. Equivalently, with $D_w := \operatorname{diag}(w) - ww^{\mathsf T}$, one has $S_{\rm tot}=\tr(D_w S)$, $S_{\rm vis}=\tr(D_w B)$, and $S_{\rm hid}=\tr(D_w E)$, requiring no Krylov chart or eigenframe reconstruction.
+
+\paragraph*{Nonzero-chirality counterfamily.} Agreement of contractions, octupole norms, \emph{and} nonzero chirality $\chi\ne 0$ can still conceal $100\%$ of between-product octupole scatter. Fix $Q=\operatorname{diag}(-1,0,1)$ and $v=(1/10,1/5,3/10)$, so $l = L_Q M_Q^{-1} v$ has $\|l\|_F^2 = 123/800$ and $\chi = \det[v,Qv,Q^2 v] = 3/250 = 0.012 \ne 0$. Choose five unit vectors $k_1,\dots,k_5\in\ker C_Q$ forming a regular 4-simplex ($k_a:k_b=-1/4$ for $a\ne b$, $\sum_a k_a = 0$), and define $O_a = l + k_a$. All five tensors have identical contraction $v$, identical nonzero chirality $\chi=3/250$, and identical norm $\|O_a\|_F = \sqrt{923/800}\approx 1.074128$. Under equal weights $w_a=1/5$, $S_{\rm vis}=0$ while $S_{\rm hid}=S_{\rm tot}=1$ ($f_{\rm hid}=1$).
+
+%======================================================================
+\section{Sharp Summary-Only Identification Bounds and One-Scalar Closure}
+\label{sec:summary_bounds}
+%======================================================================
+
+Suppose an analyst is given only the fixed reference quadrupole $Q\ne 0$, fixed nonnegative weights $w_a$ ($\sum_a w_a=1$), individual contractions $v_a=C_Q O_a$, and individual norms $o_a=\|O_a\|_F$, \emph{without} cross-product inner products $S_{ab}$ ($a\ne b$). Then $S_{\rm vis}$ in Eq.~\eqref{eq:svis_shid} is exactly known, while the kernel vectors $k_a\in\ker C_Q$ are constrained only by their prescribed lengths $r_a = \sqrt{o_a^2 - v_a^{\mathsf T} M_Q^{-1} v_a}\ge 0$.
+
+\begin{theorem}[New in R175: Sharp deterministic summary-only interval]
+\label{thm:summary_bounds}
+Suppose each individual summary is feasible, $r_a^2 := o_a^2 - v_a^{\mathsf T} M_Q^{-1} v_a \ge 0$ for all $a=1,\dots,m$. Define
+\begin{equation}
+\mu := \sum_{a=1}^m w_a r_a^2,
+\qquad
+s_{\max} := \sum_{a=1}^m w_a r_a,
+\qquad
+\ell_{\max} := \max_{1\le a\le m} (w_a r_a),
+\qquad
+s_{\min} := \max(2\ell_{\max} - s_{\max},\, 0).
+\label{eq:polygon_params}
+\end{equation}
+Over all tensors $O_1,\dots,O_m\in\STF_3(\mathbb{R}^3)$ matching $(v_a, o_a)$, the exact set of attainable hidden scatters is the closed interval
+\begin{equation}
+S_{\rm hid} \in \bigl[\mu - s_{\max}^2,\; \mu - s_{\min}^2\bigr],
+\label{eq:sharp_shid_interval}
+\end{equation}
+and the exact set of attainable total scatters is $S_{\rm tot}\in [S_{\rm vis}+\mu-s_{\max}^2,\, S_{\rm vis}+\mu-s_{\min}^2]$. Every point in Eq.~\eqref{eq:sharp_shid_interval} is constructively attained within a single two-dimensional plane inside $\ker C_Q$.
+\end{theorem}
+
+\begin{proof}
+Expanding $S_{\rm hid} = \sum_a w_a \|k_a - \bar k\|_F^2$ with $\bar k = \sum_a w_a k_a$ gives
+\begin{equation}
+S_{\rm hid} = \mu - \|\bar k\|_F^2.
+\label{eq:shid_resultant}
+\end{equation}
+The weighted kernel vectors $u_a = w_a k_a$ have fixed lengths $\ell_a = w_a r_a$. By the triangle and reverse triangle inequalities, $\|\bar k\|_F = \|\sum_a u_a\|_F \in [s_{\min}, s_{\max}]$. Conversely, by classical planar polygon reachability (inductively, adding a planar vector of length $\ell$ to resultant norms filling $[a,b]$ fills $\bigcup_{s\in[a,b]}[|s-\ell|, s+\ell] = [\max(a-\ell,\ell-b,0),\, b+\ell]$), every resultant length in $[s_{\min}, s_{\max}]$ is attained inside any two-dimensional subspace of the four-dimensional kernel $\ker C_Q$: the upper endpoint $\|\bar k\|_F=s_{\max}$ aligns all $u_a$ (giving the lower hidden scatter $\mu - s_{\max}^2 = \sum_a w_a(r_a - \bar r)^2 \ge 0$), while the lower endpoint $\|\bar k\|_F = s_{\min}$ places the dominant vector opposite all others when $2\ell_{\max}>s_{\max}$ or closes a polygon otherwise. Substituting into Eq.~\eqref{eq:shid_resultant} proves Eq.~\eqref{eq:sharp_shid_interval}. Zero weights or zero radii simply omit zero-length segments; if any $r_a^2<0$, the input summary is infeasible and is rejected rather than truncated.
+\end{proof}
+
+\begin{remark}[Deterministic identified set and prior art]
+\label{rem:identified_set}
+The polygon-resultant mechanism used in Theorem~\ref{thm:summary_bounds} is classical geometry, not a newly claimed general probability inequality. Crucially, Eq.~\eqref{eq:sharp_shid_interval} is a \textbf{deterministic identified set} (all values compatible with the reported summaries $(v_a,o_a)$), \emph{not} a frequentist confidence interval or Bayesian credible interval; assigning probabilities across it would require an explicit joint sampling law.
+\end{remark}
+
+\begin{corollary}[New in R175: Exact one-scalar closure of the identification width]
+\label{cor:one_scalar}
+The width of the summary-only interval~\eqref{eq:sharp_shid_interval} is $s_{\max}^2 - s_{\min}^2$. Supplying a single cross-carrier scalar—the weighted mean-carrier squared norm $g := \|\sum_{a=1}^m w_a O_a\|_F^2$—determines $h := \|\bar k\|_F^2 = w^{\mathsf T} E w = g - \bar v^{\mathsf T} M_Q^{-1}\bar v$ and collapses Eq.~\eqref{eq:sharp_shid_interval} to the exact point value
+\begin{equation}
+S_{\rm hid} = \mu - g + \bar v^{\mathsf T} M_Q^{-1}\bar v.
+\label{eq:one_scalar_closure}
+\end{equation}
+\end{corollary}
+
+A full $m\times m$ cross-Gram matrix $S$ is therefore sufficient but stronger than required for the aggregate scatter $S_{\rm hid}$: one quadratic mean-carrier norm $g$ closes the entire width (without adding an independent physical observation). Exact rational checks verified symbolically in R175 confirm all boundary regimes: $(w,r)=((1),(3))\Rightarrow[0,0]$; $((1/2,1/2),(1,2))\Rightarrow[1/4,9/4]$ (opposite vectors); $((1/3,1/3,1/3),(1,1,1))\Rightarrow[0,1]$ (equilateral triangle at $0,2\pi/3,4\pi/3$); $((1/2,1/3,1/6),(4,1,1))\Rightarrow[9/4,25/4]$ (dominant vector opposite the other two); and $((1/2,1/2,0),(0,2,7))\Rightarrow[1,1]$ (single nonzero weighted segment).
+
+%======================================================================
+\section{Reference Stability, Conditional Second Moments, and Repaired Numerical Implementation}
+\label{sec:stability}
+%======================================================================
+
+Comparing multiple octupoles relative to a common quadrupole raises two mathematical questions—how well-conditioned the lift $L_Q M_Q^{-1}$ is and how much $S_{\rm hid}$ can move when the reference $Q$ changes to $P$—alongside two practical questions concerning noise covariance and floating-point stability.
+
+\begin{proposition}[New in R175: Noncommuting mixed operator and sharp lift conditioning]
+\label{prop:mixed_and_kappa}
+For arbitrary real $P,Q\in\STF_2(\mathbb{R}^3)$ (not assumed to commute),
+\begin{equation}
+C_P L_Q = \frac{P:Q}{3}I + \frac{2}{3}QP - \frac{4}{15}PQ,
+\label{eq:mixed_op}
+\end{equation}
+with symmetric part $\frac{P:Q}{3}I + \frac{1}{5}(PQ+QP)$ and antisymmetric part $\frac{7}{15}(QP-PQ)$; transposing swaps $P$ and $Q$. For every nonzero $Q\in\STF_2(\mathbb{R}^3)$ with $t=\|Q\|_F^2$,
+\begin{equation}
+\frac{t}{3}I \preceq M_Q \preceq \frac{3t}{5}I,
+\qquad
+\kappa_2(M_Q) := \frac{\lambda_{\max}(M_Q)}{\lambda_{\min}(M_Q)} \le \frac{5}{3}.
+\label{eq:sharp_kappa}
+\end{equation}
+Both individual spectral bounds and $\kappa_2(M_Q)\le 5/3$ are sharp; equality in $\kappa_2(M_Q)=5/3$ holds if and only if the eigenvalues of $Q$ have ratio $(1,-1/5,-4/5)$ up to nonzero scale, sign, and permutation.
+\end{proposition}
+
+\begin{proof}
+Contracting the three symmetric terms $(w_i Q_{jk}+w_j Q_{ik}+w_k Q_{ij})/3$ in Eq.~\eqref{eq:LQ_def} against $P_{jk}$ yields $\frac{P:Q}{3}w_i + \frac{2}{3}Q_{ik}P_{kj}w_j = (\frac{P:Q}{3}I+\frac{2}{3}QP)w$. Contracting the trace-subtraction terms $-\frac{2}{15}[\delta_{ij}(Qw)_k+\delta_{ik}(Qw)_j+\delta_{jk}(Qw)_i]$ against $P_{jk}$ eliminates the third term by $\tr P=0$ and yields $-\frac{4}{15}P_{ij}(Qw)_j = -\frac{4}{15}(PQ)w$, proving Eq.~\eqref{eq:mixed_op} with matrix order preserved.
+
+For Eq.~\eqref{eq:sharp_kappa}, the eigenvalues of $M_Q$ are $m_i = t/3 + 2\lambda_i^2/5$. Because $\sum_i \lambda_i = 0$ and $\sum_i \lambda_i^2 = t$, every eigenvalue obeys $\lambda_i^2\le 2t/3$, giving $t/3 \le m_i \le 3t/5$. Up to scale, sign, and permutation, write the eigenvalues of $Q$ as $a,-ax,-a(1-x)$ with $a>0$ and $x\in[0,1/2]$. Then $\max_i \lambda_i^2 = a^2$, $\min_i \lambda_i^2 = a^2 x^2$, and $t=2a^2(1-x+x^2)$, whence
+\begin{equation}
+\kappa_2(M_Q) = \frac{16 - 10x + 10x^2}{10 - 10x + 16x^2},
+\qquad
+\frac{5}{3} - \kappa_2(M_Q) = \frac{(5x-1)^2}{3(8x^2 - 5x + 5)} \ge 0,
+\label{eq:kappa_slack}
+\end{equation}
+with equality uniquely at $x=1/5$, i.e., ratio $(1,-1/5,-4/5)$.
+\end{proof}
+
+Notice that $\kappa_2(M_Q)\le 5/3$ guarantees uniform spectral conditioning even at repeated eigenvalues ($x=1/2$, $\kappa_2=3/2$) where chirality $\chi$ vanishes identically; however, it is a relative condition number, and the absolute pseudoinverse norm $\|C_Q^+\|_2 \le \sqrt{3}/\|Q\|_F$ still diverges as $\|Q\|_F\to 0$.
+
+\begin{proposition}[New in R175: Exact reference-subspace distance and sharp scatter stability]
+\label{prop:ref_stability}
+For nonzero $P,Q\in\STF_2(\mathbb{R}^3)$, let $H_Q = L_Q M_Q^{-1/2}$ (whose three columns are orthonormal in $\STF_3$) and $Z_{PQ} = H_P^{\mathsf T} H_Q = M_P^{-1/2}(C_P L_Q)M_Q^{-1/2}$. The projector distance obeys
+\begin{equation}
+d_{PQ} := \|P_P - P_Q\|_2 = \sqrt{1 - \sigma_{\min}(Z_{PQ})^2} = \|H_P - H_Q(H_Q^{\mathsf T} H_P)\|_2 \le \min\Bigl\{1,\, \frac{3}{\sqrt{5}}\delta\Bigr\},
+\label{eq:dPQ}
+\end{equation}
+where $\delta = \min_{s=\pm 1}\|\hat P - s\hat Q\|_F$ for $\hat P = P/\|P\|_F$, $\hat Q = Q/\|Q\|_F$. For any weighted octupole scatter matrix $T_O = \sum_a w_a(O_a-\bar O)\otimes(O_a-\bar O)\succeq 0$ with $S_{\rm tot}=\tr T_O$,
+\begin{equation}
+|S_{\rm hid}(P) - S_{\rm hid}(Q)| \le d_{PQ}\, S_{\rm tot},
+\qquad
+|f_{\rm hid}(P) - f_{\rm hid}(Q)| \le d_{PQ}\quad (S_{\rm tot}>0).
+\label{eq:fhid_lipschitz}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The singular values of $Z_{PQ}=H_P^{\mathsf T} H_Q$ are the cosines of the three principal angles between $\operatorname{im}L_P$ and $\operatorname{im}L_Q$, giving the first two equalities in Eq.~\eqref{eq:dPQ}; the orthonormal-frame expression $\|H_P - H_Q(H_Q^{\mathsf T} H_P)\|_2$ avoids catastrophic cancellation when $\sigma_{\min}(Z_{PQ})\approx 1$. By scale/sign invariance of $P_Q$ and the equal-rank projector identity $\|P_A-P_B\|_2 = \|(I-P_B)P_A\|_2 \le \|C_A-C_B\|_2/\sigma_{\min}(C_A)$ applied to unit-norm $\hat P,\pm\hat Q$, Proposition~\ref{prop:mixed_and_kappa} supplies $\sigma_{\min}(C_{\hat P})\ge 1/\sqrt{3}$ and $\|C_{\hat P-s\hat Q}\|_2 \le \sqrt{3/5}\,\|\hat P - s\hat Q\|_F$, giving $d_{PQ}\le (3/\sqrt{5})\delta$. Finally, $S_{\rm hid}(P)-S_{\rm hid}(Q)=\tr[(P_Q-P_P)T_O]$, and since $T_O\succeq 0$, $|\tr[(P_Q-P_P)T_O]|\le \|P_Q-P_P\|_2\tr T_O = d_{PQ} S_{\rm tot}$. Unit sharpness holds by taking $T_O = u\otimes u$ along a top singular vector of $P_Q-P_P$.
+\end{proof}
+
+\subsection{Three-probe representation completeness, conditional noise bias, and orientation benchmarks}
+\label{subsec:probes_noise_haar}
+
+\paragraph*{Three-probe algebraic completeness (representation only).} Stacking contractions $O\mapsto(C_{Q_1}O,\dots,C_{Q_m}O)$ has rank at most $6$ for $m=2$, so two probes cannot determine a general seven-component octupole. Three probes suffice generically: for $Q_1=\operatorname{diag}(1,-1,0)$, $Q_2=\operatorname{diag}(1,1,-2)$, and $Q_3=e_1\otimes e_2 + e_2\otimes e_1$, vanishing $C_{Q_1}O=C_{Q_2}O=0$ forces $O_{ixx}=O_{iyy}=O_{izz}=0$ for all $i$, leaving only $O_{123}$, while $(C_{Q_3}O)_3 = 2O_{123}=0$ forces $O=0$. Thus the 1/2/3-probe operator ranks are $3/6/7$ (verified in \texttt{CHECK\_RESULTS.json}). This is strictly \emph{representation completeness}; contracting one already-measured octupole with three arbitrary quadrupoles creates no new observational information without independent instrument response operators and a joint likelihood.
+
+\paragraph*{Conditional second-moment bias and correlated errors.} For a \emph{fixed deterministic} $Q$ and noisy seven-coordinate octupole vectors $y_a = \mu_a + \epsilon_a$ ($\mathbb{E}[\epsilon_a]=0$, $\mathbb{E}[\epsilon_a\epsilon_b^{\mathsf T}]=\Sigma_{ab}$), no Gaussian assumption is needed for
+\begin{equation}
+\mathbb{E}[S_{\rm hid}(y)] = S_{\rm hid}(\mu) + \tr\bigl[(D_w \otimes N_Q)\Sigma\bigr].
+\label{eq:noise_bias}
+\end{equation}
+Dropping cross-product covariance blocks $\Sigma_{ab}$ ($a\ne b$) is concretely invalid on common-sky products: for two products with marginal covariance $\sigma^2 I_7$, identical errors ($\epsilon_1=\epsilon_2$) yield exact contrast noise $0$, whereas anti-correlated errors ($\epsilon_2=-\epsilon_1$) yield $4\sigma^2$ (twice the naive independent value $2\sigma^2$). Moreover, when $Q$ itself is estimated from the same noisy data, $N_Q$ becomes random and correlated with $y_a$, invalidating fixed-projector linear debiasing and requiring matched end-to-end paired simulations.
+
+\paragraph*{Rank reference versus fixed-data Haar rotation benchmark.} For a single random difference vector $z\in\mathbb{R}^7$ with spherically symmetric direction independent of fixed $Q$, $\|N_Q z\|^2/\|z\|^2 \sim \operatorname{Beta}(2,3/2)$ with mean $4/7$. Separately, for \emph{fixed real data} and a Haar-random $SO(3)$ rotation of only the quadrupole reference, $P_{RQR^{\mathsf T}} = D_3(R) P_Q D_3(R)^{\mathsf T}$, Schur's lemma on the irreducible seven-dimensional representation $\STF_3(\mathbb{R}^3)$ implies $\mathbb{E}_R[P_{RQR^{\mathsf T}}]=\frac{3}{7}I_{\STF_3}$ and hence $\mathbb{E}_R[f_{\rm hid}(RQR^{\mathsf T})]=4/7$ exactly. Crucially, the rotated-reference distribution is \textbf{not} universally $\operatorname{Beta}(2,3/2)$: a three-dimensional $SO(3)$ orbit is not a Haar-random 3-plane in $\mathbb{R}^7$, and when $T_O\propto I_{\STF_3}$ the rotated hidden fraction is identically $4/7$ with zero variance. Thus Haar rotation serves solely as a fixed-scatter orientation benchmark, never as a cosmological $p$-value.
+
+\subsection{Repaired numerical implementation and authoritative WMAP mask verification}
+\label{subsec:numerical_repairs}
+
+Independent review of the R175 implementation identified and closed two floating-point defects in \texttt{scripts/r175/summary\_bounds.py}:
+\begin{enumerate}
+\item \emph{Per-row feasibility tolerances:} Replacing a global feasibility scale with per-row tolerance $\tau_a = 10^{-11}\max(o_a^2,\, v_a^{\mathsf T}M_Q^{-1}v_a,\, \mathrm{tiny})$ prevents an unrelated large-norm row from masking an impossible small- or zero-norm row. Regression witness: $Q=\operatorname{diag}(1,-1,0)$, $v=[(0,0,0),(1,0,0)]$, $o=[10^6,0]$ must raise \texttt{ValueError}.
+\item \emph{Row-anchored centering before metric/radius squaring:} Evaluating $S_{\rm vis}$ and the lower hidden endpoint $\sum_a w_a (r_a-\bar r)^2$ by subtracting large second moments ($\sum_a w_a r_a^2 - (\sum_a w_a r_a)^2$) suffers catastrophic cancellation when small dispersion sits atop a large common baseline. Anchoring relative to row~0 before subtracting the weighted mean ($dv_a = (v_a-v_0)/\text{scale}$, $cv_a = dv_a - \sum_b w_b dv_b$, and similarly $dr_a = r_a - r_0$, $cr_a = dr_a - \sum_b w_b dr_b$) recovers full precision. Regression witnesses: (i) $v=[(10^8,0,0),(10^8+1,0,0)]$, $o=[3\times 10^8,3\times 10^8]$ yields exact $S_{\rm vis}=15/64=0.234375$ to machine accuracy; (ii) $v=0$, $r=[10^8,10^8+1]$ yields exact lower $S_{\rm hid}=1/4=0.25$.
+\end{enumerate}
+In addition, NASA LAMBDA documents \texttt{N\_OBS} as the authoritative mask column of the WMAP9 KQ75 analysis mask (\texttt{wmap\_temperature\_kq75\_analysis\_mask\_r9\_9yr\_v5.fits}). Direct verification in \texttt{WMAP\_MASK\_FIELD\_EQUIVALENCE.json} proved that \texttt{N\_OBS} and the earlier-cached \texttt{TEMPERATURE} column are byte-identical across all $3{,}145{,}728$ pixels ($0$ differing pixels, identical SHA-256 \texttt{7d485e1b...}, admitted fraction $0.688085$), and the final loader reads \texttt{N\_OBS}. All symbolic, numeric, and API witnesses are consolidated in Panel~B of Table~\ref{tab:verification_biposh}.
+
+%======================================================================
+\section{Conventional BipoSH / Clebsch--Gordan and Pointwise $L=5$ Information Baseline}
+\label{sec:biposh}
+%======================================================================
+
+The contraction $C_Q O = O:Q$ is \textbf{not} a newly discovered CMB multipole coupling. Under $SO(3)$, the real irreducible representations satisfy $V_2\otimes V_3 \cong V_1\oplus V_2\oplus V_3\oplus V_4\oplus V_5$, each with multiplicity one. In standard CMB isotropy analyses, Planck~2013~XXIII \cite{Planck2013XXIII} (Sec.~5.7, Eq.~(34)) defines the complete BipoSH representation of harmonic covariance as
+\begin{equation}
+A^{LM}_{\ell_1\ell_2} = \sum_{m_1 m_2} \langle a_{\ell_1 m_1} a_{\ell_2 m_2}\rangle \langle \ell_1 m_1, \ell_2 m_2 \mid LM\rangle,
+\label{eq:planck_biposh}
+\end{equation}
+and separately defines weak-modulation models and weighted modulation estimators in Eqs.~(35)--(38). Three distinct mathematical objects must never be conflated: (i) the deterministic single-realization quadratic harmonic product, (ii) its ensemble expectation $A^{LM}_{\ell_1\ell_2}$ in Eq.~\eqref{eq:planck_biposh}, and (iii) a calibrated modulation estimator. Furthermore, pointwise sky multiplication $f_2(\hat n)f_3(\hat n)$ retains only odd-parity channels $L\in\{1,3,5\}$ (by parity $(-1)^{2+3}=-1$), whereas bilocal BipoSH covariance $A^{LM}_{23}$ additionally retains even-parity channels $L\in\{2,4\}$.
+
+The following normalization and injectivity results are internal R175 derivations (verified by Gauss--Legendre quadrature and reported in \texttt{BIPOSH\_AND\_OPERATOR\_ADDENDUM.md}); they are \emph{not} attributed as theorems stated in Ref.~\cite{Planck2013XXIII}.
+
+\begin{proposition}[New in R175: Exact $(2,3;L=1)$ normalization and pointwise $L=5$ injectivity baseline]
+\label{prop:biposh_L5}
+Let $f_2(\hat n) = Q:\hat n\hat n$ and $f_3(\hat n) = O:\hat n\hat n\hat n$ on $S^2$, with $\mathcal{P}_L$ denoting $L^2(S^2)$ orthogonal projection onto degree-$L$ spherical harmonics.
+\begin{enumerate}
+\item The dipole ($L=1$) channel of the pointwise product obeys
+\begin{equation}
+\mathcal{P}_1[f_2 f_3](\hat n) = \frac{6}{35}(O:Q)\cdot \hat n.
+\label{eq:six_thirtyfifths}
+\end{equation}
+(In standard Condon--Shortley complex spherical harmonics, $[T_2 T_3]_{1M} = \sqrt{3/(4\pi)}\,\hat A^{1M}_{23}$ for the single-realization coupled coefficient.)
+\item In any principal eigenframe of $Q\ne 0$, the nonzero octupole polynomial $o(x,y,z)=xyz$ satisfies $O:Q=0$ and $\Delta[(Q:xx)\,xyz] = 6(\lambda_1+\lambda_2+\lambda_3)xyz = 0$, so $f_2 f_3$ is purely harmonic of degree $L=5$. Consequently, $o=xyz$ lies in $\ker(\mathcal{P}_1\oplus\mathcal{P}_3)$, and the lower odd channels $L=1$ and $L=3$ combined have rank at most $6$.
+\item For every fixed nonzero $Q\in\STF_2(\mathbb{R}^3)$, the linear map $O\mapsto \mathcal{P}_5[f_2 f_3]$ (the pointwise $L=5$ Cartan channel alone) is algebraically injective on $\STF_3(\mathbb{R}^3)$ ($\rank = 7$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), the dipole vector of $f_2 f_3$ is $3\langle \hat n\, (Q:\hat n\hat n)(O:\hat n\hat n\hat n)\rangle$. The isotropic sixth moment $\langle n_i n_a n_b n_c n_d n_e\rangle$ equals $\frac{1}{105}$ times the sum over all $15$ pairings of six indices. Trace freedom of $Q$ and $O$ annihilates every internal contraction within $Q$ or within $O$, leaving exactly $3\times 2 = 6$ pairings connecting $n_i$ to one index of $O$ and the two indices of $Q$ to the remaining two indices of $O$; hence the coefficient is $3\times 6/105 = 6/35$ (checked independently on Legendre polynomials $P_2 P_3 = \frac{9}{35}P_1 + \frac{4}{15}P_3 + \frac{10}{21}P_5$ where $O:Q = \frac{3}{2}e_z$).
+
+For (2), with $Q=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$, direct differentiation gives $\Delta[(\lambda_1 x^2+\lambda_2 y^2+\lambda_3 z^2)xyz] = 6(\lambda_1+\lambda_2+\lambda_3)xyz = 0$ by $\tr Q = 0$, so $q(x)o(x)$ is already harmonic of degree $5$ with vanishing $L=1$ and $L=3$ projections.
+
+For (3), write $q(x)=Q:xx$ and $o(x)=O:xxx$ in $\mathbb{R}[x,y,z]$. The Fischer decomposition writes $q o = H_5 + r^2 H_3 + r^4 H_1$ with $r^2 = x^2+y^2+z^2$ and $H_L$ harmonic of degree $L$. If $\mathcal{P}_5[f_2 f_3]=0$, then $H_5\equiv 0$ and $r^2$ divides $q o$ in the unique factorization domain $\mathbb{R}[x,y,z]$. Because $r^2 = x^2+y^2+z^2$ is irreducible (hence prime) in $\mathbb{R}[x,y,z]$, $r^2$ must divide either $q$ or $o$. Yet by uniqueness of Fischer decomposition, no nonzero homogeneous harmonic polynomial is divisible by $r^2$. Since $q\ne 0$, this forces $o\equiv 0$ and hence $O=0$.
+\end{proof}
+
+Panel~A of Table~\ref{tab:verification_biposh} evaluates the pointwise odd-$L$ operators (\texttt{scripts/\allowbreak r175/\allowbreak coupled\_\allowbreak channels.py}) at all five observed primary quadrupoles (\texttt{n64\_L5\_intersection}). In every map, the ranks are $(\rank L_1, \rank L_3, \rank L_5) = (3,6,7)$ with $\rank(L_1\oplus L_3)=6$; the $L=5$ Cartan channel is well-conditioned ($\kappa_2(L_5)\in[1.7677, 1.8118]$) and reconstructs the full seven-component octupole with relative error $\le 3.16\times 10^{-15}$. This confirms that retaining only $L=1$ ($O:Q$) is a deliberate information compression rather than an optimal information-preserving representation: full $a_{\ell m}$ coefficients and full/top-channel coupled representations remain strictly stronger information baselines. Note also that algebraic injectivity does not by itself establish noisy inverse optimality.
+
+\input{tables/verification_and_biposh_table.tex}
+
+%======================================================================
+\section{Five-Product Planck/WMAP Cross-Analysis and Operator Controls}
+\label{sec:empirical}
+%======================================================================
+
+To demonstrate the common-fibre decomposition, deterministic summary-only bounds, and operator/reference perturbation controls on real released maps—without claiming a cosmological anomaly or constructing an unsupported joint likelihood—we analyze the five local temperature reconstructions frozen in R175: Planck~PR3 SMICA, Commander, NILC, and SEVEM together with WMAP9~ILC. All five maps were placed in Galactic coordinates, NESTED HEALPix ordering, and physical temperature units $\mu\mathrm{K}$, block-averaged onto coarse grids ($N_{\rm side}=64$ or $128$) under strict all-fine-pixels mask admission, and fitted simultaneously with unweighted ordinary least squares over real spherical harmonics up to $L_{\max}\in\{5,8,12\}$, with \emph{no pre-mask bandlimiting} and no beam deconvolution. All tables and figures below are generated strictly from the frozen R175 JSON/CSV/NPZ outputs without rereading the raw FITS maps.
+
+\subsection{Primary five-product decomposition, mission weighting, and summary-only collapse}
+\label{subsec:primary_five}
+
+The pre-registered primary configuration \texttt{n64\_L5\_intersection} uses $N_{\rm side}=64$, $L_{\max}=5$, and the strict intersection of the Planck common mask, WMAP9 KQ75 (\texttt{N\_OBS}), and common finite pixels ($27{,}117/49{,}152$ pixels, $f_{\rm sky}=0.551697$, design matrix condition number $4.2525$, QR-vs-normal-equation residual $\le 8.53\times 10^{-14}\,\mu\mathrm{K}$, noiseless bandlimited injection error $\le 2.58\times 10^{-14}$). Table~\ref{tab:primary_five_product}, Table~\ref{tab:ten_pairs}, and Fig.~\ref{fig:joint_information} summarize the primary descriptive results:
+\begin{itemize}
+\item \emph{Primary SMICA-anchor equal-5 scatter:} $S_{\rm tot}=4.307078\,\mu\mathrm{K}^2$ splits cleanly into $S_{\rm vis}=3.143380\,\mu\mathrm{K}^2$ and $S_{\rm hid}=1.163698\,\mu\mathrm{K}^2$, giving hidden fraction $f_{\rm hid}=0.270183$. Across all five common-$Q$ reference choices, $f_{\rm hid}$ spans $0.247927$ (Commander) to $0.297036$ (SEVEM), and every shift from SMICA satisfies Proposition~\ref{prop:ref_stability}'s exact bound $|f_{\rm hid}(Q_a)-f_{\rm hid}(Q_{\rm SMICA})|\le d(Q_a, Q_{\rm SMICA})$ (Table~\ref{tab:primary_five_product}). Normalizing each octupole to unit norm gives dimensionless shape hidden fraction $0.275555$, and analytic low-$\ell$ beam rescaling shifts SMICA $f_{\rm hid}$ only to $0.270900$.
+\item \emph{Sharp summary-only interval collapse:} Given only individual contractions $v_a$ and norms $o_a$ (without cross-Gram information), Theorem~\ref{thm:summary_bounds} yields the exact deterministic identified interval $S_{\rm hid}\in[0.106656,\, 273.290718]\,\mu\mathrm{K}^2$, corresponding to $S_{\rm tot}\in[3.250036,\, 276.434098]\,\mu\mathrm{K}^2$ and $f_{\rm hid}\in[0.032817,\, 0.988629]$ (maximum/actual total scatter ratio $64.181\times$). Supplying the single mean-carrier norm $g$ of Corollary~\ref{cor:one_scalar} collapses this entire width to the observed point $f_{\rm hid}=0.270183$ (Fig.~\ref{fig:joint_information}B).
+\item \emph{One observed sky, mission-structured ANOVA:} An exact descriptive ANOVA partitioning the four Planck PR3 maps against WMAP9 shows that $83.8106\%$ of $S_{\rm tot}$ ($3.609789$ of $4.307078\,\mu\mathrm{K}^2$) and $78.3425\%$ of $S_{\rm hid}$ arise from the single Planck4-centroid versus WMAP9 contrast (Fig.~\ref{fig:joint_information}A). Restricting to the four Planck maps alone gives smaller total scatter $S_{\rm tot}=0.871611\,\mu\mathrm{K}^2$ with a higher hidden fraction $f_{\rm hid}=0.361440$; equal-mission weights $w=(1/8,1/8,1/8,1/8,1/2)$ give $S_{\rm tot}=6.076101\,\mu\mathrm{K}^2$ and $f_{\rm hid}=0.260365$. Pairwise contrasts (Table~\ref{tab:ten_pairs}) show that tightly aligned within-Planck pairs—such as SMICA--NILC ($\cos(O_a,O_b)=0.999837$, power-tensor axis angle $0.585^\circ$) and Commander--SEVEM ($0.999779$, $0.450^\circ$)—concentrate $78.28\%$ and $68.36\%$ of their residual octupole disagreement inside $\ker C_Q$, whereas the larger mission-crossing WMAP9 pairs ($16.55$--$28.98\,\mu\mathrm{K}^2$) have $f_{\rm hid}\in[0.1399,0.4007]$. These are five reconstructions of \emph{one} sky, never five independent cosmological samples.
+\end{itemize}
+
+\input{tables/primary_five_product_table.tex}
+
+\input{tables/ten_pairs_table.tex}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.96\linewidth]{figures/joint_information.pdf}
+\caption{Programmatically rendered R175 primary five-product information figure (via \texttt{scripts/r175/render\_report.py} from frozen JSON). Panel~A: descriptive within-Planck versus between-mission ANOVA decomposition of visible and hidden squared scatter on \texttt{n64\_L5\_intersection}. Panel~B: deterministic summary-only identified hidden-fraction interval $[0.0328, 0.9886]$ versus the exact observed point $0.2702$ closed by cross-carrier information $g$.}\label{fig:joint_information}
+\end{figure}
+
+\subsection{Failed cutoff robustness, crossed $Q/O$ matrix, and matched-footprint controls}
+\label{subsec:operator_controls}
+
+A central methodological finding of R175 is that \textbf{naive cutoff robustness fails strongly} under unweighted cut-sky harmonic regression, and must be reported prominently rather than suppressed by post-hoc selection of a favorable $L_{\max}$. On native \texttt{N64} intersection ($f_{\rm sky}=0.551697$), increasing the simultaneous fit cutoff from $L_{\max}=5$ to $8$ and $12$ drives SMICA-anchor $f_{\rm hid}$ from $0.270183$ to $0.642708$ and down to $0.051745$ (while $S_{\rm tot}$ grows from $4.307$ to $60.455\,\mu\mathrm{K}^2$). Two targeted controls dissect this behavior (Table~\ref{tab:operator_footprint} and Fig.~\ref{fig:operator_controls}):
+\begin{enumerate}
+\item \emph{$3\times 3$ crossed $Q$-reference $\times$ $O$-ensemble matrix:} Varying the SMICA reference quadrupole fit cutoff $L_Q\in\{5,8,12\}$ independently of the five-product octupole fit cutoff $L_O\in\{5,8,12\}$ (Table~\ref{tab:operator_footprint}, Panel~A; Fig.~\ref{fig:operator_controls}B) demonstrates that the dominant swing tracks the reference quadrupole row: holding $L_O=5$ fixed while changing $L_Q=5\to 8$ shifts $f_{\rm hid}$ from $0.270183$ to $0.519099$. The exact SMICA $Q$-projector distances $d(L_5,L_8)=0.996986$, $d(L_5,L_{12})=0.871884$, and $d(L_8,L_{12})=0.636216$ show nearly orthogonal rotation of the fitted cut-sky quadrupole subspace as unregularized higher multipoles enter the $45\%$ masked gap, explaining the large changes permitted by Eq.~\eqref{eq:fhid_lipschitz}.
+\item \emph{Matched-footprint $N_{\rm side}=128$ control versus native $N_{\rm side}=128$:} Because strict all-fine-pixels admission admits a larger fraction of boundary pixels at $N_{\rm side}=128$ ($f_{\rm sky}=0.626129$, $123{,}102$ pixels) than at $N_{\rm side}=64$ ($f_{\rm sky}=0.551697$, $27{,}117$ pixels), naive comparison of native $N_{\rm side}=64$ and $N_{\rm side}=128$ confounds grid resolution with mask support. Evaluating $N_{\rm side}=128$ on the \emph{fixed} $N_{\rm side}=64$ footprint ($108{,}468$ pixels, $f_{\rm sky}=0.551697$) reproduces native $N_{\rm side}=64$ closely across all three cutoffs: $f_{\rm hid}=0.273040,\,0.637653,\,0.050885$ versus $0.270183,\,0.642708,\,0.051745$ (Table~\ref{tab:operator_footprint}, Panel~B; Fig.~\ref{fig:operator_controls}A). By contrast, native $N_{\rm side}=128$ at $L_{\max}=12$ jumps to $f_{\rm hid}=0.363832$. At $L_{\max}=12$, this path-specific control isolates a tiny pure grid-refinement shift $\Delta_{\rm grid}=-0.000860$ from a large strict-mask support shift $\Delta_{\rm supp}=+0.312947$.
+\item \emph{Complementary full-sky controls:} On the full sky ($f_{\rm sky}=1$), relative carrier norm changes from $N_{\rm side}=64$ to $128$ are $\le 5.44\times 10^{-4}$ for $Q$ and $\le 4.20\times 10^{-4}$ for $O$, and $f_{\rm hid}$ is stable across cutoffs ($N_{\rm side}=64$ $L=5$: $0.424592$; $N_{\rm side}=128$ $L=5$: $0.424819$, $L=8$: $0.424818$). Full-sky fits are retained strictly as a source-defined complement because unmasked Galactic-plane residuals enter directly; they neither replace the masked primary nor supply a foreground-free sky estimate.
+\end{enumerate}
+
+\input{tables/operator_and_footprint_table.tex}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.96\linewidth]{figures/operator_controls.pdf}
+\caption{Programmatically rendered R175 operator-control figure (via \texttt{scripts/r175/render\_report.py} from frozen JSON). Panel~A: separating pixel-grid refinement ($N_{\rm side}=64\to 128$ at fixed $55.17\%$ footprint) from strict-mask support expansion ($55.17\%\to 62.61\%$ at $N_{\rm side}=128$). Panel~B: $3\times 3$ crossed \texttt{N64} matrix varying the SMICA quadrupole cutoff $L_Q$ independently of the octupole ensemble cutoff $L_O$.}\label{fig:operator_controls}
+\end{figure}
+
+\subsection{Separate historical 300-pair FFP10 diagnostic and Haar orientation benchmark}
+\label{subsec:ffp_haar}
+
+Table~\ref{tab:ffp_haar} reports two auxiliary benchmarks whose scopes are strictly separated from the primary five-product estimator:
+\begin{enumerate}
+\item \emph{Historical 300-pair Planck PR3 SMICA FFP10 diagnostic (\texttt{PAIRED\_RESPONSE.json}):} Across 300 same-ID clean versus noisy SMICA simulations processed by an \emph{older} historical operator (full-sky $L\le 5$ bandlimit applied \emph{before} an $N_{\rm side}=16$ masked fit), the mean octupole perturbation is $\|\delta O\|_F = 0.759059\,\mu\mathrm{K}$, and the mean hidden fraction of $\delta O$ is $0.606582$ (fixed observed $Q$), $0.571036$ (realization clean $Q$), and $0.570764$ (realization noisy $Q$). Replacing clean $Q$ by noisy $Q$ shifts $f_{\rm hid}$ by mean $-0.000272$ with central finite-pool $95\%$ range $[-0.0089923, +0.0105205]$ and mean projector shift $d(Q_{\rm noisy}, Q_{\rm clean})=0.013072$. Because pre-mask bandlimiting fundamentally changes mode coupling relative to the direct coarse-pixel estimator in Sec.~\ref{subsec:primary_five}, \textbf{this FFP300 distribution is non-transportable and is never used to calibrate the five-product statistic or construct a cross-mission likelihood}.
+\item \emph{Fixed-scatter $SO(3)$ Haar rotation benchmark:} Rotating the primary SMICA quadrupole reference through $2{,}048$ Haar-random $SO(3)$ orientations while holding the five observed octupoles fixed gives sample mean $0.577051 \pm 0.004590$, matching the exact Schur expectation $4/7\approx 0.571429$ (fraction of random orientations $\ge f_{\rm obs}$ is $0.899902$). As proved in Sec.~\ref{subsec:probes_noise_haar}, this quantifies only the orientation of the fixed scatter matrix $T_O$ relative to $Q$'s subspace—not a cosmological significance test or universal $\operatorname{Beta}(2,3/2)$ $p$-value.
+\end{enumerate}
+
+\input{tables/ffp_and_haar_table.tex}
+
+%======================================================================
+\section{Scope, Limitations, \texorpdfstring{\texttt{BLOCKED\_INPUT}}{BLOCKED\_INPUT} Physical Gates, and Reproducibility}
+\label{sec:scope_limits}
+%======================================================================
+
+This combined R32--R175 manuscript establishes a self-contained deterministic and estimator-conditional mathematical framework for quadrupole--octupole contraction geometry, multi-carrier common-fibre realization, sharp summary-only bounds, reference/operator stability, and BipoSH/$L=5$ baseline comparisons. Equally important are the explicit scientific boundaries enforced throughout:
+\begin{enumerate}
+\item \emph{No cosmological detection or anomaly claim (\texttt{not\_established}):} Neither the observed primary fraction $f_{\rm hid}=0.2702$ nor its contrast against the Haar mean $4/7$ constitutes a cosmological anisotropy, parity-violation, or primordial chirality detection. The observed fraction varies strongly with harmonic truncation $L_{\max}$ and mask support, and the five released maps represent different reductions of a single sky rather than independent realizations.
+\item \emph{External literature priority (\texttt{unresolved}):} Generic Gram/PSD completion, polygon reachability, tensor covariants, and BipoSH/CG couplings are established prior art \cite{LaurentVarvitsiotis2014,Hailperin1965,Desmorat2022,Planck2013XXIII}. Targeted literature audits in R175 did not find the exact STF-specific synthesis (R32 contraction ellipsoid and sharp $4\sqrt{2}/135$ bound combined with common-fibre realization, summary-only closure, and noncommuting $C_P L_Q$ stability), nor full-text access to Ref.~\cite{Gandhi2026}; external priority therefore remains honestly labeled \texttt{unresolved}.
+\item \emph{Single remaining physical gate (\texttt{BLOCKED\_INPUT}):} As recorded in \texttt{R175/\allowbreak DECISION\_\allowbreak AND\_\allowbreak BLOCKERS.json}, physical attribution of cross-product hidden scatter among instrument noise, foreground residuals, and relative calibration—as well as any calibrated joint Planck--WMAP likelihood or cosmological significance test—is strictly \texttt{BLOCKED\_INPUT}, requiring \emph{matched joint end-to-end noise, foreground, and calibration propagation processed through the exact same masked operator} (analogous in propagation discipline to Refs.~\cite{Colombo2023,Watts2023}). We neither fabricate that joint covariance nor substitute the non-transportable historical FFP300 operator.
+\item \emph{Deterministic reproducibility:} Every numerical entry, figure, and preservation receipt in this manuscript is regenerated programmatically without reading raw FITS maps via \texttt{scripts/r176/build\_synthesis\_manuscript.py} from the frozen SHA-256-verified R32 (\texttt{e7bf9e5b...}) and R175 (\texttt{MANIFEST.json}, 60 files) artifacts, reusing \texttt{scripts/r175/render\_report.py} for Figs.~\ref{fig:joint_information}--\ref{fig:operator_controls} and verified by the automated test suite \texttt{tests/r176/test\_r176\_methods\_synthesis.py} alongside the 19-test R175 regression suite \texttt{tests/r175}.
+\end{enumerate}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

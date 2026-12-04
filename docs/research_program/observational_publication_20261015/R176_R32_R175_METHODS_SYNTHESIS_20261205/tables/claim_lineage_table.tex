@@ -1,0 +1,22 @@
+\begin{table}[htb]
+\caption{Source-linked claim lineage separating established prior art, retained original R32 results, new R175 methodological extensions, and unresolved or blocked boundaries. External priority for the STF-specific synthesis remains unresolved, decisive standalone cosmological significance is not established, and physical noise/foreground/calibration attribution is recorded as \texttt{BLOCKED\_INPUT}.}\label{tab:claim_lineage}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.3cm}}
+Lane & Statement / object & Status & Authoritative source \\
+\colrule
+Established prior art & Tensor covariants, discriminant $t^3-6j^2=12\|K\|_F^2$, chiral moments & established & Olive \& Auffray (2014); Desmorat et al. (2022); Pisanty et al. (2026) \\
+Established prior art & PSD/bounded-rank Gram completion; polygon reachability and Boolean LP & established & Laurent \& Varvitsiotis (2014); Hailperin (1965); Pr\'ekopa (1990) \\
+Established prior art & Complete BipoSH covariance $A^{LM}_{\ell_1\ell_2}$, minimum-variance $a_{\ell m}$, multi-release CMB morphology & established & Planck 2013 XXIII Sec. 5.7 Eq. (34); de Oliveira-Costa \& Tegmark (2006); Copi et al. (2015); BeyondPlanck/\allowbreak Cosmoglobe (2023); Patel et al. (2025); Herold et al. (2026) \\
+Retained R32 & Single-carrier $M_Q=\frac{t}{3}I+\frac{2}{5}Q^2$, lift $L_Q$, ellipsoid $v^{\mathsf T}M_Q^{-1}v\le o^2$, sharp $|\chi|\le \frac{4\sqrt{2}}{135}\|Q\|^6\|O\|^3$ & derived /\allowbreak  checked & R32 main.tex Thms. 1--2 (SHA e7bf9e5b...); priority unresolved \\
+Retained R32 & Same-congruence local magnitude response $O_\mu=\kappa L_S d+R_3$, bound $E_3(\varepsilon)$, exact full-field inverse & derived /\allowbreak  checked & R32 main.tex Prop. 3, Cor. 4; Kristian \& Sachs (1966); Heinesen (2021) \\
+New R175 & Common-fibre $m$-carrier realization $E=S-B\succeq 0$, $\operatorname{rank}E\le 4$, counterexamples, nonzero-$\chi$ simplex & derived /\allowbreak  checked /\allowbreak  verified & R175 MULTI\_\allowbreak FIBRE\_\allowbreak THEORY.md; CHECK\_\allowbreak RESULTS.json; scripts/\allowbreak r175/\allowbreak qo\_\allowbreak fibre.py \\
+New R175 & Sharp deterministic summary-only interval $[\mu-s_{\max}^2,\mu-s_{\min}^2]$ and one-scalar closure $g=\|\sum w_a O_a\|^2$ & derived /\allowbreak  checked /\allowbreak  verified & R175 REDUCED\_\allowbreak SUMMARY\_\allowbreak BOUNDS.md; scripts/\allowbreak r175/\allowbreak summary\_\allowbreak bounds.py \\
+New R175 & Noncommuting $C_PL_Q$, sharp $\kappa_2(M_Q)\le 5/3$, $|f_{\rm hid}(P)-f_{\rm hid}(Q)|\le d_{PQ}$, repaired centering/tolerances & derived /\allowbreak  checked /\allowbreak  verified & R175 MULTI\_\allowbreak FIBRE\_\allowbreak THEORY.md; REVISION\_\allowbreak AND\_\allowbreak AUDIT.md; tests/\allowbreak r175 (19 passed) \\
+New R175 & Pointwise $\mathcal P_1[f_2f_3]=\frac{6}{35}(O:Q)\cdot n$, $xyz\in\ker(L_1\oplus L_3)$, $L=5$ Cartan injectivity baseline & derived /\allowbreak  checked /\allowbreak  verified & R175 BIPOSH\_\allowbreak AND\_\allowbreak OPERATOR\_\allowbreak ADDENDUM.md; OPERATOR\_\allowbreak DIAGNOSIS.json \\
+New R175 & Conditional 5-product Planck/WMAP scatter, crossed $Q/O$ grid, matched-footprint N128, separate FFP300/Haar & verified conditional description & R175 MAP\_\allowbreak RESULTS.json; JOINT\_\allowbreak REFINEMENT.json; OPERATOR\_\allowbreak DIAGNOSIS.json; PAIRED\_\allowbreak RESPONSE.json \\
+Boundary / Blocked & External priority of STF synthesis; decisive standalone cosmology/chirality significance & unresolved /\allowbreak  not\_\allowbreak established & R175 DECISION\_\allowbreak AND\_\allowbreak BLOCKERS.json; BIPOSH\_\allowbreak DIFFERENTIATION\_\allowbreak ADDENDUM\_\allowbreak KO.md \\
+Boundary / Blocked & Physical noise/foreground/calibration source attribution and joint Planck--WMAP likelihood & BLOCKED\_\allowbreak INPUT & R175 DECISION\_\allowbreak AND\_\allowbreak BLOCKERS.json (requires matched joint end-to-end propagation) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

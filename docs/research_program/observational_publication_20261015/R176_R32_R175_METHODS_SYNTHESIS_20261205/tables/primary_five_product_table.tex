@@ -1,0 +1,23 @@
+\begin{table}[htb]
+\caption{Primary five-product cross-analysis on \texttt{n64\_L5\_intersection} ($N_{\rm side}=64$, $L_{\max}=5$, $27{,}117/49{,}152$ pixels, $f_{\rm sky}=0.551697$, units $\mu\mathrm{K}^2$ except dimensionless shape and fractions). Common-$Q$ anchor rows vary the single shared reference quadrupole $Q_a$ while keeping the five octupoles fixed; every shift obeys $|f_{\rm hid}(Q_a)-f_{\rm hid}(Q_{\rm SMICA})|\le d(Q_a,Q_{\rm SMICA})$. Summary-only bounds are exact deterministic identified sets, not confidence intervals.}\label{tab:primary_five_product}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Configuration / anchor & $S_{\rm tot}$ ($\mu\mathrm{K}^2$) & $S_{\rm vis}$ ($\mu\mathrm{K}^2$) & $S_{\rm hid}$ ($\mu\mathrm{K}^2$) & $f_{\rm hid}$ & Note / $d(Q_a,Q_{\rm SMICA})$ \\
+\colrule
+Equal-5, SMICA $Q$ (primary) & 4.307078 & 3.143380 & 1.163698 & 0.270183 & Reference ($d=0$) \\
+Summary-only deterministic set & [3.2500, 276.4341] & 3.143380 & [0.1067, 273.2907] & [0.032817, 0.988629] & Max/act $= 64.18\times$ \\
+Within-Planck ANOVA & 0.697289 & 0.445261 & 0.252028 & --- & 16.19\% of $S_{\rm tot}$ \\
+Between-mission ANOVA & 3.609789 & 2.698119 & 0.911670 & --- & 83.81\% of $S_{\rm tot}$ \\
+Planck4-only (equal 4) & 0.871611 & 0.556576 & 0.315035 & 0.361440 & Excludes WMAP9 \\
+Equal-mission weights & 6.076101 & 4.494099 & 1.582002 & 0.260365 & $(1/8,\dots,1/8,1/2)$ \\
+Unit-octupole shape & 0.001589 & 0.001151 & 0.000438 & 0.275555 & $\|O_a\|_F=1$ \\
+Low-$\ell$ beam rescale & 4.305178 & 3.138906 & 1.166271 & 0.270900 & Analytic $b_\ell$ \\
+\colrule
+Equal-5, Commander $Q$ & 4.307078 & 3.239236 & 1.067841 & 0.247927 & $d=0.080436$ \\
+Equal-5, NILC $Q$ & 4.307078 & 3.106395 & 1.200682 & 0.278770 & $d=0.043953$ \\
+Equal-5, SEVEM $Q$ & 4.307078 & 3.027720 & 1.279357 & 0.297036 & $d=0.055575$ \\
+Equal-5, WMAP9 $Q$ & 4.307078 & 3.163705 & 1.143373 & 0.265464 & $d=0.151235$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

@@ -1,0 +1,770 @@
+{
+  "sources": {
+    "r32_summary": "docs/research_program/observational_publication_20261015/PUBLICATION_ACCELERATION_20261025/products/R32-01-QO-METHODS/report/generated/summary.json",
+    "r175_map_results": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/MAP_RESULTS.json",
+    "r175_joint_refinement": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/JOINT_REFINEMENT.json",
+    "r175_operator_diagnosis": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/OPERATOR_DIAGNOSIS.json",
+    "r175_paired_response": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/PAIRED_RESPONSE.json",
+    "r175_wmap_equivalence": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/WMAP_MASK_FIELD_EQUIVALENCE.json",
+    "r175_decision_blockers": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/DECISION_AND_BLOCKERS.json",
+    "r175_check_results": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/theory/CHECK_RESULTS.json",
+    "r175_pair_csv": "docs/research_program/observational_publication_20261015/R175_QO_COMMON_FIBRE_20261204/PAIR_RESULTS.csv"
+  },
+  "npz_inventory": {
+    "CARRIERS.npz": {
+      "n64_L5_intersection": [
+        5,
+        32
+      ],
+      "n128_L5_intersection": [
+        5,
+        32
+      ],
+      "n64_L8_intersection": [
+        5,
+        32
+      ],
+      "n128_L8_intersection": [
+        5,
+        32
+      ],
+      "n64_L12_intersection": [
+        5,
+        32
+      ],
+      "n64_L5_planck": [
+        5,
+        32
+      ],
+      "n64_L5_full": [
+        5,
+        32
+      ]
+    },
+    "COMPLEMENT_CARRIERS.npz": {
+      "n128_L5_full": [
+        5,
+        32
+      ],
+      "n128_L8_full": [
+        5,
+        32
+      ],
+      "n128_L12_intersection": [
+        5,
+        32
+      ],
+      "n128_L5_fixed_n64_footprint": [
+        5,
+        32
+      ],
+      "n128_L8_fixed_n64_footprint": [
+        5,
+        32
+      ],
+      "n128_L12_fixed_n64_footprint": [
+        5,
+        32
+      ]
+    }
+  },
+  "decision": {
+    "package": "R175_QO_COMMON_FIBRE_20261204",
+    "owner_date": "2026-12-04",
+    "question": "Exact information lost by fixed-quadrupole contractions of multiple octupole products, and its reference/operator dependence",
+    "theory_stages_executed": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+    ],
+    "coding_stages_executed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10"
+    ],
+    "concrete_revision_rounds": 3,
+    "maximum_authorized_revision_rounds": 5,
+    "new_observational_downloads": 0,
+    "central_lineage": "R32 exact STF contraction geometry and pre-R165 signed harmonic carriers",
+    "R165_R174_core_method_reuse": false,
+    "method_status": [
+      "derived",
+      "numerically_checked",
+      "implementation_verified"
+    ],
+    "actual_data_status": "verified conditional descriptive cross-product result",
+    "external_method_priority": "unresolved",
+    "decisive_standalone_cosmology_novelty_significance": "not_established",
+    "independent_review_scope": "PASS for exact geometry and conditional descriptive methods; not an external-priority or cosmological-significance certificate",
+    "recommended_publication": "Combined R32-R175 methods manuscript, preserving original R32 source",
+    "closed_blockers": [
+      "Common coordinate, harmonic normalization, temperature unit and estimator mapping for five local maps",
+      "Same-ID historical 300-pair correspondence",
+      "Missing strong BipoSH/CG comparison",
+      "Confounding pixel resolution with strict-mask support",
+      "Scale-dependent feasibility and second-moment cancellation defects",
+      "Authoritative WMAP mask field versus initial cache equivalence"
+    ],
+    "remaining_physical_blockers": [
+      {
+        "status": "BLOCKED_INPUT",
+        "input": "Matched joint end-to-end noise, foreground and calibration propagation for the specified Planck/WMAP processing operator",
+        "blocks": "Physical source attribution, cosmological likelihood and detection significance",
+        "does_not_block": "Exact deterministic information-loss theorem and estimator-conditional demonstration"
+      }
+    ],
+    "stop_condition": "No new catalogue fits, post-hoc primary selection, mock inflation or repeated audit without a concrete unresolved claim. Next task is source-linked methods-manuscript synthesis."
+  },
+  "r32_optical_selected_rows": [
+    {
+      "amplitude": 0.002,
+      "epsilon_upper": 0.0032000000000000006,
+      "coupled_exact_norm": 4.280776625261324e-06,
+      "coupled_quadratic_norm": 4.2787742080250815e-06,
+      "pure_dipole_exact_norm": 3.6623024140321108e-09,
+      "pure_dipole_cubic_norm": 3.6622926348188107e-09,
+      "coupled_remainder_norm": 3.7988258547952865e-09,
+      "remainder_bound": 9.95391644566196e-08,
+      "quadrature_difference": 8.536023943890337e-17
+    },
+    {
+      "amplitude": 0.00668740304976422,
+      "epsilon_upper": 0.010699844879622753,
+      "coupled_exact_norm": 4.79141345537845e-05,
+      "coupled_quadratic_norm": 4.783814994758453e-05,
+      "pure_dipole_exact_norm": 1.369142027359588e-07,
+      "pure_dipole_cubic_norm": 1.36910120698794e-07,
+      "coupled_remainder_norm": 1.4276633600348194e-07,
+      "remainder_bound": 3.749354051640639e-06,
+      "quadrature_difference": 2.8355340154410945e-16
+    },
+    {
+      "amplitude": 0.022360679774997894,
+      "epsilon_upper": 0.03577708763999663,
+      "coupled_exact_norm": 0.0005378296073303907,
+      "coupled_quadratic_norm": 0.0005348467760031349,
+      "pure_dipole_exact_norm": 5.119916204914699e-06,
+      "pure_dipole_cubic_norm": 5.118209553094793e-06,
+      "coupled_remainder_norm": 5.434087392747334e-06,
+      "remainder_bound": 0.00014381016763762963,
+      "quadrature_difference": 9.248606841802582e-16
+    },
+    {
+      "amplitude": 0.07476743906106101,
+      "epsilon_upper": 0.11962790249769763,
+      "coupled_exact_norm": 0.006109729815131975,
+      "coupled_quadratic_norm": 0.005979768743448063,
+      "pure_dipole_exact_norm": 0.00019205351279643956,
+      "pure_dipole_cubic_norm": 0.00019133771043137763,
+      "coupled_remainder_norm": 0.00021653826296972692,
+      "remainder_bound": 0.005888209856470113,
+      "quadrature_difference": 3.564846690900565e-15
+    },
+    {
+      "amplitude": 0.25,
+      "epsilon_upper": 0.4,
+      "coupled_exact_norm": 0.07445856081291995,
+      "coupled_quadratic_norm": 0.06685584700039188,
+      "pure_dipole_exact_norm": 0.007464251900859339,
+      "pure_dipole_cubic_norm": 0.007152915302380488,
+      "coupled_remainder_norm": 0.010411210042997108,
+      "remainder_bound": 0.3229838513358021,
+      "quadrature_difference": 1.2046551275404449e-14
+    }
+  ],
+  "witnesses": {
+    "witness_per_row_reject": {
+      "rejected": true,
+      "message": "individually infeasible contraction and norm"
+    },
+    "witness_centered_visible": {
+      "exact": 0.234375,
+      "computed": 0.23437500000000008,
+      "abs_error": 8.326672684688674e-17
+    },
+    "witness_centered_radius_lower": {
+      "exact": 0.25,
+      "computed": 0.25,
+      "abs_error": 0.0
+    },
+    "counterexample_3x3_pairwise": {
+      "feasible": false,
+      "eigenvalues": [
+        -0.5000000000000002,
+        1.75,
+        1.75
+      ]
+    },
+    "counterexample_5x5_rank5": {
+      "feasible": false,
+      "positive_rank": 5
+    },
+    "sharp_kappa_witness": {
+      "eigenvalue_ratio": [
+        1.0,
+        -0.2,
+        -0.8
+      ],
+      "exact": 1.6666666666666667,
+      "computed": 1.6666666666666665,
+      "abs_error": 2.220446049250313e-16
+    }
+  },
+  "wmap_mask_equivalence": {
+    "member": "wmap_temperature_kq75_analysis_mask_r9_9yr_v5.fits",
+    "member_sha256": "888e7e22f0f242ce3ffdc3cf0ef117fd34d95d24de6386be1d5b39484b30601e",
+    "authoritative_field": "N_OBS",
+    "previous_cache_field": "TEMPERATURE",
+    "shape": [
+      3145728
+    ],
+    "array_equal": true,
+    "differing_pixels": 0,
+    "temperature_bytes_sha256": "7d485e1b679326620354b766c9e93a08de1b760bb159c121190f330d05ebf7ef",
+    "n_obs_bytes_sha256": "7d485e1b679326620354b766c9e93a08de1b760bb159c121190f330d05ebf7ef",
+    "admitted_fraction": 0.688084602355957,
+    "official_source": "https://lambda.gsfc.nasa.gov/product/wmap/dr5/masks_info.html",
+    "conclusion": "Existing cache is numerically unchanged; future uncached loader must read N_OBS."
+  },
+  "biposh_channels": [
+    {
+      "product": "SMICA",
+      "ranks_L1_L3_L5": [
+        3,
+        6,
+        7
+      ],
+      "rank_L1plusL3": 6,
+      "relative_rank_tolerance": 1e-10,
+      "L5_condition": 1.7802064351467928,
+      "L5_reconstruction_relative_error": 3.1516836959330514e-15
+    },
+    {
+      "product": "Commander",
+      "ranks_L1_L3_L5": [
+        3,
+        6,
+        7
+      ],
+      "rank_L1plusL3": 6,
+      "relative_rank_tolerance": 1e-10,
+      "L5_condition": 1.8010183246496982,
+      "L5_reconstruction_relative_error": 1.2373551323429586e-15
+    },
+    {
+      "product": "NILC",
+      "ranks_L1_L3_L5": [
+        3,
+        6,
+        7
+      ],
+      "rank_L1plusL3": 6,
+      "relative_rank_tolerance": 1e-10,
+      "L5_condition": 1.7677036486893565,
+      "L5_reconstruction_relative_error": 9.645367269580114e-16
+    },
+    {
+      "product": "SEVEM",
+      "ranks_L1_L3_L5": [
+        3,
+        6,
+        7
+      ],
+      "rank_L1plusL3": 6,
+      "relative_rank_tolerance": 1e-10,
+      "L5_condition": 1.7743714597472302,
+      "L5_reconstruction_relative_error": 8.616755899606639e-16
+    },
+    {
+      "product": "WMAP9",
+      "ranks_L1_L3_L5": [
+        3,
+        6,
+        7
+      ],
+      "rank_L1plusL3": 6,
+      "relative_rank_tolerance": 1e-10,
+      "L5_condition": 1.8118437730810342,
+      "L5_reconstruction_relative_error": 9.266458974376947e-16
+    }
+  ],
+  "primary_n64_L5": {
+    "fit": {
+      "nside": 64,
+      "lmax": 5,
+      "mask": "intersection",
+      "pixels": 27117,
+      "fsky": 0.55169677734375,
+      "mask_coarse_sha256": "88269387d3fe6eed1092e4da0e67d45dfae2199d4363b86f3cae994c9cbbb683",
+      "design_condition": 4.252515788018893,
+      "residual_rms_microK": [
+        71.57037422603898,
+        71.58541586093001,
+        71.45865694510921,
+        71.61287129797759,
+        57.77079933113997
+      ],
+      "operator": "NESTED block average, strict all-fine-pixels mask, equal-pixel simultaneous real-harmonic least-squares; retain ell2/3; released-map carrier; no pre-mask harmonic filtering; no beam deconvolution",
+      "qr_rank": 36,
+      "normal_vs_qr_max_microK": 8.526512829121202e-14,
+      "bandlimited_injection_max_abs": 2.5757174171303632e-14
+    },
+    "equal_product5": {
+      "total": 4.307077748506865,
+      "visible": 3.1433800315344396,
+      "hidden": 1.1636977169724234,
+      "hidden_fraction": 0.27018265861948804
+    },
+    "Planck4_only": {
+      "total": 0.871611174297171,
+      "visible": 0.5565763589109327,
+      "hidden": 0.31503481538623834,
+      "hidden_fraction": 0.3614396243144411
+    },
+    "equal_mission_weights": {
+      "total": 6.076100601319099,
+      "visible": 4.494099030089362,
+      "hidden": 1.5820015712297337,
+      "hidden_fraction": 0.26036461129137445
+    },
+    "anova": {
+      "total": {
+        "within_Planck_contribution": 0.6972889394377368,
+        "between_missions_contribution": 3.609788809069126,
+        "sum": 4.307077748506863,
+        "five_product_value": 4.307077748506865,
+        "closure_abs": 1.7763568394002505e-15,
+        "between_missions_share": 0.8381062566888958
+      },
+      "visible": {
+        "within_Planck_contribution": 0.4452610871287462,
+        "between_missions_contribution": 2.6981189444056923,
+        "sum": 3.1433800315344387,
+        "five_product_value": 3.1433800315344396,
+        "closure_abs": 8.881784197001252e-16,
+        "between_missions_share": 0.8583495846312311
+      },
+      "hidden": {
+        "within_Planck_contribution": 0.25202785230899066,
+        "between_missions_contribution": 0.911669864663432,
+        "sum": 1.1636977169724227,
+        "five_product_value": 1.1636977169724234,
+        "closure_abs": 6.661338147750939e-16,
+        "between_missions_share": 0.7834249834530149
+      }
+    },
+    "summary_only_bounds": {
+      "visible_scatter": 3.143380031534442,
+      "hidden_scatter_bounds": [
+        0.10665604704777909,
+        273.2907182108278
+      ],
+      "total_scatter_bounds": [
+        3.250036078582221,
+        276.4340982423622
+      ],
+      "hidden_fraction_bounds": [
+        0.032816880941920555,
+        0.9886288267202894
+      ],
+      "upper_to_actual_total_ratio": 64.1813578448157
+    },
+    "all_references": {
+      "SMICA": {
+        "total": 4.307077748506865,
+        "visible": 3.1433800315344396,
+        "hidden": 1.1636977169724234,
+        "hidden_fraction": 0.27018265861948804,
+        "reference_distance_from_SMICA": 3.7215222457363827e-16
+      },
+      "Commander": {
+        "total": 4.307077748506865,
+        "visible": 3.2392364082059215,
+        "hidden": 1.067841340300941,
+        "hidden_fraction": 0.2479271103641279,
+        "reference_distance_from_SMICA": 0.0804359611712081
+      },
+      "NILC": {
+        "total": 4.307077748506865,
+        "visible": 3.1063953760947323,
+        "hidden": 1.200682372412129,
+        "hidden_fraction": 0.27876960726524375,
+        "reference_distance_from_SMICA": 0.043953280594992476
+      },
+      "SEVEM": {
+        "total": 4.307077748506865,
+        "visible": 3.027720462996392,
+        "hidden": 1.2793572855104691,
+        "hidden_fraction": 0.29703603236648884,
+        "reference_distance_from_SMICA": 0.05557522551952228
+      },
+      "WMAP9": {
+        "total": 4.307077748506865,
+        "visible": 3.1637048202812514,
+        "hidden": 1.14337292822561,
+        "hidden_fraction": 0.2654637308606707,
+        "reference_distance_from_SMICA": 0.151235183214295
+      }
+    },
+    "normalized_shape_hidden_fraction": 0.2755551563832653,
+    "beam_rescale_hidden_fraction": 0.27089973576176246,
+    "rotation_benchmark": {
+      "seed": 17503,
+      "draws": 2048,
+      "mean": 0.5770505696625154,
+      "standard_error_of_mean": 0.004589830306449339,
+      "exact_Haar_mean": 0.5714285714285714,
+      "fraction_at_least_observed": 0.89990234375,
+      "interpretation": "fixed observed scatter and Q-shape; SO3 relative-orientation benchmark, not a cosmological null or universal Beta law"
+    },
+    "products": [
+      {
+        "name": "SMICA",
+        "q_frobenius_microK": 31.412755120349384,
+        "o_frobenius_microK": 52.13879225199478,
+        "chi_R32_normalized": -0.12157827802548062,
+        "power_tensor_axis_absdot": 0.9963397113671566,
+        "power_tensor_axis_angle_deg": 4.9037447485921195,
+        "power_tensor_axis_gaps": [
+          0.37367227171634204,
+          0.5397536787313497
+        ]
+      },
+      {
+        "name": "Commander",
+        "q_frobenius_microK": 30.753847564873777,
+        "o_frobenius_microK": 52.071203653250535,
+        "chi_R32_normalized": -0.06836697739758901,
+        "power_tensor_axis_absdot": 0.9977531290656945,
+        "power_tensor_axis_angle_deg": 3.8415637430908793,
+        "power_tensor_axis_gaps": [
+          0.3305868275386834,
+          0.5292746838083864
+        ]
+      },
+      {
+        "name": "NILC",
+        "q_frobenius_microK": 30.927854168037275,
+        "o_frobenius_microK": 52.176879657077244,
+        "chi_R32_normalized": -0.09321526454784095,
+        "power_tensor_axis_absdot": 0.9963522361007449,
+        "power_tensor_axis_angle_deg": 4.89534265428304,
+        "power_tensor_axis_gaps": [
+          0.4001156706418892,
+          0.544844019695293
+        ]
+      },
+      {
+        "name": "SEVEM",
+        "q_frobenius_microK": 30.026549657412602,
+        "o_frobenius_microK": 52.01461921477795,
+        "chi_R32_normalized": -0.22036818699502914,
+        "power_tensor_axis_absdot": 0.9939049242304672,
+        "power_tensor_axis_angle_deg": 6.329188345498461,
+        "power_tensor_axis_gaps": [
+          0.38587105965564006,
+          0.5351034672634285
+        ]
+      },
+      {
+        "name": "WMAP9",
+        "q_frobenius_microK": 32.54124601712896,
+        "o_frobenius_microK": 51.84887827021232,
+        "chi_R32_normalized": -0.3467265236303177,
+        "power_tensor_axis_absdot": 0.9763593056156403,
+        "power_tensor_axis_angle_deg": 12.48323258878164,
+        "power_tensor_axis_gaps": [
+          0.3076406987955488,
+          0.5103519510132553
+        ]
+      }
+    ]
+  },
+  "ten_pairs": [
+    {
+      "a": "SMICA",
+      "b": "Commander",
+      "total_microK2": "3.515024143947139",
+      "visible_microK2": "2.8380356944016865",
+      "hidden_microK2": "0.6769884495454492",
+      "hidden_fraction": "0.19259852047139456",
+      "power_tensor_axis_angle_deg": "0.4087345573138809",
+      "power_tensor_distance": "0.01087801605350155",
+      "octupole_cosine": "0.9993534904486494"
+    },
+    {
+      "a": "SMICA",
+      "b": "NILC",
+      "total_microK2": "0.8863711225874622",
+      "visible_microK2": "0.19250534016806636",
+      "hidden_microK2": "0.6938657824193949",
+      "hidden_fraction": "0.7828163223480107",
+      "power_tensor_axis_angle_deg": "0.5852771986891908",
+      "power_tensor_distance": "0.010242363371618596",
+      "octupole_cosine": "0.9998373570748762"
+    },
+    {
+      "a": "Commander",
+      "b": "NILC",
+      "total_microK2": "3.9875354253824864",
+      "visible_microK2": "2.4668886868159072",
+      "hidden_microK2": "1.520646738566581",
+      "hidden_fraction": "0.3813500261055912",
+      "power_tensor_axis_angle_deg": "0.18041616422862966",
+      "power_tensor_distance": "0.013033379556652052",
+      "octupole_cosine": "0.9992682194617564"
+    },
+    {
+      "a": "SMICA",
+      "b": "SEVEM",
+      "total_microK2": "2.3248008325625555",
+      "visible_microK2": "1.4904258921607227",
+      "hidden_microK2": "0.8343749404018317",
+      "hidden_fraction": "0.3589016868520845",
+      "power_tensor_axis_angle_deg": "0.565954151508109",
+      "power_tensor_distance": "0.01065342825583523",
+      "octupole_cosine": "0.9995742257725405"
+    },
+    {
+      "a": "Commander",
+      "b": "SEVEM",
+      "total_microK2": "1.1992292361133323",
+      "visible_microK2": "0.3793776458935535",
+      "hidden_microK2": "0.8198515902197796",
+      "hidden_fraction": "0.6836487683346473",
+      "power_tensor_axis_angle_deg": "0.4498129445878867",
+      "power_tensor_distance": "0.008728924500250975",
+      "octupole_cosine": "0.9997792055732564"
+    },
+    {
+      "a": "NILC",
+      "b": "SEVEM",
+      "total_microK2": "2.032818028161762",
+      "visible_microK2": "1.5379884831349862",
+      "hidden_microK2": "0.4948295450267785",
+      "hidden_fraction": "0.24342048239027242",
+      "power_tensor_axis_angle_deg": "0.46501347254415193",
+      "power_tensor_distance": "0.009924883388561965",
+      "octupole_cosine": "0.9996303392114712"
+    },
+    {
+      "a": "SMICA",
+      "b": "WMAP9",
+      "total_microK2": "16.55288426595628",
+      "visible_microK2": "11.385905218593905",
+      "hidden_microK2": "5.166979047362382",
+      "hidden_fraction": "0.3121497718671979",
+      "power_tensor_axis_angle_deg": "0.7233434101633125",
+      "power_tensor_distance": "0.023374244801408095",
+      "octupole_cosine": "0.9969539815584978"
+    },
+    {
+      "a": "Commander",
+      "b": "WMAP9",
+      "total_microK2": "28.97911717148216",
+      "visible_microK2": "24.925205893604005",
+      "hidden_microK2": "4.053911277878151",
+      "hidden_fraction": "0.13989077906995503",
+      "power_tensor_axis_angle_deg": "0.9412542932381379",
+      "power_tensor_distance": "0.022818345241778004",
+      "octupole_cosine": "0.9946423198690183"
+    },
+    {
+      "a": "NILC",
+      "b": "WMAP9",
+      "total_microK2": "21.57263846614327",
+      "visible_microK2": "12.928054869200812",
+      "hidden_microK2": "8.64458359694245",
+      "hidden_fraction": "0.40071981044458294",
+      "power_tensor_axis_angle_deg": "1.098111148736876",
+      "power_tensor_distance": "0.029855919852126957",
+      "octupole_cosine": "0.9960327961901977"
+    },
+    {
+      "a": "SEVEM",
+      "b": "WMAP9",
+      "total_microK2": "26.62652502033516",
+      "visible_microK2": "20.440113064387347",
+      "hidden_microK2": "6.186411955947798",
+      "hidden_fraction": "0.23234019276729215",
+      "power_tensor_axis_angle_deg": "1.2724133984464945",
+      "power_tensor_distance": "0.0278238950030116",
+      "octupole_cosine": "0.9950685864671295"
+    }
+  ],
+  "operator_controls": {
+    "masked_cross_grid": {
+      "row_Q_reference": [
+        "n64_L5_intersection",
+        "n64_L8_intersection",
+        "n64_L12_intersection"
+      ],
+      "column_O_products": [
+        "n64_L5_intersection",
+        "n64_L8_intersection",
+        "n64_L12_intersection"
+      ],
+      "hidden_fraction": [
+        [
+          0.27018265861948804,
+          0.16881409297416117,
+          0.27973756168120445
+        ],
+        [
+          0.5190985325307914,
+          0.6427077946647978,
+          0.4844609368368248
+        ],
+        [
+          0.2041516110076521,
+          0.16358690379437102,
+          0.05174501991025102
+        ]
+      ],
+      "Q_reference_distance": [
+        [
+          3.7215222457363827e-16,
+          0.9969860886164492,
+          0.8718837401364901
+        ],
+        [
+          0.9969860886164489,
+          6.862210609684901e-16,
+          0.6362161759031375
+        ],
+        [
+          0.8718837401364903,
+          0.6362161759031376,
+          9.167932943059723e-16
+        ]
+      ]
+    },
+    "native_n64_L5_L8_L12": [
+      0.27018265861948804,
+      0.6427077946647978,
+      0.05174501991025102
+    ],
+    "matched_n128_fixed_n64_L5_L8_L12": [
+      0.27303954658771584,
+      0.6376525078660091,
+      0.05088458575328604
+    ],
+    "native_n128_L5_L8_L12": [
+      0.2799982767160048,
+      0.6370418908921102,
+      0.3638315174911681
+    ],
+    "l12_grid_change_fixed_support": -0.0008604341569649759,
+    "l12_support_change_fixed_n128": 0.3129469317378821,
+    "n64_L5_planck_hidden_fraction": 0.21149274735515386,
+    "n64_L5_full_hidden_fraction": 0.42459201603864916,
+    "n128_L5_full_hidden_fraction": 0.4248187240072085,
+    "n128_L8_full_hidden_fraction": 0.42481830674073046,
+    "fullsky_n64_to_n128": {
+      "Q_relative_norm_changes": [
+        0.00037633354326835236,
+        0.000543261134455726,
+        0.0003830998691800573,
+        0.00046575406847909476,
+        8.298318193358156e-05
+      ],
+      "O_relative_norm_changes": [
+        0.0001705237482939459,
+        0.00041931699576292696,
+        0.00017286396822687884,
+        0.00019885875177116393,
+        9.609748551801355e-05
+      ]
+    }
+  },
+  "paired_ffp300": {
+    "pair_count": 300,
+    "historical_operator_sha256": "2710e18a6c4908fd7625e49be2449cd2b398984466b00335c0b346aecf89b4fa",
+    "operator_scope": "historical fullsky lmax5 bandlimit before NSIDE16 maskedfit; distinct from new directpixel estimator",
+    "delta_O_norm_microK": {
+      "mean": 0.7590591614672703,
+      "quantiles": [
+        0.5046629184889037,
+        0.744378254470929,
+        1.0751430923100131
+      ],
+      "min": 0.450739348237436,
+      "max": 1.1845409324751155
+    },
+    "fixed_observed_Q_hidden_fraction": {
+      "mean": 0.606581631549519,
+      "quantiles": [
+        0.3903003706621346,
+        0.6111628068153332,
+        0.8014819659603458
+      ],
+      "min": 0.29062626437334227,
+      "max": 0.8883014839573398
+    },
+    "clean_realization_Q_hidden_fraction": {
+      "mean": 0.5710358438826516,
+      "quantiles": [
+        0.13455456144004255,
+        0.5877697059715177,
+        0.9243449648770891
+      ],
+      "min": 0.09626565831517425,
+      "max": 0.975665403665164
+    },
+    "noisy_realization_Q_hidden_fraction": {
+      "mean": 0.5707635204271575,
+      "quantiles": [
+        0.13640329265137166,
+        0.5819094899906702,
+        0.9259472747639684
+      ],
+      "min": 0.10185329837099572,
+      "max": 0.9778169695917192
+    },
+    "endogenous_Q_fraction_change": {
+      "mean": -0.00027232345549396025,
+      "quantiles": [
+        -0.00899229617833093,
+        -0.000369302999123744,
+        0.010520454225858554
+      ],
+      "min": -0.017897446129012395,
+      "max": 0.017549998481105666
+    },
+    "reference_projector_distance": {
+      "mean": 0.013071540209777964,
+      "quantiles": [
+        0.005310257156187728,
+        0.01183922687284925,
+        0.027119141245466164
+      ],
+      "min": 0.0032591366296367214,
+      "max": 0.03528756990918188
+    },
+    "chi_noisy_minus_clean": {
+      "mean": 2.2673365823538083e-05,
+      "quantiles": [
+        -0.017017806371435792,
+        -9.871494329790871e-05,
+        0.021131272382184228
+      ],
+      "min": -0.023481746945190007,
+      "max": 0.03432923033307418
+    },
+    "inference": "paired response diagnostic; no Planck\u2013WMAP joint covariance and no calibration of new masked estimator"
+  }
+}

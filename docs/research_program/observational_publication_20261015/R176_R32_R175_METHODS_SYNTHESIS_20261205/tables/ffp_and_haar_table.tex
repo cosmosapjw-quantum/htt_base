@@ -1,0 +1,20 @@
+\begin{table}[htb]
+\caption{Separate historical 300-pair Planck PR3 SMICA FFP10 response diagnostic (full-sky $L\le 5$ bandlimit followed by $N_{\rm side}=16$ masked fit; non-transportable to the direct coarse-pixel estimator above) and fixed-scatter 2{,}048-draw Haar $SO(3)$ orientation benchmark on primary \texttt{n64\_L5\_intersection}. Neither panel supplies a cosmological $p$-value or a cross-mission Planck--WMAP likelihood.}\label{tab:ffp_haar}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Diagnostic quantity & Mean & $q_{2.5\%}$ & Median & $q_{97.5\%}$ & Range / reference \\
+\colrule
+\multicolumn{6}{l}{\textit{Panel A: Historical 300 same-ID clean vs noisy Planck PR3 SMICA FFP10 pairs}} \\
+$\|\delta O\|_F$ ($\mu\mathrm{K}$) & 0.759059 & 0.504663 & 0.744378 & 1.075143 & [0.4507, 1.1845] \\
+$f_{\rm hid}$ (fixed obs.\ $Q$) & 0.606582 & 0.390300 & 0.611163 & 0.801482 & [0.2906, 0.8883] \\
+$f_{\rm hid}$ (clean $Q$) & 0.571036 & 0.134555 & 0.587770 & 0.924345 & [0.0963, 0.9757] \\
+$f_{\rm hid}$ (noisy $Q$) & 0.570764 & 0.136403 & 0.581909 & 0.925947 & [0.1019, 0.9778] \\
+$\Delta f_{\rm hid}$ (noisy $-$ clean) & -0.000272 & -0.0089923 & -0.000369 & +0.0105205 & [-0.0179, +0.0175] \\
+$d(Q_{\rm noisy},Q_{\rm clean})$ & 0.013072 & 0.005310 & 0.011839 & 0.027119 & [0.0033, 0.0353] \\
+\colrule
+\multicolumn{6}{l}{\textit{Panel B: Fixed-scatter $SO(3)$ Haar rotation benchmark on primary \texttt{n64\_L5\_intersection} ($N=2{,}048$, seed 17503)}} \\
+$f_{\rm hid}(RQR^{\mathsf T})$ & 0.577051 $\pm$ 0.004590 & --- & --- & --- & Schur $4/7=0.571429$; $\mathrm{frac}(\ge f_{\rm obs})=0.899902$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
