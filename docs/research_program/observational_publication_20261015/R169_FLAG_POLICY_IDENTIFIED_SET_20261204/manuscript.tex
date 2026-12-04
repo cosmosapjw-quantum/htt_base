@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ns}{N_{\mathrm{side}}}
+\newcommand{\mjy}{\,\mathrm{mJy}}
+\newcommand{\nhat}{\hat{\bm n}}
+\newcommand{\I}{\mathbb{I}}
+\title{\Large Relative radio photometry and threshold selection on a common sky:\\
+a matched-source comparison of RACS and NVSS}
+\author{Author names and affiliations to be confirmed}
+\date{Revised research draft (R169), 4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A direction-dependent photometric response need not transport directly to catalogue number counts. We examine this relation on reciprocal associations of RACS-low, mid, high and NVSS. In 26,047 four-catalogue associations, the spectral-index-cancelling log-flux contrast has an equatorial $z$ coefficient of $0.01830\pm0.00351$ (paired spatial-block bootstrap standard deviation). An outer-band parent gives a consistent coefficient of $0.01896\pm0.00339$ in 25,697 clean associations. It persists under quadratic log-spectral cancellation but decreases to $0.01274$ for peak fluxes. Allowing a step at the NVSS configuration boundary, $\delta=-10^\circ$, reduces the smooth coefficient to $0.00275\pm0.00580$ (cluster-sandwich standard deviation); the fitted step is carried principally by the RACS-mid residual relative to the outer anchors, not the NVSS residual. On the 25,860-object outer parent, 41 excluded RACS-mid flag-2 entries account for 82.8 and 87.1 per cent of the NVSS-only angular contributions at 100 and 200 mJy. Full reciprocal rematching without the mid-band flag cut reproduces the earlier insertion sensitivity exactly. Allowing arbitrary inclusion of these entries at their recorded fluxes gives finite-parent $z$ bounds of $[0.002638,0.008989]$ and $[-0.001685,0.000625]$, respectively. If all unassociated target threshold events are unconstrained, both bounds straddle zero. Refitted spatial cross-validation also shows small, weighting-dependent predictive gains. These results quantify catalogue-policy and association effects, not an absolute calibration or a cosmological dipole.
+\end{abstract}
+\noindent\textbf{Keywords:} radio continuum: galaxies; catalogues; surveys; methods: statistical; large-scale structure of Universe.
+
+\section{Introduction}\label{sec:intro}
+The number-count dipole of extragalactic radio sources tests the consistency between the matter distribution and the cosmic microwave background rest frame. For a power-law spectrum $S_\nu\propto\nu^{-\alpha}$ and cumulative counts $N(>S)\propto S^{-x}$, the first-order kinematic amplitude is $[2+x(1+\alpha)]v/c$. A direction-dependent flux scale also alters the number of sources exceeding a fixed flux cut. Interpreting a radio count dipole therefore requires separating observer kinematics, intrinsic population structure, photometric calibration and catalogue selection.
+
+Several studies have examined multi-survey radio counts, spectral dependence, and survey-specific nuisance models \citep{Siewert2021,Wagenveld2023,Oayda2024,Wagenveld2025}. In particular, NVSS source density changes across the $\delta=-10^\circ$ boundary separating the VLA D and DnC array configurations \citep{Condon1998}, while RACS release analyses diagnose elevation-, beam-, and tile-dependent flux systematics against NVSS and SUMSS \citep{Hale2021,Duchesne2024,Duchesne2025}. Simulation-based inference on RACS-low3 and RACS-mid1 further incorporates antenna phased-array-feed (PAF) temperature dependence in the forward response \citep{Oayda2026}. Cross-catalogue photometric comparisons and nuisance-parameterised dipole models are therefore well established in the literature.
+
+Here we ask a narrower, diagnostic question: on the exact same matched sky footprint, what relative angular flux modes are supported across four radio bands, what catalogue-level mechanisms control their transport into thresholded catalogue membership, and how stable are competing smooth and step-aligned descriptions under dependent spatial cross-validation? We compare the near-frequency RACS-mid (1367.5 MHz) and NVSS (1400.0 MHz) bands using RACS-low (887.5 MHz, and 943.5 MHz RACS-low3 as a replacement anchor) and RACS-high (1655.5 MHz) as outer spectral anchors, together with independent 843-MHz SUMSS southern-cap photometry and archival observation-level metadata. None of our estimands requires assuming a cosmological dipole direction or amplitude.
+
+Three specific obstructions identified in our initial outer-anchor audit motivate the present analysis: (i) why a tiny fraction of asymmetric associations on the outer-selected parent cancels most of the 100-mJy threshold contrast and reverses the 200-mJy sign; (ii) why adding the prespecified $\delta=-10^\circ$ NVSS configuration step collapses the smooth $z$ mode of the contrast while loading algebraically onto the RACS-mid channel rather than NVSS; and (iii) how to quantify predictive uncertainty honestly when 125-block spatial holdouts share 123/124 (99.19 per cent) of their training blocks \citep{BengioGrandvalet2004,Bates2024}. Sections~\ref{sec:data} and \ref{sec:method} define the local snapshots, provenance taxonomy, linear algebra, and dependence-aware validation estimators. Section~\ref{sec:results} presents the empirical measurements and synthetic semantic checks, and Section~\ref{sec:discussion} evaluates their physical, instrumental and methodological scope.
+
+\section{Data and common-parent definitions}\label{sec:data}
+We use fixed local snapshots of four primary catalogues --- RACS-low DR1, RACS-mid DR1, RACS-high DR1 and NVSS --- together with four auxiliary local archives used strictly for association provenance and observation-level metadata checks (Table~\ref{tab:catalogues}). No external downloads were performed beyond these archived local products. The band labels $L,M,H,N$ denote the four primary catalogues in that order. RACS-low DR1 and RACS-mid DR1 share a nominal 25-arcsec restoring beam, RACS-high has a varying native beam, and NVSS has a 45-arcsec restoring beam. Integrated and peak fluxes are retained in each catalogue's own convention and are not interpreted as measurements at a matched angular resolution.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Local catalogue snapshots and auxiliary metadata archives. Primary row counts distinguish raw local rows from rows retained after the \texttt{flag != 2} filter in RACS-mid and RACS-high. Auxiliary archives are read-only local files used for provenance and metadata audits.}\label{tab:catalogues}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Role & Product / archive & $\nu$ (MHz) & Local metadata / resolution & Rows\\
+\midrule
+Primary $L$ & RACS-low DR1 \citep{Hale2021} & 887.5 & 25'', \texttt{s\_code}, fluxes & 2,123,638\\
+Primary $M$ & RACS-mid DR1 \citep{Duchesne2024} & 1367.5 & 25'', 7 cols (248 \texttt{flag=2}) & 232,720 (232,472)\\
+Primary $H$ & RACS-high DR1 \citep{Duchesne2025} & 1655.5 & native, 7 cols (2,719 \texttt{flag=2}) & 264,080 (261,361)\\
+Primary $N$ & NVSS \citep{Condon1998} & 1400.0 & 45'', pos.\ and fluxes & 1,773,488\\
+\midrule
+Aux.\ NVSS & NRAO \texttt{CATALOG.FIT} (VL) & 1400.0 & \texttt{I RMS}, \texttt{JD}, \texttt{X/Y}, \texttt{FIELD} & 1,810,672\\
+Aux.\ $L$ & RACS-low VOTables (7 slices) & 887.5 & \texttt{sbid}, tile sep., \texttt{noise} & 25,697 matched\\
+Aux.\ $L3$ & SPICE-RACS DR2 \citep{Thomson2026} & 943.5 & $\sim$15'', \texttt{SBID}, MJD, noise & 3,980,923\\
+Aux.\ South & SUMSS V2.1 \citep{Mauch2003} & 843.0 & MOST, $\delta\le-30^\circ$, indep. & 211,050\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The local RACS-mid and RACS-high snapshots were extracted with 20 and 15 mJy cuts, respectively, on either integrated or peak flux and contain only seven columns (\texttt{id}, \texttt{ra}, \texttt{dec}, \texttt{dec\_corr}, \texttt{total\_flux}, \texttt{peak\_flux}, \texttt{flag}). We also audited the local simulation-based inference archive of \citet{Oayda2026}. Its dataset registry lists the 36 per-antenna RACS-mid1 PAF temperature files and survey noise maps as internal files. The archive contains their SHA-256 manifest, downscaled count summaries, and posteriors, rather than the files themselves. Thus per-observation scheduling-block, tile, epoch, and PAF temperature metadata for RACS-mid and RACS-high are not available in the inspected snapshots and archive.
+
+In the RACS-mid release, flag~0 denotes unresolved sources, flag~1 resolved sources, and flag~2 potential spurious detections selected through a flux-ratio/SNR criterion \citep[Section~4.4]{Duchesne2024}. The meaning of flag~2 in the high-band snapshot is not assumed to be identical: \citet[Section~4.4]{Duchesne2025} describe dropping the artefact flag, whereas the extracted CASDA table contains 2,719 entries with numerical value 2. We retain the original numerical filter as a reproducibility convention and explicitly vary it below.
+
+The common footprint comprises 21,935 HEALPix RING pixels at $\ns=64$ ($|b|>10^\circ$, common RACS-low coverage, and the fixed NVSS carrier mask, spanning $-37.1^\circ\lesssim\delta\lesssim+28.2^\circ$). Reciprocal nearest-neighbour associations are constructed on ICRS unit vectors (using \texttt{dec\_corr} where provided) with separation cut $r=10$ arcsec and a $r=5$ arcsec sensitivity check.
+
+Two parent constructions are retained. The original R165 mid-selected parent anchors on RACS-mid with $50\le S_M\le1000\mjy$, 30-arcsec isolation from second neighbours in all bands, $0.8\le S_{\rm int}/S_{\rm peak}\le1.3$ in all four catalogues, and low-band \texttt{s\_code = S}, yielding 26,047 (25,962) associations at 10 (5) arcsec. To remove explicit conditioning on target flux and target morphology from parent membership, the outer-band parent defines
+\begin{equation}
+ \ell_\star=\ell_L+\frac{\ln(\nu_M/\nu_L)}{\ln(\nu_H/\nu_L)}
+                    (\ell_H-\ell_L),\qquad \ell_j=\ln(S_j/1\,{\rm mJy}),
+ \label{eq:outer}
+\end{equation}
+and selects $50\le \exp(\ell_\star)\le1000$ on reciprocal high/low associations anchored on RACS-high (\texttt{flag != 2}) with outer compactness and 30-arcsec outer isolation only. This yields 25,860 (25,854) parent objects at 10 (5) arcsec. Target associations in RACS-mid and NVSS are matched subsequently; imposing valid target fluxes, compactness and 30-arcsec isolation defines the clean four-catalogue subset of 25,697 (25,633) objects.
+
+\section{Methods}\label{sec:method}
+\subsection{Spectral contrasts, gauge freedom and photometric convention}
+Let $x_j=\ln(\nu_j/\nu_L)$ so that $x_L=0$. Define the outer-interpolated target residuals and linear contrast
+\begin{align}
+ r_j&=\ell_j-\ell_L-\frac{x_j}{x_H}(\ell_H-\ell_L),\qquad j\in\{M,N\},\\
+ y_1&=r_M-r_N=\ell_M-\ell_N-w(\ell_H-\ell_L),\qquad w=\frac{x_M-x_N}{x_H}=-0.0376742.
+ \label{eq:linear}
+\end{align}
+In band order $(L,M,H,N)$, $\bm c_1=(w,1,-w,-1)$ annihilates constant and linear log-spectra $\ell(x)=a+bx$. For a quadratic log-spectrum $\ell(x)=a+bx+\kappa x^2/2$, $r_j=(\kappa/2)x_j(x_j-x_H)$, motivating the unique unit-normalised quadratic-nulling contrast
+\begin{equation}
+ y_2=r_M-A r_N,\qquad A=\frac{x_M(x_M-x_H)}{x_N(x_N-x_H)}=1.081367987,
+ \label{eq:quadratic}
+\end{equation}
+with $\bm c_2=(-0.0157963,1,0.0971643,-1.0813680)$. Writing $\bm\ell=V\bm a+\bm g+\bm e$ with quadratic Vandermonde basis $V$, additive log-gains $\bm g$ and non-polynomial residuals $\bm e$, transforming $\bm a\mapsto\bm a+\bm h$ and $\bm g\mapsto\bm g-V\bm h$ leaves $\bm\ell$ and $\bm c_2^\top\bm g$ identically invariant. Consequently, matched-source contrasts constrain only relative combinations $\bm c_1^\top(\bm g+\bm e)$ or $\bm c_2^\top(\bm g+\bm e)$ and cannot determine an absolute flux scale without an independent calibration standard. Using $S_{\rm int}=R S_{\rm peak}$ gives the exact identity $y_{1,{\rm int}}-y_{1,{\rm peak}}=\bm c_1^\top\ln\bm R$, separating integrated-to-peak convention effects on identical objects.
+
+\subsection{Channel-separated regression and Frisch--Waugh--Lovell algebra}
+Let $\nhat=(n_x,n_y,n_z)$ be the ICRS unit vector ($n_z=\sin\delta$). We compare four fixed nested and competing models on identical clean samples for the seven outcomes $r_M$, $r_N$, $y_{1,{\rm int}}$, $y_{1,{\rm peak}}$, $y_{1,{\rm int}}-y_{1,{\rm peak}}$, $y_{2,{\rm int}}$, and $y_{2,{\rm peak}}$:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+ \item \texttt{M0} ($p=6$): intercept and five outer-band controls (mean outer log-flux relative to 100 mJy, its square, outer spectral slope, and $\ln R_L,\ln R_H$);
+ \item \texttt{M1} ($p=14$): \texttt{M0} plus three dipole and five trace-free quadrupole harmonics;
+ \item \texttt{M2} ($p=7$): \texttt{M0} plus the fixed NVSS configuration-boundary step $h(\delta)=\I(\delta<-10^\circ)$;
+ \item \texttt{M3} ($p=15$): \texttt{M1} plus $h(\delta)$.
+\end{enumerate}
+Cluster-robust CR1 covariance matrices are formed across the $G=125$ occupied $\ns=4$ HEALPix blocks via
+\begin{equation}
+ \widehat C= \frac{G}{G-1}\frac{n-1}{n-p}(X^\top X)^{-1}\left(\sum_{g=1}^{G}u_g u_g^\top\right)(X^\top X)^{-1},\qquad u_g=X_g^\top(y_g-X_g\widehat\theta),
+ \label{eq:cr1}
+\end{equation}
+retaining all cross-outcome score products so that linear identities ($y_1=r_M-r_N$) hold identically in both coefficients and covariances.
+
+Let $X_{-z}$ denote all columns of \texttt{M1} excluding $n_z$, with orthogonal projector $M_{-z}=I_n-X_{-z}(X_{-z}^\top X_{-z})^{-1}X_{-z}^\top$, and set $\tilde n_z=M_{-z}n_z$, $\tilde h=M_{-z}h$. By the Frisch--Waugh--Lovell (FWL) theorem, for every outcome $y$,
+\begin{equation}
+ \widehat\theta_z^{(\mathrm{M1})}-\widehat\theta_z^{(\mathrm{M3})}
+ = \frac{\tilde n_z^\top\tilde h}{\|\tilde n_z\|^2}\,\widehat\gamma_{\rm step}^{(\mathrm{M3})},
+ \qquad
+ \rho_{z,h\mid X_{-z}}=\frac{\tilde n_z^\top\tilde h}{\|\tilde n_z\|\|\tilde h\|}.
+ \label{eq:fwl}
+\end{equation}
+Because Eq.~\eqref{eq:fwl} is linear in $y$, an apparent $-10^\circ$ step in $y_1=r_M-r_N$ that drives $\widehat\theta_z^{(\mathrm{M3})}(y_1)\approx0$ does not identify a $-10^\circ$ discontinuity in NVSS: if $r_N$ varies smoothly with $\sin\delta$ ($\widehat\gamma_{\rm step}^{(\mathrm{M3})}(r_N)\approx0$) while $r_M$ is arch-shaped in declination (peaking north of $-10^\circ$ and falling at both southern and far-northern declinations), $r_M$ projects onto both $\tilde n_z$ and $\tilde h$ with same-sign coefficients that cancel $r_N$'s smooth slope in $y_1$ while depositing the entire step term onto $r_M$. Testing $r_M$ and $r_N$ separately across \texttt{M0}--\texttt{M3}, declination bins, and local auxiliary catalogues directly separates these behaviours.
+
+\subsection{Exhaustive association-provenance decomposition}\label{sec:method_a}
+On the full outer-band parent $\mathcal{P}_r$ ($r\in\{5,10\}$ arcsec), let $A_M,A_N\in\{0,1\}$ denote reciprocal associations in the filtered target snapshots, $B_M(t)=\I(S_M\ge t)$, and $B_N(t)=\I(S_N^\star\ge t)$ with $S_N^\star=S_N\exp[b_{LH}(x_M-x_N)]$. For each target $j\in\{M,N\}$, we partition the unassociated event $1-A_j$ into eight strictly mutually exclusive, exhaustive provenance categories evaluated in deterministic priority order:
+(1) \texttt{quality\_flag\_excluded}: finite positive-flux candidate within $\le r$ in the unfiltered snapshot carrying \texttt{flag = 2};
+(2) \texttt{nonfinite\_or\_nonpositive}: reciprocal match $\le r$ with non-finite or non-positive flux;
+(3) \texttt{nonreciprocal\_within\_r}: nearest filtered neighbour $\le r$ failing reciprocity;
+(4) \texttt{matching\_radius\_5\_to\_10\_single}: single filtered neighbour in $(5,10]$ arcsec (\texttt{second > 30} arcsec; non-zero only at $r=5$ arcsec);
+(5) \texttt{matching\_radius\_10\_to\_30\_single}: single filtered neighbour in $(10,30]$ arcsec (\texttt{second > 30} arcsec);
+(6) \texttt{multiple\_within\_30}: filtered neighbour in $(r,30]$ arcsec with a second neighbour $\le30$ arcsec;
+(7) \texttt{nearest\_30\_to\_120\_candidate}: no filtered candidate $\le30$ arcsec, but one in $(30,120]$ arcsec (recording its morphology flag without claiming physical identity beyond 30 arcsec); and
+(8) \texttt{absent\_within\_120\_unknown}: no target entry within 120 arcsec, where snapshot truncation, blending, artefacts or non-detection cannot be separated locally.
+
+Splitting the jointly associated set into clean ($I_{\rm clean}$) and target-morphology/crowded ($I_{\rm morph}=A_M A_N-I_{\rm clean}$) rows yields the pointwise identity on $\mathcal{P}_r$:
+\begin{align}
+ D_t &= A_M B_M - A_N B_N \nonumber\\
+     &= I_{\rm clean}(B_M-B_N) + I_{\rm morph}(B_M-B_N)
+      + \sum_{c} A_M U_{N,c} B_M - \sum_{c} U_{M,c} A_N B_N.
+ \label{eq:axis_a_decomp}
+\end{align}
+Because every channel is regressed on the identical full-parent 14-column design $X$, OLS linearity guarantees exact coefficient additivity $\widehat\theta(D_t)=\sum_k\widehat\theta(D_{t,k})$ and exact CR1 variance reconciliation $\widehat{\mathrm{Var}}_{\rm CR1}[\widehat\theta_z(D_t)]=\mathbf{1}^\top\widehat\Sigma_{{\rm CR1},z}\mathbf{1}$. Regressing on the jointly associated subset alone changes $(X^\top X)^{-1}$ and breaks additivity. Unassociated categories reflect catalogue filtering, matching geometry, or snapshot absence, never astrophysical non-detections.
+
+\subsection{Dependence-aware uncertainty for overlapping spatial cross-validation}\label{sec:method_c}
+In leave-one-$\ns=4$-block-out cross-validation ($G=125$ blocks), any two training folds share $123/124=99.19$ per cent of blocks, inducing positive covariance across held-out fold losses \citep{BengioGrandvalet2004,Bates2024}. Let $S_g(A,B)=\sum_{i\in g}[\ell_i(\widehat\beta_{-g}^A)-\ell_i(\widehat\beta_{-g}^B)]$ be the per-block loss reduction favouring model $B$ (with sign reversed for log score so positive always favours $B$) and $n_g=|g|$. We explicitly distinguish two estimands:
+\begin{equation}
+ \widehat\Delta_{\rm src}=\frac{\sum_{g=1}^G S_g}{\sum_{g=1}^G n_g}\quad\text{(source-weighted ratio)},
+ \qquad
+ \widehat\Delta_{\rm blk}=\frac{1}{G}\sum_{g=1}^G\frac{S_g}{n_g}\quad\text{(equal-block mean)}.
+ \label{eq:cv_estimands}
+\end{equation}
+Partitioning the 125 $\ns=4$ blocks into $C$ disjoint coarse super-blocks --- primarily $C=8$ right-ascension octants ($45^\circ$ wide, each spanning both sides of $\delta=-10^\circ$ so the step remains well conditioned in every leave-out fit), with $C=12$ ($\ns=1$) and $C=40$ ($\ns=2$) scale checks --- we compare five uncertainty and generalisation diagnostics:
+(i) naive i.i.d.-block SE (optimistic benchmark ignoring training overlap and large-scale clustering);
+(ii) fixed-prediction super-block ratio-linearised SE using $\psi_c^{\rm src}=(C/N)(S_c-\widehat\Delta_{\rm src}N_c)$ and $\psi_c^{\rm blk}=(C/G)(B_c-\widehat\Delta_{\rm blk}M_c)$ with $\widehat\beta_{-g}$ held fixed;
+(iii) \emph{nested refitted delete-one-superblock jackknife} SE, where removing each super-block $c$ re-runs the entire inner leave-one-$\ns=4$-block-out CV (including empirical residual CDF refitting for proper scores),
+\begin{equation}
+ \widehat{\mathrm{SE}}_{\rm refit\text{-}JK}(\widehat\Delta)
+ = \sqrt{\frac{C-1}{C}\sum_{c=1}^{C}\bigl(\widehat\Delta^{(-c)}-\overline\Delta^{(\cdot)}\bigr)^2},
+ \label{eq:refit_jk}
+\end{equation}
+which captures both coarse spatial correlation and training-set refitting variance;
+(iv) \emph{paired refitted out-of-bag (OOB) super-block bootstrap} ($B=1,000$ OLS draws; $B=300$ empirical-CDF draws), fitting on multinomial-weighted super-blocks and scoring strictly on disjoint OOB super-blocks ($w_c=0$); and
+(v) two \emph{zero-overlap two-half cross-splits}: contiguous R.A.\ hemispheres ($[0^\circ,180^\circ)$ vs $[180^\circ,360^\circ)$) to test longitudinal extrapolation, and alternating $45^\circ$ R.A.\ octants ($\{0,2,4,6\}$ vs $\{1,3,5,7\}$) to eliminate training overlap while preserving full-sky longitudinal support.
+
+Finally, to verify estimator semantics without fabricating an observational null, we run 200 synthetic realisations on the exact 25,697 sky positions under correlated $\ns=4$ ($\sigma_4=0.020$--$0.025$) and $\ns=2$ ($\sigma_2=0.010$--$0.015$) calibration noise plus i.i.d.\ flux noise ($\sigma_0=0.08$) and 100-mJy threshold selection across three known regimes: null, smooth dipole ($z=+0.020$), and $-10^\circ$ step ($\gamma=-0.018$).
+
+\section{Results}\label{sec:results}
+\subsection{Matched photometric contrast and parent sensitivity}
+On the original 10-arcsec mid-selected sample ($n=26,047$), $\widehat\theta_z(y_1)=0.018298$ with paired bootstrap SD $0.003510$ ($0.018271$ at 5 arcsec), and the same-source correlation between $\widehat\theta_z(r_M)$ and $\widehat\theta_z(r_N)$ is 0.4685 (independent variance sum 1.880 times paired variance). On the clean outer-band parent ($n=25,697$ at 10 arcsec; $25,633$ at 5 arcsec), Table~\ref{tab:contrast} shows that removing the explicit target flux cut leaves the contrast intact at $0.018962\pm0.003386$ (CR1 SD $0.003314$). Cancelling quadratic curvature yields $0.020359\pm0.003522$, whereas replacing integrated with peak flux reduces the linear coefficient by exactly $0.006223\pm0.000600$ (one-third of the integrated value). Without the $-10^\circ$ step, the bulk of the smooth $z$ coefficient resides in $r_N=-0.017166$ rather than $r_M=+0.001797$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Relative photometric $z$ coefficients on the clean outer-band parent ($n=25,633$ at 5 arcsec; $n=25,697$ at 10 arcsec). Standard deviations and percentile 95 per cent intervals are from 4,000 paired $\ns=4$ block bootstrap resamples at 10 arcsec (seed 167031).}\label{tab:contrast}
+\begin{tabular}{lrrrr}
+\toprule
+Outcome & $z$ (5 arcsec) & $z$ (10 arcsec) & SD (10 arcsec) & 95 per cent interval\\
+\midrule
+$r_M$ & 0.001637 & 0.001797 & 0.003483 & $[-0.00509,0.00875]$\\
+$r_N$ & $-0.017312$ & $-0.017166$ & 0.003353 & $[-0.02375,-0.01070]$\\
+$y_{1,\rm int}$ & 0.018949 & 0.018962 & 0.003386 & $[0.01240,0.02588]$\\
+$y_{1,\rm peak}$ & 0.012832 & 0.012739 & 0.003295 & $[0.00644,0.01950]$\\
+$y_{1,\rm int}-y_{1,\rm peak}$ & 0.006117 & 0.006223 & 0.000600 & $[0.00504,0.00737]$\\
+$y_{2,\rm int}$ & 0.020357 & 0.020359 & 0.003522 & $[0.01363,0.02766]$\\
+$y_{2,\rm peak}$ & 0.014011 & 0.013906 & 0.003430 & $[0.00735,0.02097]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Channel-separated \texorpdfstring{$-10^\circ$}{-10 deg} step response and local metadata audits}
+Table~\ref{tab:step_channels} summarises the four-model comparison (\texttt{M0}--\texttt{M3}) across $r_M$, $r_N$, and $y_{1,{\rm int}}$ on the clean 10-arcsec parent, together with four local robustness and metadata tests. The residualised correlation between $n_z$ and $h(\delta<-10^\circ)$ is $\rho_{z,h\mid X_{-z}}=-0.80257$ (homoscedastic VIF $=2.81$), and the FWL identity Eq.~\eqref{eq:fwl} holds across all seven outcomes to $6.6\times10^{-17}$. Including $h$ shifts $\widehat\theta_z(y_{1,{\rm int}})$ from $0.018962\pm0.003314$ to $0.002754\pm0.005801$ with step $-0.013804\pm0.004308$ ($0.002790$ and $-0.013762$ at 5 arcsec).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Channel-separated four-model comparison (\texttt{M0}--\texttt{M3}) and local metadata / external-anchor checks on the clean 10-arcsec outer parent ($n=25,697$ unless noted). Uncertainties are $\ns=4$ CR1 SDs. Pure NVSS observing controls (\texttt{log I\_RMS}, \texttt{JD}, mosaic-centre radius) exclude fitted target source-profile columns (\texttt{MAJOR AX}, \texttt{RES PEAK}) to avoid target-band collider bias.}\label{tab:step_channels}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model / sensitivity ($n$) & Term & $r_M$ & $r_N$ & $y_{1,\rm int}$ & MSE (src/blk)\\
+\midrule
+\texttt{M0}: outer controls & --- & --- & --- & --- & 0.013673/0.014879\\
+\texttt{M1}: outer + angular & $z$ & $+0.00180\pm0.00335$ & $-0.01717\pm0.00324$ & $+0.01896\pm0.00331$ & 0.013619/0.014810\\
+\texttt{M2}: outer + step($-10^\circ$) & step & $-0.00754\pm0.00279$ & $+0.00971\pm0.00255$ & $-0.01725\pm0.00219$ & 0.013606/0.014820\\
+\texttt{M3}: outer + ang.\ + step & $z$ & $-0.01385\pm0.00543$ & $-0.01660\pm0.00607$ & $+0.00275\pm0.00580$ & 0.013609/0.014809\\
+ & step & $-0.01333\pm0.00393$ & $+0.00048\pm0.00417$ & $-0.01380\pm0.00431$ & ---\\
+\midrule
+\texttt{M3}: \texttt{flag=0} (13,091) & step & $-0.01397\pm0.00404$ & $+0.00000\pm0.00493$ & $-0.01397\pm0.00486$ & ---\\
+\texttt{M3} + NVSS obs.\ meta & step & $-0.01277\pm0.00398$ & $+0.00003\pm0.00429$ & $-0.01280\pm0.00419$ & ---\\
+\texttt{M3} + RACS-low VOT & step & $-0.01337\pm0.00397$ & $+0.00023\pm0.00418$ & $-0.01359\pm0.00421$ & ---\\
+\texttt{M3}: low3 (25,674) & step & $-0.01426\pm0.00372$ & $+0.00003\pm0.00411$ & $-0.01429\pm0.00438$ & ---\\
+\texttt{M3}: low3 + obs.\ meta & step & $-0.01446\pm0.00363$ & $+0.00077\pm0.00408$ & $-0.01523\pm0.00437$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Separating $r_M$ and $r_N$ resolves the apparent paradox from R167. In \texttt{M3}, the NVSS residual retains its full smooth declination gradient ($-0.01660\pm0.00607$) with a near-zero $-10^\circ$ step ($+0.00048\pm0.00417$), whereas the RACS-mid residual splits into opposing smooth ($-0.01385\pm0.00543$) and step ($-0.01333\pm0.00393$) terms. Figure~\ref{fig:dec_profile} displays the outer-control-residualised 10-degree declination profiles directly. Across $-40^\circ\le\delta\le+30^\circ$, $r_N$ declines almost monotonically from $+0.01183\pm0.00429$ at $\bar\delta=-33.3^\circ$ to $-0.00814\pm0.00278$ at $\bar\delta=+24.2^\circ$. In contrast, $r_M$ is non-monotone and arch-shaped: depressed in $[-30^\circ,-10^\circ)$ ($-0.0054$ to $-0.0055$; reaching $-0.01247\pm0.00334$ in the 5-degree bin $[-20^\circ,-15^\circ)$), rising already in $[-15^\circ,-10^\circ)$ to $+0.00141\pm0.00290$, peaking at $+0.00697\pm0.00333$ in $[-10^\circ,0^\circ)$, and declining towards $-0.00163\pm0.00280$ in $[+20^\circ,+30^\circ)$. Subtracting a monotonically decreasing $r_N$ from an arch-shaped $r_M$ produces the flat south/north plateau difference seen in $y_{1,{\rm int}}$ ($\approx-0.010$ for $\delta<-10^\circ$ vs $+0.005$--$+0.008$ for $\delta\ge-10^\circ$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.92\linewidth,height=6.8cm,
+  xlabel={Declination $\delta$ (deg)},
+  ylabel={Outer-control-residualised log-flux contrast},
+  xmin=-38,xmax=29,ymin=-0.019,ymax=0.019,
+  xtick={-30,-20,-10,0,10,20},
+  axis y line*=left,axis x line*=bottom,
+  xmajorgrids,ymajorgrids,grid style={gray!20},
+  legend columns=3,
+  legend style={at={(0.5,1.03)},anchor=south,font=\footnotesize,draw=gray!50,fill=white,/tikz/every even column/.append style={column sep=0.25cm}},
+  tick label style={font=\small}]
+\addplot[gray,dashed,forget plot] coordinates {(-38,0)(29,0)};
+\addplot[red!65!black,densely dotted,thick,forget plot] coordinates {(-10,-0.019)(-10,0.019)};
+\node[anchor=south west,font=\scriptsize,text=red!65!black] at (axis cs:-9.7,-0.0182) {NVSS D/DnC ($\delta=-10^\circ$)};
+\addplot+[mark=square*,mark size=2.1pt,blue!70!black,thick,error bars/.cd,y dir=both,y explicit]
+table[x index=0,y index=1,y error index=2,row sep=\\]{
+-33.33 -0.00039 0.00392\\
+-24.95 -0.00537 0.00318\\
+-14.93 -0.00551 0.00283\\
+-5.17   0.00697 0.00333\\
+4.97    0.00416 0.00328\\
+14.87   0.00063 0.00202\\
+24.17  -0.00163 0.00280\\
+};
+\addplot+[mark=triangle*,mark size=2.4pt,orange!80!black,thick,error bars/.cd,y dir=both,y explicit]
+table[x index=0,y index=1,y error index=2,row sep=\\]{
+-33.33  0.01183 0.00429\\
+-24.95  0.00257 0.00255\\
+-14.93  0.00467 0.00275\\
+-5.17   0.00016 0.00286\\
+4.97   -0.00362 0.00265\\
+14.87  -0.00459 0.00186\\
+24.17  -0.00814 0.00278\\
+};
+\addplot+[mark=*,mark size=2.2pt,black,very thick,error bars/.cd,y dir=both,y explicit]
+table[x index=0,y index=1,y error index=2,row sep=\\]{
+-33.33 -0.01222 0.00369\\
+-24.95 -0.00794 0.00254\\
+-14.93 -0.01018 0.00227\\
+-5.17   0.00680 0.00257\\
+4.97    0.00779 0.00295\\
+14.87   0.00523 0.00198\\
+24.17   0.00652 0.00211\\
+};
+\legend{$r_M$ (RACS-mid interp.),$r_N$ (NVSS interp.),$y_{1,\rm int}=r_M-r_N$}
+\end{axis}
+\end{tikzpicture}
+\caption{Outer-control-residualised 10-degree declination profiles on the clean 10-arcsec outer parent ($n=25,697$), with $\ns=4$ block-clustered error bars. The NVSS residual $r_N$ declines smoothly across the footprint, whereas the RACS-mid residual $r_M$ is arch-shaped; their difference $y_{1,\rm int}$ produces the apparent $-10^\circ$ plateau transition without a $-10^\circ$ step in $r_N$.}\label{fig:dec_profile}
+\end{figure}
+
+Every local auxiliary archive test corroborates this channel structure without isolating a single hardware cause (Table~\ref{tab:step_channels}):
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \emph{Flag-zero subset:} Restricting to \texttt{flag = 0} in both RACS-mid and RACS-high ($n=13,091$, 50.9 per cent of clean) yields a similar pattern: \texttt{M3} step $-0.01397\pm0.00404$ in $r_M$ and $+0.00000\pm0.00493$ in $r_N$.
+ \item \emph{NVSS \texttt{CATALOG.FIT} observing covariates:} All 25,697 clean associations match \texttt{CATALOG.FIT} within 8.05 arcsec (median \texttt{I RMS} 0.484 vs 0.479 mJy/beam and median \texttt{JD PROCESSED} 2450831 vs 2450945 south vs north of $-10^\circ$). Adding pure observing covariates (\texttt{log I\_RMS}, \texttt{JD PROCESSED}, mosaic-centre radius) leaves the \texttt{M3} step unchanged ($r_M=-0.01277$, $r_N=+0.00003$; \texttt{M1} $z$ shifts slightly to $+0.02299\pm0.00342$ via \texttt{log I\_RMS}). (By contrast, a non-primary diagnostic adding target-band fitted source size \texttt{MAJOR AX} induces a $-0.00510$ shift in the \texttt{M3} step of $r_N$ when controlling for a target-derived fitted profile, whose causal role is not established and is excluded from primary controls.) Bright overlap duplicates ($\ge50\mjy$/beam) are already deduplicated in \texttt{CATALOG.FIT} (only one distinct-field pair within 10 arcsec; zero cross-$-10^\circ$ pairs).
+ \item \emph{RACS-low CASDA VOTable metadata:} Exact \texttt{id} matching recovers all 25,697 sources across 240 scheduling blocks. Adding RACS-low \texttt{separation\_tile\_centre}, $\ln(\mathrm{noise})$, and $\ln(\mathrm{maj\_axis})$ shifts all integrated-flux \texttt{M1}/\texttt{M3} coefficients ($r_M,r_N,y_{1,{\rm int}}$) by $<0.0004$ ($<0.0006$ including $y_{1,{\rm peak}}$).
+ \item \emph{SPICE-RACS DR2 / RACS-low3 (943.5 MHz) anchor replacement:} Matching without the \texttt{SCode = S} cut (which excludes 82.4 per cent, 21,168/25,674, of matched bright 15-arcsec RACS-low3 detections labelled \texttt{M} by PyBDSF) recovers 25,674 of 25,697 sources across 858 SBIDs (MJD 60298--60352; 25,601 compact). Replacing RACS-low DR1 with RACS-low3 yields \texttt{M1} $z(y_{1,{\rm int}})=+0.02095\pm0.00334$ and \texttt{M3} step $-0.01426\pm0.00372$ in $r_M$ vs $+0.00003\pm0.00411$ in $r_N$; adding RACS-low3 tile separation, noise and epoch leaves the \texttt{M3} step split intact ($-0.01446\pm0.00363$ vs $+0.00077\pm0.00408$, while \texttt{M1} $z(y_{1,{\rm int}})$ shifts modestly to $+0.01743$). Direct slope-adjusted $\ln(S_{\rm low3}/S_{\rm low1})$ shows neither a $z$ slope ($+0.00204\pm0.00462$) nor a $-10^\circ$ step ($-0.00022\pm0.00486$), giving no support for a differential low1--low3 response as the sole explanation in these fits.
+ \item \emph{SUMSS V2.1 (843 MHz) southern anchor:} In $-37.1^\circ\le\delta\le-30.0^\circ$, 2,337 of 2,364 clean sources match SUMSS reciprocally within 10 arcsec. Slope-adjusted log ratios relative to hardware-independent MOST 843-MHz photometry are $+0.0142\pm0.0026$ (RACS-low), $+0.0230\pm0.0030$ (RACS-mid), and $+0.0498\pm0.0029$ (NVSS). Using SUMSS and RACS-high as outer anchors yields $r_M=+0.0128\pm0.0016$, $r_N=+0.0392\pm0.0023$, and $y_1=-0.0263\pm0.0026$, confirming an NVSS brightness excess at low VLA elevation ($\delta\le-30^\circ$) independently of RACS-low.
+\end{itemize}
+These comparisons do not remove the fitted step. The inspected local inputs lack the required per-observation RACS-mid and RACS-high metadata, and we cannot attribute the relative residual profiles uniquely to specific ASKAP or VLA calibration mechanisms.
+
+\subsection{Association-provenance decomposition of threshold transport}
+In the 10-arcsec outer-band parent ($n=25,860$), 25,729 objects have both target associations (25,697 clean; 32 failing target compactness or isolation), 126 are NVSS-only, 4 are RACS-mid-only, and 1 has neither. Applying the exhaustive, mutually exclusive partition of Section~\ref{sec:method_a} assigns every unassociated record to an operational category, retaining the unknown category where needed:
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \emph{Unassociated RACS-mid ($127=126+1$ rows at 10 arcsec; $176=173+3$ at 5 arcsec):} Exactly 41 rows (at both 5 and 10 arcsec) have a bright, finite, positive-flux RACS-mid match within $0.23$--$2.05$ arcsec (median 0.79 arcsec; flux 49.7--508.4 mJy, median 101.4 mJy) in the raw catalogue that was removed solely by the \texttt{flag != 2} cut. These 41 objects concentrate near the northern declination limit (mean $\delta=+24.52^\circ$, range $-4.1^\circ$ to $+28.2^\circ$), with 35 of the 41 lying at $20^\circ\le\delta<30^\circ$. The concentration alone does not identify an instrumental cause. According to \citet[Section~4.4]{Duchesne2024}, flag~2 indicates a potentially spurious source below the flux-ratio/SNR envelope, not a failed beam convolution. All 41 entries have integrated-to-peak ratios below unity (median 0.99103). The remaining 86 rows at 10 arcsec comprise 52 single candidates in $(10,30]$ arcsec (median 15.7 arcsec, mean $\delta=-3.02^\circ$) and 34 candidates in $(30,104.0]$ arcsec (median 47.0 arcsec, mean $\delta=-6.03^\circ$); \emph{every single one} of these 86 nearest RACS-mid entries carries \texttt{flag = 1} (classified as resolved); their larger separations may be consistent with resolution-dependent centroid offsets, but the flag alone does not establish component multiplicity or astrophysical association. Zero rows lack a RACS-mid entry within 105 arcsec, zero fail reciprocity within $r$, and zero have non-finite flux. At 5 arcsec, 49 additional \texttt{flag = 1} candidates lie in $(5,10]$ arcsec.
+ \item \emph{Unassociated NVSS ($5=4+1$ rows at 10 arcsec; $18=15+3$ at 5 arcsec):} At 10 arcsec, 3 rows have single NVSS neighbours in $11.4$--$14.8$ arcsec (the single `neither' row at $14.83$ arcsec in \texttt{Full\_NVSS} actually has a 3.35-mJy/beam entry at 2.91 arcsec in \texttt{CATALOG.FIT}), and 2 southern rows ($\delta=-35.16^\circ$ and $-28.68^\circ$, outer reference 50.3 and 57.5 mJy) have no NVSS entry within 120 arcsec in either table and remain explicitly classified as \texttt{absent\_within\_120\_unknown}. At 5 arcsec, 13 additional single NVSS candidates lie in $(5,10]$ arcsec.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact OLS and CR1 association-provenance decomposition of threshold-event $z$ coefficients on the full 10-arcsec outer parent ($n=25,860$). Parenthetical counts and mean declinations $\bar\delta$ refer strictly to the active asymmetric channel rows (4 mid-only and $41+51+34=126$ NVSS-only, excluding the single `neither' row at $\delta=+17.72^\circ$ which lies in 10--30'' for both targets). Zero-event channels are omitted; active channels sum to the full-parent difference to $<1.1\times10^{-17}$ in OLS and $<2.4\times10^{-20}$ in CR1 variance. Bottom row shows the exploratory sensitivity retaining the 41 northern \texttt{flag = 2} RACS-mid matches.}\label{tab:marks_provenance}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{100 mJy} & \multicolumn{2}{c}{200 mJy}\\
+Channel on full parent & $\bar\delta$ ($^\circ$) & Net & $z\pm{\rm CR1\ SD}$ & Net & $z\pm{\rm CR1\ SD}$\\
+\midrule
+Clean both flux diff. & --- & $-327$ & $+0.011189\pm0.004542$ & $-200$ & $+0.000967\pm0.002706$\\
+Morph./crowd both diff. & --- & $+2$ & $-0.000093\pm0.000086$ & $0$ & $0$\\
+Mid-only: NVSS 10--30'' (2) & $-9.95$ & $+2$ & $-0.000126\pm0.000143$ & $0$ & $0$\\
+$-$NVSS-only: \texttt{flag=2} (41) & $+24.52$ & $-23$ & $-0.006854\pm0.001768$ & $-7$ & $-0.002310\pm0.000952$\\
+$-$NVSS-only: 10--30'' (51) & $-3.42$ & $-19$ & $-0.000749\pm0.000682$ & $-8$ & $-0.000186\pm0.000438$\\
+$-$NVSS-only: 30--120'' (34) & $-6.03$ & $-12$ & $-0.000672\pm0.000671$ & $-3$ & $-0.000156\pm0.000194$\\
+\midrule
+\textbf{Full parent difference} & --- & $\mathbf{-377}$ & $\mathbf{+0.002694\pm0.005257}$ & $\mathbf{-218}$ & $\mathbf{-0.001685\pm0.002823}$\\
+\midrule
+Sens.: retain \texttt{flag=2} (41) & $+24.52$ & $-356$ & $+0.008933\pm0.004779$ & $-211$ & $+0.000625\pm0.002691$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:marks_provenance} and Fig.~\ref{fig:marks_prov} demonstrate the mechanism behind the R167 threshold cancellation. For the 41 excluded \texttt{flag = 2} RACS-mid rows, whose mean declination is $\bar\delta=+24.52^\circ$, applying the signed regression weights to $-A_N B_N$ events on those 23 (7) sources above 100 (200) mJy generates $-0.006854\pm0.001768$ at 100 mJy (82.8 per cent of the $-0.008275$ NVSS-only term) and $-0.002310\pm0.000952$ at 200 mJy (87.1 per cent of the $-0.002652$ term). The 85 active NVSS-only larger-radius nearest resolved candidates are spread broadly in declination ($\bar\delta=-3.42^\circ$ and $-6.03^\circ$) and contribute only $-0.001421$ at 100 mJy and $-0.000342$ at 200 mJy. In an exploratory counterfactual sensitivity that retains those 41 raw \texttt{flag = 2} RACS-mid matches, the full-parent 100-mJy $z$ coefficient rises from $+0.002694$ to $+0.008933\pm0.004779$ and the 200-mJy sign reverses back from $-0.001685$ to $+0.000625\pm0.002691$ (same pattern at 5 arcsec: $+0.001649\to+0.007890$ at 100 mJy and $-0.002295\to+0.000015$ at 200 mJy). Thus a boundary-concentrated quality-flag cut affecting only 0.16 per cent of the parent (41/25,860) changes the fitted equatorial threshold-event coefficient by $+0.006239$ at 100 mJy and $+0.002310$ at 200 mJy.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.92\linewidth,height=6.2cm,ybar,bar width=11pt,
+  xtick={1,2,3,4,5,6},
+  xticklabels={Clean both,\texttt{flag=2} (41),10--30'' (51),30--120'' (34),Other,Full parent},
+  x tick label style={font=\scriptsize},
+  xlabel={Exhaustive channel on the 25,860-object outer parent},
+  ylabel={$z$ coefficient of threshold contrast},
+  ymin=-0.010,ymax=0.014,
+  legend style={at={(0.98,0.98)},anchor=north east,font=\small},
+  ymajorgrids,grid style={gray!20},tick label style={font=\small}]
+\addplot[fill=blue!55!gray,draw=blue!65!black] coordinates {
+  (1,0.01118893)(2,-0.00685428)(3,-0.00074930)(4,-0.00067180)(5,-0.00021954)(6,0.00269400)};
+\addplot[fill=orange!65!gray,draw=orange!70!black] coordinates {
+  (1,0.00096684)(2,-0.00230979)(3,-0.00018613)(4,-0.00015617)(5,0.0)(6,-0.00168526)};
+\legend{100 mJy,200 mJy}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact provenance decomposition of threshold-event $z$ coefficients on the 10-arcsec outer parent ($n=25,860$). The 41 predominantly northern RACS-mid \texttt{flag = 2} rows account for 82.8 per cent (100 mJy) and 87.1 per cent (200 mJy) of the asymmetric NVSS-only cancellation; `Other' sums target-morphology/crowded both and mid-only terms.}\label{fig:marks_prov}
+\end{figure}
+
+
+\subsection{Policy rematching and partial identification of threshold events}
+\label{sec:policy_bounds}
+To verify that local insertion of the 41 excluded candidates represents a change of the catalogue policy rather than a change of the matching rule, we repeat the reciprocal nearest-neighbour search against the entire available RACS-mid snapshot while leaving the outer parent fixed. At both 5 and 10 arcsec all 41 candidates are recovered with distinct matching IDs and no loss or replacement of previously accepted associations on the parent. At 10 arcsec, the two threshold coefficients equal $0.00893319$ and $0.00062454$, reproducing the local-insertion result to numerical precision. This experiment does not certify the reliability of the reinstated fluxes. Removing the numerical high-band flag-2 exclusion instead rebuilds the parent, increasing its size from 25,860 to 26,099 at 10 arcsec (245 additional anchor IDs, six lost). On the 25,854 common anchors no target threshold events change. The integrated relative log-flux coefficient with the original mid filter changes from $0.01896235$ to $0.01887385$. These are policy sensitivities, not a resolution of the high-band release discrepancy.
+
+For a fixed full-column-rank design $X$ and event vector $D_t$, the fitted coefficient is
+\begin{equation}
+ \widehat z_t=\bm w^\top D_t,\qquad
+ \bm w=X(X^\top X)^{-1}\bm e_z
+ =\frac{\tilde{\bm z}}{\tilde{\bm z}^\top\tilde{\bm z}},
+ \label{eq:policy_weight}
+\end{equation}
+where $\tilde{\bm z}$ is the $z$ column residualised against every other column of $X$. Thus the sign of a source contribution depends on its residualised weight, not on declination alone. Holding the parent, observed retained events and design fixed, let $\mathcal U_M,\mathcal U_N$ denote the sets of target events to be completed. The coefficient after completion is
+\begin{equation}
+ z_t=z_t^{(0)}+\sum_{i\in\mathcal U_M} w_i b^M_{it}
+                    -\sum_{i\in\mathcal U_N} w_i b^N_{it},
+ \qquad b^j_{it}\in\{0,1\}.
+\end{equation}
+Here $z_t^{(0)}$ uses zero events for the unassociated targets. Collect the signed weights into $c_i$ (positive sign for mid, negative for NVSS). Each binary event may be set independently under the maintained completion model. With $a=\sum_{c_i<0}c_i$ and $b=\sum_{c_i>0}c_i$, its sharp marginal bounds are $[z_t^{(0)}+a,z_t^{(0)}+b]$: choosing each event according to the sign of its weight attains the corresponding endpoint. This is a finite-design application of missing-outcome partial identification \citep{HorowitzManski2000}, not a new general theorem. For nested 100 and 200 mJy thresholds each completed target has allowed pairs $(0,0),(1,0),(1,1)$. If $\mathcal T$ is their convex hull, the joint convex hull is $\bm z^{(0)}+b\mathcal T+a\mathcal T$ by distributivity of convex hull over finite Minkowski sums. The discrete set need not fill the hull. An alternative experiment permits arbitrary inclusion of the 41 raw candidates at their fixed measured fluxes; its extremal coefficients are obtained by summing negative or positive candidate-specific increments. Both calculations retain the common regression design.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Sharp marginal finite-parent ranges of the $z$ coefficient under three specified binary-event completion assumptions, for the fixed 10-arcsec outer parent. These ranges are not confidence intervals; observed retained events are fixed.}\label{tab:policy_bounds}
+\begin{tabular}{lrr}
+\toprule
+Completion assumptions & 100 mJy & 200 mJy\\
+\midrule
+41 candidates, recorded fluxes & $[0.002638,0.008989]$ & $[-0.001685,0.000625]$\\
+41 candidates, unknown events & $[0.002638,0.014765]$ & $[-0.001741,0.010386]$\\
+All unassociated target events & $[-0.002509,0.020748]$ & $[-0.006888,0.016369]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:policy_bounds} shows that the positive sign of the 100-mJy finite-parent coefficient persists under arbitrary inclusion of the 41 candidates at their recorded fluxes, whereas the 200-mJy coefficient can change sign. In fact, among the candidates with recorded fluxes above the higher threshold, the five largest favourable contributions suffice to reverse the 10-arcsec coefficient; at 5 arcsec all seven are needed. This is a minimum-cardinality sensitivity, not a rule for choosing sources. When the 127 mid and five NVSS unassociated target events are all unconstrained at 10 arcsec, neither sign is identified. The bounds do not allow measurement errors in retained entries, changes of design, or unobserved sources outside the parent. They also do not assign sampling uncertainty or a physical probability to any completion.
+
+\subsection{Dependence-aware predictive uncertainty and synthetic controls}
+Table~\ref{tab:cv_uncertainty} reports the Axis~C uncertainty audit across both outer-parent $y_{1,{\rm int}}$ MSE comparisons (\texttt{M0}--\texttt{M3}, $n=25,697$) and the original R165 empirical-CDF proper-score comparisons ($n=26,047$; Brier and log scores at 100 and 200 mJy). Three conclusions stand out:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item \emph{Refitting and coarse-cluster variance inflation:} Accounting for 99.19 per cent training-fold overlap via the nested refitted $C=8$ R.A.-octant jackknife generally enlarges standard errors relative to both the naive i.i.d.-block SE and the fixed-prediction super-block SE (by up to $1.46\times$ for source-weighted \texttt{M1 vs M0} MSE, $2.26\times$--$3.06\times$ for equal-block \texttt{M2 vs M1} and \texttt{M3 vs M2} MSE, and $1.10\times$--$1.64\times$ for R165 Brier scores, or $0.94\times$--$1.64\times$ across all eight proper-score comparisons).
+ \item \emph{Weak, weighting-dependent proper-score gains:} On the original R165 parent, the 100-mJy angular-versus-outer-only empirical-CDF changes are $+0.87\pm1.23\times10^{-4}$ (source-weighted Brier; OOB bootstrap $P(>0)=0.490$) and $-2.48\pm3.78\times10^{-4}$ (equal-block Brier; $P(>0)=0.237$), both within $0.75\sigma$ of zero; log-score changes behave identically ($+1.81\pm2.44\times10^{-4}$ source; $-6.74\pm10.58\times10^{-4}$ block). At 200 mJy, both source and block changes remain positive ($+1.32\pm0.98\times10^{-4}$ and $+4.10\pm2.56\times10^{-4}$ in Brier; $P(>0)=0.697$ and $0.887$), and the alternating-octant zero-overlap split confirms the exact sign inversion at 100 mJy ($+1.09\times10^{-4}$ source vs $-2.77\times10^{-4}$ block).
+ \item \emph{Generalisation of $-10^\circ$ step versus eight-parameter angular basis:} On clean $y_{1,{\rm int}}$ MSE, \texttt{M2} (outer + step) outperforms \texttt{M0} by $+6.72\pm2.47\times10^{-5}$ source-weighted (OOB $P(>0)=0.943$), generalises positively in \emph{both} disjoint contiguous R.A.\ hemispheres ($+8.48\times10^{-5}$ and $+5.50\times10^{-5}$, combined $+7.00\times10^{-5}$), and outperforms \texttt{M1} in both alternating-octant halves ($+1.34\times10^{-5}$ source). Adding eight angular degrees of freedom on top of the $-10^\circ$ step (\texttt{M3 vs M2}) yields $-0.30\pm1.33\times10^{-5}$ source-weighted (OOB $P(>0)=0.115$; alternating-octant $-0.46\times10^{-5}$). Under the contiguous R.A.-hemisphere split, \texttt{M1} degrades severely ($-141.6\times10^{-5}$) because longitudinal harmonics ($n_y,Q_{xy},Q_{yz}$) extrapolate outside their half-sky training support, whereas alternating-octant splitting preserves longitudinal support and recovers $+4.66\times10^{-5}$ (\texttt{M1 vs M0}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Dependence-aware spatial cross-validation uncertainty for $y_{1,\rm int}$ MSE ($10^{-5}$ units, clean 10-arcsec parent $n=25,697$) and R165 empirical-CDF proper scores ($10^{-4}$ units, $n=26,047$). Positive $\widehat\Delta$ always favours the first-named model. `Fix8' is the fixed-prediction R.A.-octant ratio-linearised SE; `JK8' is the nested refitted delete-one-R.A.-octant jackknife SE; `OOB8' is the paired refitted OOB super-block bootstrap fraction $>0$; `Alt.\ oct.' and `Hemi.' are zero-overlap alternating-octant and contiguous-hemisphere splits.}\label{tab:cv_uncertainty}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Comparison (metric) & Wt. & $\widehat\Delta$ & Naive & Fix8 & JK8 & OOB8 & Alt.\ oct. & Hemi.\\
+\midrule
+\texttt{M1 vs M0} (MSE, $10^{-5}$) & Src & $+5.40$ & 2.03 & 2.34 & 2.96 & 0.592 & $+4.66$ & $-141.62$\\
+ & Blk & $+6.91$ & 3.64 & 2.87 & 4.86 & 0.659 & $+8.00$ & $-179.52$\\
+\texttt{M2 vs M0} (MSE, $10^{-5}$) & Src & $+6.72$ & 1.79 & 2.34 & 2.47 & 0.943 & $+6.00$ & $+7.00$\\
+ & Blk & $+5.91$ & 3.39 & 2.76 & 2.72 & 0.891 & $+5.48$ & $+6.31$\\
+\texttt{M2 vs M1} (MSE, $10^{-5}$) & Src & $+1.32$ & 1.33 & 1.05 & 1.40 & 0.906 & $+1.34$ & $+148.62$\\
+ & Blk & $-0.99$ & 1.91 & 2.24 & 4.33 & 0.676 & $-2.52$ & $+185.82$\\
+\texttt{M3 vs M2} (MSE, $10^{-5}$) & Src & $-0.30$ & 0.94 & 0.88 & 1.33 & 0.115 & $-0.46$ & $-147.56$\\
+ & Blk & $+1.13$ & 1.26 & 1.33 & 3.86 & 0.316 & $+2.46$ & $-186.49$\\
+\midrule
+R165 100 mJy ($\Delta$Brier, $10^{-4}$) & Src & $+0.87$ & 1.12 & 1.12 & 1.23 & 0.490 & $+1.09$ & $-50.48$\\
+ & Blk & $-2.48$ & 2.96 & 2.89 & 3.78 & 0.237 & $-2.77$ & $-46.44$\\
+R165 200 mJy ($\Delta$Brier, $10^{-4}$) & Src & $+1.32$ & 0.72 & 0.86 & 0.98 & 0.697 & $+0.97$ & $-21.38$\\
+ & Blk & $+4.10$ & 1.56 & 1.67 & 2.56 & 0.887 & $+3.83$ & $-27.56$\\
+R165 100 mJy ($\Delta$log, $10^{-4}$) & Src & $+1.81$ & 2.60 & 2.23 & 2.44 & 0.443 & $+2.55$ & $-136.85$\\
+ & Blk & $-6.74$ & 6.92 & 7.79 & 10.58 & 0.247 & $-7.13$ & $-140.79$\\
+R165 200 mJy ($\Delta$log, $10^{-4}$) & Src & $+2.91$ & 1.67 & 1.82 & 2.22 & 0.643 & $+2.36$ & $-55.23$\\
+ & Blk & $+10.84$ & 4.47 & 5.09 & 7.29 & 0.887 & $+10.74$ & $-74.51$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As reported previously for the R165 sensitivity analyses, deterministic angular flux adjustments overshoot zero in thresholded counts ($+0.00257\to-0.00940$ at 200 mJy in the 100--1000 mJy parent; $+0.00164\to-0.00299$ in the 50--1000 mJy parent), and the constant-$\sigma$ truncated Gaussian model (all 500 fits converging) yields higher absolute Brier losses ($0.02921$ and $0.01382$ vs $0.02799$ and $0.01235$ for the empirical CDF) with mixed count-bias changes ($129.75\to18.74$ at 100 mJy; $92.09\to206.81$ at 200 mJy).
+
+Table~\ref{tab:synth_control} verifies the Axis~C estimator semantics on 200 synthetic realisations with correlated $\ns=4$ and $\ns=2$ calibration errors and 100-mJy threshold selection. Under a true step signal with correlated noise, both the naive i.i.d.-block SE ($0.88\times$ Monte Carlo SD; 92.5 per cent coverage) and the fixed-prediction super-block SE ($0.84\times$ MC SD) under-estimate true sampling variability, whereas the nested refitted $C=8$ super-block jackknife remains conservative ($1.10\times$--$1.35\times$ MC SD; 96.0--98.5 per cent $t_7$ coverage for the source-weighted estimand in Table~\ref{tab:synth_control}, and 97.5--99.0 per cent equal-block). This simulation validates estimator coverage properties only and is never substituted for an observational calibration law.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Synthetic semantic validation (200 realisations on the exact 25,697 sky positions, seed 168041, source-weighted estimand). Ratios divide mean estimated SE by empirical Monte Carlo SD across realisations; coverage uses normal 95 per cent intervals for Naive and $t_7$ 95 per cent intervals for Fix8 and JK8. Semantic estimator check only; not an observational calibration.}\label{tab:synth_control}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Regime (comparison) & $\overline\Delta$ ($10^{-5}$) & MC SD & Naive (cov.) & Fix8 (cov.) & JK8 (cov.) & Mark $z$\\
+\midrule
+Null + corr.\ noise (\texttt{M1 vs M0}) & $-3.14$ & 4.96 & 1.06 (0.945) & 1.04 (0.950) & 1.35 (0.985) & $+0.0009\pm0.0076$\\
+Smooth $z=0.02$ + sel.\ (\texttt{M1 vs M0}) & $+1.25$ & 4.03 & 0.99 (0.935) & 0.91 (0.925) & 1.13 (0.960) & $+0.0117\pm0.0062$\\
+Step $\gamma=-0.018$ (\texttt{M2 vs M1}) & $+3.93$ & 3.76 & 0.88 (0.925) & 0.84 (0.940) & 1.10 (0.975) & $+0.0124\pm0.0064$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+The targeted audits separate catalogue-policy effects, relative photometry and predictive uncertainty on the available snapshots.
+
+First, the dramatic asymmetric threshold cancellation on the outer-selected parent is no longer an unattributed mystery. Fully 82.8 per cent (100 mJy) and 87.1 per cent (200 mJy) of the $-0.008275$ and $-0.002652$ NVSS-only terms come from just 41 bright RACS-mid \texttt{flag = 2} sources concentrated at $\bar\delta=+24.52^\circ$ near the northern catalogue limit, while all 86 remaining unassociated RACS-mid objects have nearest resolved (\texttt{flag = 1}) catalogue candidates offset by 10--104 arcsec. This demonstrates concretely how a minute, sky-localised quality-flag rule (0.16 per cent of the parent) can alter a threshold-membership coefficient by $0.00624$ (100 mJy) or $0.00231$ (200 mJy), without representing physical non-detections. Any survey comparison seeking to transport same-source photometric differences into number-count dipole corrections must explicitly model catalogue flag masks, matching rules, and resolution-dependent photometric responses.
+
+Second, separating $r_M$ and $r_N$ across \texttt{M0}--\texttt{M3} and declination bins shows why a statistically prominent $-10^\circ$ step in $y_{1,{\rm int}}$ cannot be naively attributed to the NVSS D/DnC configuration switch. The NVSS residual $r_N$ declines smoothly with declination (matching an independent SUMSS 843-MHz excess in $\delta\le-30^\circ$) with virtually zero extra discontinuity at $-10^\circ$, whereas the RACS-mid residual $r_M$ displays a non-monotone arch peaking in $[-10^\circ,+10^\circ)$ and falling both south of $-15^\circ$ and north of $+10^\circ$. Replacing RACS-low DR1 with the third-epoch RACS-low3 (943.5 MHz) catalogue, restricting to local \texttt{flag = 0} sources, and controlling for pure observing covariates in NVSS \texttt{CATALOG.FIT} and RACS-low VOTables all leave this channel separation intact. However, because local RACS-mid and RACS-high tables omit per-observation SBID, tile, epoch, and ASKAP PAF-temperature metadata (confirmed external/internal in the \citealt{Oayda2026} archive manifest), we cannot causally separate ASKAP elevation/temperature response from NVSS clean-bias or declination-dependent calibration drift using local data alone.
+
+Third, dependence-aware cross-validation shows sensitivity to the uncertainty estimator for the overlapping 125-block spatial holdouts \citep{BengioGrandvalet2004,Bates2024}. Once refitting and large-scale spatial dependence are accounted for, the small 100-mJy empirical-CDF proper-score shifts are statistically indistinguishable from zero under both source and equal-block weighting, while the one-parameter $-10^\circ$ step matches or exceeds the eight-parameter angular model in source-weighted MSE and generalises cleanly across disjoint R.A.\ hemispheres where the fitted angular model performs poorly in the tested longitudinal extrapolation.
+
+These results complement Bayesian and simulation-based full-sky dipole analyses \citep{Wagenveld2023,Oayda2024,Wagenveld2025,Oayda2026}. Our estimands are matched-parent relative diagnostics rather than full-sky number-count likelihoods, and we make no claim of priority for polynomial spectral cancellation, crossmatching, configuration-step nuisances, or nested cross-validation. Remaining limitations are explicit: the outer-selected parent is still conditioned on RACS-low/high coverage and compactness; broadband effective frequencies, differing beam sizes, and multi-epoch source variability limit spectral interpretation; and independent flux-scale attribution requires per-observation RACS-mid/high calibration metadata (PAF temperatures, tile offsets, per-SBID noise) plus an independent wide-area flux standard and injection-recovery selection function, such as those becoming accessible with new L-band surveys \citep{MeerKLASS2026}.
+
+The exact rematching and finite-parent bounds provide a further distinction between the measured association-policy effect and inference for unknown target events. While the 41-candidate inclusion sensitivity is supported by the actual matching calculation, the all-unassociated completion intervals cross zero at both thresholds. Neither result is a population confidence interval. The high-band release-level flag semantics and a physical selection law remain unresolved.
+
+\section{Conclusions}
+Using reciprocal associations across RACS-low, RACS-mid, RACS-high, and NVSS together with archival NVSS \texttt{CATALOG.FIT}, RACS-low VOTables, SPICE-RACS DR2 (RACS-low3), and SUMSS V2.1, we quantify several catalogue-level contributions that separate same-source relative photometry from thresholded count transport:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item The matched relative log-flux mode ($\widehat\theta_z\approx0.019$ integrated; $0.013$ peak; $0.020$ quadratic-nulled) is robust to parent definition and RACS-low3 anchor replacement, but is strongly confounded ($\rho=-0.803$) with a fixed $\delta=-10^\circ$ step.
+ \item In channel-separated fits and declination profiles, the $-10^\circ$ step is carried by an arch-shaped RACS-mid residual ($-0.01333\pm0.00393$) rather than a step in the monotonically declining NVSS residual ($+0.00048\pm0.00417$), while local absence of RACS-mid/high per-SBID and PAF-temperature metadata precludes causal attribution to either instrument.
+ \item On the full 25,860-object outer parent, 82.8 per cent (100 mJy) and 87.1 per cent (200 mJy) of the asymmetric NVSS-only threshold cancellation stem from 41 predominantly northern RACS-mid \texttt{flag = 2} exclusions ($\bar\delta=+24.52^\circ$), with all remaining RACS-mid misses linked to resolved (\texttt{flag = 1}) nearest candidates at larger separations, without establishing their physical identities.
+ \item Dependence-aware nested refitted jackknife, OOB super-block bootstrap, and zero-overlap cross-splits show that 100-mJy proper-score differences lie within $0.75\sigma$ of zero and that the parsimonious $-10^\circ$ step generalises across disjoint hemispheres whereas the eight-parameter angular model does not.
+ \item Full mid-band rematching reproduces the 41-candidate insertion; variation of the numerical high-band flag policy leaves the relative mode nearly unchanged. Sharp fixed-parent completion bounds show that the 100-mJy sign persists under candidate inclusion alone, but neither threshold sign is identified when all unassociated target events are unconstrained.
+\end{enumerate}
+Together, these results establish concrete catalogue-level diagnostics showing why a measured same-source relative flux mode cannot be translated into a cosmological number-count dipole correction without explicit flag-boundary, association-provenance, and per-observation calibration models.
+
+\section*{Data and code availability}
+This study uses existing public survey releases and archived local snapshots; no new external downloads were performed. Input SHA-256 hashes, mask identities, code provenance, and machine-readable outputs are preserved in project research packages R165--R169 (\texttt{8860fab06}, \texttt{1599eb2c5}, \texttt{a8894e5db}, \texttt{5d3d71208}, and the R169 commit containing \texttt{FLAG\_POLICY\_BOUNDS.json}). Author list, affiliations, public repository archive, and acknowledgements are to be finalised prior to journal submission.
+
+\begin{thebibliography}{99}
+\bibitem[Bates et al.(2024)]{Bates2024} Bates S., Hastie T., Tibshirani R., 2024, J. Am. Stat. Assoc., 119, 1434. \href{https://doi.org/10.1080/01621459.2023.2197686}{Cross-validation: what does it estimate and how well does it do it?}
+\bibitem[Bengio \& Grandvalet(2004)]{BengioGrandvalet2004} Bengio Y., Grandvalet Y., 2004, J. Mach. Learn. Res., 5, 1089. No unbiased estimator of the variance of $K$-fold cross-validation.
+\bibitem[Condon et al.(1998)]{Condon1998} Condon J. J., Cotton W. D., Greisen E. W., Yin Q. F., Perley R. A., Taylor G. B., Broderick J. J., 1998, AJ, 115, 1693. \href{https://doi.org/10.1086/300337}{The NRAO VLA Sky Survey}.
+\bibitem[Duchesne et al.(2024)]{Duchesne2024} Duchesne S. W. et al., 2024, PASA, 41, e003. \href{https://doi.org/10.1017/pasa.2023.60}{The Rapid ASKAP Continuum Survey V: Cataloguing the sky at 1367.5 MHz and the second data release of RACS-mid}.
+\bibitem[Duchesne et al.(2025)]{Duchesne2025} Duchesne S. W. et al., 2025, PASA, 42, e038. \href{https://doi.org/10.1017/pasa.2025.2}{The Rapid ASKAP Continuum Survey (RACS) VI: The RACS-high 1655.5 MHz images and catalogue}.
+\bibitem[Hale et al.(2021)]{Hale2021} Hale C. L. et al., 2021, PASA, 38, e058. \href{https://doi.org/10.1017/pasa.2021.47}{The Rapid ASKAP Continuum Survey Paper II: First Stokes I Source Catalogue Data Release}.
+\bibitem[Mangla et al.(2027)]{MeerKLASS2026} Mangla S. et al., 2027, MNRAS, 554, stag1975 (published online 2 December 2026). \href{https://doi.org/10.1093/mnras/stag1975}{The MeerKLASS L-band on-the-fly continuum survey: data release 1}.
+\bibitem[Horowitz \& Manski(2000)]{HorowitzManski2000} Horowitz J. L., Manski C. F., 2000, J. Am. Stat. Assoc., 95, 77--84. \href{https://doi.org/10.1080/01621459.2000.10473902}{Nonparametric analysis of randomized experiments with missing covariate and outcome data}.
+\bibitem[Mauch et al.(2003)]{Mauch2003} Mauch T., Murphy T., Buttery H. J., Curran J., Hunstead R. W., Piestrzynski B., Robertson J. G., Sadler E. M., 2003, MNRAS, 342, 1117. \href{https://doi.org/10.1046/j.1365-8711.2003.06605.x}{SUMSS: a wide-field radio imaging survey of the southern sky -- II. The source catalogue}.
+\bibitem[Oayda et al.(2024)]{Oayda2024} Oayda O. T., Mittal V., Lewis G. F., Murphy T., 2024, MNRAS, 531, 4545. \href{https://doi.org/10.1093/mnras/stae1399}{A Bayesian approach to the cosmic dipole in radio galaxy surveys: joint analysis of NVSS \& RACS}.
+\bibitem[Oayda et al.(2026)]{Oayda2026} Oayda O. T. et al., 2026, MNRAS, stag2049 (accepted manuscript published 30 October 2026). \href{https://doi.org/10.1093/mnras/stag2049}{Cracking into RACS -- I. Measuring the cosmic dipole in the RACS-low3 and RACS-mid1 radio surveys with simulation-based inference}.
+\bibitem[Siewert et al.(2021)]{Siewert2021} Siewert T. M., Schmidt-Rubart M., Schwarz D. J., 2021, A\&A, 653, A9. \href{https://doi.org/10.1051/0004-6361/202039840}{Cosmic radio dipole: Estimators and frequency dependence}.
+\bibitem[Thomson et al.(2026)]{Thomson2026} Thomson A. J. M. et al., 2026, PASA, 43, e089. \href{https://doi.org/10.1017/pasa.2026.10214}{The Rapid ASKAP Continuum Survey. VII: Spectra and Polarisation In Cutouts of Extragalactic Sources (SPICE-RACS) second data release -- unveiling the magnetised sky}.
+\bibitem[Wagenveld et al.(2023)]{Wagenveld2023} Wagenveld J. D., Kl\"ockner H.-R., Schwarz D. J., 2023, A\&A, 675, A72. \href{https://doi.org/10.1051/0004-6361/202346210}{The cosmic radio dipole: Bayesian estimators on new and old radio surveys}.
+\bibitem[Wagenveld et al.(2025)]{Wagenveld2025} Wagenveld J. D., von Hausegger S., Kl\"ockner H.-R., Schwarz D. J., 2025, A\&A, 697, A112. \href{https://doi.org/10.1051/0004-6361/202453397}{The kinematic contribution to the cosmic number count dipole}.
+\end{thebibliography}
+
+\appendix
+\section{Numerical verification and provenance audit}
+The primary and auxiliary calculations are covered by scoped automated tests (\texttt{tests/r168/}, alongside regression suites \texttt{tests/r165/}--\texttt{tests/r167/}). The outer-band parent row-index SHA-256 hashes (\texttt{74742899...} at 10 arcsec; \texttt{644bd57a...} at 5 arcsec) and all R167 threshold-mark and four-model MSE values are reproduced to $\le1.3\times10^{-17}$ ($1.21\times10^{-17}$ at 10 arcsec; $<10^{-17}$ at 5 arcsec). On the full 10-arcsec parent, the exact OLS sum reconciliation of Eq.~\eqref{eq:axis_a_decomp} holds to $1.1\times10^{-17}$ (100 mJy) and $8.7\times10^{-19}$ (200 mJy) ($4.0\times10^{-17}$ and $3.5\times10^{-18}$ at 5 arcsec), and the CR1 variance sum holds to $2.4\times10^{-20}$. On the clean four-catalogue subset, the FWL shift identity Eq.~\eqref{eq:fwl} holds to $6.6\times10^{-17}$ at 10 arcsec ($1.2\times10^{-16}$ at 5 arcsec) across all seven outcomes, and fast block-Gram leave-one-out SSE matches direct SVD least-squares to $<10^{-12}$. Fixed seeds govern all resampling and synthetic checks (167031 for outer-anchor bootstrap, 168031 for Axis~C OOB bootstrap, 168041 for synthetic semantic controls). All 5- and 10-arcsec outcomes, unfavourable weighting inversions, and local missing-metadata blockers are preserved in \texttt{R168\_RESULTS.json}. The R169 rematching and event-completion results are in \texttt{FLAG\_POLICY\_BOUNDS.json}; the SVD and residualised weights, finite endpoint witnesses and a small exhaustive nested-event enumeration are checked in \texttt{tests/r169/}.
+\end{document}
