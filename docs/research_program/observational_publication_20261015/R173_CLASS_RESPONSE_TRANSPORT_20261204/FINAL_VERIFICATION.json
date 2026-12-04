@@ -1,0 +1,48 @@
+{
+  "schema": "htt.r173.final_verification/1",
+  "verified_precommit_head": "46307e7646fd5831d56495dc144c0928432068b9",
+  "verified_precommit_tree": "d0b61d18833b3a7b6b00b85690cc2a85b1b7dcd3",
+  "branch": "research/r162-frg-observable-closure-20261202",
+  "dirty_tracked_preserved": 15,
+  "dirty_file_hashes_preserved": true,
+  "protected_hashes_preserved": true,
+  "frozen_R165_R172_diff_empty": true,
+  "reviewed_final_followup_code_and_output_identity": true,
+  "core_pytest": "12passed; see FINAL_TEST_LOG.txt",
+  "synthetic_theory_replay_exit": 0,
+  "gaia_scalar_replay_max_difference_uasyr": 0.0,
+  "gaia_entropy_weight_identity_preserved": true,
+  "new_observational_downloads": 0,
+  "physical_claims": "not qualified; see DISPOSITION.json",
+  "tests": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/r173/test_transport.py"
+      ],
+      "exit_code": 0,
+      "wall_s": 3.5160087019903585,
+      "output": "FINAL_TEST_LOG.txt"
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "tests/r173/independent_theory_checks.py",
+        "--output",
+        "docs/research_program/observational_publication_20261015/R173_CLASS_RESPONSE_TRANSPORT_20261204/THEORY_REPLAY.json"
+      ],
+      "exit_code": 0,
+      "wall_s": 1.302930314996047,
+      "output": "THEORY_REPLAY_LOG.txt"
+    }
+  ],
+  "scoped_diff_check_exit": 0,
+  "format_normalization_record": "FORMAT_NORMALIZATION.json"
+}

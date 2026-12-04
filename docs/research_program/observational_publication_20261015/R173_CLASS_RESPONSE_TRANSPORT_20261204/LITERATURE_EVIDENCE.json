@@ -1,0 +1,251 @@
+{
+  "schema": "htt.r173.literature_evidence/1",
+  "search_date": "2026-12-04",
+  "scope": "CLASS40–WMAP–Planck353–QUIJOTE polarized-sky transport; public literature only",
+  "observational_downloads": 0,
+  "private_project_results_sent": false,
+  "research_runs": {
+    "exa": {
+      "id": "agent_run_ef024b9fce3f4c158793b8d2d45d2baa",
+      "status": "completed",
+      "stop_reason": "iteration_limit_reached",
+      "searches": 60,
+      "scope": "initial three alternative routes"
+    },
+    "parallel": {
+      "id": "resp_3ed6a1bb-118f-445c-b881-433372eb82a6",
+      "status": "completed",
+      "effort_requested": "high",
+      "effort_returned": "medium",
+      "scope": "selected CLASS/QUIJOTE research"
+    },
+    "scispace": {
+      "searches": 2,
+      "extraction_calls": 1,
+      "extracted_papers": 4,
+      "limitation": "Several extracted fields explicitly abstract-only; checked load-bearing details against primary sources"
+    }
+  },
+  "sources": [
+    {
+      "id": "li2023",
+      "title": "CLASS Data Pipeline and Maps for 40 GHz Observations through 2022",
+      "arxiv": "2305.01045v2",
+      "doi": "10.3847/1538-4357/acf293",
+      "url": "https://arxiv.org/abs/2305.01045",
+      "status": "primary_read",
+      "supports": [
+        "reobservation definition",
+        "approximate lowres pixel transfer"
+      ]
+    },
+    {
+      "id": "eimer2024",
+      "title": "CLASS Angular Power Spectra and Map-Component Analysis for 40 GHz Observations through 2022",
+      "arxiv": "2309.00675v2",
+      "version_date": "2024-02-14",
+      "doi": "10.3847/1538-4357/ad1abf",
+      "url": "https://arxiv.org/html/2309.00675v2",
+      "status": "primary_read",
+      "supports": [
+        "WMAP Ka/Q inherited calibration",
+        "source noise simulation method",
+        "CLASS synchrotron SED priorart"
+      ]
+    },
+    {
+      "id": "shi2024",
+      "title": "Sensitivity-Improved Polarization Maps at 40 GHz with CLASS and WMAP data",
+      "arxiv": "2404.17567v2",
+      "version_date": "2024-08-05",
+      "doi": "10.3847/1538-4357/ad5313",
+      "url": "https://arxiv.org/html/2404.17567v2",
+      "status": "primary_read",
+      "supports": [
+        "harmonic combinedmap priorart",
+        "beta spatial variation",
+        "shared WMAP data provenance"
+      ]
+    },
+    {
+      "id": "quijoteiv",
+      "title": "QUIJOTE scientific results IV",
+      "arxiv": "2301.05113",
+      "doi": "10.1093/mnras/stac3439",
+      "url": "https://arxiv.org/abs/2301.05113",
+      "status": "primary_release_and_supplement_read"
+    },
+    {
+      "id": "quijoteviii",
+      "title": "QUIJOTE scientific results VIII",
+      "arxiv": "2301.05117v1",
+      "doi": "10.1093/mnras/stac3020",
+      "url": "https://arxiv.org/abs/2301.05117",
+      "status": "primary_read",
+      "supports": [
+        "conditional uniform curvature is not decisive model preference",
+        "shared WMAP/Planck input"
+      ]
+    },
+    {
+      "id": "quijotexix",
+      "title": "QUIJOTE scientific results XIX",
+      "arxiv": "2510.17761",
+      "doi": "10.1051/0004-6361/202557772",
+      "publication_year": 2026,
+      "url": "https://www.aanda.org/articles/aa/full_html/2026/03/aa57772-25/aa57772-25.html",
+      "status": "primary_read_via_parallel",
+      "supports": [
+        "cILC moment priorart",
+        "21 regions",
+        "FDEC all bands"
+      ]
+    },
+    {
+      "id": "quijotexii",
+      "title": "QUIJOTE scientific results XII",
+      "arxiv": "2610.31469v1",
+      "version_date": "2026-10-22",
+      "publication_date": "2026-10-24",
+      "doi": "10.1093/mnras/stag2031",
+      "url": "https://academic.oup.com/mnras/article/553/3/stag2031/8997908",
+      "status": "primary_read_via_parallel",
+      "supports": [
+        "EE/BB+dustcross priorart",
+        "AppendixC spectral running no preference",
+        "CLASS not input"
+      ],
+      "curvature": {
+        "definition": "A_s proportional (nu/23GHz)^[beta+s_run ln(nu/23GHz)]",
+        "prior_sd": 0.1,
+        "EE_b20": [
+          0.003,
+          0.07
+        ],
+        "BB_b20": [
+          0.04,
+          0.1
+        ]
+      }
+    },
+    {
+      "id": "almeida2026",
+      "title": "Forecasting synchrotron spectral parameters with QUIJOTE-MFI2 in combination with Planck and WMAP",
+      "doi": "10.1051/0004-6361/202558148",
+      "url": "https://doi.org/10.1051/0004-6361/202558148",
+      "status": "primary_read_via_parallel",
+      "supports": [
+        "forecast only, not current DR1 detection"
+      ]
+    },
+    {
+      "id": "class_transfer",
+      "url": "https://lambda.gsfc.nasa.gov/product/class/class_dr1_map_xfer_func_info.html",
+      "status": "official_read",
+      "supports": [
+        "power-spectrum matrix not map response",
+        "VVEEBB 1152 square"
+      ]
+    },
+    {
+      "id": "class_reobs",
+      "url": "https://lambda.gsfc.nasa.gov/product/class/class_dr1_reobs_maps_info.html",
+      "status": "official_read",
+      "supports": [
+        "observedmap reobservation inherits source noise by linearity"
+      ]
+    },
+    {
+      "id": "class_noise",
+      "url": "https://lambda.gsfc.nasa.gov/product/class/class_dr1_sims_info.html",
+      "status": "official_read",
+      "supports": [
+        "200 simulations per coadd/m1/m2"
+      ]
+    },
+    {
+      "id": "class_bandpass",
+      "url": "https://lambda.gsfc.nasa.gov/product/class/class_dr1_bandpass_info.html",
+      "status": "official_read",
+      "supports": [
+        "adopted era aggregate response"
+      ]
+    },
+    {
+      "id": "quijote_supp",
+      "url": "https://lambda.gsfc.nasa.gov/data/suborbital/QUIJOTE/QUIJOTE-MFI-Release1/QUIJOTE_MFI_DR1_Explanatory_Supplement_v1.2.pdf",
+      "status": "official_read_via_parallel",
+      "supports": [
+        "FDEC median with frequency-specific masks",
+        "mK_CMB COSMO Galactic",
+        "samehorn correlatednoise",
+        "derivedmap provenance"
+      ]
+    },
+    {
+      "id": "stein1981",
+      "title": "Estimation of the Mean of a Multivariate Normal Distribution",
+      "doi": "10.1214/aos/1176345632",
+      "url": "https://www.stat.yale.edu/~hz68/619/Stein-1981.pdf",
+      "status": "primary_article_text_excerpt_returned_by_search; direct PDF open unavailable",
+      "supports": [
+        "unbiased squared-error risk estimation is established statistics, not R173 novelty"
+      ]
+    },
+    {
+      "id": "rabinowicz_rosset2022",
+      "title": "Cross-Validation for Correlated Data",
+      "doi": "10.1080/01621459.2020.1801451",
+      "arxiv": "1904.02438v3",
+      "url": "https://arxiv.org/abs/1904.02438",
+      "status": "primary_abstract_read",
+      "supports": [
+        "bias-corrected cross-validation for correlated observations is prior art; not an exact claim of equivalence of their estimand with R173 latent risk"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "status": "literature-supported",
+      "claim": "Standard spectral-index maps, CLASS+WMAP combination, QUIJOTE running fits and synchrotron-dust spectra are prior art."
+    },
+    {
+      "status": "derived",
+      "claim": "Reobservation of observed s+n maps contains Rn; nominal maps cannot be treated as noise-free."
+    },
+    {
+      "status": "literature-supported",
+      "claim": "CLASS40 absolute polarization calibration inherits WMAP Ka/Q."
+    },
+    {
+      "status": "literature-supported",
+      "claim": "FDEC is median-based data-dependent operation; aggregate CLASS spectrum matrix is not arbitrary Q/U map response."
+    },
+    {
+      "status": "unresolved",
+      "claim": "Heldout CLASS shape prediction after shared-gain projection could be a distinct empirical contribution; priority and scientific significance need actual validated results."
+    },
+    {
+      "status": "literature-supported",
+      "claim": "The target-noise trace correction belongs to established unbiased risk estimation/correlated cross-validation; R173 cannot claim a new general statistical theorem from this derivation alone."
+    }
+  ],
+  "errors_handled": [
+    {
+      "issue": "Two guessed CLASS documentation URLs returned404",
+      "resolution": "Used official producttable links class_dr1_map_xfer_func_info.html and class_dr1_sims_info.html"
+    },
+    {
+      "issue": "Searchservice failed direct OUP/A&A/2610.31469 open",
+      "resolution": "Primary pages were retrieved via Parallel"
+    },
+    {
+      "issue": "Parallel synthesis suggested treating reobserved nominal maps as signal templates absent source-noise header check",
+      "resolution": "Rejected; observed-map linear processing retains source noise"
+    },
+    {
+      "issue": "Direct open of Yale Stein1981 PDF unavailable; Euclid page returned iframe only",
+      "resolution": "Restricted source claim to primary-article text excerpt returned by search: squared-error unbiased risk estimation; no full-paper reading claimed"
+    }
+  ]
+}

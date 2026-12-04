@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/r173/test_transport.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 3.5160087019903585,
+    "output": "FINAL_TEST_LOG.txt"
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "tests/r173/independent_theory_checks.py",
+      "--output",
+      "docs/research_program/observational_publication_20261015/R173_CLASS_RESPONSE_TRANSPORT_20261204/THEORY_REPLAY.json"
+    ],
+    "exit_code": 0,
+    "wall_s": 1.302930314996047,
+    "output": "THEORY_REPLAY_LOG.txt"
+  }
+]

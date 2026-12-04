@@ -1,0 +1,23 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0-7",
+    ".venv/bin/python",
+    "-u",
+    "-m",
+    "scripts.r173.followup"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 20.860033308999846,
+  "max_rss_kb": 332376,
+  "reason": "add two-parameter K/D-only comparator to separate renormalization from extra-band information",
+  "prior_result_sha256": "26cf6a2584de267f54a36c60a9161715638b0cad75f77d8d1e40ac3c00173ca7",
+  "existing_13_model_metrics_bit_identical": true,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "Symbolic checks of generic public algebra only; no private observational results transmitted",
+  "initial_context_useful_results": false,
+  "residual_covariance_and_planck_derivative": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Out[1]= <|\"ResidualVariance\" -> n00 - 2*a*n01 - 2*b*n02 - 2*c*n03 + a^2*n11 + 2*a*b*n12 + 2*a*c*n13 + b^2*n22 + 2*b*c*n23 + c^2*n33, \"CMBVarianceMultiplier\" -> (-1 + a + b + c)^2, \"ConditionalBlock\" -> {{s00, 0}, {0, -(s01^2/s00) + s11}}, \"PlanckDerivative\" -> (h^2*nu^2*Csch[(h*nu)/(2*kB*t)]^2)/(4*kB^2*t^2)|>"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "quadratic_cv_moments": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Out[1]= <|\"MeanBias\" -> a11*v11 + 2*a12*v12 + a22*v22, \"MeanBiasCheck\" -> 0, \"VarianceCheck\" -> 0, \"PluginVarianceExcess\" -> a11^2*v11^2 + 2*a11*v12*(2*a12*v11 + a22*v12) + 4*a12*a22*v12*v22 + a22^2*v22^2 + 2*a12^2*(v12^2 + v11*v22)|>"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "prediction_risk_estimands": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Out[1]= <|\"ExpectedLatentRiskCorrectionIdentity\" -> 0, \"BaselineDifferenceCorrection\" -> -2*(h11*n11*w1 + h12*n12*w1 + h21*n12*w2 + h22*n22*w2), \"TrainingVariance\" -> h11^2*n11*w1 + 2*h11*h12*n12*w1 + h12^2*n22*w1 + h21^2*n11*w2 + 2*h21*h22*n12*w2 + h22^2*n22*w2|>"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "exact_tool_inputs": {
+    "residual_covariance_and_planck_derivative": {
+      "tool": "mcp__codex_apps__wolfram_wolframlanguageevaluator",
+      "arguments": {
+        "code": "Clear[a,b,c,n00,n01,n02,n03,n11,n12,n13,n22,n23,n33,s00,s01,s11]; w={1,-a,-b,-c}; nn={{n00,n01,n02,n03},{n01,n11,n12,n13},{n02,n12,n22,n23},{n03,n13,n23,n33}}; cov=Expand[w.nn.w]; schur=Simplify[{{1,0},{-s01/s00,1}}.{{s00,s01},{s01,s11}}.Transpose[{{1,0},{-s01/s00,1}}],Assumptions->s00>0]; cmb=Factor[(1-a-b-c)^2]; <|\"ResidualVariance\"->cov,\"CMBVarianceMultiplier\"->cmb,\"ConditionalBlock\"->schur,\"PlanckDerivative\"->FullSimplify[D[(2 h nu^3/c0^2)/(Exp[h nu/(kB t)]-1),t]/(2 kB nu^2/c0^2)]|>",
+        "timeConstraint": 60
+      }
+    },
+    "quadratic_cv_moments": {
+      "tool": "mcp__codex_apps__wolfram_wolframlanguageevaluator",
+      "arguments": {
+        "code": "Clear[y1,y2,s1,s2,n1,n2,a11,a12,a22,c1,c2,v11,v12,v22]; aa={{a11,a12},{a12,a22}}; yy={s1+n1,s2+n2}; ss={s1,s2}; cc={c1,c2}; nn={{v11,v12},{v12,v22}}; poly=Expand[yy.aa.yy+2 cc.yy-(ss.aa.ss+2 cc.ss)]; rules={n1^4->3v11^2,n2^4->3v22^2,n1^3 n2->3v11 v12,n1 n2^3->3v22 v12,n1^2 n2^2->v11 v22+2v12^2,n1^3->0,n2^3->0,n1^2 n2->0,n1 n2^2->0,n1^2->v11,n2^2->v22,n1 n2->v12,n1->0,n2->0}; mean=Expand[poly]/.rules; var=Simplify[(Expand[poly^2]/.rules)-mean^2]; ref=2Tr[aa.nn.aa.nn]+4(aa.ss+cc).nn.(aa.ss+cc); <|\"MeanBias\"->Simplify[mean],\"MeanBiasCheck\"->Simplify[mean-Tr[aa.nn]],\"VarianceCheck\"->Simplify[var-ref],\"PluginVarianceExcess\"->Simplify[(Expand[(aa.yy+cc).nn.(aa.yy+cc)]/.rules)-(aa.ss+cc).nn.(aa.ss+cc)]|>",
+        "timeConstraint": 60
+      }
+    },
+    "prediction_risk_estimands": {
+      "tool": "mcp__codex_apps__wolfram_wolframlanguageevaluator",
+      "arguments": {
+        "code": "Clear[h11,h12,h21,h22,n11,n12,n22,w1,w2]; hh={{h11,h12},{h21,h22}}; nn={{n11,n12},{n12,n22}}; ww=DiagonalMatrix[{w1,w2}]; ll=IdentityMatrix[2]-hh; full=Tr[ww.ll.nn.Transpose[ll]]; pred=Tr[ww.nn]-2Tr[ww.hh.nn]; training=Tr[ww.hh.nn.Transpose[hh]]; <|\"ExpectedLatentRiskCorrectionIdentity\"->Simplify[full-pred-training],\"BaselineDifferenceCorrection\"->Simplify[pred-Tr[ww.nn]],\"TrainingVariance\"->Expand[training]|>",
+        "timeConstraint": 60
+      }
+    }
+  },
+  "quadratic_cv_moments_interpretation": {
+    "raw_output_key": "PluginVarianceExcess",
+    "actual_computed_quantity": "E[(A y + c)^T N (A y + c)] - (A s + c)^T N (A s + c)",
+    "precise_label": "unscaled_quadratic_term_excess",
+    "value": "tr(A N A N)",
+    "full_gaussian_variance_formula": "2 tr(A N A N) + 4 (A s+c)^T N (A s+c)",
+    "full_plugin_variance_excess": "4 tr(A N A N)",
+    "correction": "The raw output key was overly broad; it computed the unscaled quadratic term, not the full variance. Raw returned output retained unchanged.",
+    "additional_check": "independent_checks.py evaluates full plug-in variance over the same 60000 synthetic Gaussian draws and compares its mean excess to 4 tr(A N A N)."
+  }
+}
