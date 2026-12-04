@@ -1,0 +1,17 @@
+# R175 audit correction: conventional coupled-channel baseline
+
+The contraction is not a newly discovered CMB coupling. The real representations satisfy V2⊗V3=V1⊕V2⊕V3⊕V4⊕V5, each with multiplicity one. Consequently O:Q is proportional to the conventional (ell,ellprime,L)=(2,3,1) Clebsch–Gordan channel of the quadratic, single-realization harmonic product. This is distinct from its ensemble expectation or a calibrated modulation estimator. Planck 2013 results XXIII, arXiv:1303.5083v3, Section5.7 Eq.(34), defines the complete BipoSH representation of harmonic correlations; Eq.(37) separately defines a modulation estimator. The primary PDF was read directly (p35 of zero-based pagination). Existing covariance/BipoSH methods already retain off-diagonal information.
+
+In the current STF convention, f2(n)=Q:nn and f3(n)=O:nnn satisfy
+
+    P1[f2 f3](n) = (6/35) (O:Q)·n.
+
+Proof: the dipole vector is 3⟨n f2 f3⟩. In the isotropic sixth moment there are15 pairings divided by105. Trace freedom eliminates all but six pairings connecting the free vector to one O index and the two Q indices to the remaining O indices. Hence the coefficient is18/105=6/35. The independent Legendre example P2P3 has dipole9P1/35 because O:Q=(3/2)e_z. A Gauss–Legendre quadrature test verifies the complete coefficient including the sine convention.
+
+For pointwise multiplication, parity leaves only L1,L3,L5; bilocal BipoSH additionally contains L2,L4. These objects must not be conflated. The full product is not a lossy contraction summary. In fact its top L5 component alone is injective in O for every fixed nonzero Q. Here is the short algebraic reason. Write q(x)=Q:xx and o(x)=O:xxx. Fischer decomposition gives q o=H5+r²H3+r⁴H1. If H5=0, r² divides q o. The real polynomial r²=x²+y²+z² is irreducible and therefore prime in R[x,y,z]. A nonzero homogeneous harmonic polynomial is not divisible by r², by uniqueness of Fischer decomposition. Thus neither q nor o is divisible by r² and H5 cannot vanish. This argument establishes injectivity; it does not establish novelty of the Cartan product or an observational information gain.
+
+The lower two pointwise channels are insufficient. In a principal frame for Q, take o=xyz. Its contraction with diagonal Q vanishes. Moreover Δ(q xyz)=4(λ1+λ2+λ3)xyz=0, so the product is already purely harmonic of degree5. Thus L1 and L3 miss this nonzero octupole for every nonzero Q. The new test compares rank and reconstruction using L5 against the proposed contraction. Existing full tensor or full coupled-channel inference remains a stronger information baseline.
+
+Scientific implication: the defendable target is the exact information lost by a deliberately retained channel, joint completion from reduced summaries, and stable diagnosis of processing changes. It is not a claim that tensor coupling, off-diagonal statistics, or full-information reconstruction was invented in R175.
+
+The observed masked-regression sensitivity is preserved as a result, not repaired by selecting a favorable fit. With lmax5,8,12, the carrier and its Q-reference both change. The crossed Q-reference-by-O-carrier matrix holds one fixed at a time. The exact projector-distance theorem bounds the resulting hidden-fraction changes. Complementary fullsky64/128 fits check the source-defined fullsky observable, but do not replace the original maskedprimary or create a foreground-free sky estimate.

@@ -1,0 +1,134 @@
+{
+  "sources": [
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "bytes": 2013312960,
+      "mtime_ns": 1776640994061777000
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-commander_2048_R3.00_full.fits",
+      "bytes": 1610660160,
+      "mtime_ns": 1776642502463305300
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-nilc_2048_R3.00_full.fits",
+      "bytes": 1610660160,
+      "mtime_ns": 1787833656945992700
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-sevem_2048_R3.01_full.fits",
+      "bytes": 2013312960,
+      "mtime_ns": 1787834780482303900
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/wmap_9yr/core/wmap_ilc_9yr_v5.fits",
+      "bytes": 25174080,
+      "mtime_ns": 1787793325880059400
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits",
+      "bytes": 201335040,
+      "mtime_ns": 1776638176259550000
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/wmap_9yr/core/wmap_analysis_masks_9yr_v5.tar.gz",
+      "bytes": 1478911,
+      "mtime_ns": 1787793352478192600
+    }
+  ],
+  "cache_key": "1bc17962105d210912fb7707e1ee3b65550ef2a8c20b3a5fcd3809e7d9b537a9",
+  "products": [
+    {
+      "name": "SMICA",
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "field": "I_STOKES",
+      "source_unit": "K_CMB",
+      "factor_to_microK": 1000000.0,
+      "ordering": "NESTED",
+      "nside": 2048,
+      "valid_fraction": 1.0,
+      "beam_ell2_3": [
+        1.0002756118774414,
+        1.000295639038086
+      ],
+      "beam_source": "delivered INT_BEAM",
+      "coarse128_sha256": "c5372b3e69da10f97a8ec674c8e09f13b850f52a96801b63f42f5dd8b15bb025"
+    },
+    {
+      "name": "Commander",
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-commander_2048_R3.00_full.fits",
+      "field": "I_STOKES",
+      "source_unit": "K_CMB",
+      "factor_to_microK": 1000000.0,
+      "ordering": "NESTED",
+      "nside": 2048,
+      "valid_fraction": 1.0,
+      "beam_ell2_3": [
+        0.9999103546142578,
+        0.9999096989631653
+      ],
+      "beam_source": "delivered INT_BEAM",
+      "coarse128_sha256": "df6fdac8806e7fa0c960274668b904b2b781820792d147b2071cce51ca59970a"
+    },
+    {
+      "name": "NILC",
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-nilc_2048_R3.00_full.fits",
+      "field": "I_STOKES",
+      "source_unit": "K_CMB",
+      "factor_to_microK": 1000000.0,
+      "ordering": "NESTED",
+      "nside": 2048,
+      "valid_fraction": 1.0,
+      "beam_ell2_3": [
+        1.0003063678741455,
+        1.000346064567566
+      ],
+      "beam_source": "delivered INT_BEAM",
+      "coarse128_sha256": "9c2884dc293ea5046d210add945cc28f76d5db22a1394ca06b9040a5aa70722e"
+    },
+    {
+      "name": "SEVEM",
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-sevem_2048_R3.01_full.fits",
+      "field": "I_STOKES",
+      "source_unit": "K_CMB",
+      "factor_to_microK": 1000000.0,
+      "ordering": "NESTED",
+      "nside": 2048,
+      "valid_fraction": 1.0,
+      "beam_ell2_3": [
+        0.9999601244926453,
+        0.9999579191207886
+      ],
+      "beam_source": "delivered INT_BEAM",
+      "coarse128_sha256": "467721b5a4d1b4cf70ff7782483cc12f5a6e19492b004f2dd4aaba496696f4cc"
+    },
+    {
+      "name": "WMAP9",
+      "path": "/mnt/extdrive/workdir/raw/wmap_9yr/core/wmap_ilc_9yr_v5.fits",
+      "field": "TEMPERATURE",
+      "source_unit": "mK, thermodynamic",
+      "factor_to_microK": 1000.0,
+      "ordering": "NESTED",
+      "nside": 512,
+      "valid_fraction": 1.0,
+      "beam_ell2_3": [
+        0.999835212313647,
+        0.9996704517822758
+      ],
+      "beam_source": "NASA LAMBDA DR5 ILC release 1degree Gaussian convention",
+      "coarse128_sha256": "39ccd18ada53093bedbfd41ef559a8c24f682ddfef54c97834e66e1c2f6a0565"
+    }
+  ],
+  "wmap_mask_member_sha256": "888e7e22f0f242ce3ffdc3cf0ef117fd34d95d24de6386be1d5b39484b30601e",
+  "runtime_seconds": 318.23857124499045,
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "healpy": "1.19.0",
+  "git_head": "9f01a658bf869e456e04703a9259c81db024a424",
+  "frame": "Galactic, all maps common sky orientation",
+  "units": "microK thermodynamic",
+  "no_new_observation_download": true,
+  "cache": "/tmp/htt_r175_reduced",
+  "primary": "n64_L5_intersection"
+}

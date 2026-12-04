@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/r175/test_qo_fibre.py _________________
+ImportError while importing test module '/home/cosmosapjw/Dropbox/bianchi/htt_base/tests/r175/test_qo_fibre.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/r175/test_qo_fibre.py:6: in <module>
+    from scripts.r175.qo_fibre import adjoint, metric, mixed_operator, split, scatter, gram_completion, projector_distance, chirality, power_tensor
+E   ModuleNotFoundError: No module named 'scripts.r175'
+=========================== short test summary info ============================
+ERROR tests/r175/test_qo_fibre.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.38s

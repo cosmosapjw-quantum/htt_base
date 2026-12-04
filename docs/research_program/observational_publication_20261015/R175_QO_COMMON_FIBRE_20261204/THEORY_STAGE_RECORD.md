@@ -1,0 +1,14 @@
+# R175 theory R1–R10 executed
+
+R1 — Contract fixed in RESEARCH_CONTRACT.md; fresh HEAD/status verified; source/constraint scope read. Exact question is common-fibre cross-product information loss. New package absent at baseline.
+R2 — Read original R32 theorem source, original STF bridge and source carriers; independent literature task read16 primary sources, Exa/SciSpace/Parallel results. INPUT_READINESS_KO.md and SOURCE_INDEX.json retain paths and applicability. No new observational downloads.
+R3 — Defined STF conventions, commonQ and cross-Gram units; separated established projection/Gram/principalangle machinery from STF-specific derived consequences and unestablished physical significance.
+R4 — Compared single-mapchirality, common-fibreextension, finitejointlaw route. Selected second because actualsignedmulti-product input exists and new quantified target is explicit. Opticalinverse retained as later theory rather than falsely made dataready.
+R5 — Derived exactmulti-map realization, sharp pair distance interval, nonzerochirality simplex counterfamily, mixedoperator, sharp κ(M)≤5/3, referencebound, genericthreeprobecompleteness and fixed-Q jointnoise expectation. Full proofs in MULTI_FIBRE_THEORY.md.
+R6 — Parent independently checked adjoint ordering, projector orthogonality, PSD+rank necessity/sufficiency, fivevector obstruction, conditionnumber reduction, norm/units, Q=0, repeatedspectra, same-noise/anti-noise examples. RandomQ-fromsameO caveat explicitly retained. This is mathematical parent review of independently constructed proof, not four-axisCAS admission.
+R7 — Worker executed symbolic SymPy mixedoperator and1000 independent-STF-basis checks; maxGram residual1.49e−14; crossoperator3.89e−15; referenceformula2.17e−15. Wolfram independently factored conditionnumber slack and computed3-map counterexample eigenvalues; actual output in WOLFRAM_CHECK.json. WolframContext timedout, evaluator succeeded. CAS four-axis not claimed.
+R8 — Derived statements selected; generic machinery notnew; priority and standalone significance unresolved. No observation-backed physical claim yet. This is not a universal no-go statement.
+R9 — Computationalcontract: common-reference stable projector; exactpair/Gram completion; genuine same-estimator five-map signedcarrier; all-reference variation; fixedobservedscatter SO3 orientationcontrol; separately operator-matched FFP300 pairing. Commonmask pipeline remains distinctfromhistoricalfullsky-bandlimitedFFPoperator.
+R10 — Theorywork compacted in this package; nextphase C1–C10. Source and artifacts retained; no old acceptance or manuscript overwritten.
+
+Parent additions: HaarSO3 rotationmean4/7 viairreducibility is a referencebenchmark, not universalBeta law. Data-dependent Q requiresend-toend propagation for noiseinference. GenericCMB alignment work is crowded through2026; successrequiresmore thanPSD identity.

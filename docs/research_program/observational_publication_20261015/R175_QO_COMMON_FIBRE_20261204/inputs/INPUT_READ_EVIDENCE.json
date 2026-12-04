@@ -1,0 +1,1296 @@
+{
+  "baseline": {
+    "head": "9f01a658bf869e456e04703a9259c81db024a424",
+    "tree": "ed90c115111f8232bcb6eb795e4e9370cd16fec6",
+    "status": "M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/ACQUISITION_STATUS.json\n M docs/research_program/observational_publication_20261015/R108_LOS_ATLAS_DATA_20261124/COMMANDER/MERGED.json\n D legacy/research_supplements_20261123/COMPONENT_INDEX.json\n D legacy/research_supplements_20261123/CONSOLIDATION_DECISIONS.md\n D legacy/research_supplements_20261123/COVERAGE.json\n D legacy/research_supplements_20261123/EXACT_HELPER_PROVENANCE.json\n D legacy/research_supplements_20261123/FILE_CATALOGUE.json.gz\n D legacy/research_supplements_20261123/README.md\n D legacy/research_supplements_20261123/legacy_exact_helpers.py\n D legacy/research_supplements_20261123/research_primitives.py\n D legacy/research_supplements_20261123/response_primitives.py\n M scripts/r100/source_intake.py\n M scripts/r102/acquire_commander_pair.py\n M scripts/r105/commander_ensemble.py\n M tests/obsstat/test_r102_acquire_commander.py",
+    "instructions": [
+      [
+        "/home/cosmosapjw/Dropbox/bianchi/htt_base/AGENTS.md",
+        "67b65f2d272a350ea0803da0c67a068e408e87b698498be2bcd2e3f088af5754"
+      ]
+    ]
+  },
+  "actual_inputs": [
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "stat": {
+        "size": 2013312960,
+        "mtime_ns": 1776640994061777000
+      },
+      "header": {
+        "NSIDE": 2048,
+        "ORDERING": "NESTED",
+        "COORDSYS": "GALACTIC",
+        "TUNIT1": "K_CMB",
+        "TTYPE1": "I_STOKES",
+        "FWHM": null,
+        "BEAM": null,
+        "BAD_DATA": -1.6375e+30,
+        "POLCCONV": "COSMO"
+      },
+      "columns": [
+        "I_STOKES",
+        "Q_STOKES",
+        "U_STOKES",
+        "TMASK",
+        "PMASK",
+        "I_STOKES_INP",
+        "Q_STOKES_INP",
+        "U_STOKES_INP",
+        "TMASKINP",
+        "PMASKINP"
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-commander_2048_R3.00_full.fits",
+      "stat": {
+        "size": 1610660160,
+        "mtime_ns": 1776642502463305200
+      },
+      "header": {
+        "NSIDE": 2048,
+        "ORDERING": "NESTED",
+        "COORDSYS": "GALACTIC",
+        "TUNIT1": "K_CMB",
+        "TTYPE1": "I_STOKES",
+        "FWHM": null,
+        "BEAM": null,
+        "BAD_DATA": -1.6375e+30,
+        "POLCCONV": "COSMO"
+      },
+      "columns": [
+        "I_STOKES",
+        "Q_STOKES",
+        "U_STOKES",
+        "TMASK",
+        "PMASK",
+        "I_STOKES_INP",
+        "Q_STOKES_INP",
+        "U_STOKES_INP"
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-nilc_2048_R3.00_full.fits",
+      "stat": {
+        "size": 1610660160,
+        "mtime_ns": 1787833656945992700
+      },
+      "header": {
+        "NSIDE": 2048,
+        "ORDERING": "NESTED",
+        "COORDSYS": "GALACTIC",
+        "TUNIT1": "K_CMB",
+        "TTYPE1": "I_STOKES",
+        "FWHM": null,
+        "BEAM": null,
+        "BAD_DATA": -1.6375e+30,
+        "POLCCONV": "COSMO"
+      },
+      "columns": [
+        "I_STOKES",
+        "Q_STOKES",
+        "U_STOKES",
+        "TMASK",
+        "PMASK",
+        "I_STOKES_INP",
+        "Q_STOKES_INP",
+        "U_STOKES_INP"
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-sevem_2048_R3.01_full.fits",
+      "stat": {
+        "size": 2013312960,
+        "mtime_ns": 1787834780482304000
+      },
+      "header": {
+        "NSIDE": 2048,
+        "ORDERING": "NESTED",
+        "COORDSYS": "GALACTIC",
+        "TUNIT1": "K_CMB",
+        "TTYPE1": "I_STOKES",
+        "FWHM": null,
+        "BEAM": null,
+        "BAD_DATA": -1.6375e+30,
+        "POLCCONV": "COSMO"
+      },
+      "columns": [
+        "I_STOKES",
+        "Q_STOKES",
+        "U_STOKES",
+        "TMASK",
+        "PMASK",
+        "I_STOKES_INP",
+        "Q_STOKES_INP",
+        "U_STOKES_INP",
+        "TMASKINP",
+        "PMASKINP"
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/wmap_9yr/core/wmap_ilc_9yr_v5.fits",
+      "stat": {
+        "size": 25174080,
+        "mtime_ns": 1787793325880059400
+      },
+      "header": {
+        "NSIDE": 512,
+        "ORDERING": "NESTED",
+        "COORDSYS": null,
+        "TUNIT1": "mK, thermodynamic",
+        "TTYPE1": "TEMPERATURE",
+        "FWHM": null,
+        "BEAM": null,
+        "BAD_DATA": null,
+        "POLCCONV": null
+      },
+      "columns": [
+        "TEMPERATURE",
+        "N_OBS"
+      ]
+    },
+    {
+      "wmap_masks_members": [
+        "wmap_kp8_mask_r9_9yr_v5.fits",
+        "wmap_point_source_catalog_mask_r9_9yr_v5.fits",
+        "wmap_polarization_analysis_mask_r4_9yr_v5.fits",
+        "wmap_polarization_analysis_mask_r9_9yr_v5.fits",
+        "wmap_processing_mask_Ka_r10_9yr_v5.fits",
+        "wmap_processing_mask_Ka_r4_9yr_v5.fits",
+        "wmap_processing_mask_Ka_r9_9yr_v5.fits",
+        "wmap_processing_mask_K_notyr2_r10_9yr_v5.fits",
+        "wmap_processing_mask_K_notyr2_r4_9yr_v5.fits",
+        "wmap_processing_mask_K_notyr2_r9_9yr_v5.fits",
+        "wmap_processing_mask_K_yr2_r10_9yr_v5.fits",
+        "wmap_processing_mask_K_yr2_r4_9yr_v5.fits",
+        "wmap_processing_mask_K_yr2_r9_9yr_v5.fits",
+        "wmap_processing_mask_Q_r10_9yr_v5.fits",
+        "wmap_processing_mask_Q_r4_9yr_v5.fits",
+        "wmap_processing_mask_Q_r9_9yr_v5.fits",
+        "wmap_processing_mask_V_r10_9yr_v5.fits",
+        "wmap_processing_mask_V_r4_9yr_v5.fits",
+        "wmap_processing_mask_V_r9_9yr_v5.fits",
+        "wmap_processing_mask_W_r10_9yr_v5.fits",
+        "wmap_processing_mask_W_r4_9yr_v5.fits",
+        "wmap_processing_mask_W_r9_9yr_v5.fits",
+        "wmap_temperature_kq75_analysis_mask_r10_9yr_v5.fits",
+        "wmap_temperature_kq75_analysis_mask_r9_9yr_v5.fits",
+        "wmap_temperature_kq85_analysis_mask_r10_9yr_v5.fits",
+        "wmap_temperature_kq85_analysis_mask_r9_9yr_v5.fits"
+      ]
+    },
+    {
+      "path": "docs/generated/planck_pr3_paired300_irrep_carrier/carrier.npz",
+      "sha256": "0a296c21902b691eb2e2b68a9b39f626020aa8c2b14fb93a1b12116215886b93",
+      "arrays": {
+        "observed_real_alm": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64"
+        },
+        "null_real_alm": {
+          "shape": [
+            300,
+            32
+          ],
+          "dtype": "float64"
+        },
+        "row_ids": {
+          "shape": [
+            301
+          ],
+          "dtype": "<U64"
+        },
+        "real_alm_layout": {
+          "shape": [
+            32,
+            3
+          ],
+          "dtype": "<U8"
+        }
+      },
+      "ids_head": [
+        "PLANCK-PR3-SMICA-OBSERVED",
+        "FFP10-SMICA-CMBNOISE-00000",
+        "FFP10-SMICA-CMBNOISE-00001",
+        "FFP10-SMICA-CMBNOISE-00002"
+      ],
+      "ids_tail": [
+        "FFP10-SMICA-CMBNOISE-00296",
+        "FFP10-SMICA-CMBNOISE-00297",
+        "FFP10-SMICA-CMBNOISE-00298",
+        "FFP10-SMICA-CMBNOISE-00299"
+      ]
+    },
+    {
+      "path": "docs/generated/planck_mes_smica_cmbonly_999_irrep/observable_irreps.npz",
+      "sha256": "99530ed25fe0bb09471c15152c6515a437bf6c684ea70cc17dfc96f115552b97",
+      "arrays": {
+        "all_coordinate_values": {
+          "shape": [
+            1000,
+            11
+          ],
+          "dtype": "float64"
+        },
+        "carrier_rows": {
+          "shape": [
+            1000,
+            32
+          ],
+          "dtype": "float64"
+        },
+        "coordinate_availability": {
+          "shape": [
+            1000,
+            11
+          ],
+          "dtype": "bool"
+        },
+        "coordinate_ids": {
+          "shape": [
+            11
+          ],
+          "dtype": "<U32"
+        },
+        "frame_free_features": {
+          "shape": [
+            1000,
+            8
+          ],
+          "dtype": "float64"
+        },
+        "o_components": {
+          "shape": [
+            1000,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "orientation_features": {
+          "shape": [
+            1000,
+            10
+          ],
+          "dtype": "float64"
+        },
+        "q_components": {
+          "shape": [
+            1000,
+            5
+          ],
+          "dtype": "float64"
+        },
+        "row_ids": {
+          "shape": [
+            1000
+          ],
+          "dtype": "<U64"
+        },
+        "scalar_features": {
+          "shape": [
+            1000,
+            12
+          ],
+          "dtype": "float64"
+        },
+        "state_content_ids": {
+          "shape": [
+            1000
+          ],
+          "dtype": "<U71"
+        }
+      },
+      "ids_head": [
+        "PLANCK-PR3-SMICA-OBSERVED",
+        "FFP10-SMICA-CMB-00000",
+        "FFP10-SMICA-CMB-00001",
+        "FFP10-SMICA-CMB-00002"
+      ],
+      "ids_tail": [
+        "FFP10-SMICA-CMB-00996",
+        "FFP10-SMICA-CMB-00997",
+        "FFP10-SMICA-CMB-00998",
+        "FFP10-SMICA-CMB-00999"
+      ]
+    }
+  ],
+  "beams": [
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+      "hdus": [
+        {
+          "i": 0,
+          "name": "PRIMARY",
+          "columns": null,
+          "naxis2": null
+        },
+        {
+          "i": 1,
+          "name": "",
+          "columns": [
+            "I_STOKES",
+            "Q_STOKES",
+            "U_STOKES",
+            "TMASK",
+            "PMASK",
+            "I_STOKES_INP",
+            "Q_STOKES_INP",
+            "U_STOKES_INP",
+            "TMASKINP",
+            "PMASKINP"
+          ],
+          "naxis2": 50331648
+        },
+        {
+          "i": 2,
+          "name": "",
+          "columns": [
+            "INT_BEAM",
+            "POL_BEAM"
+          ],
+          "naxis2": 4097
+        }
+      ],
+      "beam_0_8": [
+        0,
+        0,
+        1.0002756118774414,
+        1.000295639038086,
+        1.0003113746643066,
+        1.0003232955932617,
+        1.0003396272659302,
+        1.000356912612915,
+        1.000370740890503
+      ],
+      "header_comments": [
+        "SIMPLE  =                    T / file does conform to FITS standard             ",
+        "BITPIX  =                   32 / number of bits per data pixel                  ",
+        "NAXIS   =                    0 / number of data axes                            ",
+        "EXTEND  =                    T / FITS dataset may contain extensions            ",
+        "COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy",
+        "COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H ",
+        "DATE    = '2018-04-20T13:01:36' / file creation date (YYYY-MM-DDThh:mm:ss UT)   "
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_data/COM_CMB_IQU-commander_2048_R3.00_full.fits",
+      "hdus": [
+        {
+          "i": 0,
+          "name": "PRIMARY",
+          "columns": null,
+          "naxis2": null
+        },
+        {
+          "i": 1,
+          "name": "",
+          "columns": [
+            "I_STOKES",
+            "Q_STOKES",
+            "U_STOKES",
+            "TMASK",
+            "PMASK",
+            "I_STOKES_INP",
+            "Q_STOKES_INP",
+            "U_STOKES_INP"
+          ],
+          "naxis2": 50331648
+        },
+        {
+          "i": 2,
+          "name": "",
+          "columns": [
+            "INT_BEAM",
+            "POL_BEAM"
+          ],
+          "naxis2": 4097
+        }
+      ],
+      "beam_0_8": [
+        0,
+        0,
+        0.9999103546142578,
+        0.9999096989631653,
+        0.9999077320098877,
+        0.9999057054519653,
+        0.9999033808708191,
+        0.9998993277549744,
+        0.9998935461044312
+      ],
+      "header_comments": [
+        "SIMPLE  =                    T / file does conform to FITS standard             ",
+        "BITPIX  =                   32 / number of bits per data pixel                  ",
+        "NAXIS   =                    0 / number of data axes                            ",
+        "EXTEND  =                    T / FITS dataset may contain extensions            ",
+        "COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy",
+        "COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H ",
+        "DATE    = '2018-04-18T10:33:08' / file creation date (YYYY-MM-DDThh:mm:ss UT)   "
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-nilc_2048_R3.00_full.fits",
+      "hdus": [
+        {
+          "i": 0,
+          "name": "PRIMARY",
+          "columns": null,
+          "naxis2": null
+        },
+        {
+          "i": 1,
+          "name": "",
+          "columns": [
+            "I_STOKES",
+            "Q_STOKES",
+            "U_STOKES",
+            "TMASK",
+            "PMASK",
+            "I_STOKES_INP",
+            "Q_STOKES_INP",
+            "U_STOKES_INP"
+          ],
+          "naxis2": 50331648
+        },
+        {
+          "i": 2,
+          "name": "",
+          "columns": [
+            "INT_BEAM",
+            "POL_BEAM"
+          ],
+          "naxis2": 4097
+        }
+      ],
+      "beam_0_8": [
+        0,
+        0,
+        1.0003063678741455,
+        1.000346064567566,
+        1.000379204750061,
+        1.0004069805145264,
+        1.000440001487732,
+        1.000474214553833,
+        1.0005019903182983
+      ],
+      "header_comments": [
+        "SIMPLE  =                    T / file does conform to FITS standard             ",
+        "BITPIX  =                   32 / number of bits per data pixel                  ",
+        "NAXIS   =                    0 / number of data axes                            ",
+        "EXTEND  =                    T / FITS dataset may contain extensions            ",
+        "COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy",
+        "COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H ",
+        "DATE    = '2018-04-25T10:13:36' / file creation date (YYYY-MM-DDThh:mm:ss UT)   "
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/planck_pr3_component_controls/COM_CMB_IQU-sevem_2048_R3.01_full.fits",
+      "hdus": [
+        {
+          "i": 0,
+          "name": "PRIMARY",
+          "columns": null,
+          "naxis2": null
+        },
+        {
+          "i": 1,
+          "name": "",
+          "columns": [
+            "I_STOKES",
+            "Q_STOKES",
+            "U_STOKES",
+            "TMASK",
+            "PMASK",
+            "I_STOKES_INP",
+            "Q_STOKES_INP",
+            "U_STOKES_INP",
+            "TMASKINP",
+            "PMASKINP"
+          ],
+          "naxis2": 50331648
+        },
+        {
+          "i": 2,
+          "name": "",
+          "columns": [
+            "INT_BEAM",
+            "POL_BEAM"
+          ],
+          "naxis2": 4096
+        }
+      ],
+      "beam_0_8": [
+        0,
+        0.9999616742134094,
+        0.9999601244926453,
+        0.9999579191207886,
+        0.9999566674232483,
+        0.9999562501907349,
+        0.9999538064002991,
+        0.9999467730522156,
+        0.9999418258666992
+      ],
+      "header_comments": [
+        "SIMPLE  =                    T / file does conform to FITS standard             ",
+        "BITPIX  =                   32 / number of bits per data pixel                  ",
+        "NAXIS   =                    0 / number of data axes                            ",
+        "EXTEND  =                    T / FITS dataset may contain extensions            ",
+        "COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy",
+        "COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H ",
+        "DATE    = '2018-05-03T13:20:58' / file creation date (YYYY-MM-DDThh:mm:ss UT)   "
+      ]
+    },
+    {
+      "path": "/mnt/extdrive/workdir/raw/wmap_9yr/core/wmap_ilc_9yr_v5.fits",
+      "hdus": [
+        {
+          "i": 0,
+          "name": "PRIMARY",
+          "columns": null,
+          "naxis2": null
+        },
+        {
+          "i": 1,
+          "name": "Archive Map Table",
+          "columns": [
+            "TEMPERATURE",
+            "N_OBS"
+          ],
+          "naxis2": 3145728
+        }
+      ],
+      "beam_0_8": null,
+      "header_comments": [
+        "SIMPLE  =                    T / file does conform to FITS standard             ",
+        "BITPIX  =                   32 / number of bits per data pixel                  ",
+        "NAXIS   =                    0 / number of data axes                            ",
+        "EXTEND  =                    T / FITS dataset may contain extensions            ",
+        "COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy",
+        "COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H ",
+        "DATE    = '2012-05-25T00:00:00' /file creation date (YYYY-MM-DDThh:mm:ss UT)    ",
+        "TELESCOP= 'WMAP     '          / Wilkinson Microwave Anisotropy Probe           ",
+        "OBJECT  = 'ALL-SKY '           / Portion of sky given                           ",
+        "EQUINOX =               2000.0 / Equinox of coordinates                         ",
+        "COMMENT   This file contains the WMAP Internal Linear Combination (ILC) map     ",
+        "COMMENT   based on 9 years of observations.                                     ",
+        "REFERENC= 'WMAP Explanatory Supplement: http://lambda.gsfc.nasa.gov/'           ",
+        "RELEASE = 'DR5     '           /WMAP Release                                    ",
+        "VERSION = 'PASS 5  '           / Internal WMAP Version                          ",
+        "STARTGMT= '20012220000000000000' / Start time of TOD used                       ",
+        "ENDGMT  = '20102212359000000000' / End time of TOD used                         ",
+        "STOKES  = 'Intensity'          / i, q, or u                                     ",
+        "FREQ    = 'K-W bands combined' / Frequency band                                 ",
+        "STOKES  = 'Intensity'          / i, q, or u                                     ",
+        "RESOLUTN=                    9 / Resolution index                               ",
+        "SKYCOORD= 'Galactic'           / Coordinate system                              ",
+        "PLANETS = 'MJSUN   '           / Planets avoided                                ",
+        "COMMENT Planet codes: [M]ars, [J]upiter, [S]aturn, [U]ranus, [N]eptune          ",
+        "SHIELDS = 'S       '           / Shield angle avoidance                         ",
+        "COMMENT Shield codes: [S]un, [E]arth, [M]oon                                    ",
+        "PIXTYPE = 'HEALPIX '           / Pixel algorithm                                ",
+        "ORDERING= 'NESTED  '           / Ordering scheme                                ",
+        "NSIDE   =                  512 / Resolution parameter                           ",
+        "NPIX    =              3145728 / # of pixels                                    ",
+        "FIRSTPIX=                    0 / First pixel (0 based)                          ",
+        "LASTPIX =              3145727 / Last pixel (0 based)                           "
+      ]
+    },
+    {
+      "current_paths": [
+        "htt/obsstat/planck_lowell_irrep_projection.py"
+      ]
+    }
+  ],
+  "paired_metadata": [
+    {
+      "path": "docs/generated/planck_pr3_paired300_irrep_carrier/metadata.json",
+      "sha256": "08be4f0ab0025969cb13b0cf4fed135ebfbc5fb2f0597ce0bfd0f1caf3f0721e",
+      "json": {
+        "allowed_use": [
+          "map-free harmonic replay",
+          "scalar feature closure",
+          "observer-space irrep projection in PMG-WU-006"
+        ],
+        "artifact_mode": "ENABLING_REPLAYABLE_HARMONIC_CARRIER",
+        "carrier_content_id": "sha256:9fa50a818f18346766a07481242acde3afa6069e40b8a279fbc2b1e0f5d013d3",
+        "caveats": [
+          "observer-space carrier only",
+          "no physical shear, vorticity, local/global, or family identification",
+          "finite-pool and Planck/FFP10 null fidelity remain conditional",
+          "execution source was an uncommitted implementation candidate; post-execution repairs affect validation and transition boundaries only"
+        ],
+        "claim_tier": "OBSERVER_SPACE_CARRIER_ONLY",
+        "coordinate_frame": "GALACTIC",
+        "dtype": "float64",
+        "execution_git_state": {
+          "exact_execution_source_bytes_captured": false,
+          "git_head": "2c00059b2a3802f163e9ad9818f31bb32cf119f4",
+          "provenance_level": "R2_SCIENTIFIC_NUMERICAL_REPLAY",
+          "worktree_state": "DIRTY_IMPLEMENTATION_CANDIDATE"
+        },
+        "forbidden_use": [
+          "physical shear or vorticity measurement",
+          "local boost versus global tilt identification",
+          "Bianchi family identification",
+          "likelihood or posterior"
+        ],
+        "format": "PLANCK_PR3_PAIRED300_IRREP_CARRIER_V1",
+        "generating_procedure": {
+          "carrier_capture": "alm returned by the same frozen _process_map call as each scalar row",
+          "command": "python scripts/observed_runs/export_planck_paired300_irrep_carrier.py --execute-real-host --workdir /mnt/sn850x2t/htt_base_e2e/workdir",
+          "second_estimator_run": false
+        },
+        "harmonic_convention": "ORTHONORMAL_CONDON_SHORTLEY_REAL_MAP",
+        "identity_validity": {
+          "packaging_validity": "BYTE_IDENTITY_NOT_A_SCIENCE_GATE",
+          "provenance_validity": "MATCH_AFTER_REBIND",
+          "result_validity": "PASS_UNCHANGED"
+        },
+        "lmax": 5,
+        "lmin": 2,
+        "map_unit": "microK_CMB",
+        "null_mock_status": "EXACT_ORDERED_FFP10_CMB_PLUS_NOISE_300_CONDITIONAL",
+        "null_ordered_row_ids_sha256": "sha256:f40e60de955bb241543e81215636485af9bb3429ec1de983093c476e6592671f",
+        "null_shape": [
+          300,
+          32
+        ],
+        "observation_row_id": "PLANCK-PR3-SMICA-OBSERVED",
+        "observed_shape": [
+          32
+        ],
+        "operator_identity": {
+          "basis_dimension": 36,
+          "basis_order": [
+            [
+              0,
+              0,
+              "real"
+            ],
+            [
+              1,
+              0,
+              "real"
+            ],
+            [
+              1,
+              1,
+              "real"
+            ],
+            [
+              1,
+              1,
+              "imag"
+            ],
+            [
+              2,
+              0,
+              "real"
+            ],
+            [
+              2,
+              1,
+              "real"
+            ],
+            [
+              2,
+              1,
+              "imag"
+            ],
+            [
+              2,
+              2,
+              "real"
+            ],
+            [
+              2,
+              2,
+              "imag"
+            ],
+            [
+              3,
+              0,
+              "real"
+            ],
+            [
+              3,
+              1,
+              "real"
+            ],
+            [
+              3,
+              1,
+              "imag"
+            ],
+            [
+              3,
+              2,
+              "real"
+            ],
+            [
+              3,
+              2,
+              "imag"
+            ],
+            [
+              3,
+              3,
+              "real"
+            ],
+            [
+              3,
+              3,
+              "imag"
+            ],
+            [
+              4,
+              0,
+              "real"
+            ],
+            [
+              4,
+              1,
+              "real"
+            ],
+            [
+              4,
+              1,
+              "imag"
+            ],
+            [
+              4,
+              2,
+              "real"
+            ],
+            [
+              4,
+              2,
+              "imag"
+            ],
+            [
+              4,
+              3,
+              "real"
+            ],
+            [
+              4,
+              3,
+              "imag"
+            ],
+            [
+              4,
+              4,
+              "real"
+            ],
+            [
+              4,
+              4,
+              "imag"
+            ],
+            [
+              5,
+              0,
+              "real"
+            ],
+            [
+              5,
+              1,
+              "real"
+            ],
+            [
+              5,
+              1,
+              "imag"
+            ],
+            [
+              5,
+              2,
+              "real"
+            ],
+            [
+              5,
+              2,
+              "imag"
+            ],
+            [
+              5,
+              3,
+              "real"
+            ],
+            [
+              5,
+              3,
+              "imag"
+            ],
+            [
+              5,
+              4,
+              "real"
+            ],
+            [
+              5,
+              4,
+              "imag"
+            ],
+            [
+              5,
+              5,
+              "real"
+            ],
+            [
+              5,
+              5,
+              "imag"
+            ]
+          ],
+          "condition_ceiling": 100000000,
+          "condition_number": 6.207503806461874,
+          "estimator_id": "joint_weighted_real_harmonic_l0_l5_retain_l2_l5:v1",
+          "mask_sha256": "sha256:34390a5c2d9c1462af87d51a9a3e88971781b23054d923563723531b7f30ea94",
+          "normal_matrix_sha256": "sha256:dcb2da89c1a7b4c55d98c86797bee815c65258101f52dca24b69a8fe6435f349",
+          "operator_sha256": "sha256:a4713d44b6057dcd241a79391abb7f4960f7aa39b20eac51cd979627352b8061",
+          "relative_threshold": 1e-10,
+          "retained_dimension": 32,
+          "singular_floor": 0.15998865113244762,
+          "transfer_order": "JOINT_MASKED_FIT_THEN_BEAM_PIXEL_COMMONIZATION"
+        },
+        "operator_identity_sha256": "sha256:2710e18a6c4908fd7625e49be2449cd2b398984466b00335c0b346aecf89b4fa",
+        "owner": "obsstat",
+        "package_byte_size": 158238,
+        "package_filename": "carrier.npz",
+        "package_sha256": "sha256:0a296c21902b691eb2e2b68a9b39f626020aa8c2b14fb93a1b12116215886b93",
+        "raw_maps_reopened_by_replay": false,
+        "real_alm_layout": [
+          [
+            2,
+            0,
+            "real"
+          ],
+          [
+            2,
+            1,
+            "real"
+          ],
+          [
+            2,
+            1,
+            "imag"
+          ],
+          [
+            2,
+            2,
+            "real"
+          ],
+          [
+            2,
+            2,
+            "imag"
+          ],
+          [
+            3,
+            0,
+            "real"
+          ],
+          [
+            3,
+            1,
+            "real"
+          ],
+          [
+            3,
+            1,
+            "imag"
+          ],
+          [
+            3,
+            2,
+            "real"
+          ],
+          [
+            3,
+            2,
+            "imag"
+          ],
+          [
+            3,
+            3,
+            "real"
+          ],
+          [
+            3,
+            3,
+            "imag"
+          ],
+          [
+            4,
+            0,
+            "real"
+          ],
+          [
+            4,
+            1,
+            "real"
+          ],
+          [
+            4,
+            1,
+            "imag"
+          ],
+          [
+            4,
+            2,
+            "real"
+          ],
+          [
+            4,
+            2,
+            "imag"
+          ],
+          [
+            4,
+            3,
+            "real"
+          ],
+          [
+            4,
+            3,
+            "imag"
+          ],
+          [
+            4,
+            4,
+            "real"
+          ],
+          [
+            4,
+            4,
+            "imag"
+          ],
+          [
+            5,
+            0,
+            "real"
+          ],
+          [
+            5,
+            1,
+            "real"
+          ],
+          [
+            5,
+            1,
+            "imag"
+          ],
+          [
+            5,
+            2,
+            "real"
+          ],
+          [
+            5,
+            2,
+            "imag"
+          ],
+          [
+            5,
+            3,
+            "real"
+          ],
+          [
+            5,
+            3,
+            "imag"
+          ],
+          [
+            5,
+            4,
+            "real"
+          ],
+          [
+            5,
+            4,
+            "imag"
+          ],
+          [
+            5,
+            5,
+            "real"
+          ],
+          [
+            5,
+            5,
+            "imag"
+          ]
+        ],
+        "real_alm_layout_sha256": "sha256:bddf7d6e0cae21e9c8885fe21d623c7c5a38279e6ea25889955e91ae25fdb117",
+        "row_count": 301,
+        "scalar_feature_content_id": "sha256:3dc66a2c096efae26ce3d9bb79dbfe61a74c4ead245cbe0e5156b5d06498e74f",
+        "scalar_feature_package_sha256": "sha256:b262425eb4f3a879513c02644bcbdd3ab313e487d101f6a29cb85284c30f845b",
+        "scalar_feature_required_identity": "NUMERICAL_CONTENT_IDENTITY",
+        "scope": "Planck PR3 SMICA observer-space l=2..5 harmonic carrier with exact ordered paired-300 FFP10 conditional null rows",
+        "sky_support_status": "GALACTIC_COMMON_TEMPERATURE_MASK",
+        "source_manifest_sha256": "sha256:e5e75a70b2743f5304faab72255701fe5096c836d80b8340eb7919083b0d0811",
+        "transfer_identity": {
+          "source_beam_sha256": "sha256:6c6fa31e7693783f5840323b2bb00551c3d4bce279fd4c2a0ee2b6b3ee529f80",
+          "source_pixel_window_sha256": "sha256:9b996e4429575ebf35447cfd15fb579359a82d1682c98ad37df70dc5fef709cd",
+          "target_beam_sha256": "sha256:6c6fa31e7693783f5840323b2bb00551c3d4bce279fd4c2a0ee2b6b3ee529f80",
+          "target_pixel_window_sha256": "sha256:9b996e4429575ebf35447cfd15fb579359a82d1682c98ad37df70dc5fef709cd"
+        },
+        "transfer_identity_sha256": "sha256:d9d51903b832238bcde8996867f722dcd33c4d2913519c1245e82e56a7c72a64",
+        "transfer_source": "PLANCK_PR3_SMICA_FFP10_FROZEN_JOINT_CUTSKY"
+      }
+    }
+  ],
+  "cmbonly_operator": [
+    {
+      "path": "docs/generated/planck_mes_smica_cmbonly_999_irrep/operator_identity_receipt.json",
+      "sha256": "ca4d8a3e61d5dd5e2909dc716074eff694abfc391985619e817a55b62e9835d3",
+      "value": {
+        "carrier_operator_identity_sha256": "sha256:2710e18a6c4908fd7625e49be2449cd2b398984466b00335c0b346aecf89b4fa",
+        "content_id": "sha256:d6a1c48ac2d8355461a28e2ba932216df2964d7319f8a182b4797337a3337a8f",
+        "coordinate_frame": "GALACTIC",
+        "fit_operator_identity_sha256": "sha256:53c250dd1b3fe614ad2b5fd1d9a1003bf65253e9d432a6b67913c047d43f5014",
+        "format": "PLANCK_MES_SMICA999_OPERATOR_RECEIPT_V1",
+        "map_unit": "microK_CMB",
+        "observation_map_reopened": false,
+        "operator_identity": {
+          "basis_dimension": 36,
+          "basis_order": [
+            [
+              0,
+              0,
+              "real"
+            ],
+            [
+              1,
+              0,
+              "real"
+            ],
+            [
+              1,
+              1,
+              "real"
+            ],
+            [
+              1,
+              1,
+              "imag"
+            ],
+            [
+              2,
+              0,
+              "real"
+            ],
+            [
+              2,
+              1,
+              "real"
+            ],
+            [
+              2,
+              1,
+              "imag"
+            ],
+            [
+              2,
+              2,
+              "real"
+            ],
+            [
+              2,
+              2,
+              "imag"
+            ],
+            [
+              3,
+              0,
+              "real"
+            ],
+            [
+              3,
+              1,
+              "real"
+            ],
+            [
+              3,
+              1,
+              "imag"
+            ],
+            [
+              3,
+              2,
+              "real"
+            ],
+            [
+              3,
+              2,
+              "imag"
+            ],
+            [
+              3,
+              3,
+              "real"
+            ],
+            [
+              3,
+              3,
+              "imag"
+            ],
+            [
+              4,
+              0,
+              "real"
+            ],
+            [
+              4,
+              1,
+              "real"
+            ],
+            [
+              4,
+              1,
+              "imag"
+            ],
+            [
+              4,
+              2,
+              "real"
+            ],
+            [
+              4,
+              2,
+              "imag"
+            ],
+            [
+              4,
+              3,
+              "real"
+            ],
+            [
+              4,
+              3,
+              "imag"
+            ],
+            [
+              4,
+              4,
+              "real"
+            ],
+            [
+              4,
+              4,
+              "imag"
+            ],
+            [
+              5,
+              0,
+              "real"
+            ],
+            [
+              5,
+              1,
+              "real"
+            ],
+            [
+              5,
+              1,
+              "imag"
+            ],
+            [
+              5,
+              2,
+              "real"
+            ],
+            [
+              5,
+              2,
+              "imag"
+            ],
+            [
+              5,
+              3,
+              "real"
+            ],
+            [
+              5,
+              3,
+              "imag"
+            ],
+            [
+              5,
+              4,
+              "real"
+            ],
+            [
+              5,
+              4,
+              "imag"
+            ],
+            [
+              5,
+              5,
+              "real"
+            ],
+            [
+              5,
+              5,
+              "imag"
+            ]
+          ],
+          "condition_ceiling": 100000000,
+          "condition_number": 6.207503806461874,
+          "estimator_id": "joint_weighted_real_harmonic_l0_l5_retain_l2_l5:v1",
+          "mask_sha256": "sha256:34390a5c2d9c1462af87d51a9a3e88971781b23054d923563723531b7f30ea94",
+          "normal_matrix_sha256": "sha256:dcb2da89c1a7b4c55d98c86797bee815c65258101f52dca24b69a8fe6435f349",
+          "operator_sha256": "sha256:a4713d44b6057dcd241a79391abb7f4960f7aa39b20eac51cd979627352b8061",
+          "relative_threshold": 1e-10,
+          "retained_dimension": 32,
+          "singular_floor": 0.15998865113244762,
+          "transfer_order": "JOINT_MASKED_FIT_THEN_BEAM_PIXEL_COMMONIZATION"
+        },
+        "real_alm_layout_sha256": "sha256:bddf7d6e0cae21e9c8885fe21d623c7c5a38279e6ea25889955e91ae25fdb117",
+        "state": "MATCH_ACCEPTED_PRIMARY",
+        "transfer_identity": {
+          "source_beam_sha256": "sha256:6c6fa31e7693783f5840323b2bb00551c3d4bce279fd4c2a0ee2b6b3ee529f80",
+          "source_pixel_window_sha256": "sha256:9b996e4429575ebf35447cfd15fb579359a82d1682c98ad37df70dc5fef709cd",
+          "target_beam_sha256": "sha256:6c6fa31e7693783f5840323b2bb00551c3d4bce279fd4c2a0ee2b6b3ee529f80",
+          "target_pixel_window_sha256": "sha256:9b996e4429575ebf35447cfd15fb579359a82d1682c98ad37df70dc5fef709cd"
+        }
+      }
+    },
+    {
+      "path": "docs/generated/planck_mes_smica_cmbonly_999_irrep/observable_irreps.json",
+      "sha256": "921ff0b9f054825152c853ef47664284b0883262e514cdb8bbfd5f2046633d5a",
+      "value": {
+        "content_id": "sha256:b518bfa6d9c2ba5da98a0e2b78c81250f1993b9a885ea1386304c96da747365d",
+        "coordinate_frame": "GALACTIC",
+        "format": "PLANCK_MES_SMICA_CMBONLY_999_OBSERVABLE_IRREPS_V1",
+        "map_unit": "microK_CMB",
+        "noise_read_count": 0,
+        "null_row_count": 999,
+        "null_source": "OFFICIAL_FFP10_SMICA_CMB_ONLY_999",
+        "numerical_content_id": "sha256:db24ae2632950d1e64aa34c853c70c8c8571aa7f5c2c87b5327d652cea0e0908",
+        "observation_source": "REUSED_ACCEPTED_ONE_PASS_CARRIER_NO_MAP_REOPEN",
+        "operator_receipt_content_id": "sha256:d6a1c48ac2d8355461a28e2ba932216df2964d7319f8a182b4797337a3337a8f",
+        "projection_identity": "sha256:a7d83578408331db9f9c7bec30d3806b2ba749c2c50cce11333f86f9159f4dc2",
+        "real_alm_layout_sha256": "sha256:bddf7d6e0cae21e9c8885fe21d623c7c5a38279e6ea25889955e91ae25fdb117",
+        "registry_source_sha256": "sha256:fe5e56b06edc1ecedbca3735c822d23bab309a88201e185dd1d43ad68bbbd70e",
+        "row_count": 1000,
+        "row_ids_content_id": "sha256:20661403606b77fb6218ee0bda857dabf55f72e3e2fef53ede0fcab73c0fdd12",
+        "same_pass_scalar_and_carrier": true,
+        "scalar_carrier_closure": {
+          "atol": 5e-13,
+          "max_absolute_residual": 0,
+          "rtol": 5e-13,
+          "state": "MATCH",
+          "tolerance_changed_after_execution": false
+        }
+      }
+    },
+    {
+      "path": "scripts/observed_runs/prepare_planck_pr3_admission.py",
+      "text": "def reduce_temperature_map(\n    values: np.ndarray,\n    *,\n    source_unit: str,\n    source_ordering: str,\n    output_nside: int,\n) -> np.ndarray:\n    \"\"\"Band-limit a delivered PR3 map and convert K_CMB to microK_CMB.\"\"\"\n\n    import healpy as hp\n\n    if source_unit != \"K_CMB\":\n        raise PlanckPreparationError(\"source unit must be exactly K_CMB\")\n    if source_ordering not in {\"RING\", \"NESTED\"}:\n        raise PlanckPreparationError(\"source ordering must be RING or NESTED\")\n    source = np.asarray(values, dtype=np.float64)\n    if source.ndim != 1 or not np.all(np.isfinite(source)):\n        raise PlanckPreparationError(\"temperature map is not a finite vector\")\n    try:\n        source_nside = hp.npix2nside(source.size)\n    except ValueError as exc:\n        raise PlanckPreparationError(\"temperature map is not HEALPix\") from exc\n    if (\n        type(output_nside) is not int\n        or output_nside < 4\n        or output_nside > source_nside\n        or not hp.isnsideok(output_nside)\n    ):\n        raise PlanckPreparationError(\"output nside is invalid\")\n    if source_ordering == \"NESTED\":\n        source = hp.reorder(source, n2r=True)\n    alm_kcmb = hp.map2alm(source, lmax=LMAX, iter=3, pol=False)\n    reduced = hp.alm2map(\n        alm_kcmb * 1.0e6,\n        nside=output_nside,\n        lmax=LMAX,\n        pol=False,\n    )\n    if not np.all(np.isfinite(reduced)):\n        raise PlanckPreparationError(\"band-limited map reduction became nonfinite\")\n    return np.asarray(reduced, dtype=np.float64)\n\n\ndef read_temperature_fits(\n    path: Path,\n    *,\n    allowed_column_names: Sequence[str],\n    declared_coordinate_frame: str,\n) -> TemperatureMap:\n    \"\"\"Read one explicitly identified Planck temperature FITS payload.\"\"\"\n\n    from astropy.io import fits\n    import healpy as hp\n\n    if path.is_symlink() or not path.is_file():\ndef read_temperature_beam(path: Path) -> np.ndarray:\n    \"\"\"Read the delivered intensity beam through the frozen analysis band.\n\n    The PR3 SMICA product stores zero placeholders at ell=0 and ell=1.  Those\n    modes are removed before the retained ell=2..5 operator, so their transfer\n    is frozen to a unit no-op instead of being divided by the release zeros.\n    \"\"\"\n\n    from astropy.io import fits\n\n    try:\n        with fits.open(path, memmap=True, lazy_load_hdus=True) as bundle:\n            if len(bundle) < 3 or bundle[2].data is None:\n                raise PlanckPreparationError(\"temperature beam extension is missing\")\n            if bundle[2].header.get(\"TTYPE1\") != \"INT_BEAM\":\n                raise PlanckPreparationError(\"temperature INT_BEAM identity drifted\")\n            beam = np.asarray(bundle[2].data.field(0), dtype=np.float64).reshape(-1)\n    except (OSError, ValueError, IndexError) as exc:\n        raise PlanckPreparationError(\"temperature beam could not be read\") from exc\n    selected = beam[: LMAX + 1].copy()\n    if selected.size != LMAX + 1 or not np.all(np.isfinite(selected)):\n        raise PlanckPreparationError(\"temperature beam does not cover l=0..5\")\n    if np.any(selected[LMIN:] <= 0.0):\n        raise PlanckPreparationError(\"temperature beam is not positive in l=2..5\")\n    selected[:LMIN] = 1.0\n    return selected\n\n\ndef read_mask_fits(path: Path) -> MaskMap:\n    \"\"\"Read the exact Planck common temperature-mask FITS payload.\"\"\"\n\n    from astropy.io import fits\n    import healpy as hp\n\n    if path.is_symlink() or not path.is_file():\n        raise PlanckPreparationError(\"mask FITS must be a regular file\")\n    try:\n        with fits.open(path, memmap=True, lazy_load_hdus=True) as bundle:\n            if len(bundle) < 2 or bundle[1].data is None:\n                raise PlanckPreparationError(\"mask FITS table is missing\")\n            header = bundle[1].header\n            if (\n                header.get(\"PIXTYPE\") != \"HEALPIX\"\n                or header.get(\"TTYPE1\") != \"TMASK\"\n                or header.get(\"COORDSYS\") != \"GALACTIC\"\n            ):\n                raise PlanckPreparationError(\"mask FITS identity drifted\")\n            ordering = header.get(\"ORDERING\")\n            if ordering not in {\"RING\", \"NESTED\"}:\n                raise PlanckPreparationError(\"mask FITS ORDERING drifted\")\n            values = np.asarray(bundle[1].data.field(0), dtype=np.float64).reshape(-1)\n            declared_nside = header.get(\"NSIDE\")\n    except (OSError, ValueError, IndexError) as exc:\n        raise PlanckPreparationError(\"mask FITS could not be read\") from exc\n    try:\ndef reduce_mask(mask: MaskMap, *, output_nside: int) -> np.ndarray:\n    import healpy as hp\n\n    values = mask.values\n    if mask.ordering == \"NESTED\":\n        values = hp.reorder(values, n2r=True)\n    reduced = hp.ud_grade(\n        values,\n        nside_out=output_nside,\n        order_in=\"RING\",\n        order_out=\"RING\",\n        power=0,\n        pess=True,\n    )\n    reduced = np.clip(np.asarray(reduced, dtype=np.float64), 0.0, 1.0)\n    if not np.all(np.isfinite(reduced)) or not np.any(reduced > 0.0):\n        raise PlanckPreparationError(\"reduced mask is invalid\")\n    return reduced\n\n\ndef reduce_smica_cmb_plus_noise(\n    *, cmb_path: Path, noise_path: Path, output_nside: int\n) -> np.ndarray:\n    \"\"\"Reduce one official SMICA simulation as CMB plus matching noise.\"\"\"\n\n    cmb = read_temperature_fits(\n        cmb_path,\n        allowed_column_names=(\"INTENSITY\",),\n        declared_coordinate_frame=\"GALACTIC\",\n    )\n    noise = read_temperature_fits(\n        noise_path,\n        allowed_column_names=(\"INTENSITY\",),\n        declared_coordinate_frame=\"GALACTIC\",\n    )\n    if (\n        cmb.unit != noise.unit\n        or cmb.ordering != noise.ordering\n        or cmb.coordinate_frame != noise.coordinate_frame\n        or cmb.nside != noise.nside\n        or cmb.values.shape != noise.values.shape\n    ):\n        raise PlanckPreparationError(\"SMICA CMB/noise map metadata differs\")\n    return reduce_temperature_map(\n        cmb.values + noise.values,\n        source_unit=cmb.unit,\n        source_ordering=cmb.ordering,\n        output_nside=output_nside,\n    )\n\n\ndef write_smica_operator_metadata(\n    *,\n    smica_beam_source: Path,\n    mask_path: Path,"
+    }
+  ]
+}
