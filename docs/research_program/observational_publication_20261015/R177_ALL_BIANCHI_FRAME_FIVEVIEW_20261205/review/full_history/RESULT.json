@@ -1,0 +1,193 @@
+{
+  "convention": "-+++; reference units ell0=c=kappa=1 and e0(u)=3; curvatures and stresses at u=1; multiply them by u^-2 at any other time",
+  "VIII": {
+    "Nbar_eigenvalues": [
+      "-1/2",
+      "7/2",
+      "9/2"
+    ],
+    "Ricci3_eigenvalues": [
+      "-3/8",
+      "-51/8",
+      "17/8"
+    ],
+    "Ricci3_scalar": "-37/8",
+    "Ricci3_squared": "2899/64",
+    "Ricci3_STF": [
+      "7/6",
+      "-29/6",
+      "11/3"
+    ],
+    "D_STF_Ricci3": "-1",
+    "Ricci4_covariant_diagonal": [
+      "0",
+      "141/8",
+      "93/8",
+      "161/8"
+    ],
+    "Ricci4_scalar": "395/8",
+    "Ricci4_squared_to_scalar_squared": "54451/156025",
+    "G_covariant_diagonal": [
+      "395/16",
+      "-113/16",
+      "-209/16",
+      "-73/16"
+    ],
+    "divergence_T": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "DEC_margin_total": "93/8",
+    "DEC_margins_after_radiation_subtraction": [
+      "247/24",
+      "343/12"
+    ],
+    "spacetime_Jacobi_all_indices": true
+  },
+  "IX": {
+    "Nbar_eigenvalues": [
+      "-11/2",
+      "-3/2",
+      "-1/2"
+    ],
+    "Ricci3_eigenvalues": [
+      "117/8",
+      "-91/8",
+      "-63/8"
+    ],
+    "Ricci3_scalar": "-37/8",
+    "Ricci3_squared": "25939/64",
+    "Ricci3_STF": [
+      "97/6",
+      "-59/6",
+      "-19/3"
+    ],
+    "D_STF_Ricci3": "-71",
+    "Ricci4_covariant_diagonal": [
+      "0",
+      "261/8",
+      "53/8",
+      "81/8"
+    ],
+    "Ricci4_scalar": "395/8",
+    "Ricci4_squared_to_scalar_squared": "77491/156025",
+    "G_covariant_diagonal": [
+      "395/16",
+      "127/16",
+      "-289/16",
+      "-233/16"
+    ],
+    "divergence_T": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "DEC_margin_total": "53/8",
+    "DEC_margins_after_radiation_subtraction": [
+      "127/24",
+      "193/12"
+    ],
+    "spacetime_Jacobi_all_indices": true
+  },
+  "numerical": {
+    "low_integral": {
+      "starting_direction": [
+        0.58514340831653,
+        0.29670854136437125,
+        0.7546994323471709
+      ],
+      "ending_direction": [
+        0.5579763698885722,
+        0.4932665133879006,
+        -0.6673458754020403
+      ],
+      "invariant_kDk_at_start": 0.2000000000000004,
+      "coarse_max_component_error_vs_analytic": 5.890676835207387e-11,
+      "fine_max_component_error_vs_analytic": 1.1179945857975326e-13,
+      "fine_max_abs_normalized_energy_error": 7.752687380957468e-13,
+      "fine_max_abs_conserved_kDk_drift": 2.0633494912658534e-13,
+      "fine_VIII_IX_max_component_gap": 8.881784197001252e-16
+    },
+    "separatrix": {
+      "starting_direction": [
+        0.43926105271969274,
+        0.1877462058682854,
+        0.8785221054393855
+      ],
+      "ending_direction": [
+        0.09913777005935394,
+        0.9751197427692115,
+        0.19827554011870788
+      ],
+      "invariant_kDk_at_start": 1.0,
+      "coarse_max_component_error_vs_analytic": 4.059497182851146e-11,
+      "fine_max_component_error_vs_analytic": 7.72715225139109e-14,
+      "fine_max_abs_normalized_energy_error": 7.897016374158738e-13,
+      "fine_max_abs_conserved_kDk_drift": 9.57012247226885e-14,
+      "fine_VIII_IX_max_component_gap": 4.718447854656915e-16
+    },
+    "high_integral": {
+      "starting_direction": [
+        0.3630405165866749,
+        0.28399451930733155,
+        0.887439404308755
+      ],
+      "ending_direction": [
+        -0.07169446152178412,
+        0.8449523604024717,
+        0.5300145402131847
+      ],
+      "invariant_kDk_at_start": 1.2603550295857988,
+      "coarse_max_component_error_vs_analytic": 3.891037492209648e-11,
+      "fine_max_component_error_vs_analytic": 6.139533326177116e-14,
+      "fine_max_abs_normalized_energy_error": 8.12350187118227e-13,
+      "fine_max_abs_conserved_kDk_drift": 6.816769371198461e-14,
+      "fine_VIII_IX_max_component_gap": 8.881784197001252e-16
+    }
+  },
+  "numerical_scope": "389 log-distributed points, u=1..20; errors vs analytic Jacobi-elliptic or hyperbolic paths. Sampled double-precision residuals, not interval enclosure.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "script_sha256": "8c1ec70e66e5ae04835ee18530f08b6577ddbc465cabf2dcbc4fbaac39feb4d5",
+  "superseded_source_binding": {
+    "reviewed_sha256": {
+      "coasting_history.py": "c5c15d4ea7efd7b7d239d021b1902460fb1e4d37c9f4b816ca0d3a119e9dbccc",
+      "test_coasting_history.py": "f3b9105947450c6f962bcec7eae389ec64c4fe0e00dbc137a8cf68f71cb416e6",
+      "THEORY.md": "579e904401903043d4e150a4b02fc7881e3df98e8439fb4e12394d8fece7d9c6"
+    },
+    "method": "bounded inspection of added API, added test, report field, and theory sections 6.1\u20136.2; no repeat runtime experiment",
+    "suite_execution_by_project": {
+      "tests": 37,
+      "subtests": 28,
+      "result": "PASS",
+      "full_history_runner_exit": 0
+    },
+    "scope": "equations, physical interpretation, necessary-only trace condition and tested rotations/scales match the independent derivation",
+    "finite_binary64_edge": "At scale 5e307 times the off-diagonal-ones matrix, the reviewed operation order overflows before division although the exact result is -1e308. The issue does not affect the reported scientific examples."
+  },
+  "final_source_binding": {
+    "reviewed_sha256": {
+      "coasting_history.py": "81c2eb829a2b6fbeffc8fd85c8cc44e991622a5c82626e5555076848f92231c0",
+      "test_coasting_history.py": "519dd8243164f4e5fc6ee4e07b40537ccfc4a7507ed559a3c4d77ad16dae08fb",
+      "THEORY.md": "579e904401903043d4e150a4b02fc7881e3df98e8439fb4e12394d8fece7d9c6"
+    },
+    "change": "Evaluate dimensionless trace quotient before multiplying by the dimensional scale. Regression explicitly requires -1e308 for the off-diagonal 5e307 STF matrix.",
+    "counterexample_disposition": "CLOSED",
+    "review_method": "static inspection of final changed expression and test; independent mathematical proof unchanged",
+    "project_runtime_receipt": {
+      "superseded_result": "negative infinity with overflow warning",
+      "final_result": -1e+308,
+      "suite_tests": 37,
+      "suite_subtests": 28,
+      "suite_result": "PASS",
+      "full_history_runner_exit": 0,
+      "remote_record": "R177/review/full_history/NUMERIC_ORDER_CLOSEOUT.json",
+      "preserved_superseded_source": "R177/review/full_history/pre_numeric_order.py"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-12-04T16:52:36.890572+00:00",
+  "ended_utc": "2026-12-04T16:52:42.537514+00:00",
+  "wall_seconds": 5.646951069997158,
+  "exit_code": 0,
+  "command": [
+    "taskset",
+    "-c",
+    "0-7",
+    "timeout",
+    "--kill-after=3s",
+    "895s",
+    "/usr/bin/wolframscript",
+    "-file",
+    "/tmp/htt_r177_cas_wolfram/verify.wls"
+  ],
+  "env_requested": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1",
+    "OMP_THREAD_LIMIT": "1"
+  },
+  "system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "hostname": "cosmosapjw",
+  "hashes": {
+    "verify.wls": "481f4562fbbd179efe34023690351353d94de8f14cf2cf48a7c553f6022ab60d",
+    "engine.stdout": "60658cabaee8d7b513c131b8298ab1b4de2972366865a859b082f5e8e4ef669a",
+    "engine.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.py": "ceb56a28e95a0b0365a58f99c785ebdd7ff6b7670e2a035bd6fd1f10cdf27723"
+  }
+}

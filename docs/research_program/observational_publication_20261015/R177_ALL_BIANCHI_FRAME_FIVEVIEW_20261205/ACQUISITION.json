@@ -1,0 +1,104 @@
+{
+  "records": [
+    {
+      "source": {
+        "name": "planck_pr3_fiducial",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt",
+        "filename": "planck_pr3_fiducial_Dl.txt",
+        "kind": "fiducial_dl",
+        "exact_bytes": 205647,
+        "max_bytes": 250000,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "version": "Planck PR3 R3.01",
+        "role": "fiducial theoretical sky, not noise or a measured sky"
+      },
+      "path": "/mnt/extdrive/htt_r177_minimal_public/planck_pr3_fiducial_Dl.txt",
+      "cache_hit": false,
+      "retrieved_utc": "2026-12-04T16:53:29.963870+00:00",
+      "final_url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt",
+      "http_metadata": {
+        "Content-Length": "205647",
+        "ETag": "\"3234f-570b83f122380\"",
+        "Last-Modified": "Wed, 11 Jul 2018 12:18:38 GMT",
+        "Content-Type": "text/plain"
+      },
+      "identity": {
+        "bytes": 205647,
+        "sha256": "50eecd4422e22026070bdacf9fa8a7e7ef3badf4fa50fffea040df669715cf51",
+        "git_blob_sha1": "0958ea6e243151c200c13b8bf4595386403a8389",
+        "provider_sha256": null,
+        "sha256_scope": "locally computed; pin becomes exact acquired-byte identity",
+        "provider_git_blob_verified": false
+      },
+      "schema": {
+        "rows": 2507,
+        "columns": [
+          "L",
+          "TT",
+          "TE",
+          "EE",
+          "BB",
+          "PP"
+        ],
+        "TT_C2_microkelvin2": 1064.7171662281169,
+        "TT_C3_microkelvin2": 504.60627721102173,
+        "temperature_conversion": "C_l = 2*pi*D_l/(l*(l+1)); TT,TE,EE,BB in microkelvin^2",
+        "PP_conversion": "not performed; PP is not a temperature spectrum",
+        "role": "fiducial theory, not observed/noise covariance"
+      }
+    },
+    {
+      "source": {
+        "name": "bianchi_vii_h_fixture",
+        "url": "https://raw.githubusercontent.com/astro-informatics/bianchi/1c90b9867b96eedf93983e33de72b3394f39d58e/test/sky_bianchi_test_mK.fits",
+        "filename": "bianchi_vii_h_fixture_mK.fits",
+        "kind": "healpix_mK",
+        "exact_bytes": 204480,
+        "max_bytes": 250000,
+        "sha256": null,
+        "git_blob_sha1": "9c99cd6c0a44a45987bf09e2d75fedf60dd7ba59",
+        "version": "astro-informatics/bianchi 1c90b9867b96eedf93983e33de72b3394f39d58e",
+        "role": "one deterministic VII_h simulation fixture, not an observed Bianchi signal"
+      },
+      "path": "/mnt/extdrive/htt_r177_minimal_public/bianchi_vii_h_fixture_mK.fits",
+      "cache_hit": false,
+      "retrieved_utc": "2026-12-04T16:53:30.518338+00:00",
+      "final_url": "https://raw.githubusercontent.com/astro-informatics/bianchi/1c90b9867b96eedf93983e33de72b3394f39d58e/test/sky_bianchi_test_mK.fits",
+      "http_metadata": {
+        "Content-Length": "204480",
+        "ETag": "\"250a3aaf44e1fa0b342d755a9272df87ad7b6001b60d0ba5a240b14e74c7cc3d\"",
+        "Last-Modified": null,
+        "Content-Type": "application/octet-stream"
+      },
+      "identity": {
+        "bytes": 204480,
+        "sha256": "0f7fea380c064e27e9b1faea4a12b2a6a3617226a1eb15ba9f4fd9bed59e5213",
+        "git_blob_sha1": "9c99cd6c0a44a45987bf09e2d75fedf60dd7ba59",
+        "provider_sha256": null,
+        "sha256_scope": "locally computed; pin becomes exact acquired-byte identity",
+        "provider_git_blob_verified": true
+      },
+      "schema": {
+        "npix": 49152,
+        "nside": 64,
+        "headers": [
+          {},
+          {
+            "XTENSION": "BINTABLE",
+            "PIXTYPE": "HEALPIX",
+            "NSIDE": 64,
+            "ORDERING": "RING"
+          }
+        ],
+        "map_min_mK": -0.011818061582744122,
+        "map_max_mK": 0.011818060651421547,
+        "units_authority": "fixed-commit MILLIK test filename and author documentation; header retained",
+        "role": "deterministic model fixture; no likelihood or detector noise"
+      }
+    }
+  ],
+  "total_bytes": 410127,
+  "new_bytes": 410127,
+  "claim": "Two small non-observational reference inputs; no new sky or joint noise covariance."
+}

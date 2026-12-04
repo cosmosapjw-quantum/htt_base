@@ -1,0 +1,249 @@
+{
+  "scope": "Local scratch check of frozen R175 map artifact and original HTT R68/R69, geometry, harmonic and Lorentz APIs; excludes production historical runner and remote checkout mutation.",
+  "input_sha256": "3ee4c2fbd978cb1fd7749b2cb6bbcc5a127453bb71b9ed8c09886e7e1aba309d",
+  "source_sha256": {
+    "scripts/r177/radiation_views.py": "5d107f58520fb8a4e3e733167daba00ebd3d32022fc2974abe8003cd28455578",
+    "scripts/r177/run_five_views.py": "172c6d00e65d35981af654e2aaf7879f38f508d69d5efbb31b91449866a303db",
+    "tests/r177/test_views.py": "b173952bda6469806a9df4963d76102c5870775e48b5f279526245d21f0da75e"
+  },
+  "unittest": "test_blackbody_stress_sign_units_and_positivity (test_views.TestViews.test_blackbody_stress_sign_units_and_positivity) ... ok\ntest_collimated_null_beams_have_no_landau_frame_and_positive_mixture_does (test_views.TestViews.test_collimated_null_beams_have_no_landau_frame_and_positive_mixture_does) ... ok\ntest_lorentz_congruence_and_rest_frame_matches_R69 (test_views.TestViews.test_lorentz_congruence_and_rest_frame_matches_R69) ... ok\ntest_matched_ffp_joins_by_ids_and_rejects_duplicates_or_missing_partners (test_views.TestViews.test_matched_ffp_joins_by_ids_and_rejects_duplicates_or_missing_partners) ... ok\ntest_observer_area_versus_transport_of_event_and_measure (test_views.TestViews.test_observer_area_versus_transport_of_event_and_measure) ... ok\ntest_proper_time_G_and_singular_emission_surface (test_views.TestViews.test_proper_time_G_and_singular_emission_surface) ... ok\ntest_pure_flux_radial_Q_differs_from_schur_level_score (test_views.TestViews.test_pure_flux_radial_Q_differs_from_schur_level_score) ... ok\ntest_signed_octupole_joint_and_zero (test_views.TestViews.test_signed_octupole_joint_and_zero) ... ok\ntest_strict_tail_ties_and_undefined_scores (test_views.TestViews.test_strict_tail_ties_and_undefined_scores) ... ok\ntest_training_only_metric_and_row_specific_quotient (test_views.TestViews.test_training_only_metric_and_row_specific_quotient) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.031s\n\nOK\n",
+  "map_checks": {
+    "n64_L5_intersection": {
+      "F_disagree": 0.06599660563056194,
+      "F_all": 0.5003748937780016,
+      "F_any": 0.5663714994085631,
+      "octupole_max_F_error": 3.397282455352979e-14,
+      "resolution": {
+        "coarse": {
+          "single": 0.0008099445365296054,
+          "all": 0.0006226883009240458,
+          "any": 0.0001866565778876339,
+          "disagree": 0.0004360317230363703,
+          "pair_flip": 0.0010509238484636245
+        },
+        "rotated_coarse": {
+          "single": 0.00043854885201655147,
+          "all": 0.00032166348312323567,
+          "any": 0.00016661290221753333,
+          "disagree": 0.0001550505809059799,
+          "pair_flip": 0.0017717973721826166
+        }
+      }
+    },
+    "n64_L8_intersection": {
+      "F_disagree": 0.033613101436679935,
+      "F_all": 0.4705766893285476,
+      "F_any": 0.5041897907652271,
+      "octupole_max_F_error": 3.469446951953614e-14,
+      "resolution": {
+        "coarse": {
+          "single": 0.0008342856844741897,
+          "all": 0.00011689445647672381,
+          "any": 0.00038567227438779383,
+          "disagree": 0.00026877781791054267,
+          "pair_flip": 0.0013826101928897695
+        },
+        "rotated_coarse": {
+          "single": 0.0005825905687862343,
+          "all": 0.00018843833326903647,
+          "any": 0.00042102475033778397,
+          "disagree": 0.0006094630836070564,
+          "pair_flip": 0.0009997264005085875
+        }
+      }
+    },
+    "n64_L12_intersection": {
+      "F_disagree": 0.01797152608279492,
+      "F_all": 0.4865672974942822,
+      "F_any": 0.504538823577077,
+      "octupole_max_F_error": 3.397282455352979e-14,
+      "resolution": {
+        "coarse": {
+          "single": 0.0007087730450042184,
+          "all": 0.00032518707493622845,
+          "any": 8.697194001527908e-05,
+          "disagree": 0.00023821513492088692,
+          "pair_flip": 0.0010561751830055494
+        },
+        "rotated_coarse": {
+          "single": 0.0010691196966400307,
+          "all": 0.0009572074371627659,
+          "any": 0.0006019699040534787,
+          "disagree": 0.00035523753310923514,
+          "pair_flip": 0.0010356312500671046
+        }
+      }
+    }
+  },
+  "L5_SMICA": {
+    "signed_ell23_microK": [
+      11.161253828123007,
+      -2.182799427919932,
+      -10.566118224863287,
+      -28.47438391823763,
+      24.526773921540766,
+      -4.990607614295641,
+      -11.142181001594754,
+      -1.2039713724374599,
+      23.947765767463824,
+      -2.560801970242142,
+      -14.685633527766077,
+      -31.714944499555
+    ],
+    "global_temperature_lower_bound_K": 2.725441376125253,
+    "stress_contravariant_J_m3": [
+      [
+        4.174800920897325e-14,
+        -1.4227766813535016e-24,
+        3.747546434289979e-24,
+        1.5671490879540467e-24
+      ],
+      [
+        -1.4227766813535016e-24,
+        1.3915847240073484e-14,
+        1.0945558501304417e-19,
+        9.741700953950337e-21
+      ],
+      [
+        3.747546434289979e-24,
+        1.0945558501304417e-19,
+        1.3916101385509869e-14,
+        4.7154431100450076e-20
+      ],
+      [
+        1.5671490879540467e-24,
+        9.741700953950337e-21,
+        4.7154431100450076e-20,
+        1.39160605833899e-14
+      ]
+    ],
+    "observer": {
+      "Q_kinetic_moment_body": 1.4133739443712385e-05,
+      "Q_stress_only": 1.4133739442886848e-05,
+      "P_minus_ffT_min_eigenvalue": 0.3333286220868524,
+      "physically_admissible_first_second_moments": true,
+      "units": "f dimensionless flux/(rho c), S dimensionless stress/rho",
+      "reference": "angular distribution I(n)>=0; first and second photon direction moments; frame fixed",
+      "energy_density_J_m3": 4.174800920897325e-14,
+      "f_future_propagation": [
+        -3.408010844856507e-11,
+        8.976587160195623e-11,
+        3.75382950623956e-11
+      ],
+      "S_STF": [
+        [
+          -3.732623117110497e-06,
+          2.6218156766507074e-06,
+          2.3334528133275567e-07
+        ],
+        [
+          2.6218156766507074e-06,
+          2.354983003531134e-06,
+          1.1295013102161235e-06
+        ],
+        [
+          2.3334528133275567e-07,
+          1.1295013102161235e-06,
+          1.377640113579363e-06
+        ]
+      ],
+      "stress_trace_residual_before_STF": 5.551115123125783e-17,
+      "Q_Schur_unit_level_test": 1.4133739442886863e-05
+    },
+    "boosted_observer": {
+      "Q_kinetic_moment_body": 0.030917727704002175,
+      "Q_stress_only": 0.0002423663738923318,
+      "P_minus_ffT_min_eigenvalue": 0.33316758522954176,
+      "physically_admissible_first_second_moments": true,
+      "units": "f dimensionless flux/(rho c), S dimensionless stress/rho",
+      "reference": "angular distribution I(n)>=0; first and second photon direction moments; frame fixed",
+      "energy_density_J_m3": 4.1758141873329484e-14,
+      "f_future_propagation": [
+        -0.014665721368949348,
+        0.007999494434964468,
+        -0.006666264889806832
+      ],
+      "S_STF": [
+        [
+          7.670747575468558e-05,
+          -8.537320460433377e-05,
+          7.356204885911415e-05
+        ],
+        [
+          -8.537320460433377e-05,
+          -3.053236356779602e-05,
+          -3.886830363672037e-05
+        ],
+        [
+          7.356204885911415e-05,
+          -3.886830363672037e-05,
+          -4.617511218688956e-05
+        ]
+      ],
+      "stress_trace_residual_before_STF": 2.7755575615628914e-16,
+      "Q_Schur_unit_level_test": 0.0004972443113747511
+    },
+    "Landau": {
+      "status": "TIMELIKE_ENERGY_FRAME",
+      "Q_Landau": 1.4133739442701021e-05,
+      "rest_energy_J_m3": 4.174800920897325e-14,
+      "four_velocity_over_c": [
+        1.0,
+        -2.5560290202037032e-11,
+        6.732431120130757e-11,
+        2.815363964861174e-11
+      ],
+      "pressure_ratios": [
+        0.33332862208685243,
+        0.33333419048588636,
+        0.3333371874272611
+      ]
+    },
+    "boosted_Landau": {
+      "status": "TIMELIKE_ENERGY_FRAME",
+      "Q_Landau": 1.4133739443367155e-05,
+      "rest_energy_J_m3": 4.1748009208973265e-14,
+      "four_velocity_over_c": [
+        1.0000910124239288,
+        -0.011001001162220516,
+        0.006000546141866252,
+        -0.005000455033964644
+      ],
+      "pressure_ratios": [
+        0.3333286220868522,
+        0.3333341904858862,
+        0.3333371874272611
+      ]
+    },
+    "Landau_Q_abs_difference": 6.661338147750939e-16,
+    "observer_occupancy": {
+      "original": 0.533303766278276,
+      "transported_event_pushforward_measure": 0.533303766278276,
+      "transported_event_canonical_primed_area": 0.5331993446107934,
+      "fixed_threshold_canonical_primed_area": 0.4967546549284032,
+      "primed_area_weight_sum": 1.0000000000000004,
+      "max_direction_roundtrip_error": 5.551115123125783e-16,
+      "max_temperature_pullback_error_K": 1.3322676295501878e-15
+    }
+  },
+  "kasner": [
+    {
+      "F": 0.29758561608068473,
+      "G_F_per_second": -0.0822309944561252,
+      "status": "REGULAR_PROPER_TIME",
+      "t_seconds": 2.0,
+      "t_e_seconds": 1.0,
+      "G_F_central_per_second": -0.0822309944525923,
+      "R69_temperature_midpoint_F": 0.29759
+    },
+    {
+      "F": 0.23569874320741702,
+      "G_F_per_second": -0.04677982839153985,
+      "status": "REGULAR_PROPER_TIME",
+      "t_seconds": 3.0,
+      "t_e_seconds": 1.0,
+      "G_F_central_per_second": -0.046779828391518834,
+      "R69_temperature_midpoint_F": 0.2357
+    }
+  ]
+}

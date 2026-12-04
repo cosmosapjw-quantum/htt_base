@@ -1,0 +1,164 @@
+{
+  "axis_id": "wolfram_xact",
+  "contract_id": "R177-BIANCHI-SLICE-ALGEBRA-20261205",
+  "contract_version": 1,
+  "contract_sha256": "abc385b522b7f79977a6fcb3ef10b53473353239e95b4a9807ddac1b7e172673",
+  "source_input_sha256": "48c06ac1db611b02ccd2bd226945fa7cb772b8f676954efb13e4b3a84426320f",
+  "source_sha256": "481f4562fbbd179efe34023690351353d94de8f14cf2cf48a7c553f6022ab60d",
+  "status": "PASS",
+  "claim_ceiling": "Exact diagonal and matrix algebra on one time slice, contract domain only.",
+  "toolchain_requested": {
+    "wolfram": "15.0.0",
+    "xact": "1.2.0+"
+  },
+  "toolchain_observed": {
+    "wolfram": "15.0.0 for Linux x86 (64-bit) (May 26, 2026)",
+    "xact_loaded_components": {
+      "xTensor": "1.3.0 (2025-12-29)",
+      "xPerm": "1.2.4 (2025-12-29)",
+      "xCore": "0.6.10 (2018-02-28)"
+    },
+    "xact_distribution_label": "Unreported by the kernel. Versions identify the actual loaded modules."
+  },
+  "method": "Load xAct xTensor/xPerm on the specified device, then use Wolfram Language exact component arithmetic, polynomial normalization and real quantifier elimination. No xAct abstract-index derivation.",
+  "limitations": [
+    "No full tensor-level validation or inference from observations.",
+    "BLAS environment variables are requested settings. Actual BLAS worker count was not sampled."
+  ],
+  "resource_limit_requested": {
+    "wall_seconds": 900,
+    "cpu_affinity": "0-7",
+    "blas_threads": 1
+  },
+  "runtime_observed": {
+    "device_id": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+    "hostname": "cosmosapjw",
+    "kernel_cpu_affinity": "0-7",
+    "six_kernel_thread_environment_entries": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "wall_seconds": 5.646951069997158,
+    "exit_code": 0,
+    "started_utc": "2026-12-04T16:52:36.890572+00:00",
+    "ended_utc": "2026-12-04T16:52:42.537514+00:00"
+  },
+  "results": {
+    "A1": {
+      "status": "PASS",
+      "check_lines": [
+        "A1 scalar True",
+        "A1 trace-free True",
+        "A1 scalar even True"
+      ],
+      "witness_lines": []
+    },
+    "A2": {
+      "status": "PASS",
+      "check_lines": [
+        "A2 arbitrary k, unrestricted diagonal True",
+        "A2 determinant True",
+        "A2 rank certificate det=0 and nonzero 1x1 minor True",
+        "A2 left kernel True"
+      ],
+      "witness_lines": []
+    },
+    "A3": {
+      "status": "PASS",
+      "check_lines": [
+        "A3 scalar curvature True",
+        "A3 branch signatures True",
+        "A3 STF difference True",
+        "A3 pressure diagonals True",
+        "A3 pressure trace True",
+        "A3 interval iff True",
+        "A3 branch pressures True",
+        "A3 radial gauge True",
+        "A3 only positive Gauss root feasible True"
+      ],
+      "witness_lines": [
+        "A3 branch curvatures {-37/8, -37/8}",
+        "A3 pressure polynomials {371/48 - 3*t, -109/48 + t, -229/48 + 2*t}",
+        "A3 derived interval Inequality[229/96, LessEqual, t, LessEqual, 371/144]",
+        "A3 gauge {0, 480/11}",
+        "A3 Gauss roots t == -5/2 || t == 5/2"
+      ]
+    },
+    "A4": {
+      "status": "PASS",
+      "check_lines": [
+        "A4 energy and Gauss True"
+      ],
+      "witness_lines": []
+    }
+  },
+  "independence": "Sole scientific inputs were the contract and its supplied target statement. No sibling scripts, results, theory or implementation were read.",
+  "artifact_sha256": {
+    "verify.wls": "481f4562fbbd179efe34023690351353d94de8f14cf2cf48a7c553f6022ab60d",
+    "run.py": "ceb56a28e95a0b0365a58f99c785ebdd7ff6b7670e2a035bd6fd1f10cdf27723",
+    "engine.stdout": "60658cabaee8d7b513c131b8298ab1b4de2972366865a859b082f5e8e4ef669a",
+    "engine.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execution.json": "1f2536451c9e4aee4a0cb28ce3dce5ddaa96e8b5ae3219ff4d8131dca660bf19",
+    "probe.stdout": "6e145c33519541a3d56f6019a8204b2b704a0c7dec91a33a211372145ebb95d8",
+    "probe.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "xprobe.stdout": "c9566c3c9a1623e59a57a278a579dcbed2353be84fbc40207c357127b378d23c",
+    "xprobe.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wrapper.stdout": "f646ba9a008d2cc77be43f5af17d2808b92938e8f411bf37671cc82e912212cf",
+    "wrapper.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wrapper.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "wrapper_run/engine.stdout": "60658cabaee8d7b513c131b8298ab1b4de2972366865a859b082f5e8e4ef669a",
+    "wrapper_run/engine.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run_axis.py": "79dbdd488a8ed7c488148f8afe8e97aff03bb99b98999a7b0ef47e3bf6e576b9"
+  },
+  "axis": "wolfram_xact",
+  "completed_at": "2026-12-04T16:55:08.697620+00:00",
+  "evidence_class": "exact",
+  "commands": [
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0-7",
+        "timeout",
+        "--kill-after=3s",
+        "895s",
+        "/usr/bin/wolframscript",
+        "-file",
+        "/tmp/htt_r177_cas_wolfram/verify.wls"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.646951069997158
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "run_axis.py",
+        "--log-dir",
+        "/tmp/htt_r177_cas_wolfram/wrapper_run"
+      ],
+      "cwd": "/tmp/htt_r177_cas_wolfram",
+      "exit_code": 0
+    }
+  ],
+  "assumptions": [
+    "d1+d2+d3=0 in A1",
+    "all wavevector and matrix entries real",
+    "a>0 and n2*n3=-9a^2 for exceptional rank and left kernel",
+    "positive energy for radial gauge",
+    "positive ell0, kappa scaled out",
+    "dimensionless curvature with H ell0/c=1 and shear=Lambda=0 in A4"
+  ],
+  "checks": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true
+  },
+  "domain_assumption_diff": [],
+  "counterexample": null
+}

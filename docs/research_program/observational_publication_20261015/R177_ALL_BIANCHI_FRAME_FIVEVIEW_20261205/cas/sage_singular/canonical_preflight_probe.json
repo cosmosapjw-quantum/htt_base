@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "bounded_wall_seconds": 60,
+  "observed_wall_seconds": 60.03,
+  "entrypoint": "/usr/local/bin/sage -c",
+  "expression": "x=polygen(QQ,'x'); assert (x+1)^2 == x^2+2*x+1; import sage.all; print(sage.all.version()); print(singular.eval('system(\"version\");'))",
+  "cpu_affinity": "0-7",
+  "blas_threads": 1,
+  "process_tree_at_54s": [
+    "sage-eval",
+    "ninja",
+    "meson --internal regenerate"
+  ],
+  "exit": 124,
+  "stdout": "",
+  "stderr": "ninja: error: rebuilding 'build.ninja': interrupted by user\n"
+}

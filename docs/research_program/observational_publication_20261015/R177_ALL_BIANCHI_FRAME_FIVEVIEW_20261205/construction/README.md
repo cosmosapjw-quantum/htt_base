@@ -1,0 +1,1 @@
+Historical constructor material and exploratory checks. THEORY.md and DECISION.json at package root control current claims. Earlier stage labels, G_F-rate shorthand and proposed targets are preserved as history, not current scientific verdicts. Only scripts/r177 in the repository is production code. No primary paper PDF downloads are bundled.

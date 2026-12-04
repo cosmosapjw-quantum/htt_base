@@ -1,0 +1,40 @@
+{
+  "axis": "sympy",
+  "status": "PASS",
+  "contract_sha256": "abc385b522b7f79977a6fcb3ef10b53473353239e95b4a9807ddac1b7e172673",
+  "target_sha256": "48c06ac1db611b02ccd2bd226945fa7cb772b8f676954efb13e4b3a84426320f",
+  "runner_sha256": "ac378c4c20c5447385a22541ce64d24ae33177d6a586e27c48a23f6959984a0b",
+  "commands": [
+    "timeout 900s env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python -B run_axis.py --evidence exact_evidence.json"
+  ],
+  "exit_codes": [
+    0
+  ],
+  "evidence_class": "exact",
+  "completed_at": "2026-12-04T16:59:46Z",
+  "versions": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "sympy": "1.14.0"
+  },
+  "executable": "/home/cosmosapjw/Dropbox/bianchi/htt_base/.venv/bin/python",
+  "stdout_file": "stdout.txt",
+  "stderr_file": "stderr.txt",
+  "exact_witnesses": "exact_evidence.json",
+  "working_directory": "/tmp/htt_r177_cas_sympy",
+  "cpu_affinity": [
+    0
+  ],
+  "remote_device": "edd1b263-56a0-4391-8a2a-677dd00eabf5",
+  "requested_model": "gpt-6.2-astra",
+  "requested_reasoning_effort": "high",
+  "observed_runtime_model": "unknown",
+  "observed_reasoning_effort": "unknown",
+  "checks": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true
+  },
+  "domain_assumption_diff": [],
+  "counterexample": null
+}

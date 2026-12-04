@@ -1,0 +1,68 @@
+[
+  {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/r177"
+    ],
+    "exit": 0,
+    "wall_seconds": 1.5179309470113367
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.r177.run_geometry",
+      "--output",
+      "docs/research_program/observational_publication_20261015/R177_ALL_BIANCHI_FRAME_FIVEVIEW_20261205/GEOMETRY_RESULTS.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.7564594760187902
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.r177.run_five_views",
+      "--repo",
+      ".",
+      "--output",
+      "docs/research_program/observational_publication_20261015/R177_ALL_BIANCHI_FRAME_FIVEVIEW_20261205/FIVE_VIEW_RESULTS.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 1.5648285639763344
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.r177.acquire_minimal",
+      "--cache",
+      "/mnt/extdrive/htt_r177_minimal_public",
+      "--receipt",
+      "docs/research_program/observational_publication_20261015/R177_ALL_BIANCHI_FRAME_FIVEVIEW_20261205/ACQUISITION_REPLAY.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.28504540299763903
+  },
+  {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.r177.render_results",
+      "--package",
+      "docs/research_program/observational_publication_20261015/R177_ALL_BIANCHI_FRAME_FIVEVIEW_20261205"
+    ],
+    "exit": 0,
+    "wall_seconds": 1.5064514609985054
+  }
+]

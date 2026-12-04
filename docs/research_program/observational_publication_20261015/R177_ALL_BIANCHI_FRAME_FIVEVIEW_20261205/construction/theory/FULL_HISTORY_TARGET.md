@@ -1,0 +1,12 @@
+# R177 final bounded repair target: exact DEC background history
+
+This is a proposed target for independent verification, not an adjudicated proof.
+Use the existing conventions: kappa=8piG/c^4, time-Fermi normal frame, N inverse length.
+
+Let h_plus and h_minus be left-invariant metrics with Nbar_plus/minus=(diag(-3,1,2) +/- 5I/2)/ell0, a=0. Their common scalar curvature is Rbar=-37/(8ell0^2), with STF Ricci matrices Splus=diag(7/6,-29/6,11/3)/ell0^2, Sminus=diag(97/6,-59/6,-19/3)/ell0^2. Let t0=ell0/(3c)>0 and a_scale(t)=t/t0 for t>=t0. Define g_pm=-c^2 dt^2+a_scale(t)^2 h_pm, Lambda=0. Then H=1/t,sigma=0,N_pm(t)=Nbar_pm/a_scale, a=0. Normal homogeneous scalar photon generators are exactly the same for all t because their common N0(t) and H(t) determine them; spatial positions and screen/polarization connections are not part of this equality.
+
+Candidate exact Einstein source: j=0, epsilon=(395/16)/(kappa ell0^2 a_scale^2), p_iso=-epsilon/3, pi_pm=S_pm/(kappa a_scale^2). Thus dimensionless principal pressures kappa ell0^2 a_scale^2 Pplus=(-113,-209,-73)/16 and Pminus=(127,-289,-233)/16. All absolute principals are strictly below energy395/16, so DEC holds for all t>=t0. The mean pressure is negative and traceP=-epsilon, so neither source is a nonnegative free massive/massless particle distribution. Total stress is defined by Einstein equations (conserved anisotropic material source), without specifying a Lagrangian or matter closure. This is NOT an Einstein–Vlasov solution.
+
+Need independently verify: all Einstein projections including pressure trace/Raychaudhuri, shear and Codazzi, spatial momentum conservation, temporal conservation, actual different spatial Ricci invariants, DEC and kinetic exclusion, time-dependent Lie consistency; equal scalar generator and hence equal solutions of homogeneous collisionless TEST-photon transport for any identified initial distribution. Only the normal spatially homogeneous reduction is equal. Do not claim full spatial Liouville, polarized transport or arbitrary initial matter dynamics equal. Derive and numerically integrate a bounded characteristic control if justified.
+
+Potential extension (optional, not required): a small isotropic radiation component epsilon_rad=1/(kappa ell0^2 a_scale^4) can be subtracted from the exact total source on both branches, leaving a separately conserved DEC remainder for all t>=t0. Its normal j and anisotropic pressure vanish. Establish inequality directly if including; no assertion of a microscopic closure for the remainder.

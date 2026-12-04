@@ -1,0 +1,191 @@
+{
+  "scope": "R177 C1-C5 independent scratch verification of geometry, tilt, scalar characteristics and radiation time jet at one slice",
+  "requested_agent_identity": "gpt-6.2-astra/high",
+  "observed_model_identity": null,
+  "baseline_commit": "bd6c8128ec99418c9cbec91bbe76088a695a3f4b",
+  "baseline_tree": "738e48b2e0df68dea52c6e4404006052314731f9",
+  "reused_modules": {
+    "scripts/r68/fiveview_geometry.py": "2c76a29f9b920dc8b50ac52347774cdd049c8abf6b6a0b9261be34ddc2d0a44d",
+    "scripts/r69/fiveview_response.py": "52d1a0c83399a40b41188e8c5905f5facf8003bfd6121aa0cc82ea5516ca1a1c"
+  },
+  "local_import_provenance": "git archive of the two module paths at the baseline commit; temporary isolated PYTHONPATH; no replacement gauge or monkeypatched implementation",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1
+  },
+  "tested_sha256": {
+    "scripts/r177/bianchi_geometry.py": "7c72ebe44cb5d2af8dba0439cceb295c5844a372e7850fb0809dd7791fd5efed",
+    "tests/r177/test_geometry.py": "252fb1b59a2d6a975ca1e66dbfa478e79983463540aa9de8587c1036f87b55db"
+  },
+  "run": {
+    "cwd": "/workspace/scratch/471d2068fd01/r177/implementation",
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:/tmp/r177_prior_dg python -m unittest discover -s tests/r177 -p 'test_geometry.py' -v",
+    "returncode": 0,
+    "output": [
+      "test_arbitrary_admissible_class_ab_and_frobenius_minimum (test_geometry.Geometry.test_arbitrary_admissible_class_ab_and_frobenius_minimum) ... ok",
+      "test_dust_boundaries_and_type_i_counterflow (test_geometry.Geometry.test_dust_boundaries_and_type_i_counterflow) ... ok",
+      "test_exceptional_image_and_roundoff_cutoff (test_geometry.Geometry.test_exceptional_image_and_roundoff_cutoff) ... ok",
+      "test_independent_koszul_analytic_and_orientation (test_geometry.Geometry.test_independent_koszul_analytic_and_orientation) ... ok",
+      "test_numerical_contracts_and_tiny_dimensional_inputs (test_geometry.Geometry.test_numerical_contracts_and_tiny_dimensional_inputs) ... ok",
+      "test_dimensionful_scaling_and_rotated_timejet (test_geometry.StreamAndTimeJet.test_dimensionful_scaling_and_rotated_timejet) ... ok",
+      "test_inverse_characteristics_and_direct_koszul_drift (test_geometry.StreamAndTimeJet.test_inverse_characteristics_and_direct_koszul_drift) ... ok",
+      "test_psd_interval_empty_unbounded_singleton_common_kernel (test_geometry.StreamAndTimeJet.test_psd_interval_empty_unbounded_singleton_common_kernel) ... ok",
+      "test_random_affine_radiation_cones (test_geometry.StreamAndTimeJet.test_random_affine_radiation_cones) ... ok",
+      "test_viii_ix_identical_stream_unequal_curvature_and_r69_selection (test_geometry.StreamAndTimeJet.test_viii_ix_identical_stream_unequal_curvature_and_r69_selection) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 10 tests in 0.136s",
+      "",
+      "OK"
+    ]
+  },
+  "theory_contract_sha256": {
+    "THEORY_GENERAL_BIANCHI.md": "56304f08ff9b9c113e996f586192e9228ef37463cf10e3dfc503c745623d1eb6",
+    "MOMENT_CONE_TIMEJET.md": "eb366623492cdfc04f851c612a8c9e931d3c29399045a7666595ef6b83fa7d03",
+    "SOURCE_REUSE.json": "022d7a1bb50a50ca3d9d4e0c9b2dcd1752fb8d82c16daa8a6464652cfa7ce590"
+  },
+  "definition_api": {
+    "Lie brackets/Koszul": "LieGeometry(a,N).structure_constants(), connection(), ricci_koszul()",
+    "algebraic Ricci and R": "LieGeometry.ricci(), scalar_curvature()",
+    "Codazzi map/image/kernel": "LieGeometry.codazzi(sigma), codazzi_space(rtol); Frobenius orthonormal R68 E, rank from singular spectrum with roundoff guard; image_projector, pseudoinverse and kernel_basis",
+    "Gauss/Codazzi reconstruction": "constraint_sources; construct_dust returns feasibility, shear budget, minimum squared shear, image residual, witness shear, material beta and rest energy",
+    "physical matter vs measuring observer": "perfect_fluid and Stress.__add__ build matter in normal frame; observer_boost and observed_stress passively change measured tetrad components",
+    "normal photon dlnE/dt and dk/dt": "scalar_stream (one or batched direction); invert_scalar_stream recovers H,sigma,a,N0 from full-rank samples and rejects inconsistent fields",
+    "Jacobi and Gauss trace recovery": "jacobi_trace for a != 0; class_a_trace_candidates for a=0 and supplied R",
+    "Einstein shear derivative / kinetic matter": "shear_jet computes Y; timejet_radiation computes P required by the jet and directly calls R69 kinetic_flux_stress_gauge; class_a_timejet_interval returns pre-Gauss fixed-energy interval",
+    "analytic VIII/IX witness": "timejet_witness supplies signed roots, interval, pressure matrices and joint moment gauges; no arbitrary physical closure"
+  },
+  "reference_units": {
+    "c": 1,
+    "8*pi*G": 1,
+    "Lambda": 0,
+    "length": 1
+  },
+  "numerical_examples": {
+    "ranks": {
+      "I": 0,
+      "II": 2,
+      "VI0": 3,
+      "VII0": 3,
+      "VII0-degenerate": 2,
+      "VIII": 3,
+      "VIII-degenerate": 2,
+      "IX": 3,
+      "IX-two-equal": 2,
+      "IX-round": 0,
+      "III=VI-1": 3,
+      "IV": 3,
+      "V": 3,
+      "VIh": 3,
+      "VI-1/9": 2,
+      "VIIh": 3
+    },
+    "max_unrotated_representative_Ricci_abs_difference": 0.0,
+    "timejet_witness": {
+      "length": 1.0,
+      "c": 1.0,
+      "G": 0.039788735772973836,
+      "kappa": 1.0,
+      "H": 1.0,
+      "energy": 0.6875,
+      "kappa_energy_length_squared": 0.6875,
+      "R": -4.625,
+      "N0": [
+        [
+          -3.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "Y": [
+        [
+          -1.1666666666666667,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          4.833333333333333,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          -3.666666666666667
+        ]
+      ],
+      "signed_Gauss_roots": [
+        -2.5,
+        2.5
+      ],
+      "pre_Gauss_interval": [
+        2.3854166666666665,
+        2.576388888888889
+      ],
+      "plus_P": [
+        [
+          0.22916666666666666,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.22916666666666666,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.22916666666666666
+        ]
+      ],
+      "minus_P": [
+        [
+          15.229166666666666,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -4.770833333333333,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -9.770833333333334
+        ]
+      ],
+      "plus_gauge": 0.0,
+      "minus_gauge": 43.63636363636363,
+      "plus_admissible": true,
+      "minus_admissible": false
+    }
+  },
+  "independent_stress_check": {
+    "seed": 177007,
+    "pencils": 600,
+    "oracle": "Pick interior Schur A positive definite; W=inv(cholesky(A)); if lam are eigenvalues of W N0 W.T bounds are center-1/max(lam), center-1/min(lam). One third of N0 has a zero eigenvalue; smallest A construction eigenvalue log-uniform 1e-5 to 10^-0.2 before normalization.",
+    "worst_absolute_tau_difference": 1.0699219288312634e-12,
+    "units": "reference inverse length"
+  },
+  "limits": [
+    "Computed ranks, image tests, interval boundaries and near-tangency decisions depend on stated floating point tolerances. Near-singular instances need independent high-precision verification.",
+    "The recovered scalar fields require a fixed, oriented time-Fermi triad and identified ray sampling, followed by Jacobi consistency. Class A trace is invisible to the scalar generator alone.",
+    "Initial dust witnesses are slice constraints only. Time-jet branch rejection assumes known positive radiation energy and flux and known independently subtracted extra matter stress, if present.",
+    "No sky likelihood, measurement, global evolution, polarized hierarchy solution, or source-catalog inference is implemented."
+  ]
+}

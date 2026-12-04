@@ -1,0 +1,43 @@
+{
+  "axis": "sage_singular",
+  "status": "BLOCKED",
+  "contract_sha256": "abc385b522b7f79977a6fcb3ef10b53473353239e95b4a9807ddac1b7e172673",
+  "evidence_class": "exact",
+  "completed_at": "2026-12-04T17:01:23.751446+00:00",
+  "tool_versions": {},
+  "commands": [
+    [
+      "/usr/local/bin/sage",
+      "--version"
+    ],
+    [
+      "/usr/bin/Singular",
+      "--version"
+    ],
+    [
+      "/usr/local/bin/sage",
+      "-python",
+      "-B",
+      "/tmp/htt_r177_cas_sage/verify_sage.py"
+    ]
+  ],
+  "exits": [
+    0,
+    0,
+    -15
+  ],
+  "error": "RuntimeError: CAS exit -15: ninja: error: rebuilding 'build.ninja': interrupted by user\n ",
+  "checks": {
+    "A1": false,
+    "A2": false,
+    "A3": false,
+    "A4": false
+  },
+  "domain_assumption_diff": [],
+  "counterexample": null,
+  "source_sha256": {
+    "run_axis.py": "77f33eb62941447827e02c6518e8e39ce8f11fb3cc4d25a9e9cc7bdde1a52704",
+    "verify_sage.py": "9089813a523fcd2648200fa2b2c25d331e7f2065ac5d299965e726a1569f23a8",
+    "verify.sing": "8fdbfcbc947c805767c75475cfe164c041b05b1f336f9e01b91fd430dd3a44bc"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "checks": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true
+  },
+  "domain_assumption_diff": [],
+  "counterexample": null,
+  "axis": "lean",
+  "status": "PASS",
+  "contract_sha256": "abc385b522b7f79977a6fcb3ef10b53473353239e95b4a9807ddac1b7e172673",
+  "source_sha256": "d6118774645eee334f3db0cf22616fb28c03b3378d38f2389b2ad1c80438e5a3",
+  "wrapper_sha256": "f6c3aeb5c581c4f272e9f222452d6040f6b68b6a53e40a09f2a6521ca061da5e",
+  "evidence_class": "exact",
+  "completed_at": "2026-12-04T17:05:39.132243+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/home/cosmosapjw/.elan/bin/lean",
+        "--version"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base/formal",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/.elan/bin/lean",
+        "-j2",
+        "--root=/tmp/htt_r177_cas_lean/proof_t68n79xc",
+        "-o",
+        "/tmp/htt_r177_cas_lean/proof_t68n79xc/R177.olean",
+        "/tmp/htt_r177_cas_lean/proof_t68n79xc/R177.lean"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base/formal",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/.elan/bin/lean",
+        "-j2",
+        "--root=/tmp/htt_r177_cas_lean/proof_t68n79xc",
+        "/tmp/htt_r177_cas_lean/proof_t68n79xc/AxiomAudit.lean"
+      ],
+      "cwd": "/home/cosmosapjw/Dropbox/bianchi/htt_base/formal",
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+  "toolchain_pin": "leanprover/lean4:v4.31.0",
+  "mathlib_git": "a53645ea49bc3ba5a02df58d6ae09e49be969f82",
+  "LEAN_PATH_without_temporary_olean": "/tmp/htt_r177_cas_lean/cache/.lake/build/lib/lean:/tmp/htt_r177_cas_lean/cache/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/htt_r177_cas_lean/cache/.lake/packages/Qq/.lake/build/lib/lean:/tmp/htt_r177_cas_lean/cache/.lake/packages/aesop/.lake/build/lib/lean:/tmp/htt_r177_cas_lean/cache/.lake/packages/batteries/.lake/build/lib/lean:/tmp/htt_r177_cas_lean/cache/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/htt_r177_cas_lean/cache/.lake/packages/plausible/.lake/build/lib/lean:/tmp/htt_r177_cas_lean/cache/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "proof_axioms_audit": {
+    "A1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A2_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A2_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A2_exceptional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A3_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A3_pressures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A3_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A3_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A3_endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A3_only_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_allowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiler_log_sha256": "fcfc127f2e88e197825e594aa121b0fcddcd60cea529539ee6a08c60cc392b23",
+  "error": null,
+  "claim_ceiling": "bounded scalar components over the reals"
+}

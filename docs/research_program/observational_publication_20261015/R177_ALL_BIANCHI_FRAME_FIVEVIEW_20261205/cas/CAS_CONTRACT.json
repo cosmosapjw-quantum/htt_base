@@ -1,0 +1,194 @@
+{
+  "schema_version": 2,
+  "risk_tier": "R3",
+  "required_axes": [
+    "wolfram_xact",
+    "sympy",
+    "sage_singular",
+    "lean"
+  ],
+  "identity": {
+    "contract_id": "R177-BIANCHI-SLICE-ALGEBRA-20261205",
+    "contract_version": 1,
+    "claim_ids": [
+      "R177-A1",
+      "R177-A2",
+      "R177-A3",
+      "R177-A4"
+    ],
+    "statement_class": "scalar_algebra",
+    "source_input_hashes": [
+      {
+        "path": "ALGEBRA_TARGETS.md",
+        "sha256": "48c06ac1db611b02ccd2bd226945fa7cb772b8f676954efb13e4b3a84426320f"
+      }
+    ],
+    "claim_ceiling": "exact algebraic components only; no complete physical theory proof, observational inference or priority",
+    "adjudicator": "root"
+  },
+  "semantics": {
+    "exact_statement": "Verify the following explicitly contracted finite-dimensional algebra over real numbers independently. Units are restored by N=(D+T I)/ell0 with ell0>0, curvature ell0^-2 and kappa=8piG/c^4>0. A1: for d=(d1,d2,-d1-d2), n_i=d_i+T, r_i=(n_i^2-(n_j-n_k)^2)/2 cyclic, R=sum r_i, prove R=-sum d_i^2+3T^2/2 and r_i-R/3=2(d_i^2-sum d_i^2/3)+T d_i. A2: for real k and diagonal d, k cross ((diag(d)+T I)k)=k cross (diag(d)k); no unit k assumption. The class-B transverse Codazzi matrix [[-3a,-n3],[n2,-3a]] has determinant 9a^2+n2*n3; under a^2=-(n2*n3)/9, a>0, it has rank1 and row (n2,3a) annihilates it. A3: D=diag(-3,1,2), T=+-5/2 gives R=-37/8; signs of Nplus are (-,+,+), Nminus(-,-,-). The STF Ricci difference plus minus is 5D. Fixed radiation energy e=11/16, fixed Y=-RicSTF(Nplus), define P(T)=eI/3+Y+RicSTF(D+TI). Prove diagonal entries P1=11/48-3(T-5/2), P2=11/48+(T-5/2), P3=11/48+2(T-5/2). All three >=0 iff 229/96<=T<=371/144. At +5/2 P=eI/3; at -5/2 entries=(731,-229,-469)/48. Thus only positive Gauss root feasible. At j=0 physical radial gauge max(0,-3min_i[(Pi-e/3)/e]) is 0 and 480/11 respectively. A4: e=11/16>0 obeys Gauss R+6=2e for H ell0/c=1,shear=Lambda=0. These are component algebra, not formal proofs that they are the full Einstein equations.",
+    "symbol_type_domain_map": {
+      "d1": "real",
+      "d2": "real",
+      "T": "real",
+      "a": "real positive for rank claim",
+      "n2": "real",
+      "n3": "real",
+      "k1": "real",
+      "k2": "real",
+      "k3": "real",
+      "ell0": "real positive",
+      "kappa": "real positive"
+    },
+    "frame_signature_units_conventions": {
+      "metric_signature": "(-,+,+,+)",
+      "spatial_basis": "oriented orthonormal; epsilon123=+1",
+      "frame": "time-Fermi normal tetrad; N inverse length",
+      "normalization": "only contracted component calculations scale ell0 and kappa out; physical formulas retain c,G"
+    },
+    "assumptions": [
+      "d1+d2+d3=0",
+      "cyclic i,j,k",
+      "a>0 for exceptional rank-one statement",
+      "epsilon>0 for radial gauge"
+    ],
+    "positivity_nonzero_conditions": [
+      "a>0",
+      "ell0>0",
+      "kappa>0"
+    ],
+    "branches": [
+      "T=+5/2",
+      "T=-5/2"
+    ],
+    "exclusions": [
+      "No observed scalar operator or shear jet claimed",
+      "No general Einstein-Boltzmann trajectory",
+      "No originality for standard Ricci, Codazzi or moment body"
+    ],
+    "singular_loci": [
+      "a=0 is excluded only from class-B exceptional rank statement"
+    ],
+    "order_of_limits": [],
+    "boundary_or_initial_conditions": [
+      "Instantaneous homogeneous slice; no time integration"
+    ]
+  },
+  "target": {
+    "canonical_form": "Polynomial identities reduce to zero over reals; equivalence of three affine inequalities and the exact closed interval; exact rational witness values; explicit nonzero minor for rank1.",
+    "equivalence_relation": "algebraic equality and logical equivalence on declared domains",
+    "invariants": [
+      "tracefree d",
+      "cross-product trace-shift kernel",
+      "R even in T",
+      "moment pressure trace equals e"
+    ],
+    "exact_test_obligations": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "numeric_test_vectors": [],
+    "approximation_order": "exact",
+    "numeric_precision_digits": 50,
+    "absolute_tolerance": "0 for rational algebra",
+    "relative_tolerance": "0 for rational algebra",
+    "forbidden_shortcuts": [
+      "Do not assume target identities as rewrite axioms",
+      "Do not read sibling scripts/results before adjudication",
+      "Lean: no sorry, admit, new axioms, unsafe proof oracle",
+      "Do not promote component proof to full tensor or observational validation"
+    ]
+  },
+  "axes": {
+    "wolfram_xact": {
+      "applicability": "required",
+      "obligation": "Independently verify all A1-A4; record narrower or blocked results without promoting status.",
+      "required_outputs": [
+        "script",
+        "engine transcript",
+        "axis result envelope"
+      ],
+      "pinned_toolchain": {
+        "wolfram": "15.0.0",
+        "xact": "1.2.0+"
+      },
+      "resource_limit": {
+        "wall_seconds": 900
+      }
+    },
+    "sympy": {
+      "applicability": "required",
+      "obligation": "Independently verify all A1-A4; record narrower or blocked results without promoting status.",
+      "required_outputs": [
+        "script",
+        "engine transcript",
+        "axis result envelope"
+      ],
+      "pinned_toolchain": {
+        "python": ".venv/bin/python",
+        "sympy": "1.14.0"
+      },
+      "resource_limit": {
+        "wall_seconds": 900
+      }
+    },
+    "sage_singular": {
+      "applicability": "required",
+      "obligation": "Independently verify all A1-A4; record narrower or blocked results without promoting status.",
+      "required_outputs": [
+        "script",
+        "engine transcript",
+        "axis result envelope"
+      ],
+      "pinned_toolchain": {
+        "sage": "10.9",
+        "singular": "4.3.2"
+      },
+      "resource_limit": {
+        "wall_seconds": 900
+      }
+    },
+    "lean": {
+      "applicability": "required",
+      "obligation": "Independently verify all A1-A4; record narrower or blocked results without promoting status.",
+      "required_outputs": [
+        "script",
+        "engine transcript",
+        "axis result envelope"
+      ],
+      "pinned_toolchain": {
+        "source": "formal/lean-toolchain"
+      },
+      "resource_limit": {
+        "wall_seconds": 1800
+      }
+    }
+  },
+  "independence": {
+    "mode": "blind-results",
+    "permitted_inputs": [
+      "this contract",
+      "repo AGENTS and toolchain metadata only"
+    ],
+    "forbidden_sibling_paths": [
+      "r177/cas/* except own axis and CAS_CONTRACT.json",
+      "r177/theory",
+      "r177/implementation"
+    ],
+    "script_result_ownership": "per-axis, own scratch and remote /tmp only",
+    "correlation_disclosure": "All axes may be authored by the same requested model family in distinct fresh contexts; independent engines, not independent scientific literature."
+  },
+  "exceptions_adjudication": {
+    "preregistered_exceptions": [],
+    "aggregate_status_rule": "No CAS_4AXIS_PASS without four actual successful executions bound to this contract; canonical cas_gate run-adjudicate required for official eligibility.",
+    "invalidation_triggers": [
+      "contract hash changed",
+      "axis inspected sibling outputs before adjudication",
+      "assumption mismatch",
+      "toolchain not pinned"
+    ]
+  }
+}

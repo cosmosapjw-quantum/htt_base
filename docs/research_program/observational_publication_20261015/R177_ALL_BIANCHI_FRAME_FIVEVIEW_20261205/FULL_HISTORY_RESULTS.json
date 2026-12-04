@@ -1,0 +1,65 @@
+{
+  "owner": "R177 conditional inverse/kinetic theory",
+  "convention": "reported coefficients in c=1,8piG=1,ell0=1 at A=1; production retains explicit c,G,ell0",
+  "scope": "exact all-time VIII/IX phenomenological DEC backgrounds, homogeneous scalar test-photon transport, t>=t0",
+  "excluded_claims": [
+    "Einstein-Vlasov solution",
+    "all-type global solver",
+    "identical spatial Liouville or polarization transport",
+    "observational type inference",
+    "new shear-free construction in general"
+  ],
+  "branches": {
+    "VIII": {
+      "normal_energy_coefficient": 24.6875,
+      "principal_pressure_diagonal_coefficients": [
+        -7.0625,
+        -13.0625,
+        -4.5625
+      ],
+      "spatial_Ricci_eigenvalues_coefficients": [
+        -6.375,
+        -0.375,
+        2.125
+      ],
+      "spatial_Ricci_norm_squared_coefficient": 45.296875,
+      "minimum_DEC_margin": 11.625,
+      "minimum_remainder_DEC_margin_at_scale_1": 10.291666666666666,
+      "D_contract_STF_Ricci": -0.9999999999999982,
+      "pressure_trace_minus_energy": -49.375
+    },
+    "IX": {
+      "normal_energy_coefficient": 24.6875,
+      "principal_pressure_diagonal_coefficients": [
+        7.9375,
+        -18.0625,
+        -14.5625
+      ],
+      "spatial_Ricci_eigenvalues_coefficients": [
+        -11.375,
+        -7.875,
+        14.625
+      ],
+      "spatial_Ricci_norm_squared_coefficient": 405.296875,
+      "minimum_DEC_margin": 6.625,
+      "minimum_remainder_DEC_margin_at_scale_1": 5.291666666666668,
+      "D_contract_STF_Ricci": -71.0,
+      "pressure_trace_minus_energy": -49.375
+    }
+  },
+  "characteristics": {
+    "scale_interval": [
+      1.0,
+      20.0
+    ],
+    "ray_count": 3,
+    "method": "DOP853 in log(t/t0), original signed N matrices",
+    "max_branch_trajectory_difference": 8.881784197001252e-16,
+    "max_unit_sphere_error": 7.243761146469296e-12,
+    "max_energy_log_error": 4.440892098500626e-16,
+    "max_D_quadratic_invariant_error": 1.1721068560177628e-11
+  },
+  "necessary_massless_source_trace_shift": 2.5714285714285716,
+  "trace_condition_scope": "necessary only on any nonconstant scale-factor interval; all anisotropic stress from separately collisionless homogeneous massless radiation, or other stress with D:pi_other=0",
+  "kinetic_obstruction": "trace P=-energy<0; also A^4 D:pi_rad is conserved for separately collisionless massless radiation whereas required A^4 D:pi_total grows as A^2 with nonzero coefficient"
+}

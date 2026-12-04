@@ -1,0 +1,1 @@
+Historical first candidate only. Do not import as production. These sources reproduce the independently reported plateau, complex-input and finite-versus-rate findings. Final sources are under scripts/r177.

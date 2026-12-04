@@ -1,0 +1,52 @@
+{
+  "axis": "sage_singular",
+  "status": "PASS",
+  "contract_sha256": "abc385b522b7f79977a6fcb3ef10b53473353239e95b4a9807ddac1b7e172673",
+  "evidence_class": "exact",
+  "completed_at": "2026-12-04T17:02:06.572185+00:00",
+  "tool_versions": {
+    "sage": "SageMath version 10.9, Release Date: 2026-05-04",
+    "singular": "Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00"
+  },
+  "commands": [
+    [
+      "/usr/local/bin/sage",
+      "--version"
+    ],
+    [
+      "/usr/bin/Singular",
+      "--version"
+    ],
+    [
+      "/usr/local/bin/sage",
+      "-python",
+      "-B",
+      "/tmp/htt_r177_cas_sage/verify_sage.py"
+    ],
+    [
+      "/usr/bin/Singular",
+      "-q",
+      "/tmp/htt_r177_cas_sage/verify.sing"
+    ]
+  ],
+  "exits": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "error": null,
+  "checks": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true
+  },
+  "domain_assumption_diff": [],
+  "counterexample": null,
+  "source_sha256": {
+    "run_axis.py": "27453b64d44d0837daf34b614047e302dab83a62f134ca18d6d2836758406529",
+    "verify_sage.py": "7f5a310d7d41f090e93f6cd120ffd01f7ae52cf6d72bc727f2afd69dcabdb0dc",
+    "verify.sing": "8fdbfcbc947c805767c75475cfe164c041b05b1f336f9e01b91fd430dd3a44bc"
+  }
+}
