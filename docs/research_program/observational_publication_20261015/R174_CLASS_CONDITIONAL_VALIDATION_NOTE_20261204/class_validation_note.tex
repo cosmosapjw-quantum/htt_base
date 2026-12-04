@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,xurl,amsmath,amssymb,bm,booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\newcommand{\uK}{\,\mu\mathrm{K}_{\mathrm{CMB}}}
+\newcommand{\uKsq}{\,\mu\mathrm{K}_{\mathrm{CMB}}^2}
+\newcommand{\ns}{N_{\mathrm{side}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{^{\mathsf{T}}}
+
+\title{\Large Conditional spatial prediction of CLASS 40\,GHz polarization\\
+from reobserved WMAP and Planck maps:\\
+\large correlated-noise risk corrections, ablation controls, and identification boundaries}
+\author{Technical Validation Note / Methodological Appendix Candidate\\
+(R174; programmatically extracted from frozen R173 evidence)}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We document a bounded conditional spatial-prediction validation note extracted programmatically from the frozen R173 repository checkpoint (\texttt{063ec7b9a72b}). Using publicly released CLASS 40\,GHz DR1 Stokes $(Q,U)$ polarization maps, their 200 complete coadd noise simulations, and publicly released CLASS-reobserved WMAP $K/Ka/Q$ and Planck HFI 353\,GHz templates on an identical response space ($\ns=128$, RING, Celestial, COSMO, $\uK$), we evaluate fixed affine cross-validated predictors across four equatorial right-ascension quadrants. We explicitly separate two target-noise risk estimands for an affine predictor $f=q+H(y-q)$: the primary expected latent-sky prediction risk of an estimator trained on noisy CLASS data, which subtracts $\tr(WN)-2\tr(WHN)$ from observed heldout loss and retains training-estimation variance $\tr(WHNH\T)$, versus the auxiliary noiseless-training mismatch, which subtracts $\tr[W(I-H)N(I-H)\T]$. On the native primary mask ($s_3\cap d_3$, 121,827 pixels), the CMB-unit-sum predictor $K/Ka/Q/353$ lowers observed per-Stokes MSE relative to fixed $rQ$ by $20.22\%$ ($31.665913\to 25.262726\uKsq$; corrected prediction risk $11.690801\to 5.287511\uKsq$), which is valid within its CMB-preserving constraint family, yet performs worse than zero prediction ($21.580771$ / $1.605659\uKsq$), the published \citet{Shi2024} Table~1 $K/353$ reference ($20.236381$ / $0.261269\uKsq$), a fitted two-coefficient $K/353$ regression ($20.092833$ / $0.117701\uKsq$), and an unrestricted four-band shrinkage regression ($20.017668$ / $0.042436\uKsq$), none of which preserve unit CMB weight. An explicit extra-channel ablation separates free $K/353$ renormalization from adding $rKa$ and $rQ$: $\widehat{R}_{\mathrm{pred}}(\mathrm{all})-\widehat{R}_{\mathrm{pred}}(\mathrm{fit}\,K/D)$ equals $-0.075265\uKsq$ on the native primary mask, $-0.057450\uKsq$ on the eroded/guarded matched core (67,388 pixels), $-0.013247\uKsq$ ($2.841\%$ raw-MSE reduction) under a common additional $3^\circ$ spin-2 filter, and $-0.004241\uKsq$ ($2.152\%$) at $5^\circ$. Because all coefficients are trained on CLASS maps in complementary spatial folds and no qualified external-template noise or cross-calibration covariance is supplied locally, this small residual increment cannot separate genuine spectral morphology from multi-template noise averaging and errors-in-variables attenuation. \textbf{Decisive standalone scientific novelty or physical cosmological/spectral-curvature detection is not established (\texttt{not\_established}).} This document is positioned strictly as a reproducible technical validation note / methodological appendix; the separate Gaia--NVSS portfolio closeout is archived in an independent supplement and is never combined into a joint detection statistic.
+\end{abstract}
+
+\noindent\textbf{Status and claim ceiling:} Technical validation note and appendix candidate (novelty disposition \texttt{not\_established}). Conditional on fixed observed reobserved external templates and the released CLASS 200-map coadd noise bank; not an independent-instrument validation, physical spectral-curvature likelihood, or cosmological detection.
+
+\section{Scope and motivation}\label{sec:scope}
+Multi-frequency Galactic polarization analyses combining ground-based and space-borne CMB surveys routinely assess whether external maps explain or improve target-band maps \citep{Li2023,Eimer2024,Shi2024,RubinoMartin2023,delaHoz2023,Adak2026,Vansyngel2026}. In practice, three distinct methodological pitfalls can inflate or misclassify apparent map-domain predictive gains: (i) evaluating predictors across unmatched filtering responses or supports, (ii) subtracting the wrong target-noise bias when training and validation folds share correlated large-scale instrumental noise, and (iii) interpreting regression improvements relative to a noisy near-frequency baseline as physical spectral structure when external templates themselves carry measurement noise and inherited calibration.
+
+This note consolidates the frozen R173 conditional-prediction experiment on CLASS 40\,GHz DR1 maps (package \path{R173_CLASS_RESPONSE_TRANSPORT_20261204}, commit \texttt{063ec7b9a72b}) into a concise, self-contained technical reference. All numerical tables (Tables~\ref{tab:genealogy}--\ref{tab:audit}) are extracted programmatically from frozen R173 JSON artifacts by \path{scripts/r174/build_validation_note.py} with zero new observational downloads and zero re-execution of frozen production runners. Section~\ref{sec:data} records the verified data and calibration genealogy; Section~\ref{sec:estimands} derives the two affine target-noise risk estimands and their relation to prior statistical literature; Section~\ref{sec:results} presents the 14-model native comparison and four-setting extra-channel ablation; Section~\ref{sec:rivals} formalizes the unresolved errors-in-variables and noisy-averaging rival explanations; Section~\ref{sec:lit} positions the work against prior CLASS and 2026 QUIJOTE literature; and Section~\ref{sec:provenance} documents immutable manifest, audit-scope, and remaining input boundaries.
+
+\section{Common-response data, masks, and calibration genealogy}\label{sec:data}
+All maps reside read-only under \path{/mnt/extdrive/workdir/raw/class_dr1/} (CLASS DR1 release, DOI \href{https://doi.org/10.71662/80wa-m931}{10.71662/80wa-m931}; \citealt{Li2023,Eimer2024}). Table~\ref{tab:genealogy} lists all ten verified input products, byte counts, and SHA-256 digests recorded in \path{R173_RESULTS.json}. Directly inspected FITS headers confirm identical map conventions across the CLASS 40\,GHz coadd, half-splits ($m_1$, $m_2$), and the four CLASS-reobserved external templates ($rK$, $rKa$, $rQ$, $r353$): HEALPix \texttt{RING}, $\ns=128$, equatorial coordinates (\texttt{COORDSYS=C}), thermodynamic temperature (\texttt{TEMPTYPE=THERMO}), \texttt{COSMO} spin-2 polarization convention ($P=Q+iU$), and native units of K converted once to $\uK$ by multiplying by $10^6$. Stokes columns \texttt{Q\_POLARISATION} and \texttt{U\_POLARISATION} are read explicitly by name (the first map column is Stokes $V$). Columns \texttt{QQ}, \texttt{QU}, and \texttt{UU} store hit times in seconds and are never used as pixel-noise variances. In the reobserved external maps, the pipeline header \texttt{FREQ='40 GHz'} tags the CLASS reobservation pipeline rather than the physical input frequency, which is identified by \texttt{MAP\_IN} (WMAP 9-yr $K$/$Ka$/$Q$ and Planck PR4 HFI 353\,GHz).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Verified CLASS DR1 input products read by R173 (\texttt{R173\_RESULTS.json["provenance"]}). All seven sky maps share $\ns=128$, \texttt{RING}, \texttt{COORDSYS=C}, \texttt{THERMO}, \texttt{COSMO}, and identical valid support of 144,748 pixels (51,860 excluded invalid pixels). The coadd noise archive supplies 200 complete target-noise realizations (\texttt{000--199}).}\label{tab:genealogy}
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab_class_data_genealogy.tex}
+\end{table}
+
+Official CLASS reobservation documentation (\href{https://lambda.gsfc.nasa.gov/product/class/class_dr1_reobs_maps_info.html}{reobserved maps}, \href{https://lambda.gsfc.nasa.gov/product/class/class_dr1_sims_info.html}{noise simulations}, \href{https://lambda.gsfc.nasa.gov/product/class/class_dr1_masks_info.html}{masks}, \href{https://lambda.gsfc.nasa.gov/product/class/class_dr1_bandpass_info.html}{bandpass}) confirms that each external sky map is smoothed to a common beam, projected through CLASS pointing into synthetic time-ordered data, and passed through the CLASS selection, filtering, and mapmaking pipeline \citep{Li2023}. Because this operator $R$ is linear, a globally constant linear combination of identically calibrated maps commutes with it:
+\begin{equation}
+R\!\left[\sum_i w_i P_i\right] = \sum_i w_i R[P_i],
+\label{eq:commute_const}
+\end{equation}
+whereas a spatially varying spectral multiplier $f(p)$ generally does not commute ($R[fP]\neq f R[P]$, verified by a two-pixel linear witness in Table~\ref{tab:audit}). Moreover, applying linear reobservation to an observed external map $d_i^{\mathrm{ext}}=s_i+n_i^{\mathrm{ext}}$ yields $R[s_i]+R[n_i^{\mathrm{ext}}]$: reobservation matches the spatial filtering response but does \emph{not} eliminate WMAP or Planck instrument noise.
+
+Two genealogy constraints strictly bound physical interpretation:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item \emph{Inherited WMAP $Ka/Q$ absolute calibration and native proxy mask:} \citet[\S VI.3]{Eimer2024} set CLASS 40\,GHz absolute polarization calibration against bright diffuse synchrotron emission in WMAP $Ka/Q$ after bright-source masking, $2^\circ$ smoothing, and downgrading to $\ns=32$ on the $s_1$--$d_1$ region. The native-resolution subset $\mathrm{valid}\land\neg s_1\land d_1$ (2,867 pixels at $\ns=128$) is therefore a \emph{geometric proxy} for that historical calibration footprint, not a literal pixel reconstruction of the $\ns=32$ calibration procedure. Because $s_3\subset s_1$ and $d_3\subset d_1$, the primary evaluation support $s_3\cap d_3$ (121,827 pixels) already has zero overlap with this proxy, and adding a $3^\circ$ buffer (120,364 pixels) tests proximity sensitivity only; global inherited gain and nonlocal filtering remain shared across the sky.
+ \item \emph{Non-applicability of the power-spectrum transfer matrix to map-level QUIJOTE integration:} The local HDF5 product \path{class_dr1_40GHz_VEB_transfer_matrix_lmax383_*.hdf5} has shape $1152\times 1152$ ($9$ blocks of $384\times 384$ acting on $VV/EE/BB$ pseudo-spectra via $C_{\ell,\mathrm{out}}=F_{\ell\ell'}C_{\ell',\mathrm{in}}$; \href{https://lambda.gsfc.nasa.gov/product/class/class_dr1_map_xfer_func_info.html}{CLASS transfer documentation}). It is a power-spectrum operator, not a phase-sensitive $(Q,U)$ map operator, and therefore cannot be used to manufacture CLASS-reobserved QUIJOTE maps (which additionally undergo nonlinear data-dependent declination-median filtering, \texttt{FDEC}, and carry correlated same-horn noise; \citealt{RubinoMartin2023}).
+\end{enumerate}
+
+\section{Affine estimators, two risk estimands, and statistical context}\label{sec:estimands}
+Let $y=s+n\in\mathbb{R}^m$ denote the stacked CLASS $(Q,U)$ vector on a fixed evaluation support of $m/2$ pixels ($m=243,654$ Stokes-pixels on the primary $s_3\cap d_3$ mask), where $s$ is the latent target sky in CLASS response space and $n$ is CLASS target noise. Conditioned on the fixed observed external templates $U=(rK,rKa,rQ,r353)$, sky support, and model family, assume $\mathbb{E}[n]=0$ and $\operatorname{Cov}(n)=N$. Let $q=Ua$ be a fixed baseline map (e.g.\ $q=rQ$ or $q=0$) and $X=UM$ be the fixed predictor feature matrix, with identical scalar coefficients applied to $Q$ and $U$ (ensuring invariance under common local polarization-basis rotations under uniform per-Stokes loss $W=I/m$).
+
+Partitioning the support into $K$ equatorial right-ascension folds ($K=4$ primary quadrants; $K=8$ sensitivity), each heldout fold $h$ is predicted from its complementary training folds $t$ via rank-revealing scaled-SVD least squares:
+\begin{equation}
+\hat\beta_t = (X_t\T X_t)^{-1} X_t\T (y_t - q_t),\qquad
+f_h = q_h + X_h \hat\beta_t = q_h + H_{ht}(y_t - q_t),
+\label{eq:fold_fit}
+\end{equation}
+where $H_{ht}=X_h(X_t\T X_t)^{-1}X_t\T$. Assembling all folds yields a global cross-validation matrix $H$ with zero within-fold diagonal blocks, residual operator $L=I-H$, global affine predictor $f=q+H(y-q)$, and heldout residual $e=y-f=L(y-q)$. Writing $z=s-q$, the expected observed heldout MSE decomposes exactly as
+\begin{equation}
+\mathbb{E}\!\left[\|y-f\|_W^2\right] = \|Lz\|_W^2 + \tr(WLNL\T)
+= \|Lz\|_W^2 + \tr(WN) - 2\tr(WHN) + \tr(WHNH\T).
+\label{eq:obs_mse_decomp}
+\end{equation}
+This identity distinguishes two mathematically different risk estimands:
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \textbf{Primary estimand — expected latent-sky prediction risk of the noisy-trained algorithm:} Relative to the latent CLASS sky $s$, the error of the actually executed predictor trained on noisy data is $s-f = Lz - Hn$, with expected squared risk
+ \begin{equation}
+ R_{\mathrm{pred}} \equiv \mathbb{E}\!\left[\|s-f\|_W^2\right] = \|Lz\|_W^2 + \tr(WHNH\T).
+ \label{eq:r_pred}
+ \end{equation}
+ Comparing Eqs.~\eqref{eq:obs_mse_decomp} and \eqref{eq:r_pred}, an unbiased estimator of $R_{\mathrm{pred}}$ subtracts only the target-noise power minus twice the train--test noise cross-covariance:
+ \begin{equation}
+ \widehat{R}_{\mathrm{pred}} = \|y-f\|_W^2 - \bigl\{\tr(WN) - 2\tr(WHN)\bigr\}.
+ \label{eq:r_pred_hat}
+ \end{equation}
+ Retaining the positive training-estimation variance $\tr(WHNH\T)$ properly penalizes estimation noise induced by fitting on noisy CLASS folds. For a contrast against any fixed baseline $q$ ($H=0$), $\tr(WN)$ cancels identically and $\Delta\widehat{R}_{\mathrm{pred}} = D_{\mathrm{obs}} + 2\tr(WHN)$.
+ \item \textbf{Auxiliary estimand — noiseless-training mismatch:} Removing training-estimation variance estimates the hypothetical error of the estimator trained on noiseless $s$,
+ \begin{equation}
+ R_{\mathrm{noiseless}} \equiv \|Lz\|_W^2,\qquad
+ \widehat{R}_{\mathrm{noiseless}} = \|y-f\|_W^2 - \tr\!\left[W(I-H)N(I-H)\T\right].
+ \label{eq:r_noiseless}
+ \end{equation}
+\end{itemize}
+Because CLASS time-domain filtering induces nonlocal spatial noise correlations across RA boundaries, setting $\tr(WHN)=0$ is invalid. R173 evaluates the bias terms empirically across all $J=200$ complete coadd noise realizations $\{n_j\}_{j=1}^{200}$ by passing each full realization intact through the exact fold operator ($p_j=Hn_j$, $r_j=n_j-p_j$):
+\begin{equation}
+\widehat{B}_{\mathrm{pred}} = \frac{1}{J}\sum_{j=1}^J \bigl(n_j\T W n_j - 2\,n_j\T W p_j\bigr),\qquad
+\widehat{B}_{\mathrm{noiseless}} = \frac{1}{J}\sum_{j=1}^J r_j\T W r_j.
+\label{eq:mc_bias}
+\end{equation}
+This avoids inverting a singular full-sky pixel covariance matrix and preserves exact train--test noise correlation across folds. Finite-bank fluctuations can yield slightly negative $\widehat{R}_{\mathrm{pred}}$ values when true risk is close to zero; these are preserved unclipped.
+
+\paragraph{Uncertainty distinctions.}
+For any fixed quadratic contrast $D(y)=y\T A y + 2c\T y + d$ under Gaussian noise $n\sim\mathcal{N}(0,N)$, $\operatorname{Var}[D(y)] = 2\tr(ANAN) + 4(As+c)\T N(As+c)$. Perturbing the observed noisy map ($y\mapsto y+n_j$) produces an observed-sky plug-in sensitivity whose expected Gaussian variance exceeds the signal-centered variance by exactly $4\tr(ANAN)$ (verified symbolically via Wolfram and to $0.43$ MC SE in 60,000 synthetic draws; Table~\ref{tab:audit}). Consequently, observed-sky perturbation SDs and quantiles are diagnostic sensitivities, \emph{not} calibrated confidence intervals or $p$-values. Likewise, the Monte Carlo standard error of the paired contrast bias correction $\Delta\widehat{B}_{\mathrm{pred}} = -2\tr[W(H_1-H_2)N]$ across the 200 noise maps ($\sim 10^{-5}\uKsq$, where $\tr(WN)$ cancels identically; versus $\sim 4.6\times 10^{-3}\uKsq$ for single-model $\widehat{B}_{\mathrm{pred}}$ on the native primary mask) quantifies finite-bank precision of the mean bias correction only and must never be used as a significance denominator for an observed risk difference.
+
+\paragraph{Statistical literature context.}
+Unbiased squared-error risk estimation via trace corrections originates in established statistical theory, notably Stein's unbiased risk estimation (\citealt{Stein1981}; primary-article text excerpt verified per \path{LITERATURE_EVIDENCE.json}) and bias-corrected cross-validation for correlated observations (\citealt{RabinowiczRosset2022}; abstract and publication metadata verified, without claiming exact identity between their target estimand and $R_{\mathrm{pred}}$ here). Equation~\eqref{eq:r_pred_hat} specializes this established risk-estimation lineage to fixed affine spatial holdout on correlated CMB map noise and is not claimed as a new general statistical theorem.
+
+\section{Conditional CLASS prediction results and ablation controls}\label{sec:results}
+\subsection{Fourteen-model comparison on the native primary mask}\label{sec:primary}
+Table~\ref{tab:primary} summarizes all 14 predictors evaluated on the identical native primary mask ($s_3\cap d_3$, 121,827 pixels, four RA quadrants) in $\uKsq$ per Stokes-pixel. Predictors fall into distinct objective families that must not be conflated:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item \emph{CMB-preserving unit-sum family ($\sum_i w_i=1$):} Under matched response and thermodynamic calibration, unit-sum combinations cancel common CMB fluctuations. Within this family, \texttt{cmb\_K\_Ka\_D} reduces observed MSE relative to fixed $rQ$ by $20.22\%$ ($31.665913\to 25.262726\uKsq$; $\widehat{R}_{\mathrm{pred}}$: $11.690801\to 5.287511\uKsq$, $\Delta\widehat{R}_{\mathrm{pred}}=-6.403290\uKsq$). This is a valid source-conditioned comparison inside the unit-sum constraint class. Fixed-sum $0.95$ ($4.615894\uKsq$) and $1.05$ ($6.005030\uKsq$) confirm sensitivity to the imposed sum constraint ($w_{\mathrm{sum}}$ reflects the $\pm 5\%$ calibration sensitivity scale of \citealt[\S VII.3]{Eimer2024}).
+ \item \emph{Zero and published fixed-SED references (non-CMB-preserving):} Under native pixel-level squared error, the zero predictor achieves $\widehat{R}_{\mathrm{pred}}=1.605659\uKsq$, far below the unit-sum models because high-variance WMAP $Ka/Q$ pixel noise enters unit-sum combinations heavily ($\overline{w}_{Ka}\approx 0.388$, $\overline{w}_Q\approx 0.498$). This does \emph{not} imply absence of polarized foregrounds: the published rounded \citet[Table~1]{Shi2024} foreground reference \texttt{published\_SED\_K} --- constructed with color-corrected thermodynamic-to-antenna factors and $\beta_s=-3.1$, $\beta_d=1.53$, $T_d=19.6\,\mathrm{K}$ giving $w_K=0.2065984338$, $w_{353}=0.0033694425$ ($\sum w\approx 0.209968$, leaving residual CMB and source noise) --- lowers $\widehat{R}_{\mathrm{pred}}$ sharply to $0.261269\uKsq$.
+ \item \emph{Unrestricted regression shrinkage controls (\texttt{fit\_K\_D} and historical \texttt{gain\_*} names):} Allowing free coefficients without a unit-sum constraint yields $\widehat{R}_{\mathrm{pred}}=0.117701\uKsq$ for fitted two-coefficient $K/353$ (\texttt{fit\_K\_D}, $\overline{\sum w}=0.1532$) and $0.042436\uKsq$ for unrestricted four-band regression (\texttt{gain\_all}, $\overline{\sum w}=0.2294$). Historical \texttt{gain\_*} labels denote \emph{regression shrinkage controls}, not physical measurements of CLASS absolute gain; their small weight sums ($\sim 0.13$--$0.23$) reflect attenuation under noisy predictors rather than an instrument gain error.
+\end{enumerate}
+Across all 14 models on the native primary mask, training-estimation variance $\tr(WHNH\T)$ is small (maximum $7.07\times 10^{-4}\uKsq$, i.e.\ $\le 7.08\times 10^{-4}\uKsq$), confirming that $\widehat{R}_{\mathrm{pred}}$ and $\widehat{R}_{\mathrm{noiseless}}$ agree to $<10^{-3}\uKsq$ in this low-parameter regime ($p\le 4$ across $\sim 9\times 10^4$ training pixels).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Native primary 14-model comparison ($s_3\cap d_3$, 121,827 pixels, four RA quadrants; units $\uKsq$ per Stokes-pixel, extracted from \texttt{R173\_FOLLOWUP\_RESULTS.json}). Column ``CMB'' marks whether $\sum w_i=1$ preserves common thermodynamic CMB under matched response/calibration. Historical \texttt{gain\_*} labels denote regression shrinkage controls, not physical gain measurements.}\label{tab:primary}
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/tab_class_primary_models.tex}
+\end{table}
+
+\subsection{Support, fold, and scale/filter controls plus extra-channel ablation}\label{sec:ablation}
+To test whether unrestricted improvements over \texttt{published\_SED\_K} merely renormalized $K/353$ or reflected scale-dependent pixel noise, R173 added (i) five initial native mask/fold checks ($s_7\cap d_7$, $s_9\cap d_9$, $3^\circ$ calibration-proxy buffer, and 8 RA sectors; Table~\ref{tab:scale}, Panel~B) and (ii) a common additional spin-2 Gaussian smoothing operator $\exp[-\ell(\ell+1)\sigma^2/2]$ at nominal FWHM $3^\circ$ and $5^\circ$ applied identically to target, external templates, and all 200 noise maps after masking on $s_3\cap d_3$ (Table~\ref{tab:scale}, Panel~A). Evaluation on the filtered maps uses a matched core of 67,388 pixels obtained by eroding the input mask by $6.4^\circ$ geodesic distance and excluding a $6^\circ$ interval in right ascension around each quadrant meridian (note that a $6^\circ$ RA interval is \emph{not} a $6^\circ$ geodesic separation; the actual minimum great-circle distance to the nearest quadrant meridian on the retained core is $2.5199^\circ$). Harmonic-truncation checks comparing $\ell_{\max}=256$ versus $383$ confirm maximum observed-map differences $\le 2.76\times 10^{-7}\uK$ at $3^\circ$ and $\le 5.69\times 10^{-14}\uK$ at $5^\circ$; this checks harmonic tail truncation only, not full pixel-quadrature convergence or CLASS response inversion.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Target-noise-corrected prediction risk $\widehat{R}_{\mathrm{pred}}$ ($\uKsq$ per Stokes-pixel) across followup support/filter settings (Panel~A; \texttt{R173\_FOLLOWUP\_RESULTS.json}) and initial native mask/fold configurations (Panel~B; \texttt{R173\_RESULTS.json}). Within each row all predictors share identical support and loss; across Panel~A rows the target map changes under the fixed additional filter, so rows form a scale-sensitivity diagnostic rather than independent trials. Unclipped negative finite-bank estimates (e.g.\ $-0.098570$) are compatible with near-zero nonnegative population risk.}\label{tab:scale}
+\setlength{\tabcolsep}{2.8pt}
+\input{tables/tab_class_support_and_scale.tex}
+\end{table}
+
+Even at $5^\circ$ additional smoothing (where CMB-unit-sum \texttt{cmb\_K\_Ka\_D} improves past zero, $0.438694$ vs.\ $0.756685\uKsq$), it remains substantially worse than the fixed published $K/353$ reference ($0.067989\uKsq$). Table~\ref{tab:ablation} isolates the final extra-channel ablation comparing unrestricted four-band \texttt{gain\_all} against two-coefficient \texttt{fit\_K\_D}. A small negative risk increment persists in all four settings: $-0.075265\uKsq$ (native primary), $-0.057450\uKsq$ (native matched core), $-0.013247\uKsq$ ($2.841\%$ raw-MSE reduction at $3^\circ$), and $-0.004241\uKsq$ ($2.152\%$ raw-MSE reduction at $5^\circ$). At $5^\circ$, freely refitting $K/353$ improves over fixed \texttt{published\_SED\_K} by only $-0.001052\uKsq$, whereas adding $rKa$ and $rQ$ contributes $-0.004241\uKsq$. Thus the extra-channel increment is not exhausted by $K/353$ renormalization alone. However, because all followup controls were chosen post-inspection to address review objections, and all coefficients are trained on CLASS maps in complementary spatial quadrants, this establishes a conditional spatial output-holdout effect only — not a preregistered discovery, independent-instrument validation, or source-only prediction.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Final extra-channel ablation $\Delta\widehat{R}_{\mathrm{pred}}=\widehat{R}_{\mathrm{pred}}(\texttt{gain\_all})-\widehat{R}_{\mathrm{pred}}(\texttt{fit\_K\_D})$ across all four followup settings (\texttt{R173\_FOLLOWUP\_RESULTS.json}). $^{\dagger}$Paired observed-sky perturbation SD across 200 coadd noise realizations is a plug-in sensitivity diagnostic (carrying $4\tr(ANAN)$ Gaussian excess), \emph{not} a calibrated confidence interval or $p$-value. $^{\ddagger}$Monte Carlo SE of the mean target-noise bias correction is \emph{not} the sampling error of the observed risk contrast.}\label{tab:ablation}
+\setlength{\tabcolsep}{2.6pt}
+\input{tables/tab_class_kd_ablation.tex}
+\end{table}
+
+\section{Unresolved rival explanations: external EIV and noise averaging}\label{sec:rivals}
+Two elementary statistical mechanisms reproduce the qualitative features of Tables~\ref{tab:primary}--\ref{tab:ablation} without invoking new synchrotron spectral curvature or additional astrophysical components:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item \emph{Errors-in-variables (EIV) attenuation and unmodeled template noise:} For noisy external predictors $d_i=s_i+\varepsilon_i$, the residual $r=y-\sum_i w_i d_i$ has total noise covariance
+ \begin{equation}
+ N_r = N_{00} + \sum_{i,j} w_i w_j N_{ij} - \sum_i w_i (N_{0i}+N_{i0}),
+ \label{eq:eiv_cov}
+ \end{equation}
+ where the CLASS target-noise bank characterizes $N_{00}$ alone and omits the WMAP/Planck blocks $N_{ij}$ ($i,j\ge 1$) and cross-calibration terms $N_{0i}$. Even when target noise is perfectly characterized, OLS on a noisy predictor with signal variance $\sigma_s^2$ and predictor noise variance $\sigma_\varepsilon^2$ attenuates the population slope by $\sigma_s^2/(\sigma_s^2+\sigma_\varepsilon^2)$ (e.g.\ true slope $2.0$ attenuates to $1.6$ for $\sigma_s^2=4$, $\sigma_\varepsilon^2=1$; empirical witness $1.602461$ in Table~\ref{tab:audit}). Likewise, crossing CLASS half-split residuals ($m_1$ and $m_2$) formed against the \emph{same} external templates retains the shared external template-noise power $\sum_{i,j} w_i w_j N_{ij}$.
+ \item \emph{Multi-template noise averaging:} Suppose all external channels observed an identical latent sky signal $s$ (zero spectral variation) plus independent instrument noise $\varepsilon_i$ with covariance $N_{\mathrm{ext}}$. Under the unit-sum constraint $\mathbf{1}\T w=1$, the template noise variance is $w\T N_{\mathrm{ext}} w$, minimized at $w^\star = N_{\mathrm{ext}}^{-1}\mathbf{1}/(\mathbf{1}\T N_{\mathrm{ext}}^{-1}\mathbf{1})$. Adding $rKa$ and $rQ$ alongside $rK$ and $r353$ therefore reduces prediction risk by averaging multiple noisy measurements of shared sky modes (CMB plus diffuse foregrounds) even in the total absence of spectral curvature. Without qualified CLASS-reobserved WMAP/Planck noise realizations and cross-calibration covariances, the observed $-0.004241$ to $-0.075265\uKsq$ extra-channel increments cannot separate spectral morphology from noisy-observation averaging.
+\end{enumerate}
+
+\section{Comparison with prior CLASS and 2026 QUIJOTE literature}\label{sec:lit}
+Direct reading of primary CLASS and QUIJOTE literature (\path{R173/LITERATURE_REVIEW.md} and \path{LITERATURE_EVIDENCE.json}, search date 2026-12-04) establishes that multi-band polarized synchrotron fitting, spectral-index maps, and spectral-curvature tests are mature prior art:
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \emph{CLASS DR1 series:} \citet{Li2023} define CLASS mapmaking, time-domain filtering, and reobservation; \citet{Eimer2024} present CLASS $\times$ WMAP/Planck synchrotron SEDs, angular power spectra, spectral-index maps, and WMAP $Ka/Q$ calibration; \citet{Shi2024} construct harmonic inverse-noise-weighted CLASS 40\,GHz + WMAP $Q$ maps and analyze spatial $\beta_s$ variation against WMAP $K$. Reproducing CLASS--WMAP cross-correlations or $\beta_s$ maps does not constitute a novel finding.
+ \item \emph{QUIJOTE-MFI series (including 2026 releases):} \citet{RubinoMartin2023} document QUIJOTE DR1 maps, correlated same-horn noise ($11/13$ and $17/19$\,GHz), and data-dependent \texttt{FDEC} median filtering; \citet{delaHoz2023} fit QUIJOTE + WMAP + Planck diffuse polarized foregrounds and explicitly report no statistically decisive preference for uniform synchrotron curvature over a power law; \citet{Adak2026} apply semi-blind moment expansion (\texttt{cILC}) across 21 sky regions using QUIJOTE 11/13, WMAP $K/Ka$, and Planck 30\,GHz; \citet{Vansyngel2026} analyze $30\le\ell<130$ $EE/BB$ spectra, dust cross-correlation, and spectral running (Appendix~C consistent with zero running, without CLASS); and \citet{Almeida2026} provide future QUIJOTE-MFI2 forecasts rather than current DR1 detections.
+\end{itemize}
+Because R173 trains coefficients on CLASS data in complementary spatial quadrants rather than from external channels alone, it does \emph{not} achieve the stronger potential differentiation of source-only or independent-instrument morphological prediction, confirming that standalone discovery novelty is \texttt{not\_established}.
+
+\section{Immutable provenance, independent audits, and remaining blockers}\label{sec:provenance}
+All results trace to immutable R173 artifacts sealed by \path{R173/MANIFEST.json} (60 files verified byte-identical by \path{scripts/r174/build_validation_note.py}; R173 commit \path{063ec7b9a72bb9f4577affb8059bdb3f35c06d63}, tree \path{07fec30980b4df4ef4e86b74d573d9c572478097}). Production code (\path{scripts/r173/transport.py}, \path{run.py}, \path{followup.py}) processed all 200 complete coadd noise maps, verified by 12 unit tests (\path{tests/r173/test_transport.py}) and Wolfram symbolic identities (\path{WOLFRAM_CHECK_RECEIPTS.json}). Separately, an independent read-only auditor (\path{R173/audit/INDEPENDENT_REVIEW.md} and \path{audit/FOLLOWUP_REVIEW.md}) imported zero production modules, read raw FITS maps directly, applied an independent polarized TQU \texttt{map2alm(iter=0)}/\texttt{alm2map} interface, and ran unscaled Householder QR on noise IDs \texttt{000--002} for three scopes (Table~\ref{tab:audit}). Those two validation scopes --- 200-map production vs.\ 3-map independent raw-QR reproduction --- are kept strictly distinct.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Summary of synthetic identity checks (\texttt{INDEPENDENT\_THEORY\_CHECKS.json}, 60,000 correlated 64D draws, seed 173041) and independent raw-FITS/direct-QR reviewer reproductions (\texttt{audit/direct\_*\_qr\_evidence.json}, noise IDs \texttt{000--002}, distinct from the 200-map production noise bank).}\label{tab:audit}
+\setlength{\tabcolsep}{2.2pt}
+\input{tables/tab_class_verification_audit.tex}
+\end{table}
+
+\paragraph{Remaining \texttt{BLOCKED\_INPUT} physical obligations.}
+Direct read-only inspection of \path{/mnt/extdrive/workdir/raw/} (\path{R174/DECISION_AND_BLOCKERS.json}) confirms that no unanalyzed local archive currently closes the physical identification gaps required to promote these conditional results: (i) CLASS-reobserved WMAP/Planck external-noise and cross-calibration covariances plus source-only/instrument-heldout validation remain \texttt{BLOCKED\_INPUT} for a physical SED/curvature likelihood (local \path{wmap_7yr_e2e_sim} and \path{planck_ffp10} lack a local CLASS time-domain map reobservation operator); (ii) a map-level CLASS--QUIJOTE forward response bridge remains \texttt{BLOCKED\_INPUT} (the $1152\times 1152$ $V/E/B$ matrix is power-spectrum only); (iii) ACT DR6 lensing cosmological cross-transfer remains \texttt{BLOCKED\_INPUT} because the LAMBDA data tarball explicitly excludes the 400 simulated input/reconstruction pairs (\path{act_dr6_lensing/dr6_lensing_release/README}); (iv) Gaia--NVSS physical astrometric inference remains \texttt{BLOCKED\_INPUT} (archived separately in \path{gaia_portfolio_supplement.pdf}, with zero cross-probe combination of $Q$ values across CF4, CLASS, and Gaia); and (v) CF4--SN physical selection/joint likelihoods remain frozen as a validation note per R172 (\path{DESI_PV_Fuji_FP} is the 4,191-row EDR \texttt{sv1} file already evaluated in \path{scripts/r157/external_checks.py}, and disentangled Pantheon+ PV-free and CF4--SN cross-calibration covariances remain absent). Recording \texttt{BLOCKED\_INPUT} per claim does not imply impossibility of all future research on the local archive.
+
+\begin{thebibliography}{99}
+\bibitem[Adak et al.(2026)]{Adak2026} Adak, et al., 2026, A\&A, 707, A282 (arXiv:2510.17761). \href{https://doi.org/10.1051/0004-6361/202557772}{QUIJOTE scientific results XIX: New constraints on the synchrotron spectral index using a semi-blind component separation method}.
+\bibitem[Almeida et al.(2026)]{Almeida2026} Almeida, et al., 2026, A\&A, 710, A110. \href{https://doi.org/10.1051/0004-6361/202558148}{Forecasting synchrotron spectral parameters with QUIJOTE-MFI2 in combination with Planck and WMAP}.
+\bibitem[de la Hoz et al.(2023)]{delaHoz2023} de la Hoz, et al., 2023, MNRAS, 519, 3504 (arXiv:2301.05117v1). \href{https://doi.org/10.1093/mnras/stac3020}{QUIJOTE scientific results VIII: Diffuse polarized foregrounds from component separation with QUIJOTE-MFI}.
+\bibitem[Eimer et al.(2024)]{Eimer2024} Eimer, et al., 2024, ApJ, 963, 92 (arXiv:2309.00675v2). \href{https://doi.org/10.3847/1538-4357/ad1abf}{CLASS Angular Power Spectra and Map-Component Analysis for 40 GHz Observations through 2022}.
+\bibitem[Li et al.(2023)]{Li2023} Li, et al., 2023, ApJ, 956, 77 (arXiv:2305.01045v2). \href{https://doi.org/10.3847/1538-4357/acf293}{CLASS Data Pipeline and Maps for 40 GHz Observations through 2022}.
+\bibitem[Rabinowicz \& Rosset(2022)]{RabinowiczRosset2022} Rabinowicz, A. \& Rosset, S., 2022, J. Am. Stat. Assoc., 117, 718--731 (arXiv:1904.02438v3; abstract/metadata verified per \path{LITERATURE_EVIDENCE.json}). \href{https://doi.org/10.1080/01621459.2020.1801451}{Cross-Validation for Correlated Data}.
+\bibitem[Rubi\~no-Mart\'in et al.(2023)]{RubinoMartin2023} Rubi\~no-Mart\'in, et al., 2023, MNRAS, 519, 3383 (arXiv:2301.05113). \href{https://doi.org/10.1093/mnras/stac3439}{QUIJOTE scientific results IV: A northern sky survey in intensity and polarization at 10--20 GHz with the Multi-Frequency Instrument}.
+\bibitem[Shi et al.(2024)]{Shi2024} Shi, et al., 2024, ApJ, 971, 41 (arXiv:2404.17567v2). \href{https://doi.org/10.3847/1538-4357/ad5313}{Sensitivity-Improved Polarization Maps at 40 GHz with CLASS and WMAP data}.
+\bibitem[Stein(1981)]{Stein1981} Stein, C. M., 1981, Ann. Stat., 9, 1135--1151 (primary-article text excerpt verified per \path{LITERATURE_EVIDENCE.json}). \href{https://doi.org/10.1214/aos/1176345632}{Estimation of the Mean of a Multivariate Normal Distribution}.
+\bibitem[Vansyngel et al.(2026)]{Vansyngel2026} Vansyngel, et al., 2026, MNRAS, 553, stag2031 (arXiv:2610.31469v1). \href{https://doi.org/10.1093/mnras/stag2031}{QUIJOTE scientific results XII: Characterization of the polarized synchrotron emission at the power spectrum level in the QUIJOTE-MFI wide survey}.
+\end{thebibliography}
+
+\end{document}

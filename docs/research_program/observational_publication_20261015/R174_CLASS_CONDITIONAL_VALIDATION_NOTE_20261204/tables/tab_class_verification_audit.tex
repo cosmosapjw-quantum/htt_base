@@ -1,0 +1,14 @@
+\begin{tabular}{@{}llll@{}}
+\toprule
+Verification check & Scope (vs.\ 200-map prod.) & Metric & Measured result\\
+\midrule
+Operator vs.\ direct weighted refit (64D) & Synthetic, 60k draws & Max $|\Delta|$ & $1.67\times 10^{-16}$\\
+Noisy-training $\Delta R_{\mathrm{pred}}$ (exact / MC) & Synthetic, 60k draws & Exact / MC mean & $-$0.070444 / $-$0.070610\\
+Plug-in excess $4\operatorname{tr}(ANAN)$ (exact / MC) & Synthetic, 60k draws & Exact / MC (SE) & 0.003007 / 0.003014 (0.43\,SE)\\
+EIV attenuation (true $2.0$, pop.\ $1.6$) & Synthetic EIV & Empirical slope & 1.602461\\
+Noncommutation witness $[R, f]$ & 2-pixel filter & Const.\ / spatial & $0$ / $(1.0, -0.3)$\\
+Indep.\ raw-FITS QR: native (7 models) & 4 folds, \texttt{000--002} & Max $|\Delta\mathrm{MSE}|$ / $|\Delta w|$ & $5.68\times 10^{-14}$ / $4.94\times 10^{-15}$\\
+Indep.\ QR + TQU filter: $5^\circ$ (13 models) & 4 folds, \texttt{000--002} & Max $|\Delta\mathrm{MSE}|$ / $|\Delta w|$ & $1.23\times 10^{-14}$ / $5.66\times 10^{-15}$\\
+Indep.\ QR: \texttt{fit\_K\_D} at $5^\circ$ & 4 folds, \texttt{000--002} & Max $|\Delta\mathrm{MSE}|$ / $|\Delta w|$ & $7.69\times 10^{-15}$ / $9.99\times 10^{-16}$\\
+\bottomrule
+\end{tabular}

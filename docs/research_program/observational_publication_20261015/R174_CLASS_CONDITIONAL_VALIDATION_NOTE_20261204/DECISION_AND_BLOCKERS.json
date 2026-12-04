@@ -1,0 +1,93 @@
+{
+  "schema": "htt.r174.decision_and_blockers/1",
+  "scientific_novelty_significance": "not_established",
+  "publication_disposition": "bounded_conditional_validation_note_and_separate_gaia_supplement",
+  "new_observational_downloads": 0,
+  "eligible_new_scientific_question_identified": false,
+  "impossibility_of_all_local_research_claimed": false,
+  "cross_probe_q_combination_performed": false,
+  "r172_cf4_sn_disposition_preserved": true,
+  "r173_class_disposition_preserved": true,
+  "local_inventory_checked": {
+    "class_dr1": {
+      "path": "/mnt/extdrive/workdir/raw/class_dr1",
+      "present": true,
+      "entries": 27,
+      "has_power_spectrum_veb_matrix": true,
+      "has_reobserved_external_noise_sims": false,
+      "has_reobserved_quijote_maps": false
+    },
+    "quijote_mfi_dr1": {
+      "path": "/mnt/extdrive/workdir/raw/quijote_mfi_dr1",
+      "present": true,
+      "entries": 76,
+      "has_class_map_response_bridge": false
+    },
+    "act_dr6_lensing": {
+      "path": "/mnt/extdrive/workdir/raw/act_dr6_lensing/dr6_lensing_release",
+      "present": true,
+      "readme_confirms_400_sims_excluded": true,
+      "act_dr6_02_archives_fits": [
+        {
+          "relpath": "dr6_data/v1.0/dr6_data.fits",
+          "bytes": 896860800
+        },
+        {
+          "relpath": "dr6_data_cmbonly/v1.0/dr6_data_cmbonly.fits",
+          "bytes": 9581760
+        }
+      ],
+      "act_dr6_02_archives_note": "Contains DR6.02 CMB power-spectrum SACC files (dr6_data.fits, dr6_data_cmbonly.fits), not ACT DR6 lensing input/reconstruction simulation pairs."
+    },
+    "gaia_local_assets": {
+      "scanning_law_present": true,
+      "crf3_flags_present": true,
+      "has_joint_agis_scan_agn_centroid_covariance": false
+    },
+    "cf4_sn_external_candidates": {
+      "desi_fuji_fp_path": "/mnt/extdrive/workdir/raw/new_acquisitions/optical/DESI_PV_Fuji_FP/DESI_FP_logdists_fiducial.csv",
+      "desi_fuji_fp_present": true,
+      "desi_fuji_fp_sha256": "94356f3deb166f012e48ade9d0372a7fe7b67550aeff95dfeb2b991de1e0f766",
+      "desi_fuji_fp_note": "4,191-row EDR sv1 Fuji FP file (byte-identical to 2M++/DESI_FP_logdists_fiducial.txt already checked in scripts/r157/external_checks.py); not wide-area DESI DR1 PV with forward selection mocks.",
+      "alfalfa_a100_present": true,
+      "wallaby_pilot_dr2_present": true,
+      "fast_fashi_dr1_present": true,
+      "des_sn5yr_lowz_present": true,
+      "ztf_sn_ia_dr2_present": true,
+      "has_disentangled_pantheon_pv_free_cov": false,
+      "has_cf4_sn_cross_calibration_cov": false
+    }
+  },
+  "blocked_inputs_by_claim": {
+    "class_physical_sed_curvature_or_instrument_heldout_validation": {
+      "status": "BLOCKED_INPUT",
+      "missing_input": "Qualified CLASS-reobserved WMAP/Planck external-noise and cross-calibration covariance, plus source-only or independent-instrument heldout validation.",
+      "local_check": "class_dr1 holds 200 CLASS target-only noise sims and 1152x1152 V/E/B power-spectrum matrices; no local CLASS time-domain map reobservation operator exists for raw wmap_7yr_e2e_sim / planck_ffp10 maps."
+    },
+    "class_quijote_joint_map_response_likelihood": {
+      "status": "BLOCKED_INPUT",
+      "missing_input": "Phase-sensitive map-level CLASS forward operator or CLASS-reobserved QUIJOTE maps reconciled with QUIJOTE nonlinear FDEC median filtering and same-horn noise correlations.",
+      "local_check": "quijote_mfi_dr1 has native Galactic mK_CMB maps and FDEC supplement; class_dr1 V/E/B matrix is a power-spectrum operator only."
+    },
+    "act_dr6_lensing_lss_cosmological_cross_transfer": {
+      "status": "BLOCKED_INPUT",
+      "missing_input": "ACT DR6 lensing 400 simulated input/reconstruction transfer pairs.",
+      "local_check": "act_dr6_lensing/dr6_lensing_release/README explicitly states the LAMBDA tarball excludes the 400 simulations; act_data/act_dr6_02_archives contains DR6.02 CMB power-spectrum SACC files (dr6_data.fits, dr6_data_cmbonly.fits), not lensing simulation pairs."
+    },
+    "gaia_nvss_physical_frame_or_causal_radio_astrometry_inference": {
+      "status": "BLOCKED_INPUT",
+      "missing_input": "Joint AGIS astrometric/scan-law/AGN-centroid covariance and physical radio-selection model.",
+      "local_check": "gaia_scanning_law_20261110 provides scan epochs and Gaia_CRF3_flags provides cross-match flags, not a calibrated per-source spatial AGIS/AGN-centroid covariance."
+    },
+    "cf4_sn_physical_forward_selection_and_joint_likelihood": {
+      "status": "BLOCKED_INPUT",
+      "missing_input": "Wide-area non-CF4 PV catalog with public forward selection/mocks (e.g., DESI DR1 PV / WALLABY TF) and publicly disentangled Pantheon+ PV-free + CF4-SN cross-calibration covariance.",
+      "local_check": "DESI_PV_Fuji_FP is the 4,191-row EDR sv1 file (94356f3deb...) already evaluated in scripts/r157/external_checks.py; ALFALFA/WALLABY Pilot/FAST FASHI lack paired TF photometry/selection posteriors; Pantheon+ PV-free and CF4-SN cross-calibration covariances are absent."
+    }
+  },
+  "recommended_owner_options": [
+    "Adopt R174 class_validation_note.pdf (and separate gaia_portfolio_supplement.pdf) as technical appendix/validation-note material without claiming standalone discovery.",
+    "Finalize the existing R170 radio paper formatting (author list, journal style) or integrate R171-R172 into a concise methodological appendix within its established claim ceiling.",
+    "Authorize acquisition of a specific missing external dataset above only if opening a new physical identification question."
+  ]
+}

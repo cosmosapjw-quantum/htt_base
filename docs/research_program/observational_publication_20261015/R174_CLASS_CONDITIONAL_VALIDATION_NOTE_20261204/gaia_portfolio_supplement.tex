@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,xurl,amsmath,amssymb,bm,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\newcommand{\ns}{N_{\mathrm{side}}}
+\newcommand{\uasyr}{\,\mu\mathrm{as}\,\mathrm{yr}^{-1}}
+
+\title{\Large Gaia--NVSS radio-selected vector spherical harmonic contrast:\\
+portfolio-closeout technical supplement (separate from CLASS and CF4)}
+\author{Technical Portfolio Supplement (R174; frozen R173 Gaia evidence)}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This standalone technical supplement archives the frozen R173 Gaia/Quaia--NVSS portfolio-closeout analysis strictly separately from the CLASS 40\,GHz conditional-prediction note (\path{class_validation_note.pdf}) and the frozen R171--R172 CF4--Pantheon+ validation appendix. Reciprocal sky association between 634,233 qualified Quaia/Gaia-CRF3 sources and 1,773,488 NVSS rows at separation $\le 5''$ and NVSS integrated flux $\ge 20\,\mathrm{mJy}$ yields 11,456 radio-associated sources (sensitivity: 10,175 at $3''$; 12,679 at $10''$). On the common footprint ($\delta\ge -37^\circ$), absence of a qualifying NVSS counterpart denotes \emph{no qualifying counterpart}, not intrinsic radio quietness. Pre-specified cell-local bounded logistic entropy calibration ($\ns=2$ patch $\times$ four Quaia redshift shells; minimum 10 radio and 50 comparison sources per cell; density-ratio cap 20; moment-residual tolerance $10^{-7}$ on normalization and first/second moments of $z$, $G$, $BP-RP$, and $\log\sqrt{e_1 e_2}$) retains 11,053 radio and 510,786 comparison rows across 158 nonsparse cells (18 sparse cells excluded) and 42 patches, with comparison effective sample size $\mathrm{ESS}=250,288.49$. All 158 nonsparse cells satisfy the moment-residual criterion (maximum residual $2.01\times 10^{-8}$; 32 cells recorded \texttt{optimizer\_success=False} while meeting the independent moment-residual check). Under full $2\times 2$ measurement-precision GLS, the descriptive paired spatial-jackknife quadratic forms are $Q_{\mathrm{dipole6}}=6.9521$ and $Q_{\mathrm{all16}}=22.9642$ (with $B_{1,z}=-3.5719\pm 1.5923\uasyr$). Holding the identical support and entropy weights fixed (exact GLS replay difference $0.0\uasyr$), replacing the $2\times 2$ precision metric by scalar $w_i I_2$ yields a distinct population-projection estimand with $Q_{\mathrm{dipole6}}=3.2856$, $Q_{\mathrm{all16}}=24.0460$, and $B_{1,z}=-1.0778\pm 4.3115\uasyr$. All 16 vector spherical harmonic (VSH) components are reported in full; no direction is selected retrospectively as a discovery endpoint, no physical $p$-value or causal claim is assigned, and no quadratic form is summed across Gaia, CLASS, or CF4.
+\end{abstract}
+
+\section{Scope, matching definitions, and pre-specified entropy calibration}\label{sec:gaia_setup}
+All numbers in Tables~\ref{tab:gaia_summary} and \ref{tab:gaia_16d} are extracted programmatically from frozen R173 artifacts \path{GAIA_PORTFOLIO_RESULTS.json}, \path{GAIA_ENTROPY_RESULTS.json}, and \path{GAIA_SCALAR_RESULTS.json} (commit \texttt{063ec7b9a72bb9f4577affb8059bdb3f35c06d63}) by \path{scripts/r174/build_validation_note.py}. The underlying catalogues are the R106 qualified Quaia/Gaia-CRF3 join (634,233 sources; SHA-256 \texttt{2fbaa40a8afe...}) and full NVSS (1,773,488 rows; SHA-256 \texttt{52eb576c1e3e...}). Radio association requires reciprocal nearest neighbours within $5''$ and NVSS integrated flux $S_{\mathrm{int}}\ge 20\,\mathrm{mJy}$, giving 11,456 matches (11,155 radio and 515,196 comparison sources inside the common $\delta\ge -37^\circ$ footprint with finite covariates). Sources lacking a qualifying counterpart are labeled \emph{no qualifying counterpart} rather than intrinsically radio quiet.
+
+Earlier coarse-cell binning (\path{GAIA_PORTFOLIO_RESULTS.json}) left an approximately $0.113\,\mathrm{mag}$ $G$-magnitude mean imbalance. Before inspecting the new proper-motion contrast, R173 fixed a covariate-only bounded logistic entropy rule within each $(\ns=2\text{ RING patch})\times(\text{existing 4 Quaia }z\text{-shell})$ cell:
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item Require $\ge 10$ radio and $\ge 50$ comparison rows per cell (18 sparse cells excluded, dropping 102 radio and 4,410 comparison rows without inspecting proper motions).
+ \item Match normalization and first and second moments of $(z,\,G,\,BP-RP,\,\log\sqrt{e_1 e_2})$ in each of the 158 retained nonsparse cells (42 $\ns=2$ patches) via bounded logistic weights $q_i=20\,\sigma(-\ln 19 + F_i\lambda)$ capped at density ratio 20 (achieved maximum $19.9470$; $0.0043\%$ of comparison rows $\ge 19$), with independent moment-residual acceptance tolerance $10^{-7}$.
+ \item All 158 nonsparse cells passed the moment-residual criterion (maximum standardized residual $2.0057\times 10^{-8}$; global weighted mean SMDs within $1.14\times 10^{-10}$, maximum absolute value $1.13\times 10^{-10}$). Importantly, 32 cells returned \texttt{optimizer\_success=False} (trust-exact termination flag reporting no further predicted decrease) despite meeting the separate moment-residual tolerance; these 32 flags are explicitly preserved rather than suppressed.
+\end{itemize}
+
+Because each entropy objective is strictly local to a $(\text{patch},\text{shell})$ cell, deleting a complete $\ns=2$ patch during paired delete-one spatial jackknife leaves all target moments, standardizations, and memberships of the remaining cells unchanged. Consequently, the balancing weights in the remaining cells are identically equal to a full per-replicate re-optimization, and all normal equations are explicitly refitted on each of the 42 replicates. This exact equivalence holds strictly for cell-local patch deletion and is not a general claim for arbitrary resampling of estimated weights.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Summary of Gaia/Quaia--NVSS specifications extracted from \texttt{GAIA\_PORTFOLIO\_RESULTS.json}, \texttt{GAIA\_ENTROPY\_RESULTS.json}, and \texttt{GAIA\_SCALAR\_RESULTS.json}. Quadratic forms $Q$ are descriptive paired delete-one spatial-jackknife statistics with no assigned $p$-values; changing the support or projection metric alters the estimand rather than isolating a causal covariate effect.}\label{tab:gaia_summary}
+\setlength{\tabcolsep}{2.6pt}
+\input{tables/tab_gaia_summary.tex}
+\end{table}
+
+\section{Two projection estimands and full 16D VSH vectors}\label{sec:gaia_vectors}
+Both final runs use the identical 16-component vector spherical harmonic basis ($E_1$ glide, $B_1$ spin, $E_2$, $B_2$; indices 0--15 as in \path{scripts/r69/gaia_e2_b2.py}) on the identical 11,053 radio / 510,786 comparison support and entropy weights:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item \emph{Measurement-precision GLS:} Minimizes $\sum_i w_i (\bm{\mu}_i - B_i\bm{\beta})^{\mathsf T} C_i^{-1} (\bm{\mu}_i - B_i\bm{\beta})$ using published per-source $2\times 2$ astrometric precision matrices $C_i^{-1}$. Although source-distribution first/second moments match to $\sim 10^{-10}$, precision-weighted mean SMDs remain nonzero ($z$: $-0.01355$; $G$: $-0.08125$; $BP-RP$: $+0.16289$; $\log\sqrt{e_1 e_2}$: $-0.07379$), showing that source-distribution moment balance does not equalize precision-weighted GLS design moments.
+ \item \emph{Scalar $w_i I_2$ population projection WLS:} Minimizes $\sum_i w_i \|\bm{\mu}_i - B_i\bm{\beta}\|_2^2$ on the exact replayed entropy weights. Before fitting, the replay reproduced the original GLS difference vector to maximum absolute discrepancy $0.0\uasyr$ and verified exact SHA-256 digests of the float64 entropy weights (\texttt{9dd472cdaeea...}), support mask (\texttt{c42a34a9de38...}), and ordered source IDs (\texttt{e95dd81e91a2...}).
+\end{enumerate}
+
+Table~\ref{tab:gaia_16d} preserves all 16 coefficient differences (radio minus comparison) and paired spatial-jackknife SDs for both estimands. Under GLS, $Q_{\mathrm{dipole6}}=6.9521$ and $Q_{\mathrm{all16}}=22.9642$ (normal-matrix condition numbers $22.03$ radio, $21.31$ comparison); under scalar $w_i I_2$ projection, $Q_{\mathrm{dipole6}}=3.2856$ and $Q_{\mathrm{all16}}=24.0460$ (condition numbers $15.19$ radio, $15.26$ comparison), with $B_{1,z}$ shifting from $-3.5719\pm 1.5923$ to $-1.0778\pm 4.3115\uasyr$. Heteroscedastic astrometric errors remain present in the observations under scalar projection; the two fits estimate different weighted projections with different statistical efficiencies, not a causal isolation of colour.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Complete 16D VSH proper-motion difference vectors (radio minus no-qualifying-counterpart comparison, $\uasyr$) and paired 42-patch delete-one spatial-jackknife SDs on the identical entropy-weighted support (11,053 radio; 510,786 comparison; $\mathrm{ESS}=250,288.49$). Full vectors are retained; no single component (such as $B_{1,z}$) is promoted retrospectively as a discovery endpoint.}\label{tab:gaia_16d}
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_gaia_16d_vectors.tex}
+\end{table}
+
+\section{Stop decision and physical input boundary}\label{sec:gaia_stop}
+Neither the entropy-balanced GLS fit nor the scalar $w_i I_2$ population projection yields a stronger or physically interpretable astrometric contrast. Both samples share the same sky and Gaia AGIS calibration, and local archives (\path{gaia_scanning_law_20261110} scan epochs and \path{Gaia_CRF3_flags} cross-match flags) do not provide a calibrated joint spatial AGIS/scan/AGN-centroid covariance or physical radio-selection likelihood (\texttt{BLOCKED\_INPUT} for physical frame, vorticity, or causal radio-astrometry claims). In accordance with the R173 disposition, this route is closed cleanly without further adaptive balancing, direction selection, or cross-probe summation with CLASS or CF4.
+
+\end{document}

@@ -1,0 +1,831 @@
+{
+  "schema": "htt.r174.extracted_tables/1",
+  "source_package": "docs/research_program/observational_publication_20261015/R173_CLASS_RESPONSE_TRANSPORT_20261204",
+  "source_json_sha256": {
+    "R173_RESULTS.json": "bfa9cca792c91167b50dd4319412eacb7574367bafd88d937cb6c69fa1513650",
+    "R173_FOLLOWUP_RESULTS.json": "e4ee497727e38b3b18461e88df94468795d7bb746e6bbe8cba02b27fae8ccf84",
+    "INDEPENDENT_THEORY_CHECKS.json": "9d88c3e5ac16bf140c97c28a738781224f5e9d6a92f0ea3d4b48bb20c35a4ed9",
+    "audit/direct_raw_qr_evidence.json": "7469d99f509c9ea2c7c9f2ce90fd63998c1533df8314c192c4d2dda0a193c6fa",
+    "audit/direct_followup_qr_evidence.json": "656dc656c56de2f346a15f36974f645b4ccdea56109508a4fc2c3fcf48036717",
+    "audit/direct_fit_kd_qr_evidence.json": "d6507102098fefc5a6f5ce18ff2a7fca8beb23e7224a818a654d0de084c76a6d",
+    "GAIA_PORTFOLIO_RESULTS.json": "c36b5ee4424d7d11839d1bf75838fbb5e32189c48cd476646421b571ae5c4e2e",
+    "GAIA_ENTROPY_RESULTS.json": "6973f09055be5236395b6398be32dba33eef0d6a0668fdecfa0af2d74d25ea69",
+    "GAIA_SCALAR_RESULTS.json": "20f064061cc37e5482f04702c63cb3a343498a4c9a310072256b28ef7c59762f"
+  },
+  "tables": {
+    "tab_class_data_genealogy": {
+      "valid_map_pixels": 144748,
+      "primary_pixels": 121827,
+      "calibration_proxy_pixels": 2867,
+      "calibration_proxy_primary_overlap": 0,
+      "noise_realizations": 200,
+      "rows": [
+        {
+          "file": "class_dr1_40GHz_skymap_n128.fits",
+          "role": "Target coadd (40 GHz)",
+          "source_desc": "CLASS 40 GHz coadd ($Q,U$)",
+          "sha256": "ba4afc73ed83551927a6d237fc21c7e63e554d87022db059414567101a01ccb3",
+          "sha256_prefix12": "ba4afc73ed83",
+          "bytes": 7087680
+        },
+        {
+          "file": "class_dr1_40GHz_skymap_m1_n128.fits",
+          "role": "Split $m_1$ (stability)",
+          "source_desc": "CLASS 40 GHz half-split $m_1$",
+          "sha256": "953e379fd2d7e0fe7abc2f1c640464860d4204cce439cfe27d8f859381b410b6",
+          "sha256_prefix12": "953e379fd2d7",
+          "bytes": 7087680
+        },
+        {
+          "file": "class_dr1_40GHz_skymap_m2_n128.fits",
+          "role": "Split $m_2$ (stability)",
+          "source_desc": "CLASS 40 GHz half-split $m_2$",
+          "sha256": "face4fe290d978fa26dc5617cc305384b60637338e6b3e90ec7658f87c263463",
+          "sha256_prefix12": "face4fe290d9",
+          "bytes": 7087680
+        },
+        {
+          "file": "class_dr1_40GHz_reobs_WMAP-K_n128.fits",
+          "role": "Template $rK$ (23 GHz)",
+          "source_desc": "WMAP 9-yr K (reobserved)",
+          "sha256": "ea1ce295d6444e36ec2a2fa538d838f8797d7f7eff01cf2f9a5b3df2b26ce278",
+          "sha256_prefix12": "ea1ce295d644",
+          "bytes": 2367360
+        },
+        {
+          "file": "class_dr1_40GHz_reobs_WMAP-Ka_n128.fits",
+          "role": "Template $rKa$ (33 GHz)",
+          "source_desc": "WMAP 9-yr Ka (reobserved)",
+          "sha256": "cba7383ac4c24e5f041da91250112967ad58178ec47d66189cf499c46e4b4b11",
+          "sha256_prefix12": "cba7383ac4c2",
+          "bytes": 2367360
+        },
+        {
+          "file": "class_dr1_40GHz_reobs_WMAP-Q_n128.fits",
+          "role": "Template $rQ$ (41 GHz)",
+          "source_desc": "WMAP 9-yr Q (reobserved)",
+          "sha256": "d215269654dcc300d9d4286424bd8fa62aad67a47394c7660bb37796251b8a8b",
+          "sha256_prefix12": "d215269654dc",
+          "bytes": 2367360
+        },
+        {
+          "file": "class_dr1_40GHz_reobs_HFI-353_n128.fits",
+          "role": "Template $r353$ (353 GHz)",
+          "source_desc": "Planck PR4 HFI-353 (reobs.)",
+          "sha256": "9df1121ddef4adf53fbfb16e5975d3d40090a5274795210c1f43eafd2fb52561",
+          "sha256_prefix12": "9df1121ddef4",
+          "bytes": 2367360
+        },
+        {
+          "file": "class_dr1_40GHz_sX_mask_n128.fits",
+          "role": "Synchrotron masks $s_0$--$s_9$",
+          "source_desc": "Planck PR3 synch. masks",
+          "sha256": "94de4c26e4020872b1ac722e0acfc02e99413fab198161a6e585bd3ad40869fb",
+          "sha256_prefix12": "94de4c26e402",
+          "bytes": 15739200
+        },
+        {
+          "file": "class_dr1_40GHz_dX_mask_n128.fits",
+          "role": "Dust masks $d_0$--$d_9$",
+          "source_desc": "Planck PR3 dust masks",
+          "sha256": "126a4e508e965eb54bbcb51302593c49aaa228beca9d6d0bc628885223e0214f",
+          "sha256_prefix12": "126a4e508e96",
+          "bytes": 15739200
+        },
+        {
+          "file": "class_dr1_40GHz_skymap_noise_sim_coadd.tar.gz",
+          "role": "Target noise bank (200)",
+          "source_desc": "200 coadd sims (\\texttt{000--199})",
+          "sha256": "acb5b515d08bf6ab2745cdac13e92e18831dd8f1635d11e7b74c8322d6cbcb54",
+          "sha256_prefix12": "acb5b515d08b",
+          "bytes": 322385324
+        }
+      ]
+    },
+    "tab_class_primary_models": {
+      "pixels": 121827,
+      "unit": "microK_CMB^2 per Stokes-pixel",
+      "cmb_K_Ka_D_raw_mse_reduction_vs_rQ_pct": 20.22107034984143,
+      "rows": [
+        {
+          "model": "fixed_Q",
+          "label": "Fixed $rQ$",
+          "family": "CMB unit-sum (fixed)",
+          "cmb_preserving": "Yes",
+          "mean_weights_K_Ka_Q_D": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "mean_weight_sum": 1.0,
+          "observed_mse": 31.665912844072725,
+          "latent_prediction_risk_estimate": 11.690800999172911,
+          "noiseless_training_mismatch_estimate": 11.690800999172911,
+          "training_prediction_variance": 0.0,
+          "delta_risk_vs_fixed_Q": 0.0,
+          "delta_risk_vs_zero": 10.085141646597144
+        },
+        {
+          "model": "cmb_K_D",
+          "label": "CMB unit-sum $K/Q/D$",
+          "family": "CMB unit-sum (2 free)",
+          "cmb_preserving": "Yes",
+          "mean_weights_K_Ka_Q_D": [
+            0.2313279741392826,
+            0.0,
+            0.7671333436933387,
+            0.001538682167378644
+          ],
+          "mean_weight_sum": 1.0,
+          "observed_mse": 28.582662653932246,
+          "latent_prediction_risk_estimate": 8.607547890173027,
+          "noiseless_training_mismatch_estimate": 8.607156958527515,
+          "training_prediction_variance": 0.000390931645509973,
+          "delta_risk_vs_fixed_Q": -3.083253108999884,
+          "delta_risk_vs_zero": 7.00188853759726
+        },
+        {
+          "model": "cmb_Ka_D",
+          "label": "CMB unit-sum $Ka/Q/D$",
+          "family": "CMB unit-sum (2 free)",
+          "cmb_preserving": "Yes",
+          "mean_weights_K_Ka_Q_D": [
+            0.0,
+            0.46214644112910164,
+            0.5346236726210647,
+            0.0032298862498337227
+          ],
+          "mean_weight_sum": 1.0,
+          "observed_mse": 25.785949956251624,
+          "latent_prediction_risk_estimate": 5.810733442902393,
+          "noiseless_training_mismatch_estimate": 5.810400624630677,
+          "training_prediction_variance": 0.0003328182717159361,
+          "delta_risk_vs_fixed_Q": -5.880067556270518,
+          "delta_risk_vs_zero": 4.205074090326626
+        },
+        {
+          "model": "cmb_K_Ka_D",
+          "label": "CMB unit-sum $K/Ka/Q/D$",
+          "family": "CMB unit-sum (3 free)",
+          "cmb_preserving": "Yes",
+          "mean_weights_K_Ka_Q_D": [
+            0.11402207279397901,
+            0.38754775689586557,
+            0.49789135610469554,
+            0.0005388142054598558
+          ],
+          "mean_weight_sum": 1.0,
+          "observed_mse": 25.262726330953306,
+          "latent_prediction_risk_estimate": 5.287510704622552,
+          "noiseless_training_mismatch_estimate": 5.286971555405334,
+          "training_prediction_variance": 0.0005391492172164118,
+          "delta_risk_vs_fixed_Q": -6.403290294550359,
+          "delta_risk_vs_zero": 3.6818513520467846
+        },
+        {
+          "model": "fixed_sum_0.95",
+          "label": "Fixed-sum $0.95$ ($K/Ka/Q/D$)",
+          "family": "Fixed sum $0.95$",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.1151161837483064,
+            0.3659132545072048,
+            0.4681259439595297,
+            0.0008446177849590398
+          ],
+          "mean_weight_sum": 0.95,
+          "observed_mse": 24.591109885873603,
+          "latent_prediction_risk_estimate": 4.6158942595428485,
+          "noiseless_training_mismatch_estimate": 4.6153551103256305,
+          "training_prediction_variance": 0.0005391492172164118,
+          "delta_risk_vs_fixed_Q": -7.0749067396300624,
+          "delta_risk_vs_zero": 3.0102349069670815
+        },
+        {
+          "model": "fixed_sum_1.05",
+          "label": "Fixed-sum $1.05$ ($K/Ka/Q/D$)",
+          "family": "Fixed sum $1.05$",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.11292796183965163,
+            0.4091822592845264,
+            0.5276567682498614,
+            0.000233010625960672
+          ],
+          "mean_weight_sum": 1.0500000000000003,
+          "observed_mse": 25.98024585531884,
+          "latent_prediction_risk_estimate": 6.005030228988087,
+          "noiseless_training_mismatch_estimate": 6.004491079770869,
+          "training_prediction_variance": 0.0005391492172164118,
+          "delta_risk_vs_fixed_Q": -5.685770770184824,
+          "delta_risk_vs_zero": 4.39937087641232
+        },
+        {
+          "model": "zero",
+          "label": "Zero predictor",
+          "family": "Null reference",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_weight_sum": 0.0,
+          "observed_mse": 21.58077119747558,
+          "latent_prediction_risk_estimate": 1.605659352575767,
+          "noiseless_training_mismatch_estimate": 1.605659352575767,
+          "training_prediction_variance": 0.0,
+          "delta_risk_vs_fixed_Q": -10.085141646597144,
+          "delta_risk_vs_zero": 0.0
+        },
+        {
+          "model": "published_SED_K",
+          "label": "Published SED $K/353$",
+          "family": "Fixed Shi24 Tab.~1",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.20659843378333625,
+            0.0,
+            0.0,
+            0.003369442505946662
+          ],
+          "mean_weight_sum": 0.20996787628928293,
+          "observed_mse": 20.236380942802867,
+          "latent_prediction_risk_estimate": 0.2612690979030532,
+          "noiseless_training_mismatch_estimate": 0.2612690979030532,
+          "training_prediction_variance": 0.0,
+          "delta_risk_vs_fixed_Q": -11.429531901269858,
+          "delta_risk_vs_zero": -1.3443902546727138
+        },
+        {
+          "model": "published_SED_Ka",
+          "label": "Published SED $Ka/353$",
+          "family": "Fixed Shi24 Tab.~1",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.0,
+            0.6530729100426497,
+            0.0,
+            0.0018060885608763163
+          ],
+          "mean_weight_sum": 0.6548789986035259,
+          "observed_mse": 25.265714253705152,
+          "latent_prediction_risk_estimate": 5.290602408805338,
+          "noiseless_training_mismatch_estimate": 5.290602408805338,
+          "training_prediction_variance": 0.0,
+          "delta_risk_vs_fixed_Q": -6.400198590367573,
+          "delta_risk_vs_zero": 3.684943056229571
+        },
+        {
+          "model": "published_SED_Q",
+          "label": "Published SED $Q/353$",
+          "family": "Fixed Shi24 Tab.~1",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.0,
+            0.0,
+            1.2372958396661558,
+            -0.0012491833586646232
+          ],
+          "mean_weight_sum": 1.2360466563074912,
+          "observed_mse": 38.03473124159598,
+          "latent_prediction_risk_estimate": 18.059619396696164,
+          "noiseless_training_mismatch_estimate": 18.059619396696164,
+          "training_prediction_variance": 0.0,
+          "delta_risk_vs_fixed_Q": 6.368818397523253,
+          "delta_risk_vs_zero": 16.453960044120397
+        },
+        {
+          "model": "fit_K_D",
+          "label": "Fitted $K/353$ (2 coeff.)",
+          "family": "Unrestricted $K/D$",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.1473446216461506,
+            0.0,
+            0.0,
+            0.005812941898301756
+          ],
+          "mean_weight_sum": 0.15315756354445234,
+          "observed_mse": 20.092832594013938,
+          "latent_prediction_risk_estimate": 0.11770143692525536,
+          "noiseless_training_mismatch_estimate": 0.11729491675324866,
+          "training_prediction_variance": 0.0004065201720093629,
+          "delta_risk_vs_fixed_Q": -11.573099562247656,
+          "delta_risk_vs_zero": -1.4879579156505116
+        },
+        {
+          "model": "gain_Q",
+          "label": "Shrinkage $Q$ (\\texttt{gain\\_Q})",
+          "family": "Regression shrinkage",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.0,
+            0.0,
+            0.12749801359032242,
+            0.0
+          ],
+          "mean_weight_sum": 0.12749801359032242,
+          "observed_mse": 21.40391240633359,
+          "latent_prediction_risk_estimate": 1.4287388436975412,
+          "noiseless_training_mismatch_estimate": 1.4285839765501684,
+          "training_prediction_variance": 0.00015486714737441602,
+          "delta_risk_vs_fixed_Q": -10.26206215547537,
+          "delta_risk_vs_zero": -0.17692050887822575
+        },
+        {
+          "model": "gain_K_D",
+          "label": "Shrinkage $K/Q/D$ (\\texttt{gain\\_K\\_D})",
+          "family": "Regression shrinkage",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.14260648273933219,
+            0.0,
+            0.041650959198814876,
+            0.005598990606578693
+          ],
+          "mean_weight_sum": 0.18985643254472573,
+          "observed_mse": 20.068747045990975,
+          "latent_prediction_risk_estimate": 0.09357133196719047,
+          "noiseless_training_mismatch_estimate": 0.09301010860903247,
+          "training_prediction_variance": 0.0005612233581612526,
+          "delta_risk_vs_fixed_Q": -11.59722966720572,
+          "delta_risk_vs_zero": -1.5120880206085765
+        },
+        {
+          "model": "gain_all",
+          "label": "Unrestricted all (\\texttt{gain\\_all})",
+          "family": "Regression shrinkage",
+          "cmb_preserving": "No",
+          "mean_weights_K_Ka_Q_D": [
+            0.13054734723178749,
+            0.0542189908912553,
+            0.03937196615042396,
+            0.005260271639615327
+          ],
+          "mean_weight_sum": 0.22939857591308208,
+          "observed_mse": 20.017667985120795,
+          "latent_prediction_risk_estimate": 0.04243643619563642,
+          "noiseless_training_mismatch_estimate": 0.04172900193930573,
+          "training_prediction_variance": 0.000707434256327947,
+          "delta_risk_vs_fixed_Q": -11.648364562977275,
+          "delta_risk_vs_zero": -1.5632229163801306
+        }
+      ]
+    },
+    "tab_class_support_and_scale": {
+      "panel_a_followup": [
+        {
+          "setting": "native_primary",
+          "pixels": 121827,
+          "risks": {
+            "fixed_Q": 11.690800999172911,
+            "cmb_K_Ka_D": 5.287510704622552,
+            "zero": 1.605659352575767,
+            "published_SED_K": 0.2612690979030532,
+            "fit_K_D": 0.11770143692525536,
+            "gain_all": 0.04243643619563642
+          }
+        },
+        {
+          "setting": "native_matched_core",
+          "pixels": 67388,
+          "risks": {
+            "fixed_Q": 12.086163986348932,
+            "cmb_K_Ka_D": 5.064668305393731,
+            "zero": 0.6730817124209416,
+            "published_SED_K": 0.2312790265805056,
+            "fit_K_D": -0.04111946126793242,
+            "gain_all": -0.098569735428093
+          }
+        },
+        {
+          "setting": "additional_3.0deg",
+          "pixels": 67388,
+          "risks": {
+            "fixed_Q": 2.2194262427736677,
+            "cmb_K_Ka_D": 1.0859567974820434,
+            "zero": 0.9454709548718246,
+            "published_SED_K": 0.1446539989666038,
+            "fit_K_D": 0.13636734612579487,
+            "gain_all": 0.12312043942938394
+          }
+        },
+        {
+          "setting": "additional_5.0deg",
+          "pixels": 67388,
+          "risks": {
+            "fixed_Q": 0.837888557253364,
+            "cmb_K_Ka_D": 0.43869378702396233,
+            "zero": 0.7566853061087174,
+            "published_SED_K": 0.06798943873773103,
+            "fit_K_D": 0.06693744653852882,
+            "gain_all": 0.06269657296329334
+          }
+        }
+      ],
+      "panel_b_initial": [
+        {
+          "config": "s3d3_RA4",
+          "pixels": 121827,
+          "nfold": 4,
+          "risks": {
+            "fixed_Q": 11.690800999172911,
+            "cmb_K_Ka_D": 5.287510704622552,
+            "gain_all": 0.04243643619563642
+          }
+        },
+        {
+          "config": "s7d7_RA4",
+          "pixels": 100270,
+          "nfold": 4,
+          "risks": {
+            "fixed_Q": 11.685580895458877,
+            "cmb_K_Ka_D": 5.013428105901458,
+            "gain_all": -0.022970325467067454
+          }
+        },
+        {
+          "config": "s9d9_RA4",
+          "pixels": 86924,
+          "nfold": 4,
+          "risks": {
+            "fixed_Q": 11.799562345395291,
+            "cmb_K_Ka_D": 4.956404132322209,
+            "gain_all": -0.04506326492047563
+          }
+        },
+        {
+          "config": "s3d3_buffer3_RA4",
+          "pixels": 120364,
+          "nfold": 4,
+          "risks": {
+            "fixed_Q": 11.670687536026069,
+            "cmb_K_Ka_D": 5.254010373767983,
+            "gain_all": 0.028268200127136822
+          }
+        },
+        {
+          "config": "s3d3_RA8",
+          "pixels": 121827,
+          "nfold": 8,
+          "risks": {
+            "fixed_Q": 11.690800999172893,
+            "cmb_K_Ka_D": 5.290297722063141,
+            "gain_all": 0.03340991635287338
+          }
+        }
+      ]
+    },
+    "tab_class_kd_ablation": {
+      "rows": [
+        {
+          "setting": "native_primary",
+          "pixels": 121827,
+          "fit_K_D_observed_mse": 20.092832594013938,
+          "gain_all_observed_mse": 20.017667985120795,
+          "fit_K_D_risk": 0.11770143692525536,
+          "gain_all_risk": 0.04243643619563642,
+          "delta_risk_all_minus_fitKD": -0.07526500072961895,
+          "raw_mse_reduction_pct": 0.37408667265528345,
+          "plugin_perturbation_sd": 0.005936848348226209,
+          "noise_correction_mc_se": 3.6210911178588046e-05
+        },
+        {
+          "setting": "native_matched_core",
+          "pixels": 67388,
+          "fit_K_D_observed_mse": 19.423850054652355,
+          "gain_all_observed_mse": 19.36648463436884,
+          "fit_K_D_risk": -0.04111946126793242,
+          "gain_all_risk": -0.098569735428093,
+          "delta_risk_all_minus_fitKD": -0.057450274160160575,
+          "raw_mse_reduction_pct": 0.2953349625440175,
+          "plugin_perturbation_sd": 0.006817104812012669,
+          "noise_correction_mc_se": 6.579685176591059e-05
+        },
+        {
+          "setting": "additional_3.0deg",
+          "pixels": 67388,
+          "fit_K_D_observed_mse": 0.4651029186519319,
+          "gain_all_observed_mse": 0.45189028154253164,
+          "fit_K_D_risk": 0.13636734612579487,
+          "gain_all_risk": 0.12312043942938394,
+          "delta_risk_all_minus_fitKD": -0.013246906696410932,
+          "raw_mse_reduction_pct": 2.8407985801714895,
+          "plugin_perturbation_sd": 0.00285692137488535,
+          "noise_correction_mc_se": 3.99274743755129e-05
+        },
+        {
+          "setting": "additional_5.0deg",
+          "pixels": 67388,
+          "fit_K_D_observed_mse": 0.19722230784380554,
+          "gain_all_observed_mse": 0.1929777594624181,
+          "fit_K_D_risk": 0.06693744653852882,
+          "gain_all_risk": 0.06269657296329334,
+          "delta_risk_all_minus_fitKD": -0.0042408735752354765,
+          "raw_mse_reduction_pct": 2.1521644421426194,
+          "plugin_perturbation_sd": 0.0019994767377613794,
+          "noise_correction_mc_se": 3.952826840318942e-05
+        }
+      ]
+    },
+    "tab_class_verification_audit": {
+      "rows": [
+        {
+          "check": "Operator vs.\\ direct weighted refit (64D)",
+          "scope": "Synthetic, 60k draws",
+          "metric": "Max $|\\Delta|$",
+          "value": 1.6653345369377348e-16,
+          "value_str": "$1.67\\times 10^{-16}$"
+        },
+        {
+          "check": "Noisy-training $\\Delta R_{\\mathrm{pred}}$ (exact / MC)",
+          "scope": "Synthetic, 60k draws",
+          "metric": "Exact / MC mean",
+          "value": [
+            -0.0704435202819067,
+            -0.07060998216759184
+          ],
+          "value_str": "$-$0.070444 / $-$0.070610"
+        },
+        {
+          "check": "Plug-in excess $4\\operatorname{tr}(ANAN)$ (exact / MC)",
+          "scope": "Synthetic, 60k draws",
+          "metric": "Exact / MC (SE)",
+          "value": [
+            0.0030069356522953736,
+            0.0030135916475629975,
+            0.42987627906154996
+          ],
+          "value_str": "0.003007 / 0.003014 (0.43\\,SE)"
+        },
+        {
+          "check": "EIV attenuation (true $2.0$, pop.\\ $1.6$)",
+          "scope": "Synthetic EIV",
+          "metric": "Empirical slope",
+          "value": 1.602461184531691,
+          "value_str": "1.602461"
+        },
+        {
+          "check": "Noncommutation witness $[R, f]$",
+          "scope": "2-pixel filter",
+          "metric": "Const.\\ / spatial",
+          "value": [
+            0.0,
+            [
+              1.0,
+              -0.2999999999999998
+            ]
+          ],
+          "value_str": "$0$ / $(1.0, -0.3)$"
+        },
+        {
+          "check": "Indep.\\ raw-FITS QR: native (7 models)",
+          "scope": "4 folds, \\texttt{000--002}",
+          "metric": "Max $|\\Delta\\mathrm{MSE}|$ / $|\\Delta w|$",
+          "value": [
+            5.684341886080802e-14,
+            4.9404924595819466e-15
+          ],
+          "value_str": "$5.68\\times 10^{-14}$ / $4.94\\times 10^{-15}$"
+        },
+        {
+          "check": "Indep.\\ QR + TQU filter: $5^\\circ$ (13 models)",
+          "scope": "4 folds, \\texttt{000--002}",
+          "metric": "Max $|\\Delta\\mathrm{MSE}|$ / $|\\Delta w|$",
+          "value": [
+            1.2323475573339238e-14,
+            5.662137425588298e-15
+          ],
+          "value_str": "$1.23\\times 10^{-14}$ / $5.66\\times 10^{-15}$"
+        },
+        {
+          "check": "Indep.\\ QR: \\texttt{fit\\_K\\_D} at $5^\\circ$",
+          "scope": "4 folds, \\texttt{000--002}",
+          "metric": "Max $|\\Delta\\mathrm{MSE}|$ / $|\\Delta w|$",
+          "value": [
+            7.688294445529209e-15,
+            9.992007221626409e-16
+          ],
+          "value_str": "$7.69\\times 10^{-15}$ / $9.99\\times 10^{-16}$"
+        }
+      ]
+    },
+    "tab_gaia_summary": {
+      "matches_by_radius_arcsec": {
+        "3": 10175,
+        "5": 11456,
+        "10": 12679
+      },
+      "nonsparse_cells": 158,
+      "sparse_cells_excluded": 18,
+      "patches_retained": 42,
+      "optimizer_termination_false_count": 32,
+      "max_moment_residual": 2.0057363103731518e-08,
+      "weighted_mean_SMD": [
+        5.335740123414208e-11,
+        -7.972716994008988e-11,
+        3.814199655724225e-11,
+        -1.130345743538508e-10
+      ],
+      "precision_weighted_mean_SMD": [
+        -0.013547057943565442,
+        -0.08125397838200339,
+        0.16288735637730747,
+        -0.07378616898780832
+      ],
+      "scalar_replay_max_gls_diff_uasyr": 0.0,
+      "weights_float64_sha256": "9dd472cdaeea882daa40fbf0b69518981d92e5aff7e11d993f16387b2b934458",
+      "support_bool_sha256": "c42a34a9de388951d4ad7e0967d2004b857a4ec7e09ae99f1fe47bf22027dd39",
+      "source_ids_on_support_sha256": "e95dd81e91a248ec4e6fca35f86c69352873756cd15ac164bb8d7e773c9d8adc",
+      "rows": [
+        {
+          "estimand": "Coarse-cell $N_{\\mathrm{side}}=2$ (feat.+err. bins, GLS)",
+          "radio_n": 11110,
+          "comp_n": 460913,
+          "comp_ess": null,
+          "dipole6_Q": 10.990209829346112,
+          "all16_Q": 27.247330651140697,
+          "spin_z": -4.499970689962256,
+          "spin_z_sd": 1.6703254044442364
+        },
+        {
+          "estimand": "Coarse-cell $N_{\\mathrm{side}}=4$ (feat.+err. bins, GLS)",
+          "radio_n": 10971,
+          "comp_n": 330834,
+          "comp_ess": null,
+          "dipole6_Q": 8.880124017416739,
+          "all16_Q": 23.35266585086235,
+          "spin_z": -3.4893600867364265,
+          "spin_z_sd": 1.5885678708201625
+        },
+        {
+          "estimand": "Bounded entropy + measurement $2\\times 2$ GLS",
+          "radio_n": 11053,
+          "comp_n": 510786,
+          "comp_ess": 250288.4884160661,
+          "dipole6_Q": 6.952139623161729,
+          "all16_Q": 22.96416271175013,
+          "spin_z": -3.571854199116895,
+          "spin_z_sd": 1.5922862897037067
+        },
+        {
+          "estimand": "Same entropy weights + scalar $w_i I_2$ WLS",
+          "radio_n": 11053,
+          "comp_n": 510786,
+          "comp_ess": 250288.4884160661,
+          "dipole6_Q": 3.2856286898445086,
+          "all16_Q": 24.046031161914385,
+          "spin_z": -1.0777720858307465,
+          "spin_z_sd": 4.3114883831157815
+        }
+      ]
+    },
+    "tab_gaia_16d_vectors": {
+      "rows": [
+        {
+          "index": 0,
+          "sector": "$E_1\\,x$ (glide)",
+          "gls_delta_uasyr": -1.2273140203233954,
+          "gls_jk_sd_uasyr": 3.4835789955689602,
+          "scalar_delta_uasyr": 7.112139595866887,
+          "scalar_jk_sd_uasyr": 5.042780113893432
+        },
+        {
+          "index": 1,
+          "sector": "$E_1\\,y$ (glide)",
+          "gls_delta_uasyr": 0.1852371165851274,
+          "gls_jk_sd_uasyr": 3.2012684582305653,
+          "scalar_delta_uasyr": -1.301096141942338,
+          "scalar_jk_sd_uasyr": 5.9587643002392285
+        },
+        {
+          "index": 2,
+          "sector": "$E_1\\,z$ (glide)",
+          "gls_delta_uasyr": -0.740952071171387,
+          "gls_jk_sd_uasyr": 2.786523600757844,
+          "scalar_delta_uasyr": 0.42963059081544436,
+          "scalar_jk_sd_uasyr": 3.6964107215010342
+        },
+        {
+          "index": 3,
+          "sector": "$B_1\\,x$ (spin)",
+          "gls_delta_uasyr": -2.260892010637983,
+          "gls_jk_sd_uasyr": 3.475715656674428,
+          "scalar_delta_uasyr": -3.404101110897162,
+          "scalar_jk_sd_uasyr": 5.778909543281034
+        },
+        {
+          "index": 4,
+          "sector": "$B_1\\,y$ (spin)",
+          "gls_delta_uasyr": -0.017608904475022776,
+          "gls_jk_sd_uasyr": 3.7804922301404136,
+          "scalar_delta_uasyr": -2.6507483349441716,
+          "scalar_jk_sd_uasyr": 3.9142782836008867
+        },
+        {
+          "index": 5,
+          "sector": "$B_1\\,z$ (spin)",
+          "gls_delta_uasyr": -3.571854199116895,
+          "gls_jk_sd_uasyr": 1.5922862897037067,
+          "scalar_delta_uasyr": -1.0777720858307465,
+          "scalar_jk_sd_uasyr": 4.3114883831157815
+        },
+        {
+          "index": 6,
+          "sector": "$E_2$ basis 0",
+          "gls_delta_uasyr": -7.4136592080533035,
+          "gls_jk_sd_uasyr": 4.163539253143928,
+          "scalar_delta_uasyr": -3.6160111779046966,
+          "scalar_jk_sd_uasyr": 8.042745759511677
+        },
+        {
+          "index": 7,
+          "sector": "$E_2$ basis 1",
+          "gls_delta_uasyr": 0.2716854303832425,
+          "gls_jk_sd_uasyr": 5.353021918487842,
+          "scalar_delta_uasyr": -0.29593505212565296,
+          "scalar_jk_sd_uasyr": 6.044634582967238
+        },
+        {
+          "index": 8,
+          "sector": "$E_2$ basis 2",
+          "gls_delta_uasyr": -1.9143324876343828,
+          "gls_jk_sd_uasyr": 3.8128821058556306,
+          "scalar_delta_uasyr": -7.42284602092742,
+          "scalar_jk_sd_uasyr": 8.208776064221556
+        },
+        {
+          "index": 9,
+          "sector": "$E_2$ basis 3",
+          "gls_delta_uasyr": -2.555343399027257,
+          "gls_jk_sd_uasyr": 4.788672298996253,
+          "scalar_delta_uasyr": -6.516801340509462,
+          "scalar_jk_sd_uasyr": 9.59396387637113
+        },
+        {
+          "index": 10,
+          "sector": "$E_2$ basis 4",
+          "gls_delta_uasyr": 1.4443197763739677,
+          "gls_jk_sd_uasyr": 5.182446611100787,
+          "scalar_delta_uasyr": 6.045711462669993,
+          "scalar_jk_sd_uasyr": 10.589825077042388
+        },
+        {
+          "index": 11,
+          "sector": "$B_2$ basis 0",
+          "gls_delta_uasyr": 2.10467222619457,
+          "gls_jk_sd_uasyr": 4.264253748035515,
+          "scalar_delta_uasyr": -7.695225506354912,
+          "scalar_jk_sd_uasyr": 6.670111365597387
+        },
+        {
+          "index": 12,
+          "sector": "$B_2$ basis 1",
+          "gls_delta_uasyr": 4.0584505963906645,
+          "gls_jk_sd_uasyr": 3.394680999129799,
+          "scalar_delta_uasyr": -4.458959822599849,
+          "scalar_jk_sd_uasyr": 8.32861462528687
+        },
+        {
+          "index": 13,
+          "sector": "$B_2$ basis 2",
+          "gls_delta_uasyr": 2.3976687879988394,
+          "gls_jk_sd_uasyr": 5.166518257419441,
+          "scalar_delta_uasyr": 2.3025784299544556,
+          "scalar_jk_sd_uasyr": 7.953863257180501
+        },
+        {
+          "index": 14,
+          "sector": "$B_2$ basis 3",
+          "gls_delta_uasyr": 3.355754212886486,
+          "gls_jk_sd_uasyr": 6.3679270945702715,
+          "scalar_delta_uasyr": -1.860308724838583,
+          "scalar_jk_sd_uasyr": 10.201064255311952
+        },
+        {
+          "index": 15,
+          "sector": "$B_2$ basis 4",
+          "gls_delta_uasyr": -5.685536094783871,
+          "gls_jk_sd_uasyr": 5.571040574938645,
+          "scalar_delta_uasyr": -14.231313742314113,
+          "scalar_jk_sd_uasyr": 7.604517329001173
+        }
+      ],
+      "gls_Q": {
+        "glide3": 0.23057453247796564,
+        "spin3": 6.155483980419832,
+        "dipole6": 6.952139623161729,
+        "all16": 22.96416271175013
+      },
+      "scalar_Q": {
+        "glide3": 2.323097604510528,
+        "spin3": 1.0473149275312326,
+        "dipole6": 3.2856286898445086,
+        "all16": 24.046031161914385
+      }
+    }
+  }
+}
