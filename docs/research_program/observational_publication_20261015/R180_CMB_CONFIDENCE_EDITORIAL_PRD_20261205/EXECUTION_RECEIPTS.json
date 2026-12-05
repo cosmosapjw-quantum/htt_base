@@ -1,0 +1,55 @@
+{
+  "schema": "r180.execution_receipts.v1",
+  "stage": "R180",
+  "recorded_at_utc": "2026-12-05T01:49:31.848993+00:00",
+  "parent_r179_commit": "517793ce093deb61f2628963b6aa1018bd6b1b5a",
+  "parent_r179_tree": "ba911526af775540a8991ff230531dd60e75bf9b",
+  "branch": "research/r162-frg-observable-closure-20261202",
+  "resource_envelope": {
+    "cpu_affinity": "taskset -c 0-7",
+    "env": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1",
+    "python": ".venv/bin/python -B",
+    "pytest_flags": "-q -p no:cacheprovider"
+  },
+  "executed_commands": [
+    {
+      "step": "final_prd_editorial_build",
+      "command": "taskset -c 0-7 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:htt/src:htt .venv/bin/python -B scripts/r180/build_editorial_paper.py",
+      "exit_code": 0,
+      "summary": {
+        "page_count": 7,
+        "pdf_bytes": 536067,
+        "pdf_sha256": "197760d77b88f44bc6eca3acab4f75f06641f7ed714caf0c56beaf8ae569c849",
+        "max_overfull_pt": 0.0,
+        "underfull_10000_count": 0,
+        "error_count": 0,
+        "revtex_warning_count": 0,
+        "bibtex_warning_count": 0,
+        "float_warning_count": 0,
+        "rerun_warning_count": 0,
+        "missing_char_warning_count": 0,
+        "preservation_status": "PASS"
+      }
+    },
+    {
+      "step": "visual_pdf_inspection",
+      "command": "pdftoppm -png -r 140 docs/research_program/observational_publication_20261015/R180_CMB_CONFIDENCE_EDITORIAL_PRD_20261205/paper/main.pdf <scratch>/r180_pdf_preview/page (and -f 4 -l 7 post-review)",
+      "exit_code": 0,
+      "summary": "All 7 pages visually inspected (initial pass + post-fix Pages 2, 4, 5, 6, 7); crisp two-column PRD typography, clear Fig. 1(a) legend, zero column overflows."
+    },
+    {
+      "step": "pre_manifest_expanded_tests",
+      "command": "taskset -c 0-7 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:htt/src:htt .venv/bin/python -B -m pytest -q -p no:cacheprovider -k \"not manifest\" tests/r180 tests/r179/test_inference.py",
+      "exit_code": 0,
+      "summary": "20 passed, 1 deselected in 9.17s"
+    },
+    {
+      "step": "independent_editorial_review",
+      "reviewer_subagent_id": "dadc2b1c-4c5e-40b8-80bd-c435687b5594",
+      "initial_verdict": "FAIL_NEEDS_FIX (0 BLOCKER, 5 MAJOR, 9 MINOR)",
+      "closeout_status": "ALL_14_FINDINGS_CLOSED_AND_VERIFIED",
+      "subagent_terminated": true
+    }
+  ],
+  "note": "Post-seal full pytest (including test_r180_manifest_integrity) and Git commit/push R1 verification are executed immediately after sealing MANIFEST.json so MANIFEST.json remains immutable."
+}
