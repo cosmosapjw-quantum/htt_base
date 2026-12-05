@@ -1,0 +1,45 @@
+{
+  "schema": "r182.execution_receipts.v1",
+  "stage": "R182",
+  "recorded_at_utc": "2026-12-05T08:07:25.534322+00:00",
+  "parent_r181_commit": "ca4edfdfc15bb16b59e256463f5c250a6f78c05d",
+  "parent_r181_tree": "24ff819bcf430ac7d0c77af489e4aabd642151db",
+  "branch": "research/r162-frg-observable-closure-20261202",
+  "resource_envelope": {
+    "cpu_affinity": "taskset -c 0-7",
+    "env": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1",
+    "python": ".venv/bin/python -B",
+    "pytest_flags": "-q -p no:cacheprovider"
+  },
+  "executed_steps": [
+    {
+      "step": "r178_recovery_and_r181_pdf_render",
+      "command": "taskset -c 0-7 ... .venv/bin/python -B -m scripts.r181.recover_r178 --output <scratch>/r178_recovery_check.json && pdftoppm -png -r 140 R181/publication/paper/main.pdf <scratch>/r181_pdf_preview/page",
+      "exit_code": 0,
+      "summary": "7/7 recovered massive-Vlasov tests passed; 31 R178 Git blobs verified; 7/7 materialized recovery copies matched; 7/7 zero-byte worktree paths untouched; all 7 R181 PDF pages visually inspected."
+    },
+    {
+      "step": "fresh_context_independent_review",
+      "reviewer_subagent_id": "36e2ff87-7b69-4e92-bacd-fc982ff6a8b4",
+      "subagent_terminated": true,
+      "initial_verdict": "FAIL_NEEDS_REPAIRED_RELEASE (0 BLOCKER, 4 MAJOR, 3 MINOR)",
+      "closeout_status": "ALL_4_MAJOR_AND_3_MINOR_FINDINGS_CLOSED_AND_VERIFIED"
+    },
+    {
+      "step": "r182_repaired_release_build_and_visual_check",
+      "command": "taskset -c 0-7 ... .venv/bin/python -B -m scripts.r182.release --output-package docs/research_program/observational_publication_20261015/R182_R181_FRESH_REVIEW_CLOSEOUT_20261205/publication",
+      "exit_code": 0,
+      "summary": {
+        "manifest_entries": 19,
+        "page_count": 8,
+        "pdf_bytes": 544395,
+        "pdf_sha256": "2c7a7ef9d375f7d8c315c0caa0e9cfb5fe45601ba9403943ce75b253794b8158",
+        "max_overfull_pt": 0.0,
+        "underfull_10000_count": 0,
+        "nameref_warning_occurrences_all_passes": 4,
+        "visual_inspection": "Pages 1, 2, 6, 7, 8 rendered and visually verified (Fig. 2(a)/(b) collision-free; Page 2 stretch fixed; balanced 8-page layout)."
+      }
+    }
+  ],
+  "note": "Post-seal full scoped pytest (tests/r182 tests/r181 tests/r180 tests/r179/test_inference.py) and Git commit/push R1 verification run immediately after sealing MANIFEST.json so MANIFEST.json remains immutable."
+}
