@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{microtype}
+\newcommand{\uK}{\,\mu\mathrm K}
+\newcommand{\STF}{\mathrm{STF}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{proposition}{Proposition}
+\input{numbers.tex}
+\title{Confidence regions for signed CMB tensors\\and their occupancy images}
+\author{Working manuscript: author and affiliation metadata pending}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare a signed low-multipole temperature carrier with its zero-threshold
+sky-area image in a response-qualified Planck PR3 experiment. The analysis uses
+300 paired Commander--SMICA CMB-plus-noise realizations, preserving their common
+sky and cross covariance. A training covariance and a disjoint finite-rank
+calibration define simultaneous confidence regions for deterministic quadrupole
+shifts. In the arithmetic-common experiment the maximum allowed coefficient
+norm is $\CommonRadius\uK$; the zero shift is compatible. Under a specified
+leading-order Bianchi-I endpoint model this corresponds to a dimensionless
+integrated-shear Frobenius norm of $\BBound\times10^{-5}$. The full paired
+experiment has an empty common-shift region: its profiled minimum is
+$\JointMinimum$, above the calibrated cutoff $\JointCutoff$. The smallest
+differential quadrupole correction that restores compatibility in this metric
+is $\Correction\uK$, or $\CorrectionRMS\uK$ full-sphere RMS. This measures a
+required change to the adopted residual experiment, not a foreground detection.
+In contrast, the calibrated hot-area interval contains $1/2$. We prove that its
+inverse permits unbounded quadrupole amplitude even with an arbitrary fixed
+octupole. A pinned 2026 WMAP--Planck low-resolution release supplies a separate
+same-sky processing control. The results demonstrate the observational roles
+and limits of retaining the signed carrier, its confidence body, and its
+occupancy image; they do not establish physical shear or a Bianchi family.
+\end{abstract}
+
+\section{Question and relation to earlier work}
+An anisotropic temperature field has signs, directions and cross correlations
+that may be lost when it is replaced by a single magnitude or area statistic.
+Here the physical question is which additive homogeneous-redshift quadrupoles
+are compatible with a specified low-multipole experiment. The methodological
+question is whether the same finite data permit a finite amplitude limit when
+the acceptance score for each trial shift uses only its residual hot-area
+fraction. Computing these candidate residuals still requires the signed carrier.
+A separate consistency question is
+whether two cleaned products of the same sky admit any common deterministic
+shift under their paired simulation law.
+
+These questions use established ingredients. Deterministic Bianchi templates
+and simulated anisotropy limits were already studied with COBE
+\citep{Bunn1996}. The ellipsoidal-universe analyses fit a quadrupolar endpoint to
+WMAP and Planck data \citep{Campanelli2007,Cea2020}. Full signed-template
+likelihoods, injection tests, and the information lost by power-only compression
+are explicit in \citet{Saadeh2016,SaadehPRL}. A covariance penalty on five
+integrated-shear quadrupole coefficients is proposed in
+\citet{Tedesco2026}; a later, not yet peer-reviewed common-history proposal
+includes the stochastic primordial quadrupole and multiple observables
+\citep{TedescoNovember}. Finite-rank tests and ellipsoidal conformal regions
+also have direct methodological precedents \citep{Dufour2006,Messoudi2022}.
+Zero-threshold area is the Minkowski functional $V_0(0)$, not a new morphology
+statistic \citep{Novaes2016}.
+
+The present contribution is the comparison within one source-bound experiment:
+a finite signed-tensor radius, the impossibility of a common-shift joint fit,
+the minimum discrepancy budget needed to remove that incompatibility, and an
+explicit fixed-octupole witness for the unbounded inverse of the occupancy
+summary. The product contrast discrepancy itself was found in the preceding
+archival analysis; it is not rediscovered here as a new cosmological anomaly.
+Recent multi-release CMB studies already establish the importance of cleaning
+and mask choices \citep{Herold2026}. We therefore do not assign novelty to
+agreement among maps or present it as independent-sky replication.
+
+\section{Physical carrier and the observational experiment}
+\subsection{From photon transport to a signed quadrupole}
+We use signature $(-,+,+,+)$, proper time $t$, and an orthonormal frame of
+geodesic homogeneous normal observers. The propagation direction of a photon
+is $k^a$, while the observed sourceward sky direction is $n^a=-k^a(t_o)$.
+For a prescribed collisionless homogeneous ray history,
+\begin{equation}
+ \frac{d\log E}{dt}=-H-\sigma_{ab}k^ak^b,\qquad
+ \delta\log T(n)=-\int_{t_e}^{t_o}\sigma_{ab}(t)k^a(t,n)k^b(t,n)\,dt.
+ \label{eq:transport}
+\end{equation}
+The second equation subtracts isotropic expansion and assumes isotropic
+blackbody emission on the specified emission surface. The direction history
+must be computed from the geometry; replacing $k(t,n)$ by a constant vector in
+a general curved Bianchi type is invalid.
+
+For fixed-axis Bianchi I,
+$ds^2=-c^2dt^2+a^2(t)\sum_i e^{2\beta_i(t)}(dx^i)^2$,
+$\sum_i\beta_i=0$, conserved spatial covectors give
+\begin{equation}
+ \frac{T(n)}{\bar T}=\bigl[n^{\mathsf T}e^{2B}n\bigr]^{-1/2},\quad
+ B=\int_{t_e}^{t_o}\sigma\,dt,\quad
+ \frac{\delta T(n)}{\bar T}=-n^{\mathsf T}Bn+O(\|B\|^2).
+ \label{eq:endpoint}
+\end{equation}
+$\bar T=T_ea(t_e)/a(t_o)$ is the isotropic background temperature, not the
+nonlinear angular mean of $T(n)$.
+$B$ is dimensionless and symmetric tracefree. It is an endpoint integral, not
+the present value of $\sigma/H$. In the real orthonormal Condon--Shortley basis,
+ordered $m=0,\sqrt2\Re Y_{\ell1},\sqrt2\Im Y_{\ell1},\ldots$, write the
+quadrupole coefficients as $u\in\mathbb R^5$ in $\mu\mathrm K$. The fourth
+spherical moment yields
+\begin{equation}
+ \|u\|_2^2=T_\mu^2\frac{8\pi}{15}\tr B^2,
+ \qquad T_\mu=2.7255\times10^6\,\mu\mathrm K.
+ \label{eq:isometry}
+\end{equation}
+The physical dictionary is used only at leading order with the stated
+emission and propagation model. An anisotropy-dependent change in the
+stochastic CMB or upstream cleaning is not calibrated by translating a released
+map. Physical matter tilt changes the matter congruence and kinetic stress;
+an observer boost changes the endpoint measurement and its angular measure.
+They are not interchangeable shear parameters. This experiment neither fits
+them nor attributes a product contrast to either.
+
+\subsection{Native scores, response and sample identity}
+The main inputs are archived native-$N_{\rm side}=2048$ scores for Commander and
+SMICA. They retain temperature columns through $\ell=6$, separate CMB and noise
+arms, and a source manifest binding all 300 matching realization IDs. The
+temperature mask retains a fraction $0.7794118722$ of native pixels. The
+reduction simultaneously fits monopole, dipole and all temperature multipoles
+through $L$ before dividing each retained coefficient by its released beam and
+pixel response. $L=6$ is primary; $L=3,4$ are fixed sensitivity cases.
+
+Let $G$ store the synthesized-column normal equations, with injected modes as
+rows. For a sky perturbation $c$ supported through $\ell=6$, the response is
+\begin{equation}
+ H_{p,L}c=R_{p,L}^{-1}G_{LL}^{-1}G_{:,L}^{\mathsf T}D_pc,
+ \label{eq:response}
+\end{equation}
+where $D_p$ is the released beam--pixel operator and $R_{p,L}$ applies the
+matching output deconvolution. Pure $\ell=2,3$ inputs reproduce the signed
+carrier to floating precision in each registered fit. This is a test of the
+specified downstream released-map operator. It does not establish the full
+upstream response of foreground estimation, masking or inpainting
+\citep{PlanckIV}. The simulations already include their higher-multipole sky
+through the native mask. A newly injected template above $\ell=6$ requires
+separate propagation; it cannot be tested by the cached 49-column matrix.
+
+The paired rows describe one common simulated sky per ID. Commander and SMICA
+are correlated cleanings, not independent realizations. The residual model
+contains the released CMB-plus-noise arms. It supplies no independently sampled
+foreground-cleaning error law for the real sky \citep{PlanckIV,PlanckVII}.
+
+\section{Finite-simulation regions and paired consistency}
+\subsection{Training, calibration and coverage}
+For a specified response $A$, the experiment is
+\begin{equation} y=A\theta+Z. \label{eq:experiment}\end{equation}
+Even realization IDs train a mean $\mu$ and covariance $S$ with denominator
+$149$. The 150 odd IDs calibrate $T(z)=(z-\mu)^{\mathsf T}S^{-1}(z-\mu)$.
+Let $t$ be the 144th ascending score. The confidence set is
+\begin{equation}
+ \mathcal C(y)=\{\theta:T(y-A\theta)\le t\}.
+ \label{eq:region}
+\end{equation}
+Conditional on the training bank, exchangeability of the calibration scores and
+the true residual score gives coverage at least $144/151=0.953642\ldots$.
+This averages over the calibration sample and a new target. It is not coverage
+conditional on the realized calibrators, a posterior probability for this sky,
+or a guarantee against unmodeled foregrounds. Inclusive acceptance is conservative
+with ties. The inclusive test value is
+\begin{equation}
+ p(\theta)=\frac{1+\#\{i:T(Z_i)\ge T(y-A\theta)\}}{151}.
+\end{equation}
+The small calibration bank resolves no value below $1/151$.
+
+The archive and its earlier contrast anomaly were known before this stage.
+Thus the frozen procedure has the stated repeated-experiment property; the
+research selection path has no newly established selection-adjusted guarantee.
+We do not select a favorable $L$, product, orientation or tail after computing
+the results. Counting calibration points below their own order statistic would
+not validate real-sky coverage, and is not used as a validation experiment.
+
+\subsection{An exact common--contrast decomposition}
+Subtract the training means and form $j=(y_C+y_S)/2$ and $d=y_C-y_S$.
+Estimate all blocks directly from transformed paired training rows, defining
+$J=\operatorname{Cov}j$, $E=\operatorname{Cov}d$,
+$K=\operatorname{Cov}(j,d)$, $V=J-KE^{-1}K^{\mathsf T}$ and
+$z=j-KE^{-1}d$. When the responses are equalized on the signal space, a common
+signal $G\theta$ has zero contrast. Block elimination gives
+\begin{equation}
+ T_\theta=d^{\mathsf T}E^{-1}d+
+ (z-G\theta)^{\mathsf T}V^{-1}(z-G\theta).
+ \label{eq:schur}
+\end{equation}
+This is algebra, not an assumption of Gaussian conditional independence. For
+$G=I$, the minimum over every possible common shift is
+$m=d^{\mathsf T}E^{-1}d$. If $m>t$, the entire common-shift confidence set is
+empty. No orientation, shape or amplitude of that signal can rescue it. The
+common-only experiment instead uses $J$, its own mean and its own cutoff; a
+nonempty common-only region does not repair joint incompatibility.
+
+For a pure five-component quadrupole in a 24-dimensional two-product
+quadrupole--octupole readout, $G=[I_5,0]^{\mathsf T}$. The minimum also includes
+the unexplained common-octupole residual. More generally, if $S=LL^{\mathsf T}$,
+$D=L^{-1}A$ and $b=L^{-1}(y-\mu)$, then
+\begin{equation}
+ m=\|(I-DD^+)b\|^2,\qquad
+ T_\theta=m+\|D(\theta-D^+b)\|^2.
+ \label{eq:projection}
+\end{equation}
+Rank-deficient responses leave a cylinder; the pseudoinverse does not create a
+finite bound in unmeasured directions. A standalone goodness-of-fit rank for
+$m$ profiles every calibration row by the same rule. It is different from the
+full-score cutoff used to invert Eq.~\eqref{eq:region}.
+
+\subsection{Radius and the minimum discrepancy budget}
+A nonempty, full-rank region has center $a$ and form
+$\theta=a+Hu$, $\|u\|\le1$. With $P=H^{\mathsf T}H$ and
+$g=H^{\mathsf T}a$, the squared maximum norm has the dual bound
+\begin{equation}
+ \sup_{\mathcal C}\|\theta\|^2\le
+ \|a\|^2+\lambda+g^{\mathsf T}(\lambda I-P)^{-1}g,
+ \quad\lambda>\lambda_{\max}(P).
+ \label{eq:dual}
+\end{equation}
+The secular equation gives equality; the top-eigenspace hard case is handled
+separately. The implementation uses dimensionless eigenvalue equations and
+checks primal feasibility and the dual gap. An independent constrained primal
+optimization reproduces the reported radius.
+
+If a free common mean fails, the smallest differential additive correction that
+would enter the same fixed joint region is
+\begin{equation}
+ r_* = \min_{e^{\mathsf T}E^{-1}e\le t}\|d-e\|_2.
+ \label{eq:budget}
+\end{equation}
+This is a deterministic distance to an ellipsoid. In an eigenbasis of $E$,
+the boundary point is $e_i=d_i\lambda_i/(\lambda_i+\eta)$, with $\eta>0$
+chosen to meet the boundary. It is not a fitted foreground variance. A pair of
+opposite corrections can split the differential change equally; no data-driven
+probability law is assigned to those corrections. An arbitrary common bias
+$b_{\rm sys}$ remains exactly aliased with $\theta$, since
+$(\theta,b_{\rm sys})\mapsto(\theta+h,b_{\rm sys}-h)$ leaves every product
+unchanged. Agreement of products cannot bound that common bias.
+
+\section{What zero-threshold occupancy retains}
+Define
+\begin{equation}
+ F(x)=\frac1{4\pi}\int_{S^2}\mathbf1\{x(n)>0\}\,d\Omega.
+ \label{eq:occupancy}
+\end{equation}
+The numerical experiment uses fixed Gauss--Legendre--azimuth grids and the
+score $|F-1/2|$. Calibration and each candidate use exactly the same grid.
+Doubling both resolutions is a sensitivity check, not a certified continuum
+integration bound.
+
+\begin{proposition}
+Fix any octupole $O$, any measured quadrupole $q_0$, and allow an unrestricted
+five-component additive quadrupole $\theta$. If an occupancy acceptance interval
+contains $1/2$, its continuum inverse under $F(q_0-\theta+O)$ is unbounded in
+$\|\theta\|_2$.
+\end{proposition}
+\begin{proof}
+Let $Q(n)=n_x^2-n_y^2$. A continuous proper rotation about $z$ through
+$\pi/2$ takes $Q$ to $-Q$. For every $\lambda>0$, octupole parity gives
+$F(\lambda Q+O)+F(-\lambda Q+O)=1$. Nonzero finite harmonic fields have
+zero-area nodal sets, so occupancy is continuous along this rotation path.
+Some rotation $R_\lambda$ therefore has
+$F(\lambda Q_{R_\lambda}+O)=1/2$. Set
+$\theta=q_0-\lambda Q_{R_\lambda}$. Its norm grows without bound while the
+occupancy is accepted. No asymptotic distribution is needed.
+\end{proof}
+
+A fixed direction also suffices when $1/2$ is strictly interior:
+$F(x-\lambda Q)\to1/2$ by dominated convergence. On the numerical grid we
+choose a rotated $Q$ with no nodal samples. Beyond an explicitly computed
+dominance amplitude every sampled sign equals its limiting sign, and the
+numerical occupancy is exactly $1/2$ to summation precision. This separately
+establishes the unbounded inverse for the actual discretized statistic.
+The theorem concerns the additive coefficient model; it does not extend a
+weak-shear approximation to arbitrarily large physical anisotropy. It also
+does not imply the same failure for every vector of Minkowski functionals or
+for every fixed-orientation one-parameter template.
+
+A candidate-indexed quadratic score is not the same compression as retaining
+only $T(y)$. Indeed,
+$T(y-A\theta)-T(y+A\theta)=-4\theta^{\mathsf T}A^{\mathsf T}S^{-1}(y-\mu)$.
+The family of translated scores preserves signed projections. Similarly,
+the occupancy result concerns candidatewise acceptance by a single residual
+fraction; it does not assert that the entire translated $F$ family carries no
+amplitude information. We claim no
+increase in the Fisher information of the full likelihood merely by naming
+these dependent views.
+
+\section{Observed results}
+\subsection{A finite common region and an empty joint region}
+\input{tables/common.tex}
+The primary arithmetic-common region contains zero with inclusive
+$p=\CommonP$. Its maximum coefficient norm is $\CommonRadius\uK$.
+Equation~\eqref{eq:isometry} supplies the conditional leading-order endpoint
+translation $\|B\|_F\le\BBound\times10^{-5}$. The quantity cannot be compared
+numerically with limits on current $\sigma/H$ without a shear history. It is
+also not a real-sky systematic-robust confidence bound: the additive residual
+law and physical response remain assumptions.
+
+\input{tables/joint.tex}
+The paired experiment is incompatible with every common five-component shift.
+Allowing a free common octupole also leaves an empty region. The profiled rank
+is at the available resolution floor $1/151$ in both cases; there is no
+supported conversion to a more extreme tail or a high-significance Gaussian
+number. The differential correction $r_*=\Correction\uK$ is
+$\CorrectionRMS\uK$ RMS on the full reconstructed sphere, not the measured
+amplitude of a physical contaminant. The profile identity shows why further
+searches over common shear orientations cannot resolve this particular failure.
+
+As a targeted sensitivity to an omitted kinematic correction, we also permit
+an arbitrary signed differential quadrupole parallel to the independently
+reported Solar-dipole axis $(l,b)=(264.021^\circ,48.253^\circ)$
+\citep[Table 2]{PlanckI}. Its profiled minimum is $\SolarMinimum$, still above
+the same $\JointCutoff$ full-score cutoff. Thus this pure map-space axisymmetric
+shape does not repair the discrepancy. This exploratory diagnostic neither
+estimates a velocity nor excludes the full Lorentz response, matter tilt or
+other cleaning errors.
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=.98\linewidth]{figures/confidence.pdf}
+ \caption{Left: a two-coordinate projection of the primary five-dimensional
+ common region, with measured signed center and zero. Right: minimum joint
+ residuals versus full calibrated cutoffs. The left experiment discards the
+ product contrast; it does not supersede the incompatible full experiment.
+ Curves and markers are generated from the archived numerical results.}
+ \label{fig:confidence}
+\end{figure}
+
+\subsection{Occupancy, directional support and paired disagreement}
+The common low-multipole field has $F=\ObservedF$. Its calibrated interval is
+$[\Flower,\Fupper]$. The observed value is compatible with the registered
+reference, but this interval accepts a sequence of arbitrarily large
+quadrupolar shifts. Figure~\ref{fig:compression} evaluates a fixed signed
+direction from zero to $10^4\uK$. The translated quadratic score excludes
+the larger amplitudes while occupancy remains accepted. This is a comparison
+of inverses of the same observed carrier under different summaries, not a
+claim that sky area is useless for morphology.
+
+The two products disagree in sign over $\DisagreePercent\%$ of the reconstructed
+$\ell=2,3$ sphere. Their paired simulated disagreement has inclusive rank
+$1/151$. This is a second image of the same paired experiment and cannot be
+multiplied into an independent significance. The five-dimensional common
+confidence body includes zero, hence its simultaneous quadrupole support band
+has no direction certified strictly positive or strictly negative. Observed
+hot regions and a sign-certified deterministic component are distinct objects.
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=.98\linewidth]{figures/compression.pdf}
+ \caption{A registered fixed quadrupole direction is subtracted from the
+ observed common carrier while its observed octupole stays fixed. Left: hot-area
+ fraction and its fixed calibrated acceptance interval. Right: full signed
+ quadrupole residual score divided by its cutoff. Amplitude is a coefficient
+ shift in $\mu$K. The plot is an injection response, not measured cosmic-time
+ transport or a likelihood scan over Bianchi families.}
+ \label{fig:compression}
+\end{figure}
+
+\subsection{Minimal external controls}
+The 2026 ELC release supplies a cleaned WMAP 94 GHz map, a cleaned Planck
+100 GHz map, and a common 1\% mask \citep{Nofi2026}. We acquire exactly these
+three pinned files, totalling 3,957,120 bytes. Source code establishes their
+thermodynamic mK units and Galactic coordinates, which the FITS headers do not
+fully specify; the headers do verify $N_{\rm side}=128$ and RING ordering.
+Both delivered maps are smoothed to $1^\circ$. We fit the same native N128
+pixel operator through $L=6,12$ and report delivered-map coefficients without
+beam deconvolution. The masks were themselves derived using foreground
+information, and the two maps share cleaning templates. The comparison is
+therefore a processing control, not an independent cosmological experiment.
+\input{tables/external.tex}
+These data are not assigned the R156 FFP covariance or its rank probabilities.
+Differences from the primary result combine cleaning, sky mask, beam and
+estimator changes. Recent anomaly work already documents such dependencies
+\citep{Herold2026}; the present panel tests the signed-carrier implementation.
+
+An additional registered control uses the existing public Bianchi VII$_h$
+temperature fixture \citep{McEwen2006}. Only its $\ell\le6$ projection is
+propagated through Eq.~\eqref{eq:response}, at its fixed released orientation.
+The common-only amplitude interval is $[\TemplateLower,\TemplateUpper]$
+in multiples of that fixture. The paired region remains empty. No angular
+search, high-multipole response, polarization likelihood or full-template
+physical exclusion is inferred from this control.
+
+\section{Interpretation for a tensor-based research program}
+The carrier $x$ is the signed multipole field with its source and response.
+The body gauge $Q$ identifies which residual vector is being measured, and
+the source-conditioned exceedance $\Pi$ records its empirical tail, distinct
+from the inclusive rank probability. Occupancy $F$ describes the positive
+region under a specified measure. Their common dependence is retained rather
+than interpreted as several independent tests. A physical transported
+$G_F=F(t_2)-F(t_1)$ requires identified physical epochs and transport; it is
+unmeasured here. An amplitude scan or product difference is not $G_F$.
+
+The all-type homogeneous transport and photon/matter identifiability results
+motivating this analysis concern a much richer operator than a single
+temperature sky. The present data supply its low-order image. Lie-algebra
+parameters, full angular drift, matter tilt, observer velocity and a temporal
+generator cannot be recovered merely by retaining five tensor components.
+The observational extension of the earlier theory is thus an explicitly
+qualified inverse problem with a measured response, a finite residual law and
+an identifiable parameter set. It is not a replacement of the original
+geometry by a scalar anomaly ranking.
+
+The paired discrepancy could arise from imperfections of several parts of the
+residual experiment. These data do not identify the cause. Nor can a minimally
+downloaded map repair the missing joint law for upstream cleaning errors. The
+minimum budget in Eq.~\eqref{eq:budget} makes that limitation quantitative.
+The exact common-bias invariance specifies what additional information a
+physical analysis needs: an external bound or calibrated response for the
+absolute common quadrupolar systematic, together with a justified residual
+distribution under the proposed anisotropic sky.
+
+\section{Conclusions}
+The paired Planck experiment gives a finite common-only signed-quadrupole
+region and an empty full common-shift region. Both are reproducible properties
+of the stated response and residual bank. Their difference is explained by the
+same-sky contrast, whose minimum required correction has been quantified in
+coefficient norm and full-sphere RMS. Zero-threshold occupancy preserves a
+useful geometric image but admits an unbounded quadrupole inverse in this
+experiment, including when the actual octupole remains fixed. These findings
+support a bounded observational-methods contribution. A cosmological shear
+detection, a family classification, an observed time-transport result, or a
+claim of first general covariance-based Bianchi inference is not supported.
+
+\appendix
+\section{Computational provenance and checks}
+All main numerical values and tables are generated from the deposited
+\texttt{RESULTS.json}; the external and projected-template controls have
+separate result files. The archive contains source input hashes, paired ID
+bindings, reconstructed signed carriers, fixed training/calibration IDs,
+full covariances, rank scores, primal/dual certificates, source reuse and
+execution receipts. No native simulation maps are redownloaded or multiplied
+into extra sample units. The main stored sufficient scores occupy about
+1.4 MB, excluding their small provenance manifests.
+
+Validation covers signed harmonic synthesis against the original carrier,
+parity of the octupole, normal-equation response, independent direct and Schur
+profiling, rank rules including ties, singular-response failure, hard-case
+radius optimization, change of temperature units, and input integrity. An
+independent implementation solved the archived native system by singular-value
+least squares and maximized the common region by constrained primal
+optimization. Published digits agree. Higher grid resolution checks the
+reported occupancies; it does not create an unproved error certification.
+
+The data products and this analysis were selected retrospectively. The nominal
+coverage theorem is explicitly conditional on the experimental law. The code
+does not turn model assumptions, successful tests, or a compiled PDF into
+evidence for physical anisotropy. Source paths, Git identities and exact
+regeneration commands are provided with the accompanying computational package.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,261 @@
+{
+  "schema_version": 2,
+  "claim_id": "R179_RESPONSE_QUALIFIED_OBSERVATIONAL_CONFIDENCE",
+  "repository": {
+    "commit": "1b77bed3d5304fea32dde75158d283db1ac1d36c",
+    "dirty": true
+  },
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "scripts.r179.run_analysis",
+    "--output",
+    "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/RESULTS.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.3"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "healpy",
+        "version": "1.19.0"
+      }
+    ],
+    "hardware": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39; CPU affinity [0, 1, 2, 3, 4, 5, 6, 7]"
+  },
+  "mathematics": {
+    "assertion_tested": "Signed common and paired tensor confidence inversion, calibrated occupancy acceptance and bounded Solar-axis alternative on the pinned R156 experiment",
+    "coefficient_domain": "float64 real orthonormal thermodynamic microkelvin coefficients",
+    "conventions": "Galactic sourceward direction, Condon-Shortley real basis; even150 training/odd150 calibration; common and difference retain full covariance",
+    "inputs": [
+      "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/GRAM.npz",
+      "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/COMMANDER_SCORES.npz",
+      "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/SMICA_SCORES.npz",
+      "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/COMMANDER_FILES.json.gz",
+      "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/SMICA_FILES.json.gz"
+    ],
+    "bounds": {
+      "realizations": 300,
+      "training": 150,
+      "calibration": 150,
+      "fit_lmax": [
+        3,
+        4,
+        6
+      ],
+      "readouts": [
+        5,
+        12,
+        10,
+        24
+      ],
+      "angular_grids": [
+        [
+          96,
+          192
+        ],
+        [
+          192,
+          384
+        ]
+      ]
+    },
+    "non_claims": [
+      "physical shear detection",
+      "all-type parameter identification",
+      "unconditional foreground-robust coverage",
+      "new general confidence theory",
+      "measured time G_F",
+      "prospective blindness"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "no new random draw; historical FFP IDs are pinned inputs",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-05T00:14:52.323326+00:00",
+    "runtime_seconds": 3.474128466012189,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": 8,
+      "max_threads": 1
+    }
+  },
+  "outputs": [
+    {
+      "path": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/RESULTS.json",
+      "sha256": "861df1fb661049ca7d5c72c4bdc5aebf670a44daf17ff7862d267455e71a17ee",
+      "kind": "result"
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/CARRIERS.npz",
+      "sha256": "2ddd0a17a0ee925054462c33563c39417742093b4b01ef1e4b4c03db561fb890",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    "input identities unchanged",
+    "original response and signed synthesis",
+    "independent C9 numerical replay",
+    "dimensionless primal-dual optimization",
+    "paired split calibration",
+    "declared scope and nonclaims"
+  ],
+  "result": "implementation and finite assertion verified in the stated range; physical interpretation conditional on response and residual law",
+  "residual_risks": [
+    "retrospective archive selection",
+    "unmeasured common foreground bias",
+    "no matched upstream residual law",
+    "F quadrature error not certified as continuum bound"
+  ],
+  "input_artifacts": [
+    {
+      "path": "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/GRAM.npz",
+      "sha256": "db097d3a11187de25f75d32562ed3eb796d5a93a658315aa2efdd1b92f067475",
+      "sha256_after": "db097d3a11187de25f75d32562ed3eb796d5a93a658315aa2efdd1b92f067475"
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/COMMANDER_SCORES.npz",
+      "sha256": "56f9334b22acfa8ea9475b49463b5bb82c80ee56a677299b13993d263f60e249",
+      "sha256_after": "56f9334b22acfa8ea9475b49463b5bb82c80ee56a677299b13993d263f60e249"
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/SMICA_SCORES.npz",
+      "sha256": "c915965fde9e78fb9e6843287017e8a424a48cd48ad7f7ef3bdd9eb71e06d2d5",
+      "sha256_after": "c915965fde9e78fb9e6843287017e8a424a48cd48ad7f7ef3bdd9eb71e06d2d5"
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/COMMANDER_FILES.json.gz",
+      "sha256": "1ff4d3fe5687109e3aababb9235e082300cc0fd25dac574b0b0901743caf942c",
+      "sha256_after": "1ff4d3fe5687109e3aababb9235e082300cc0fd25dac574b0b0901743caf942c"
+    },
+    {
+      "path": "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/SMICA_FILES.json.gz",
+      "sha256": "2cd85c6c86eba79c6ce9c7ada6ea269684d291f82102827527e3dd2ad24bc020",
+      "sha256_after": "2cd85c6c86eba79c6ce9c7ada6ea269684d291f82102827527e3dd2ad24bc020"
+    },
+    {
+      "path": "scripts/r179/__init__.py",
+      "sha256": "816a0d620ac0711854a3ef4c3f7f6fd50ad34044e2b17843122ea0a69a95346b",
+      "sha256_after": "816a0d620ac0711854a3ef4c3f7f6fd50ad34044e2b17843122ea0a69a95346b"
+    },
+    {
+      "path": "scripts/r179/acquire.py",
+      "sha256": "0474f4a83679e6ac87e7166ae25401c2ff55f97bf5e2660093523ad9b230d78e",
+      "sha256_after": "0474f4a83679e6ac87e7166ae25401c2ff55f97bf5e2660093523ad9b230d78e"
+    },
+    {
+      "path": "scripts/r179/build_paper.py",
+      "sha256": "9a34f574bb9eb0dd631c47ee78bce6fabb5a75b9bb78927cb7c849337743540b",
+      "sha256_after": "9a34f574bb9eb0dd631c47ee78bce6fabb5a75b9bb78927cb7c849337743540b"
+    },
+    {
+      "path": "scripts/r179/external_control.py",
+      "sha256": "378a14c377a34c90db680ef69c88d3093bc8b5e831b27c57d15f24aaaba95cb6",
+      "sha256_after": "378a14c377a34c90db680ef69c88d3093bc8b5e831b27c57d15f24aaaba95cb6"
+    },
+    {
+      "path": "scripts/r179/finalize.py",
+      "sha256": "60aec140644434eaa60d994f101c2be212ce9413dcb2d66deffd760c6a1db9bc",
+      "sha256_after": "60aec140644434eaa60d994f101c2be212ce9413dcb2d66deffd760c6a1db9bc"
+    },
+    {
+      "path": "scripts/r179/inference.py",
+      "sha256": "b24d1d3f4572d7642de907a861abe7baec65b33da9f33f211151d32705f90bae",
+      "sha256_after": "b24d1d3f4572d7642de907a861abe7baec65b33da9f33f211151d32705f90bae"
+    },
+    {
+      "path": "scripts/r179/inputs.py",
+      "sha256": "1aa692b7e764db9cf3cbc67e6fccc2ccfc74ec8e81459ebb70e0b1aa0d97b54e",
+      "sha256_after": "1aa692b7e764db9cf3cbc67e6fccc2ccfc74ec8e81459ebb70e0b1aa0d97b54e"
+    },
+    {
+      "path": "scripts/r179/run_analysis.py",
+      "sha256": "ffd9d46bfb8dff5fa9300349defd25e7470318c9c71921b604ee7f57a7a5717d",
+      "sha256_after": "ffd9d46bfb8dff5fa9300349defd25e7470318c9c71921b604ee7f57a7a5717d"
+    },
+    {
+      "path": "scripts/r179/template_control.py",
+      "sha256": "249bd31aa56df2986261ad6d6782c24370ed2e98e35f2442babb2b98921f882c",
+      "sha256_after": "249bd31aa56df2986261ad6d6782c24370ed2e98e35f2442babb2b98921f882c"
+    },
+    {
+      "path": "scripts/r156/component_reduction.py",
+      "sha256": "8b0a226cc2030b85a1eadc29b42d2c7ec538eefa42781a2cea6821b25fbeaa1b",
+      "sha256_after": "8b0a226cc2030b85a1eadc29b42d2c7ec538eefa42781a2cea6821b25fbeaa1b"
+    },
+    {
+      "path": "scripts/r177/radiation_views.py",
+      "sha256": "b9466b441786115cc4630446bda47ff9cdd8b262c11d2f945685f0215410f87b",
+      "sha256_after": "b9466b441786115cc4630446bda47ff9cdd8b262c11d2f945685f0215410f87b"
+    },
+    {
+      "path": "scripts/r68/fiveview_geometry.py",
+      "sha256": "2c76a29f9b920dc8b50ac52347774cdd049c8abf6b6a0b9261be34ddc2d0a44d",
+      "sha256_after": "2c76a29f9b920dc8b50ac52347774cdd049c8abf6b6a0b9261be34ddc2d0a44d"
+    },
+    {
+      "path": "scripts/r69/fiveview_response.py",
+      "sha256": "52d1a0c83399a40b41188e8c5905f5facf8003bfd6121aa0cc82ea5516ca1a1c",
+      "sha256_after": "52d1a0c83399a40b41188e8c5905f5facf8003bfd6121aa0cc82ea5516ca1a1c"
+    },
+    {
+      "path": "scripts/r69/physical_bridges.py",
+      "sha256": "c55691691ec456d7cad24069c4d264935d3d7178025427625b2c414327950e5a",
+      "sha256_after": "c55691691ec456d7cad24069c4d264935d3d7178025427625b2c414327950e5a"
+    },
+    {
+      "path": "htt/obsstat/r7_cmb_product_response.py",
+      "sha256": "62108cdf916d2be56b7145ed6ea366b804209cdc93b870127d9d708594127332",
+      "sha256_after": "62108cdf916d2be56b7145ed6ea366b804209cdc93b870127d9d708594127332"
+    },
+    {
+      "path": "htt/obsstat/lorentz_sky_pullback.py",
+      "sha256": "86cd25ed096a1dd2dddf198c58761cde4494704a8d7d225404fed5d7b1121b97",
+      "sha256_after": "86cd25ed096a1dd2dddf198c58761cde4494704a8d7d225404fed5d7b1121b97"
+    }
+  ],
+  "execution_artifacts": [
+    "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/GRAM.npz",
+    "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/COMMANDER_SCORES.npz",
+    "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/SMICA_SCORES.npz",
+    "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/COMMANDER_FILES.json.gz",
+    "docs/research_program/observational_publication_20261015/R156_LOCAL_R155_EXECUTION_20261201/J1/SMICA_FILES.json.gz",
+    "scripts/r179/__init__.py",
+    "scripts/r179/acquire.py",
+    "scripts/r179/build_paper.py",
+    "scripts/r179/external_control.py",
+    "scripts/r179/finalize.py",
+    "scripts/r179/inference.py",
+    "scripts/r179/inputs.py",
+    "scripts/r179/run_analysis.py",
+    "scripts/r179/template_control.py",
+    "scripts/r156/component_reduction.py",
+    "scripts/r177/radiation_views.py",
+    "scripts/r68/fiveview_geometry.py",
+    "scripts/r69/fiveview_response.py",
+    "scripts/r69/physical_bridges.py",
+    "htt/obsstat/r7_cmb_product_response.py",
+    "htt/obsstat/lorentz_sky_pullback.py"
+  ],
+  "declared_results": [
+    "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/RESULTS.json",
+    "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/CARRIERS.npz"
+  ]
+}

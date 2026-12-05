@@ -1,0 +1,169 @@
+{
+  "schema": "R179_ELC_DETERMINISTIC_CONTROL_V1",
+  "inputs": {
+    "pinned_commit": "631a16d926abdd738e6dc5f4eff6e6a72fb11963",
+    "total_expected_bytes": 3957120,
+    "purpose": "same-sky processing sensitivity; not a new cosmological realization or a calibrated FFP arm",
+    "files": {
+      "ELC_94GHz.fits": {
+        "url": "https://raw.githubusercontent.com/hnofi/ELC_Paper1/631a16d926abdd738e6dc5f4eff6e6a72fb11963/ELC_Maps/ELC_94GHz.fits",
+        "path": "/mnt/extdrive/htt_r179_minimal_public/ELC_94GHz.fits",
+        "bytes": 1581120,
+        "git_blob_sha1": "1b3dd47f431213027bed877c3c16f1b4db09a829",
+        "sha256": "f20fcc0c1924c99087dc5213f2f005fb318d1f8516f5bcb90c7181b5f7a48e14",
+        "cache_hit": true
+      },
+      "ELC_100GHz.fits": {
+        "url": "https://raw.githubusercontent.com/hnofi/ELC_Paper1/631a16d926abdd738e6dc5f4eff6e6a72fb11963/ELC_Maps/ELC_100GHz.fits",
+        "path": "/mnt/extdrive/htt_r179_minimal_public/ELC_100GHz.fits",
+        "bytes": 1581120,
+        "git_blob_sha1": "34c87f53de06a28c75e778e8cb7493de918b6045",
+        "sha256": "b193ae0f0e72f8bcf9fe572eb08284a828a7c10bcc9d1f0934e0888ea0697642",
+        "cache_hit": true
+      },
+      "ELC_1percent_mask.fits": {
+        "url": "https://raw.githubusercontent.com/hnofi/ELC_Paper1/631a16d926abdd738e6dc5f4eff6e6a72fb11963/ELC_Masks/ELC_1percent_mask.fits",
+        "path": "/mnt/extdrive/htt_r179_minimal_public/ELC_1percent_mask.fits",
+        "bytes": 794880,
+        "git_blob_sha1": "eafc9ec32f72b7eb13ae2083f28c0c28119e74d2",
+        "sha256": "05b1feaa4a10be88485304b3d1fad1f0037b7bd6372b3ab3ab3203104345188a",
+        "cache_hit": true
+      }
+    },
+    "downloaded_bytes": 0
+  },
+  "headers": {
+    "ELC_94GHz.fits": {
+      "NSIDE": 128,
+      "ORDERING": "RING",
+      "COORDSYS": null,
+      "TUNIT1": null,
+      "PIXTYPE": "HEALPIX"
+    },
+    "ELC_100GHz.fits": {
+      "NSIDE": 128,
+      "ORDERING": "RING",
+      "COORDSYS": null,
+      "TUNIT1": null,
+      "PIXTYPE": "HEALPIX"
+    },
+    "mask": {
+      "NSIDE": 128,
+      "ORDERING": "RING",
+      "COORDSYS": null,
+      "TUNIT1": null,
+      "PIXTYPE": "HEALPIX"
+    }
+  },
+  "units_evidence": "FITS omit TUNIT/COORDSYS; pinned author Figure12 notebook multiplies released maps by 1000 to obtain microkelvin; final-cleaning notebook uses Galactic pixel coordinates",
+  "beam": "delivered 1-degree FWHM; no deconvolution; source-conditioned pixel field",
+  "mask_keep_fraction": 0.9900004069010416,
+  "products": [
+    "WMAP ELC 94GHz",
+    "Planck ELC 100GHz"
+  ],
+  "statistical_law": null,
+  "physical_G_F": null,
+  "interpretation": "one-sky processing sensitivity, independent instruments but shared sky and cleaning templates",
+  "fits": {
+    "6": {
+      "signed_ell23_microK": [
+        [
+          7.733617453031294,
+          -4.525679473085951,
+          -9.042045713917533,
+          -7.57022574193281,
+          19.301028665111257,
+          -7.118353207539989,
+          -7.822522423762039,
+          -0.8835630760142011,
+          32.44916381196192,
+          -0.8096074409370727,
+          -20.67158423638879,
+          -43.81366621255526
+        ],
+        [
+          7.788458207335973,
+          -5.141669137139579,
+          -10.056264079591887,
+          -8.753558295779857,
+          21.791661020355747,
+          -6.8847762054778565,
+          -7.986347903864343,
+          -1.210568121474405,
+          32.047966686127246,
+          -1.0548421143583036,
+          -20.5008708793843,
+          -43.39622891617949
+        ]
+      ],
+      "numerical_response": {
+        "condition": 1.1018805965132716,
+        "response_identity_max_error": 5.92286924556959e-16,
+        "normal_equation_relative_residual": 3.507435051812589e-16,
+        "gram_symmetry_relative_error": 5.70605994604531e-16
+      },
+      "product_q5_difference_norm_microK": 3.0024348668721617,
+      "product_ell23_difference_norm_microK": 3.1028117182453148,
+      "F": [
+        0.5086462864822844,
+        0.5073355685179026
+      ],
+      "common_F": 0.5081833763426927,
+      "joint_hot_F": 0.5010495078181318,
+      "disagreement_F": 0.013882839363877408,
+      "quadrupole_cosine": 0.9994087802787174,
+      "octupole_cosine": 0.999960878926303
+    },
+    "12": {
+      "signed_ell23_microK": [
+        [
+          7.587704827712343,
+          -4.492630804035787,
+          -9.061690356088913,
+          -7.670099257828485,
+          18.90893865181383,
+          -7.130868343623711,
+          -7.708679750165824,
+          -1.0273543869040196,
+          32.44350834338524,
+          -0.7830768606977521,
+          -20.74662829750249,
+          -43.68347490973612
+        ],
+        [
+          7.658799314599572,
+          -5.1099158263156275,
+          -10.074914598056658,
+          -8.854030562606061,
+          21.38717476591279,
+          -6.897202418310215,
+          -7.885740095324887,
+          -1.3646106092535812,
+          32.04261992990024,
+          -1.0283674649870487,
+          -20.576452334254142,
+          -43.26063903361628
+        ]
+      ],
+      "numerical_response": {
+        "condition": 1.2120486203388237,
+        "response_identity_max_error": 6.835034568563293e-16,
+        "normal_equation_relative_residual": 4.3842938147657364e-16,
+        "gram_symmetry_relative_error": 6.687356879441636e-16
+      },
+      "product_q5_difference_norm_microK": 2.9926687355877752,
+      "product_ell23_difference_norm_microK": 3.095866128917585,
+      "F": [
+        0.5086633499266415,
+        0.5074851118271434
+      ],
+      "common_F": 0.5081390540000577,
+      "joint_hot_F": 0.5011939924243995,
+      "disagreement_F": 0.013760476904941827,
+      "quadrupole_cosine": 0.9994260999305072,
+      "octupole_cosine": 0.9999587663067498
+    }
+  },
+  "runtime_seconds": 1.3676888942718506
+}

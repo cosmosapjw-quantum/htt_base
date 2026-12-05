@@ -1,0 +1,117 @@
+{
+  "records": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/r179/test_inference.py"
+      ],
+      "started_at": "2026-12-05T00:14:50.621487+00:00",
+      "runtime_seconds": 1.7016916849825066,
+      "exit_code": 0,
+      "log": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/EXECUTION_FINAL_0.log",
+      "log_sha256": "2fe24ca5663a49c05cfdc93960738293586441b62bdd3ca923d5b4221af9cc80"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "scripts.r179.run_analysis",
+        "--output",
+        "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/RESULTS.json"
+      ],
+      "started_at": "2026-12-05T00:14:52.323326+00:00",
+      "runtime_seconds": 3.474128466012189,
+      "exit_code": 0,
+      "log": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/EXECUTION_FINAL_1.log",
+      "log_sha256": "7016e6e568a9a7fcc28d4e550b0a010886159f4b98a4ef5ae714814369852018"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "scripts.r179.external_control",
+        "--output",
+        "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/EXTERNAL_CONTROL.json"
+      ],
+      "started_at": "2026-12-05T00:14:55.797657+00:00",
+      "runtime_seconds": 3.2337655930023175,
+      "exit_code": 0,
+      "log": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/EXECUTION_FINAL_2.log",
+      "log_sha256": "87849e174336146c52b14a34986a51a190100f941a9950127d1ae9c1b96afb80"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "scripts.r179.template_control",
+        "--package",
+        "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205"
+      ],
+      "started_at": "2026-12-05T00:14:59.031600+00:00",
+      "runtime_seconds": 2.179331072984496,
+      "exit_code": 0,
+      "log": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/EXECUTION_FINAL_3.log",
+      "log_sha256": "288641ba84dbc6c4c11e624a95623cfb074b508a2709b616c3bae0e7fb6f26dd"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "scripts.r179.build_paper",
+        "--package",
+        "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205"
+      ],
+      "started_at": "2026-12-05T00:15:01.211103+00:00",
+      "runtime_seconds": 5.568522968998877,
+      "exit_code": 0,
+      "log": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/EXECUTION_FINAL_4.log",
+      "log_sha256": "df1e9f23b8a48f2a56d9444dbabaf90148d61fcb3502599e172b653e2c72b30f"
+    }
+  ],
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "original_acquisition_bytes": 3957120,
+  "external_execution_log": "EXECUTION_FINAL_2.log",
+  "template_execution_log": "EXECUTION_FINAL_3.log",
+  "input_hashes_stable": true,
+  "manifest_validation": {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "/tmp/htt_r179_mathbox_validate.py",
+      "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/COMPUTATION_MANIFEST.json",
+      "--root",
+      "."
+    ],
+    "started_at": "2026-12-05T00:15:06.798106+00:00",
+    "runtime_seconds": 0.07694836100563407,
+    "exit_code": 0,
+    "log": "docs/research_program/observational_publication_20261015/R179_CMB_TENSOR_CONFIDENCE_AND_COMPRESSION_20261205/MANIFEST_VALIDATION.log",
+    "log_sha256": "e6d316f1644adc95749129a5e5f653dfa64008b549647161d8ae4efc7e0ec62f"
+  }
+}
